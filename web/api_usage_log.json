@@ -1,5 +1,16 @@
 [
   {
+    "timestamp": "2026-11-16 00:12:05",
+    "model": "gemini-3.8-flash",
+    "chapter_title": "Tập 573",
+    "chapter_ep": 573,
+    "elapsed_sec": 96.84,
+    "input_tokens": 20404,
+    "output_tokens": 9483,
+    "cache_tokens": 0,
+    "cost": 0.00875
+  },
+  {
     "timestamp": "2026-11-12 00:40:37",
     "model": "gemini-3.8-flash",
     "chapter_title": "Tập 572",

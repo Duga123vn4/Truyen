@@ -1657,3 +1657,11 @@
 • Wilhelm cùng cháu trai Ray và các binh sĩ bắt đầu bắt giữ Wyvern và huấn luyện thành lập lại Long Kỵ Sĩ Đoàn dưới sự chỉ dẫn của Sakura.
 • Trong một tuần, Ryuuichi liên tục solo càn quét chiếm thêm hai pháo đài cổ đại làm mồi nhử, khiến cậu mệt mỏi cùng cực.
 • Sứ giả từ một ngôi làng bí mật khác bất ngờ xuất hiện, báo tin ngôi làng đó cũng đang phục hưng thần tốc nhờ sự trợ giúp của một nhân vật mang danh 『Thợ Thủ Công Toàn Năng』 (Craft Master - nghi là người bạn cùng lớp Nakai Shouta).
+
+
+### Tập 573:
+• Himeno Airi cùng tàn binh và dân tị nạn Shangri-La (do thợ săn Gregg và thần quan Shelly hỗ trợ) chiến đấu đánh tan các toán Long binh và Wyvern nhờ trang bị luyện thành khắc chế và ma pháp Dâm Ma.
+• Đoàn người tiến vào ngôi làng ẩn náu dưới lòng đất tồi tàn; Airi tái khởi động thành công Quảng trường Tiên tộc bằng ma thạch lõi và mở ra một tầng Dungeon mới bên dưới làng để khai thác tài nguyên.
+• Airi trở thành "Bậc Thầy Chế Tác" (Craft Master) của làng, lãnh đạo công cuộc tái thiết, sửa chữa thiết bị, vũ trang cho binh lính và lập ra cơ sở "Tổ Dâm Ma" để hấp thụ tinh khí từ đàn ông (đặc biệt là các chàng trai trẻ mang Thiên Chức) phục vụ cho sức mạnh của mình.
+• Đàn Long binh bao vây bên ngoài đột ngột rút lui để dồn quân đi nơi khác.
+• Trong lúc Airi đang đắm chìm trong cuộc sống vinh hoa như "công chúa", Tendou Ryuuichi và Souma Sakura bất ngờ tìm đến tận cửa nhà cô.

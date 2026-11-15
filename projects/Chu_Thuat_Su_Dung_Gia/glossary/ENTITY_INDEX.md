@@ -1332,3 +1332,8 @@
 * `[TERM-1047]` 『Khu Vực 501』
 * `[TERM-1048]` 『Thợ Thủ Công Toàn Năng』
 * `[TERM-1049]` 『Tổ Rồng』
+* `[TERM-1050]` 『Primtact Love & Double Peace』
+* `[TERM-1051]` 『Song Song Lập Thể Luyện Thành Trận』
+* `[TERM-1052]` 『Thiểm Quang Tuyến』
+* `[TERM-1053]` 『Tổ Dâm Ma』
+* `[TERM-1054]` 『Ảnh Thỉ Liên Đạn』

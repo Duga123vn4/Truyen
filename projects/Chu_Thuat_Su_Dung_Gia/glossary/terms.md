@@ -3800,3 +3800,18 @@
 
 ## [TERM-1049] 『Tổ Rồng』
 - **tên_chuẩn:** 『Tổ Rồng』
+
+## [TERM-1050] 『Primtact Love & Double Peace』
+- **tên_chuẩn:** 『Primtact Love & Double Peace』
+
+## [TERM-1051] 『Song Song Lập Thể Luyện Thành Trận』
+- **tên_chuẩn:** 『Song Song Lập Thể Luyện Thành Trận』
+
+## [TERM-1052] 『Thiểm Quang Tuyến』
+- **tên_chuẩn:** 『Thiểm Quang Tuyến』
+
+## [TERM-1053] 『Tổ Dâm Ma』
+- **tên_chuẩn:** 『Tổ Dâm Ma』
+
+## [TERM-1054] 『Ảnh Thỉ Liên Đạn』
+- **tên_chuẩn:** 『Ảnh Thỉ Liên Đạn』
