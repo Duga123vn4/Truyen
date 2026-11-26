@@ -1665,3 +1665,11 @@
 • Airi trở thành "Bậc Thầy Chế Tác" (Craft Master) của làng, lãnh đạo công cuộc tái thiết, sửa chữa thiết bị, vũ trang cho binh lính và lập ra cơ sở "Tổ Dâm Ma" để hấp thụ tinh khí từ đàn ông (đặc biệt là các chàng trai trẻ mang Thiên Chức) phục vụ cho sức mạnh của mình.
 • Đàn Long binh bao vây bên ngoài đột ngột rút lui để dồn quân đi nơi khác.
 • Trong lúc Airi đang đắm chìm trong cuộc sống vinh hoa như "công chúa", Tendou Ryuuichi và Souma Sakura bất ngờ tìm đến tận cửa nhà cô.
+
+
+### Tập 574:
+• Airi chấp nhận thực tế về mối hiểm họa diệt vong từ Thiên Không Long, nhưng bất bình khi Sakura coi việc đẩy những người bạn đồng hành của cô (Greg, Shelley) vào chỗ chết là hiển nhiên.
+• Nổi giận và ghen tị với Sakura, Airi thách đấu solo nhưng bị Sakura dùng tuyệt kỹ 『Kiềm Khóa』 của Souma Lưu hạ gục chỉ trong một nốt nhạc; tuy nhiên, hành động xả thân bảo vệ Airi của Shelley đã khiến Sakura thấu hiểu và xin lỗi.
+• Sau 3 tháng chuẩn bị ráo riết bằng các pháo đài nghi binh, lực lượng Shangri-La tập hợp để mở chiến dịch quyết định chia làm 2 mũi: Ryuuichi và Long Kỵ Sĩ Đoàn nghênh chiến Thiên Không Long trên không; Wilhelm, Sakura, Airi, Greg, Shelley và đội ma đạo búp bê của Momoko thâm nhập công phá Vương thành cổ ngầm.
+• Ryuuichi khích lệ sĩ khí quân đội bằng phong cách cộc cằn nhưng quyết liệt, yêu cầu thần dân phải sống sót để tự tay gầy dựng lại đất nước Shangri-La.
+• Thời điểm cuộc quyết chiến ở Shangri-La nổ ra trùng khớp với ngày Ác Ma Long bị tiêu diệt tại thủ đô Sigrun của Astoria.
