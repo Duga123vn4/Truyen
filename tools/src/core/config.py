@@ -4,6 +4,7 @@ Quản lý cấu hình AI, API Keys và lựa chọn Model tự động:
 - Google Gemini Free API
 - LLMGate (OpenAI Compatible)
 """
+import copy
 import json
 import httpx
 from typing import Dict, Any, List
@@ -30,7 +31,7 @@ DEFAULT_CONFIG = {
 
 def load_config() -> Dict[str, Any]:
     """Tải cấu hình từ ai_config.json."""
-    cfg = DEFAULT_CONFIG.copy()
+    cfg = copy.deepcopy(DEFAULT_CONFIG)
     if CONFIG_FILE.exists():
         try:
             with open(CONFIG_FILE, "r", encoding="utf-8") as f:

@@ -7,6 +7,7 @@ Dịch vụ Dịch Thuật AI & Sinh Ảnh Minh Họa:
 """
 import re
 import asyncio
+import threading
 import httpx
 import urllib.parse
 from pathlib import Path
@@ -19,6 +20,7 @@ from tools.src.core.ai_client import AIClient
 from tools.src.services.smart_filter import extract_relevant_glossary
 
 console = Console()
+_glossary_write_lock = threading.Lock()
 
 def auto_update_character_status(novel: NovelContext, chapter_num: int, text: str):
     """Quét nội dung tóm tắt/bản dịch để phát hiện sự kiện hy sinh/tử trận và tự động cập nhật characters.md."""
@@ -26,42 +28,43 @@ def auto_update_character_status(novel: NovelContext, chapter_num: int, text: st
     if not chars_file.exists():
         return
 
-    content = chars_file.read_text(encoding="utf-8")
     death_keywords = ["tử trận", "hy sinh", "hi sinh", "bị tiêu diệt", "tử vong", "qua đời", "đã chết", "bị giết"]
+    negation_keywords = ["suýt", "không chết", "chưa chết", "thoát chết", "chẳng chết"]
 
     text_lower = text.lower()
     if not any(k in text_lower for k in death_keywords):
         return
 
-    char_blocks = re.findall(r'##\s*\[(CHAR-\d+)\]\s*([^\n]+)', content)
-    updated = False
+    with _glossary_write_lock:
+        content = chars_file.read_text(encoding="utf-8")
+        char_blocks = re.findall(r'##\s*\[(CHAR-\d+)\]\s*([^\n]+)', content)
+        updated = False
 
-    for cid, name_header in char_blocks:
-        name_clean = re.sub(r'\(.*?\)', '', name_header).strip()
-        if len(name_clean) < 2:
-            continue
+        for cid, name_header in char_blocks:
+            name_clean = re.sub(r'\(.*?\)', '', name_header).strip()
+            if len(name_clean) < 2:
+                continue
 
-        name_lower = name_clean.lower()
-        if name_lower in text_lower:
-            lines = text_lower.splitlines()
-            for l in lines:
-                if name_lower in l and any(k in l for k in death_keywords):
-                    pattern = rf'(##\s*\[{cid}\].*?-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)([^\n]+)'
-                    m_status = re.search(pattern, content, re.DOTALL)
-                    if m_status and "ĐÃ CHẾT" not in m_status.group(2).upper():
-                        new_status = f"✝️ ĐÃ CHẾT (Hy sinh ở Tập {chapter_num})"
-                        content = re.sub(
-                            rf'(##\s*\[{cid}\][^\n]*\n.*?-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)[^\n]+',
-                            rf'\g<1>{new_status}',
-                            content,
-                            flags=re.DOTALL
-                        )
-                        updated = True
+            name_lower = name_clean.lower()
+            if name_lower in text_lower:
+                for l in text_lower.splitlines():
+                    if name_lower in l and any(k in l for k in death_keywords) and not any(neg in l for neg in negation_keywords):
+                        pattern = rf'(##\s*\[{cid}\].*?-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)([^\n]+)'
+                        m_status = re.search(pattern, content, re.DOTALL)
+                        if m_status and "ĐÃ CHẾT" not in m_status.group(2).upper():
+                            new_status = f"✝️ ĐÃ CHẾT (Hy sinh ở Tập {chapter_num})"
+                            content = re.sub(
+                                rf'(##\s*\[{cid}\][^\n]*\n.*?-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)[^\n]+',
+                                rf'\g<1>{new_status}',
+                                content,
+                                flags=re.DOTALL
+                            )
+                            updated = True
 
-    if updated:
-        chars_file.write_text(content, encoding="utf-8")
-        from tools.src.services.reorganize_glossary import rebuild_entity_index
-        rebuild_entity_index(novel.folder)
+        if updated:
+            chars_file.write_text(content, encoding="utf-8")
+            from tools.src.services.reorganize_glossary import rebuild_entity_index
+            rebuild_entity_index(novel.folder)
 
 def build_translation_system_prompt(novel: NovelContext, raw_text: str, glossary_mode: str = "full_cache") -> str:
     """Xây dựng System Prompt dịch thuật chuẩn chỉ nạp Canon Database."""
@@ -203,8 +206,9 @@ async def translate_chapter(
                     events_file = novel.glossary_dir / "events.md"
                     entry = f"\n\n### Tập {chapter_num}:\n{summary_text}\n"
                     try:
-                        with open(events_file, "a", encoding="utf-8") as f:
-                            f.write(entry)
+                        with _glossary_write_lock:
+                            with open(events_file, "a", encoding="utf-8") as f:
+                                f.write(entry)
                     except Exception:
                         pass
 

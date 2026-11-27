@@ -16,6 +16,30 @@ from tools.src.services.reorganize_glossary import is_noise_term, rebuild_entity
 
 console = Console()
 
+def _extract_existing_entity_names(text: str) -> set:
+    """Trích xuất tập hợp tên thực thể chuẩn đã tồn tại từ header và trường tên_chuẩn."""
+    names = set()
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("## ["):
+            for m in re.findall(r'『([^』]+)』', s):
+                names.add(m.strip().lower())
+            cleaned = re.sub(r'^##\s*\[[^\]]+\]\s*', '', s)
+            cleaned = re.sub(r'\(.*?\)', '', cleaned).strip().strip('『』').strip()
+            if cleaned:
+                names.add(cleaned.lower())
+        elif "**tên_chuẩn:**" in s.lower():
+            val = s.split(":", 1)[1].strip().strip('`').strip('『』').strip()
+            if val:
+                names.add(val.lower())
+    return names
+
+def _next_entity_id(prefix: str, text: str) -> str:
+    """Tính ID kế tiếp dựa trên số lớn nhất hiện có để tránh trùng lặp khi có thẻ bị xóa."""
+    nums = [int(n) for n in re.findall(rf'\[{re.escape(prefix)}-(\d+)\]', text)]
+    next_num = (max(nums) + 1) if nums else 1
+    return f"{prefix}-{next_num:03d}"
+
 def auto_sync_glossary_from_translated(novel: NovelContext) -> int:
     """Tự động quét các thuật ngữ trong ngoặc 『...』 trong translated/ để phát hiện từ còn thiếu trong terms.md."""
     terms_file = novel.glossary_dir / "terms.md"
@@ -29,7 +53,11 @@ def auto_sync_glossary_from_translated(novel: NovelContext) -> int:
     existing_factions_text = factions_file.read_text(encoding="utf-8") if factions_file.exists() else ""
     existing_chars_text = chars_file.read_text(encoding="utf-8") if chars_file.exists() else ""
 
-    all_existing_text = (existing_terms_text + existing_factions_text + existing_chars_text).lower()
+    existing_names = (
+        _extract_existing_entity_names(existing_terms_text)
+        | _extract_existing_entity_names(existing_factions_text)
+        | _extract_existing_entity_names(existing_chars_text)
+    )
 
     found_bracketed = set()
     for ch_num, fpath in novel.list_translated_chapters():
@@ -46,18 +74,14 @@ def auto_sync_glossary_from_translated(novel: NovelContext) -> int:
     new_factions_cards = []
 
     for term in sorted(found_bracketed):
-        if term.lower() not in all_existing_text:
+        if term.lower() not in existing_names:
             t_lower = term.lower()
             if any(k in t_lower for k in ["dũng giả", "ma vương", "thánh nữ", "công chúa", "hiền giả", "hoàng tử", "quân vương", "kiếm hào", "hầu gái", "nữ vương", "thần", "nữ thần"]):
-                cat_id = "CHAR"
-                card_count = len(re.findall(r'\[CHAR-\d+\]', existing_chars_text + "\n".join(new_chars_cards))) + 1
-                eid = f"CHAR-{card_count:03d}"
+                eid = _next_entity_id("CHAR", existing_chars_text + "\n" + "\n".join(new_chars_cards))
                 card = f"## [{eid}] 『{term}』\n- **tên_chuẩn:** 『{term}』\n- **loại:** NHÂN VẬT\n"
                 new_chars_cards.append(card)
             elif any(k in t_lower for k in ["giáo hội", "đoàn", "hiệp hội", "liên minh", "đế quốc", "vương quốc", "bang"]):
-                cat_id = "FACTION"
-                card_count = len(re.findall(r'\[FACTION-\d+\]', existing_factions_text + "\n".join(new_factions_cards))) + 1
-                eid = f"FACTION-{card_count:03d}"
+                eid = _next_entity_id("FACTION", existing_factions_text + "\n" + "\n".join(new_factions_cards))
                 card = f"## [{eid}] 『{term}』\n- **tên_chuẩn:** 『{term}』\n- **loại:** PHE PHÁI / TỔ CHỨC\n"
                 new_factions_cards.append(card)
             else:
@@ -68,13 +92,12 @@ def auto_sync_glossary_from_translated(novel: NovelContext) -> int:
                 else:
                     cat_id = "TERM"
 
-                card_count = len(re.findall(rf'\[{cat_id}-\d+\]', existing_terms_text + "\n".join(new_terms_cards))) + 1
-                eid = f"{cat_id}-{card_count:03d}"
+                eid = _next_entity_id(cat_id, existing_terms_text + "\n" + "\n".join(new_terms_cards))
                 card = f"## [{eid}] 『{term}』\n- **tên_chuẩn:** 『{term}』\n"
                 new_terms_cards.append(card)
 
             added_count += 1
-            all_existing_text += " " + term.lower()
+            existing_names.add(term.lower())
 
     if new_terms_cards:
         updated_terms = existing_terms_text.rstrip() + "\n\n" + "\n".join(new_terms_cards)

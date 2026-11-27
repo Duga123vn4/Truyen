@@ -822,3 +822,23 @@
 ## [CHAR-047] 『Dũng Giả Kiếm Tỏa Sáng Nơi Thánh Thiên』
 - **tên_chuẩn:** 『Dũng Giả Kiếm Tỏa Sáng Nơi Thánh Thiên』
 - **loại:** NHÂN VẬT
+
+## [CHAR-048] 『Chú thần Ruinhilde』
+- **tên_chuẩn:** 『Chú thần Ruinhilde』
+- **loại:** NHÂN VẬT
+
+## [CHAR-049] 『Dũng Giả』
+- **tên_chuẩn:** 『Dũng Giả』
+- **loại:** NHÂN VẬT
+
+## [CHAR-050] 『Hiền Giả』
+- **tên_chuẩn:** 『Hiền Giả』
+- **loại:** NHÂN VẬT
+
+## [CHAR-051] 『Thánh Nữ』
+- **tên_chuẩn:** 『Thánh Nữ』
+- **loại:** NHÂN VẬT
+
+## [CHAR-052] 『Thần Thánh Ngôn Ngữ "Lời Thề"』
+- **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ "Lời Thề"』
+- **loại:** NHÂN VẬT

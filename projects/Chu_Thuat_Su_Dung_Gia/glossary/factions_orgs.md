@@ -222,3 +222,7 @@
 ## [FACTION-011] 『Dũng Tinh Thập Tự Đoàn giải cứu Sigrun!』
 - **tên_chuẩn:** 『Dũng Tinh Thập Tự Đoàn giải cứu Sigrun!』
 - **loại:** PHE PHÁI / TỔ CHỨC
+
+## [FACTION-012] 『Vương Quốc Sụp Đổ』
+- **tên_chuẩn:** 『Vương Quốc Sụp Đổ』
+- **loại:** PHE PHÁI / TỔ CHỨC

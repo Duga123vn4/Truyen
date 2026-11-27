@@ -2,7 +2,6 @@
 const CACHE_NAME = 'novel-reader-v1';
 const STATIC_ASSETS = [
   './',
-  './Doc_Truyen.html',
   './index.html',
   './chapters.js',
   './manifest.json',
@@ -62,7 +61,7 @@ self.addEventListener('fetch', (event) => {
         return caches.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
           if (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html')) {
-            return caches.match('./Doc_Truyen.html');
+            return caches.match('./index.html');
           }
         });
       })

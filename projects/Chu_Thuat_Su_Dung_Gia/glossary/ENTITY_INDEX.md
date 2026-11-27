@@ -52,6 +52,11 @@
 * `[CHAR-045]` 『Đại Quân Cự Thần Tiến Công』
 * `[CHAR-046]` 『Bàn Tay Phán Thần Vươn Tới Thánh Thiên』
 * `[CHAR-047]` 『Dũng Giả Kiếm Tỏa Sáng Nơi Thánh Thiên』
+* `[CHAR-048]` 『Chú thần Ruinhilde』
+* `[CHAR-049]` 『Dũng Giả』
+* `[CHAR-050]` 『Hiền Giả』
+* `[CHAR-051]` 『Thánh Nữ』
+* `[CHAR-052]` 『Thần Thánh Ngôn Ngữ "Lời Thề"』
 
 ### 📌 FACTIONS_ORGS
 * `[ORG-001]` Ban Chăn Nuôi
@@ -77,6 +82,7 @@
 * `[FACTION-009]` 『Langley Dung Binh Đoàn』
 * `[FACTION-010]` 『Cận Vệ Kỵ Sĩ Đoàn』
 * `[FACTION-011]` 『Dũng Tinh Thập Tự Đoàn giải cứu Sigrun!』
+* `[FACTION-012]` 『Vương Quốc Sụp Đổ』
 
 ### 📌 TERMS
 * `[SKILL-001]` 『Ảo Ảnh Chú』 (Illusion Curse)
@@ -1337,3 +1343,96 @@
 * `[TERM-1052]` 『Thiểm Quang Tuyến』
 * `[TERM-1053]` 『Tổ Dâm Ma』
 * `[TERM-1054]` 『Ảnh Thỉ Liên Đạn』
+* `[TERM-1055]` 『Albion』
+* `[TERM-1056]` 『Berserk』
+* `[TERM-1057]` 『Berserk X』
+* `[TERM-1058]` 『Blaster』
+* `[ITEM-069]` 『Bát Táp Ngưu Ma Đao』
+* `[SKILL-137]` 『Băng Ma Thuật Sư』
+* `[TERM-1059]` 『Chiến Binh』
+* `[TERM-1060]` 『Christaur』
+* `[SKILL-138]` 『Chú Thuật Sư』
+* `[SKILL-139]` 『Chú thuật』
+* `[TERM-1061]` 『Cool Cutlass』
+* `[TERM-1062]` 『Corpse Doll』
+* `[TERM-1063]` 『Cuồng』
+* `[TERM-1064]` 『Cuồng Chiến Binh』
+* `[TERM-1065]` 『Dung Hợp』
+* `[TERM-1066]` 『Gate』
+* `[TERM-1067]` 『Genki』
+* `[TERM-1068]` 『Goma』
+* `[TERM-1069]` 『Gậy Của Kẻ Ngốc』
+* `[TERM-1070]` 『Helgar』
+* `[TERM-1071]` 『Hoang Thiên Lạc Lôi』
+* `[TERM-1072]` 『Hắc Kị Sĩ』
+* `[TERM-1073]` 『Hắc Thiết Đại Phủ』
+* `[TERM-1074]` 『Hắc Thánh Hòm』
+* `[SKILL-140]` 『Hỏa Ma Thuật Sư』
+* `[TERM-1075]` 『Kho Báu』
+* `[TERM-1076]` 『Kho Báu Hoàng Kim』
+* `[SKILL-141]` 『Kiếm Sĩ』
+* `[SKILL-142]` 『Kiềm Khóa』
+* `[TERM-1077]` 『Kotaro』
+* `[TERM-1078]` 『Kotarou』
+* `[TERM-1079]` 『Kị Sĩ』
+* `[TERM-1080]` 『Kỵ Sĩ』
+* `[TERM-1081]` 『Linh thú』
+* `[TERM-1082]` 『Liệt Phong Bọ Ngựa Hoàn』
+* `[TERM-1083]` 『Lõi Ma Vật』
+* `[TERM-1084]` 『Ma Nữ』
+* `[SKILL-143]` 『Ma Pháp Kiếm Sĩ』
+* `[TERM-1085]` 『Mandragora』
+* `[TERM-1086]` 『Medic』
+* `[TERM-1087]` 『Momokage』
+* `[TERM-1088]` 『Nghiệp Ma Phùng Ma』
+* `[TERM-1089]` 『Ngân Thiết』
+* `[SKILL-144]` 『Ngân Thiết Kiếm』
+* `[TERM-1090]` 『Người Hầu』
+* `[TERM-1091]` 『Nhục Thể Tái Sinh』
+* `[ITEM-070]` 『Phi Đao』
+* `[TERM-1092]` 『Phong Ma』
+* `[SKILL-145]` 『Phong Ma Thuật Sư』
+* `[TERM-1093]` 『Phù Thủy』
+* `[TERM-1094]` 『Phản Xạ』
+* `[TERM-1095]` 『Potion』
+* `[TERM-1096]` 『Quang Thạch』
+* `[ITEM-071]` 『Red Axe』
+* `[TERM-1097]` 『Red Lance』
+* `[TERM-1098]` 『Rem』
+* `[TERM-1099]` 『Ruinhilde』
+* `[TERM-1100]` 『Salamander』
+* `[TERM-1101]` 『Shadow Edge』
+* `[SKILL-146]` 『Song Kiếm Sĩ』
+* `[TERM-1102]` 『Sức mạnh』
+* `[TERM-1103]` 『Tay Cơ Bắp』
+* `[TERM-1104]` 『Thiên Tống Môn』
+* `[TERM-1105]` 『Thánh Hoàng』
+* `[SKILL-147]` 『Thánh Kiếm Ánh Sáng』
+* `[TERM-1106]` 『Thánh Điểu Vũ Kích』
+* `[TERM-1107]` 『Tháp Trung Tâm』
+* `[SKILL-148]` 『Thổ Ma Thuật Sư』
+* `[TERM-1108]` 『Thổ Tinh Linh』
+* `[TERM-1109]` 『Thợ Thủ Công Bậc Thầy』
+* `[SKILL-149]` 『Thủy Ma Thuật Sư』
+* `[TERM-1110]` 『Thực Nhân Quỷ』
+* `[SKILL-150]` 『Tinh Linh Thuật Sư』
+* `[SKILL-151]` 『Tinh Linh Thuật Sư Quang và Ám』
+* `[TERM-1111]` 『Triệu Hoán Sư』
+* `[SKILL-152]` 『Triệu Hoán Thuật』
+* `[SKILL-153]` 『Triệu Hoán Thuật Sư』
+* `[TERM-1112]` 『Triệu Hồi Linh Thú』
+* `[SKILL-154]` 『Trị Liệu Thuật Sư』
+* `[TERM-1113]` 『Trọng Chiến Binh』
+* `[TERM-1114]` 『Trọng Kị Sĩ』
+* `[TERM-1115]` 『Tòng Giả』
+* `[ITEM-072]` 『Vuốt Đao』
+* `[TERM-1116]` 『Vương』
+* `[SKILL-155]` 『Vương Kiếm』
+* `[SKILL-156]` 『Vương Kiếm Zamd』
+* `[TERM-1117]` 『Xạ Thủ』
+* `[TERM-1118]` 『Yamata no Orochi』
+* `[TERM-1119]` 『Zagan』
+* `[TERM-1120]` 『Đạo Tặc』
+* `[TERM-1121]` 『Địa Thành Lũy』
+* `[SKILL-157]` 『Độc Chú』
+* `[TERM-1122]` 『Ảnh Dực Liên Đạn』

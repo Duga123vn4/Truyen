@@ -1673,3 +1673,12 @@
 • Sau 3 tháng chuẩn bị ráo riết bằng các pháo đài nghi binh, lực lượng Shangri-La tập hợp để mở chiến dịch quyết định chia làm 2 mũi: Ryuuichi và Long Kỵ Sĩ Đoàn nghênh chiến Thiên Không Long trên không; Wilhelm, Sakura, Airi, Greg, Shelley và đội ma đạo búp bê của Momoko thâm nhập công phá Vương thành cổ ngầm.
 • Ryuuichi khích lệ sĩ khí quân đội bằng phong cách cộc cằn nhưng quyết liệt, yêu cầu thần dân phải sống sót để tự tay gầy dựng lại đất nước Shangri-La.
 • Thời điểm cuộc quyết chiến ở Shangri-La nổ ra trùng khớp với ngày Ác Ma Long bị tiêu diệt tại thủ đô Sigrun của Astoria.
+
+
+### Tập 575:
+• Ritsuki (Rerite) tỉnh lại ở một bờ biển nhiệt đới sau khi bị cuốn qua Thiên Tống Môn; phát hiện Kinako vẫn còn linh hồn nhờ được bảo bọc bên trong 『Bạch Chi Bí Thạch』 (phong ấn của Dũng Giả Yuuto trên mu bàn tay trái) và đang trong quá trình chuyển hóa thành Linh thú hệ quang.
+• Hắc tinh linh trú ngụ ở cánh tay phải có hình dáng Momokawa tí hon được Ritsuki đặt tên là Momokage và chính thức nhận Ritsuki làm Master.
+• Ritsuki xác định nơi này vẫn là một tầng sâu bên trong Dungeon với nồng độ ma lực rất cao và tương thích tốt với tinh linh; toàn bộ trang bị vũ khí trước đó đều đã thất lạc.
+• Đội hình hiện tại của Ritsuki gồm có: Beniwo (át chủ bài chiến đấu), Koyuki, Aoi, Momokage và bản thân Ritsuki.
+• Cả nhóm tìm thấy một khu vực an toàn không có thiên địch, bắt được loài chim ăn thịt thời cổ đại và chọn chân cầu của một tàn tích đá bắc qua sông để dựng trại dã ngoại bằng 『Giản Dị Luyện Thành Trận』.
+• Ritsuki cởi áo gakuran để đi nhặt củi, khi quay lại thì chạm trán một mỹ thiếu nữ dị giới (tóc anh đào, mắt tím, sừng rồng, tai elf) tự xưng là "Kuu", người đã nhặt và đang mặc chiếc áo gakuran của cậu.

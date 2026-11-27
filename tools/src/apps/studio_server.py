@@ -141,6 +141,8 @@ async def get_novels(request: web.Request) -> web.Response:
     return web.json_response({"novels": res, "active": state.active_novel.name if state.active_novel else None})
 
 async def select_novel(request: web.Request) -> web.Response:
+    if state.is_task_running:
+        return web.json_response({"success": False, "error": "Đang có tác vụ ngầm đang chạy, vui lòng dừng trước khi đổi truyện"}, status=400)
     data = await request.json()
     name = data.get("name")
     for n in state.novels:
@@ -519,7 +521,9 @@ async def read_file_preview(request: web.Request) -> web.Response:
     p = Path(file_path)
     try:
         p = p.resolve()
-        if not str(p).lower().startswith(str(WORKSPACE_DIR.resolve()).lower()):
+        try:
+            p.relative_to(WORKSPACE_DIR.resolve())
+        except ValueError:
             return web.json_response({"success": False, "error": "Đường dẫn ngoài thư mục dự án"}, status=403)
         if not p.exists() or not p.is_file():
             return web.json_response({"success": False, "error": "File không tồn tại"}, status=404)

@@ -3815,3 +3815,282 @@
 
 ## [TERM-1054] 『Ảnh Thỉ Liên Đạn』
 - **tên_chuẩn:** 『Ảnh Thỉ Liên Đạn』
+
+## [TERM-1055] 『Albion』
+- **tên_chuẩn:** 『Albion』
+
+## [TERM-1056] 『Berserk』
+- **tên_chuẩn:** 『Berserk』
+
+## [TERM-1057] 『Berserk X』
+- **tên_chuẩn:** 『Berserk X』
+
+## [TERM-1058] 『Blaster』
+- **tên_chuẩn:** 『Blaster』
+
+## [ITEM-069] 『Bát Táp Ngưu Ma Đao』
+- **tên_chuẩn:** 『Bát Táp Ngưu Ma Đao』
+
+## [SKILL-137] 『Băng Ma Thuật Sư』
+- **tên_chuẩn:** 『Băng Ma Thuật Sư』
+
+## [TERM-1059] 『Chiến Binh』
+- **tên_chuẩn:** 『Chiến Binh』
+
+## [TERM-1060] 『Christaur』
+- **tên_chuẩn:** 『Christaur』
+
+## [SKILL-138] 『Chú Thuật Sư』
+- **tên_chuẩn:** 『Chú Thuật Sư』
+
+## [SKILL-139] 『Chú thuật』
+- **tên_chuẩn:** 『Chú thuật』
+
+## [TERM-1061] 『Cool Cutlass』
+- **tên_chuẩn:** 『Cool Cutlass』
+
+## [TERM-1062] 『Corpse Doll』
+- **tên_chuẩn:** 『Corpse Doll』
+
+## [TERM-1063] 『Cuồng』
+- **tên_chuẩn:** 『Cuồng』
+
+## [TERM-1064] 『Cuồng Chiến Binh』
+- **tên_chuẩn:** 『Cuồng Chiến Binh』
+
+## [TERM-1065] 『Dung Hợp』
+- **tên_chuẩn:** 『Dung Hợp』
+
+## [TERM-1066] 『Gate』
+- **tên_chuẩn:** 『Gate』
+
+## [TERM-1067] 『Genki』
+- **tên_chuẩn:** 『Genki』
+
+## [TERM-1068] 『Goma』
+- **tên_chuẩn:** 『Goma』
+
+## [TERM-1069] 『Gậy Của Kẻ Ngốc』
+- **tên_chuẩn:** 『Gậy Của Kẻ Ngốc』
+
+## [TERM-1070] 『Helgar』
+- **tên_chuẩn:** 『Helgar』
+
+## [TERM-1071] 『Hoang Thiên Lạc Lôi』
+- **tên_chuẩn:** 『Hoang Thiên Lạc Lôi』
+
+## [TERM-1072] 『Hắc Kị Sĩ』
+- **tên_chuẩn:** 『Hắc Kị Sĩ』
+
+## [TERM-1073] 『Hắc Thiết Đại Phủ』
+- **tên_chuẩn:** 『Hắc Thiết Đại Phủ』
+
+## [TERM-1074] 『Hắc Thánh Hòm』
+- **tên_chuẩn:** 『Hắc Thánh Hòm』
+
+## [SKILL-140] 『Hỏa Ma Thuật Sư』
+- **tên_chuẩn:** 『Hỏa Ma Thuật Sư』
+
+## [TERM-1075] 『Kho Báu』
+- **tên_chuẩn:** 『Kho Báu』
+
+## [TERM-1076] 『Kho Báu Hoàng Kim』
+- **tên_chuẩn:** 『Kho Báu Hoàng Kim』
+
+## [SKILL-141] 『Kiếm Sĩ』
+- **tên_chuẩn:** 『Kiếm Sĩ』
+
+## [SKILL-142] 『Kiềm Khóa』
+- **tên_chuẩn:** 『Kiềm Khóa』
+
+## [TERM-1077] 『Kotaro』
+- **tên_chuẩn:** 『Kotaro』
+
+## [TERM-1078] 『Kotarou』
+- **tên_chuẩn:** 『Kotarou』
+
+## [TERM-1079] 『Kị Sĩ』
+- **tên_chuẩn:** 『Kị Sĩ』
+
+## [TERM-1080] 『Kỵ Sĩ』
+- **tên_chuẩn:** 『Kỵ Sĩ』
+
+## [TERM-1081] 『Linh thú』
+- **tên_chuẩn:** 『Linh thú』
+
+## [TERM-1082] 『Liệt Phong Bọ Ngựa Hoàn』
+- **tên_chuẩn:** 『Liệt Phong Bọ Ngựa Hoàn』
+
+## [TERM-1083] 『Lõi Ma Vật』
+- **tên_chuẩn:** 『Lõi Ma Vật』
+
+## [TERM-1084] 『Ma Nữ』
+- **tên_chuẩn:** 『Ma Nữ』
+
+## [SKILL-143] 『Ma Pháp Kiếm Sĩ』
+- **tên_chuẩn:** 『Ma Pháp Kiếm Sĩ』
+
+## [TERM-1085] 『Mandragora』
+- **tên_chuẩn:** 『Mandragora』
+
+## [TERM-1086] 『Medic』
+- **tên_chuẩn:** 『Medic』
+
+## [TERM-1087] 『Momokage』
+- **tên_chuẩn:** 『Momokage』
+
+## [TERM-1088] 『Nghiệp Ma Phùng Ma』
+- **tên_chuẩn:** 『Nghiệp Ma Phùng Ma』
+
+## [TERM-1089] 『Ngân Thiết』
+- **tên_chuẩn:** 『Ngân Thiết』
+
+## [SKILL-144] 『Ngân Thiết Kiếm』
+- **tên_chuẩn:** 『Ngân Thiết Kiếm』
+
+## [TERM-1090] 『Người Hầu』
+- **tên_chuẩn:** 『Người Hầu』
+
+## [TERM-1091] 『Nhục Thể Tái Sinh』
+- **tên_chuẩn:** 『Nhục Thể Tái Sinh』
+
+## [ITEM-070] 『Phi Đao』
+- **tên_chuẩn:** 『Phi Đao』
+
+## [TERM-1092] 『Phong Ma』
+- **tên_chuẩn:** 『Phong Ma』
+
+## [SKILL-145] 『Phong Ma Thuật Sư』
+- **tên_chuẩn:** 『Phong Ma Thuật Sư』
+
+## [TERM-1093] 『Phù Thủy』
+- **tên_chuẩn:** 『Phù Thủy』
+
+## [TERM-1094] 『Phản Xạ』
+- **tên_chuẩn:** 『Phản Xạ』
+
+## [TERM-1095] 『Potion』
+- **tên_chuẩn:** 『Potion』
+
+## [TERM-1096] 『Quang Thạch』
+- **tên_chuẩn:** 『Quang Thạch』
+
+## [ITEM-071] 『Red Axe』
+- **tên_chuẩn:** 『Red Axe』
+
+## [TERM-1097] 『Red Lance』
+- **tên_chuẩn:** 『Red Lance』
+
+## [TERM-1098] 『Rem』
+- **tên_chuẩn:** 『Rem』
+
+## [TERM-1099] 『Ruinhilde』
+- **tên_chuẩn:** 『Ruinhilde』
+
+## [TERM-1100] 『Salamander』
+- **tên_chuẩn:** 『Salamander』
+
+## [TERM-1101] 『Shadow Edge』
+- **tên_chuẩn:** 『Shadow Edge』
+
+## [SKILL-146] 『Song Kiếm Sĩ』
+- **tên_chuẩn:** 『Song Kiếm Sĩ』
+
+## [TERM-1102] 『Sức mạnh』
+- **tên_chuẩn:** 『Sức mạnh』
+
+## [TERM-1103] 『Tay Cơ Bắp』
+- **tên_chuẩn:** 『Tay Cơ Bắp』
+
+## [TERM-1104] 『Thiên Tống Môn』
+- **tên_chuẩn:** 『Thiên Tống Môn』
+
+## [TERM-1105] 『Thánh Hoàng』
+- **tên_chuẩn:** 『Thánh Hoàng』
+
+## [SKILL-147] 『Thánh Kiếm Ánh Sáng』
+- **tên_chuẩn:** 『Thánh Kiếm Ánh Sáng』
+
+## [TERM-1106] 『Thánh Điểu Vũ Kích』
+- **tên_chuẩn:** 『Thánh Điểu Vũ Kích』
+
+## [TERM-1107] 『Tháp Trung Tâm』
+- **tên_chuẩn:** 『Tháp Trung Tâm』
+
+## [SKILL-148] 『Thổ Ma Thuật Sư』
+- **tên_chuẩn:** 『Thổ Ma Thuật Sư』
+
+## [TERM-1108] 『Thổ Tinh Linh』
+- **tên_chuẩn:** 『Thổ Tinh Linh』
+
+## [TERM-1109] 『Thợ Thủ Công Bậc Thầy』
+- **tên_chuẩn:** 『Thợ Thủ Công Bậc Thầy』
+
+## [SKILL-149] 『Thủy Ma Thuật Sư』
+- **tên_chuẩn:** 『Thủy Ma Thuật Sư』
+
+## [TERM-1110] 『Thực Nhân Quỷ』
+- **tên_chuẩn:** 『Thực Nhân Quỷ』
+
+## [SKILL-150] 『Tinh Linh Thuật Sư』
+- **tên_chuẩn:** 『Tinh Linh Thuật Sư』
+
+## [SKILL-151] 『Tinh Linh Thuật Sư Quang và Ám』
+- **tên_chuẩn:** 『Tinh Linh Thuật Sư Quang và Ám』
+
+## [TERM-1111] 『Triệu Hoán Sư』
+- **tên_chuẩn:** 『Triệu Hoán Sư』
+
+## [SKILL-152] 『Triệu Hoán Thuật』
+- **tên_chuẩn:** 『Triệu Hoán Thuật』
+
+## [SKILL-153] 『Triệu Hoán Thuật Sư』
+- **tên_chuẩn:** 『Triệu Hoán Thuật Sư』
+
+## [TERM-1112] 『Triệu Hồi Linh Thú』
+- **tên_chuẩn:** 『Triệu Hồi Linh Thú』
+
+## [SKILL-154] 『Trị Liệu Thuật Sư』
+- **tên_chuẩn:** 『Trị Liệu Thuật Sư』
+
+## [TERM-1113] 『Trọng Chiến Binh』
+- **tên_chuẩn:** 『Trọng Chiến Binh』
+
+## [TERM-1114] 『Trọng Kị Sĩ』
+- **tên_chuẩn:** 『Trọng Kị Sĩ』
+
+## [TERM-1115] 『Tòng Giả』
+- **tên_chuẩn:** 『Tòng Giả』
+
+## [ITEM-072] 『Vuốt Đao』
+- **tên_chuẩn:** 『Vuốt Đao』
+
+## [TERM-1116] 『Vương』
+- **tên_chuẩn:** 『Vương』
+
+## [SKILL-155] 『Vương Kiếm』
+- **tên_chuẩn:** 『Vương Kiếm』
+
+## [SKILL-156] 『Vương Kiếm Zamd』
+- **tên_chuẩn:** 『Vương Kiếm Zamd』
+
+## [TERM-1117] 『Xạ Thủ』
+- **tên_chuẩn:** 『Xạ Thủ』
+
+## [TERM-1118] 『Yamata no Orochi』
+- **tên_chuẩn:** 『Yamata no Orochi』
+
+## [TERM-1119] 『Zagan』
+- **tên_chuẩn:** 『Zagan』
+
+## [TERM-1120] 『Đạo Tặc』
+- **tên_chuẩn:** 『Đạo Tặc』
+
+## [TERM-1121] 『Địa Thành Lũy』
+- **tên_chuẩn:** 『Địa Thành Lũy』
+
+## [SKILL-157] 『Độc Chú』
+- **tên_chuẩn:** 『Độc Chú』
+
+## [TERM-1122] 『Ảnh Dực Liên Đạn』
+- **tên_chuẩn:** 『Ảnh Dực Liên Đạn』

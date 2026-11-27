@@ -8,11 +8,14 @@ Bộ giao tiếp AI Đa Kênh (Dual-Provider AI Client):
 import time
 import json
 import asyncio
+import threading
 import httpx
 from datetime import datetime
 from typing import Dict, Any, Optional
 
 from tools.src.core.paths import WEB_DIR
+
+_telemetry_lock = threading.Lock()
 
 def log_api_telemetry(
     model: str,
@@ -51,23 +54,24 @@ def log_api_telemetry(
     }
 
     log_file = WEB_DIR / "api_usage_log.json"
-    data = []
-    if log_file.exists():
+    with _telemetry_lock:
+        data = []
+        if log_file.exists():
+            try:
+                with open(log_file, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+            except Exception:
+                data = []
+
+        data.insert(0, entry)
+        if len(data) > 1000:
+            data = data[:1000]
+
         try:
-            with open(log_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            with open(log_file, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
         except Exception:
-            data = []
-
-    data.insert(0, entry)
-    if len(data) > 1000:
-        data = data[:1000]
-
-    try:
-        with open(log_file, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-    except Exception:
-        pass
+            pass
 
 
 class AIClient:
