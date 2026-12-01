@@ -167,11 +167,26 @@ def build_web_chapters(active_novel_name: str = None) -> Dict[str, Any]:
 
                 final_title = format_chapter_title(ep_num, extracted_title, f.stem)
 
-                chapters_list.append({
+                # Xuất nội dung chương ra file JSON riêng để Lazy Load (giảm kích thước chapters.js)
+                chap_dir = WEB_DIR / "chapters_data" / n_key
+                chap_dir.mkdir(parents=True, exist_ok=True)
+                chap_filename = f"ep_{ep_num}.json"
+                chap_file = chap_dir / chap_filename
+                chap_payload = json.dumps({
                     "id": f"ep_{ep_num}",
                     "ep": ep_num,
                     "title": final_title,
                     "content": raw_content
+                }, ensure_ascii=False)
+
+                if not chap_file.exists() or chap_file.read_text(encoding="utf-8") != chap_payload:
+                    chap_file.write_text(chap_payload, encoding="utf-8")
+
+                chapters_list.append({
+                    "id": f"ep_{ep_num}",
+                    "ep": ep_num,
+                    "title": final_title,
+                    "path": f"chapters_data/{n_key}/{chap_filename}"
                 })
 
         # Đọc gallery

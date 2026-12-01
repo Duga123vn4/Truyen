@@ -49,3 +49,6 @@ projects/*/lore_vector_db/
 *.pkl
 *.bin
 
+# 6. Dữ liệu Diff nội bộ (file lớn ~30MB, không cần đẩy lên GitHub Pages)
+web/diff_data.js
+

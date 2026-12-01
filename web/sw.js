@@ -1,5 +1,5 @@
 // Light Novel Audio Reader — Progressive Web App Service Worker V1.0
-const CACHE_NAME = 'novel-reader-v1';
+const CACHE_NAME = 'novel-reader-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
