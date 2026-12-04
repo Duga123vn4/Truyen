@@ -24,6 +24,7 @@
 - **mô_tả:**
 
 ---
+- **xưng_hô_chi_tiết:** Mireille ↔ Elena: Mireille gọi Elena bằng tên, xưng cậu - tôi (あなた - わたくし); Elena xưng tôi - cậu | Elena ↔ Lucas: Elena xưng 'tôi/em' (私) gọi 'Lucas-sama', Lucas xưng 'tôi/ta' (俺) gọi 'cậu/em' (君), giữ thái độ dịu dàng, tự nhiên. | Lucas ↔ Elena: Lucas xưng 'ta' (俺 - ore), gọi 'em' (君 - kimi) / Elena xưng 'em' (私 - watashi), gọi 'ngài Lucas' (リュカ様 - Lucas-sama)
 
 ## [CHAR-002] Mireille
 
@@ -43,6 +44,7 @@
 - **mô_tả:**
 
 ---
+- **xưng_hô_chi_tiết:** Mireille ↔ Lucas: Mireille xưng thiếp (わたくし) gọi Lucas là chàng/ngài Lucas (リュカ様); Lucas xưng ta gọi cô (お前/ミレイユ) | Mireille ↔ Elena: Mireille gọi Elena bằng tên, xưng cậu - tôi (あなた - わたくし); Elena xưng tôi - cậu
 
 ## [CHAR-003] Hầu tước Langley
 
@@ -100,6 +102,7 @@
 - **mô_tả:**
 
 ---
+- **xưng_hô_chi_tiết:** Alfred ↔ Lucas: Alfred gọi Lucas là 'đội trưởng' (隊長 - taichō), xưng 'tôi' trung tính lịch sự; Lucas gọi 'Alfred'
 
 ## [CHAR-006] Johann
 

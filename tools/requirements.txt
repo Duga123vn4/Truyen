@@ -1,0 +1,6 @@
+# Core Novel Studio & Desktop App
+aiohttp>=3.14.0
+httpx>=0.28.0
+beautifulsoup4>=4.14.0
+rich>=14.0.0
+pywebview>=6.0.0

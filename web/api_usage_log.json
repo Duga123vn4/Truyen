@@ -1,5 +1,38 @@
 [
   {
+    "timestamp": "2026-12-04 20:20:17",
+    "model": "gemini-3.8-flash",
+    "chapter_title": "AI Lore",
+    "chapter_ep": 0,
+    "elapsed_sec": 13.78,
+    "input_tokens": 2926,
+    "output_tokens": 1078,
+    "cache_tokens": 0,
+    "cost": 0.00109
+  },
+  {
+    "timestamp": "2026-12-04 20:18:40",
+    "model": "gemini-3.8-flash",
+    "chapter_title": "AI Lore",
+    "chapter_ep": 0,
+    "elapsed_sec": 12.43,
+    "input_tokens": 3405,
+    "output_tokens": 892,
+    "cache_tokens": 0,
+    "cost": 0.00105
+  },
+  {
+    "timestamp": "2026-12-04 20:05:00",
+    "model": "gemini-3.8-flash",
+    "chapter_title": "Tập 575",
+    "chapter_ep": 575,
+    "elapsed_sec": 95.62,
+    "input_tokens": 12637,
+    "output_tokens": 7556,
+    "cache_tokens": 0,
+    "cost": 0.00643
+  },
+  {
     "timestamp": "2026-11-28 00:24:59",
     "model": "gemini-3.8-flash",
     "chapter_title": "Tập 575",

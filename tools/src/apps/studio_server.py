@@ -53,11 +53,10 @@ from tools.src.core.novel_context import NovelContext, discover_novels
 from tools.src.core.ai_client import AIClient
 from tools.src.services.syosetu_scraper import SyosetuNovel, extract_novel_code, clean_filename
 from tools.src.services.unified_scraper import get_novel_scraper
-from tools.src.services.translator import translate_chapter, generate_anime_illustration
-from tools.src.services.deep_editor import edit_single_chapter
+from tools.src.services.translator import translate_chapter
 from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
-from tools.src.services.diff_studio import generate_diff_data
 from tools.src.services.web_builder import build_web_chapters
+from tools.src.services.canon_audit import audit_novel_chapters
 
 class StudioState:
     def __init__(self):
@@ -102,7 +101,6 @@ async def sse_handler(request: web.Request) -> web.StreamResponse:
             'Content-Type': 'text/event-stream',
             'Cache-Control': 'no-cache',
             'Connection': 'keep-alive',
-            'Access-Control-Allow-Origin': '*'
         }
     )
     await response.prepare(request)
@@ -744,6 +742,7 @@ async def start_translation(request: web.Request) -> web.Response:
     data = await request.json()
     concurrency = int(data.get("concurrency", 1))
     chapters = data.get("chapters")
+    sandbox_if_exists = bool(data.get("sandbox_if_exists", True))
 
     if not state.active_novel:
         return web.json_response({"success": False, "error": "Chưa chọn bộ truyện"}, status=400)
@@ -770,15 +769,18 @@ async def start_translation(request: web.Request) -> web.Response:
             await state.log(f"🚀 Khởi chạy dịch {total} tập qua {state.ai.provider} ({state.ai.model})...", "info")
 
             done_count = 0
+            normal_done_count = 0
             if concurrency <= 1:
                 # Chạy tuần tự tuyệt đối (Strict Sequential): Đảm bảo 100% đúng thứ tự tập và tối ưu Cache
                 for ep, p in selected:
                     if not state.is_task_running:
                         break
-                    success, ep_num, fpath, msg = await translate_chapter(p, novel, state.ai, ep, sem)
+                    success, ep_num, fpath, msg = await translate_chapter(p, novel, state.ai, ep, sem, sandbox_if_exists=sandbox_if_exists)
                     done_count += 1
                     pct = int((done_count / total) * 100)
                     if success:
+                        if fpath.parent == novel.translated_dir:
+                            normal_done_count += 1
                         await state.log(f"✅ [Tập {ep_num}] Dịch thành công: {msg}", "success")
                     else:
                         await state.log(f"❌ [Tập {ep_num}] Lỗi: {msg}", "error")
@@ -792,16 +794,18 @@ async def start_translation(request: web.Request) -> web.Response:
                     await queue.put(item)
 
                 async def worker():
-                    nonlocal done_count
+                    nonlocal done_count, normal_done_count
                     while not queue.empty() and state.is_task_running:
                         try:
                             ep, p = queue.get_nowait()
                         except asyncio.QueueEmpty:
                             break
-                        success, ep_num, fpath, msg = await translate_chapter(p, novel, state.ai, ep, sem)
+                        success, ep_num, fpath, msg = await translate_chapter(p, novel, state.ai, ep, sem, sandbox_if_exists=sandbox_if_exists)
                         done_count += 1
                         pct = int((done_count / total) * 100)
                         if success:
+                            if fpath.parent == novel.translated_dir:
+                                normal_done_count += 1
                             await state.log(f"✅ [Tập {ep_num}] Dịch thành công: {msg}", "success")
                         else:
                             await state.log(f"❌ [Tập {ep_num}] Lỗi: {msg}", "error")
@@ -814,7 +818,7 @@ async def start_translation(request: web.Request) -> web.Response:
                 await asyncio.gather(*workers)
 
             await state.log(f"🎉 Hoàn tất dịch thuật {done_count}/{total} tập!", "success")
-            if done_count > 0:
+            if normal_done_count > 0:
                 # 1. Tự động Auto-Sync Glossary trích xuất thực thể mới từ các chương vừa dịch
                 try:
                     from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
@@ -832,6 +836,8 @@ async def start_translation(request: web.Request) -> web.Response:
                         await state.log(f"📖 Tự động đóng gói Web Đọc: {b_res.get('active_chapters')} tập sẵn sàng!", "success")
                 except Exception as wb_err:
                     await state.log(f"⚠️ Không thể đóng gói web tự động: {wb_err}", "warn")
+            elif done_count > 0:
+                await state.log("🧪 Đã lưu bản dịch lại vào thư mục riêng retranslated/ — Glossary, events.md & Web Đọc Truyện giữ nguyên 100%!", "info")
         except Exception as e:
             await state.log(f"Lỗi trong quá trình dịch: {e}", "error")
         finally:
@@ -841,99 +847,6 @@ async def start_translation(request: web.Request) -> web.Response:
 
     state.current_task = asyncio.create_task(run_trans())
     return web.json_response({"success": True, "message": f"Đã bắt đầu dịch {len(selected)} chương"})
-
-async def start_editing(request: web.Request) -> web.Response:
-    if state.is_task_running:
-        return web.json_response({"success": False, "error": "Đang có tác vụ khác đang chạy"}, status=400)
-
-    data = await request.json()
-    concurrency = int(data.get("concurrency", 1))
-    chapters = data.get("chapters")
-
-    if not state.active_novel:
-        return web.json_response({"success": False, "error": "Chưa chọn bộ truyện"}, status=400)
-
-    novel = state.active_novel
-    trans = novel.list_translated_chapters()
-
-    if chapters and isinstance(chapters, list) and len(chapters) > 0:
-        chapter_set = set(int(x) for x in chapters)
-        selected = [(ep, p) for ep, p in trans if ep in chapter_set]
-    else:
-        start_ep = int(data.get("start", 1))
-        end_ep = int(data.get("end", 1))
-        selected = [(ep, p) for ep, p in trans if start_ep <= ep <= end_ep]
-
-    if not selected:
-        return web.json_response({"success": False, "error": "Không tìm thấy chương đã dịch nào phù hợp để biên tập"}, status=400)
-
-    async def run_edit():
-        state.is_task_running = True
-        try:
-            total = len(selected)
-            sem = asyncio.Semaphore(concurrency)
-            await state.log(f"✍️ Khởi chạy Đại Biên Tập V6.0 cho {total} tập qua {state.ai.provider} ({state.ai.model})...", "info")
-
-            done_count = 0
-            if concurrency <= 1:
-                for ep, p in selected:
-                    if not state.is_task_running:
-                        break
-                    success, ep_num, fpath, msg, diff = await edit_single_chapter(ep, p, novel, state.ai, sem)
-                    done_count += 1
-                    pct = int((done_count / total) * 100)
-                    if success:
-                        await state.log(f"✨ [Tập {ep_num}] Biên tập hoàn tất: {msg}", "success")
-                    else:
-                        await state.log(f"⚠️ [Tập {ep_num}] {msg}", "error")
-
-                    state.task_info = {"name": "Biên Tập V6.0", "progress": done_count, "total": total, "status": "running"}
-                    await state.broadcast("progress", {"pct": pct, "current": done_count, "total": total, "ep": ep_num})
-            else:
-                queue = asyncio.Queue()
-                for item in selected:
-                    await queue.put(item)
-
-                async def edit_worker():
-                    nonlocal done_count
-                    while not queue.empty() and state.is_task_running:
-                        try:
-                            ep, p = queue.get_nowait()
-                        except asyncio.QueueEmpty:
-                            break
-                        success, ep_num, fpath, msg, diff = await edit_single_chapter(ep, p, novel, state.ai, sem)
-                        done_count += 1
-                        pct = int((done_count / total) * 100)
-                        if success:
-                            await state.log(f"✨ [Tập {ep_num}] Biên tập hoàn tất: {msg}", "success")
-                        else:
-                            await state.log(f"⚠️ [Tập {ep_num}] {msg}", "error")
-
-                        state.task_info = {"name": "Biên Tập V6.0", "progress": done_count, "total": total, "status": "running"}
-                        await state.broadcast("progress", {"pct": pct, "current": done_count, "total": total, "ep": ep_num})
-                        queue.task_done()
-
-                workers = [asyncio.create_task(edit_worker()) for _ in range(min(concurrency, total))]
-                await asyncio.gather(*workers)
-
-            await state.log(f"🎉 Hoàn tất biên tập {done_count}/{total} tập!", "success")
-            if done_count > 0:
-                try:
-                    act_name = novel.name if novel else None
-                    b_res = build_web_chapters(act_name)
-                    if b_res.get("success"):
-                        await state.log(f"📖 Tự động đóng gói Web Đọc: {b_res.get('active_chapters')} tập sẵn sàng!", "success")
-                except Exception as wb_err:
-                    await state.log(f"⚠️ Không thể đóng gói web tự động: {wb_err}", "warn")
-        except Exception as e:
-            await state.log(f"Lỗi trong quá trình biên tập: {e}", "error")
-        finally:
-            state.is_task_running = False
-            state.task_info = {"name": "", "progress": 0, "total": 0, "status": "idle"}
-            await state.broadcast("task_finished", {"task": "edit"})
-
-    state.current_task = asyncio.create_task(run_edit())
-    return web.json_response({"success": True, "message": f"Đã bắt đầu biên tập {len(selected)} chương"})
 
 async def stop_task(request: web.Request) -> web.Response:
     if state.current_task and not state.current_task.done():
@@ -970,6 +883,7 @@ async def get_glossary(request: web.Request) -> web.Response:
                     "current": full_name,
                     "proposed": full_name,
                     "category": "Nhân vật",
+                    "file": "characters.md",
                     "status": "approved",
                     "note": "Hồ sơ nhân vật chính thức"
                 })
@@ -1003,6 +917,7 @@ async def get_glossary(request: web.Request) -> web.Response:
                     "current": name,
                     "proposed": f"『{name}』",
                     "category": cat,
+                    "file": "terms.md",
                     "status": "approved",
                     "note": full_name
                 })
@@ -1038,30 +953,164 @@ async def add_glossary_term(request: web.Request) -> web.Response:
         if not vi_name:
             return web.json_response({"success": False, "error": "Tên tiếng Việt không được để trống"}, status=400)
 
-        terms_file = state.active_novel.terms_file
-        entry = f"\n## [{tag}] 『{vi_name}』 ({raw_name})\n- {note or 'Thêm thủ công qua NovelStudio UI'}\n"
-        with open(terms_file, "a", encoding="utf-8") as f:
-            f.write(entry)
+        target_name = "characters.md" if tag == "CHAR" else "terms.md"
+        target_file = state.active_novel.glossary_dir / target_name
+        existing = target_file.read_text(encoding="utf-8") if target_file.exists() else ""
+        nums = [int(n) for n in re.findall(rf'\[{re.escape(tag)}-(\d+)\]', existing)]
+        eid = f"{tag}-{(max(nums) + 1) if nums else 1:03d}"
 
-        await state.log(f"✅ Đã thêm thuật ngữ mới: 『{vi_name}』 [{tag}]", "success")
+        if tag == "CHAR":
+            raw_part = f" ({raw_name})" if raw_name else ""
+            entry = f"\n## [{eid}] {vi_name}\n- **tên_chuẩn:** {vi_name}\n"
+            if raw_name:
+                entry += f"- **tên_gốc:** {vi_name} ({raw_name})\n"
+            if note:
+                entry += f"- **mô_tả:** {note}\n"
+        else:
+            raw_part = f" ({raw_name})" if raw_name else ""
+            entry = f"\n## [{eid}] 『{vi_name}』{raw_part}\n- **tên_chuẩn:** 『{vi_name}』\n"
+            if raw_name:
+                entry += f"- **tên_gốc:** {raw_name}\n"
+            if note:
+                entry += f"- **mô_tả:** {note}\n"
+
+        target_file.write_text(existing.rstrip() + "\n" + entry, encoding="utf-8")
+        from tools.src.services.reorganize_glossary import rebuild_entity_index
+        rebuild_entity_index(state.active_novel.folder)
+
+        await state.log(f"✅ Đã thêm thuật ngữ mới: {vi_name} [{eid}]", "success")
+        return web.json_response({"success": True, "id": eid})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+async def update_glossary_term(request: web.Request) -> web.Response:
+    """Sửa tên chuẩn & tên gốc của 1 thẻ thực thể trực tiếp trong characters.md hoặc terms.md."""
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    try:
+        data = await request.json()
+        tag = data.get("tag", "").strip()
+        old_name = data.get("old_name", "").strip()
+        new_name = data.get("new_name", "").strip()
+        raw_name = data.get("raw_name", "").strip()
+        target_name = data.get("file", "terms.md").strip()
+        if target_name not in ("characters.md", "terms.md"):
+            target_name = "terms.md"
+        if not tag or not new_name:
+            return web.json_response({"success": False, "error": "Thiếu mã thẻ hoặc tên mới"}, status=400)
+
+        fpath = state.active_novel.glossary_dir / target_name
+        if not fpath.exists():
+            return web.json_response({"success": False, "error": f"Không tìm thấy {target_name}"}, status=404)
+
+        content = fpath.read_text(encoding="utf-8")
+        blk_pat = rf'(##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*)'
+        m = re.search(blk_pat, content)
+        if not m:
+            return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
+
+        old_blk = m.group(1)
+        if target_name == "characters.md":
+            new_header = f"## [{tag}] {new_name}"
+        else:
+            raw_suffix = f" ({raw_name})" if raw_name else ""
+            new_header = f"## [{tag}] 『{new_name}』{raw_suffix}"
+
+        lines = old_blk.splitlines()
+        lines[0] = new_header
+        std_val = new_name if target_name == "characters.md" else f"『{new_name}』"
+        has_std = False
+        has_raw = False
+        for i in range(1, len(lines)):
+            if "**tên_chuẩn:**" in lines[i].lower():
+                lines[i] = f"- **tên_chuẩn:** {std_val}"
+                has_std = True
+            elif raw_name and "**tên_gốc:**" in lines[i].lower():
+                lines[i] = f"- **tên_gốc:** {raw_name}"
+                has_raw = True
+        if not has_std:
+            lines.insert(1, f"- **tên_chuẩn:** {std_val}")
+        if raw_name and not has_raw:
+            lines.insert(2, f"- **tên_gốc:** {raw_name}")
+
+        new_blk = "\n".join(lines)
+        content = content.replace(old_blk, new_blk, 1)
+        fpath.write_text(content, encoding="utf-8")
+
+        from tools.src.services.reorganize_glossary import rebuild_entity_index
+        rebuild_entity_index(state.active_novel.folder)
+        await state.log(f"✏️ Đã cập nhật [{tag}]: {old_name} -> {new_name}", "success")
         return web.json_response({"success": True})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+async def delete_glossary_term(request: web.Request) -> web.Response:
+    """Xóa 1 thẻ thực thể khỏi characters.md hoặc terms.md."""
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    try:
+        data = await request.json()
+        tag = data.get("tag", "").strip()
+        target_name = data.get("file", "terms.md").strip()
+        if target_name not in ("characters.md", "terms.md"):
+            target_name = "terms.md"
+        if not tag:
+            return web.json_response({"success": False, "error": "Thiếu mã thẻ cần xóa"}, status=400)
+
+        fpath = state.active_novel.glossary_dir / target_name
+        if not fpath.exists():
+            return web.json_response({"success": False, "error": f"Không tìm thấy {target_name}"}, status=404)
+
+        content = fpath.read_text(encoding="utf-8")
+        blk_pat = rf'\n*##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*\n*'
+        new_content, count = re.subn(blk_pat, "\n\n", content, count=1)
+        if count == 0:
+            return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
+
+        fpath.write_text(new_content.strip() + "\n", encoding="utf-8")
+        from tools.src.services.reorganize_glossary import rebuild_entity_index
+        rebuild_entity_index(state.active_novel.folder)
+        await state.log(f"🗑️ Đã xóa thẻ [{tag}] khỏi {target_name}", "warn")
+        return web.json_response({"success": True})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+_BLOCKED_EXEC_EXTS = {'.exe', '.bat', '.cmd', '.ps1', '.vbs', '.vbe', '.msi', '.scr', '.com', '.js', '.jse', '.wsf', '.hta'}
+
+def _safe_resolve_in_dir(raw_path: str, base_dir: Path) -> Optional[Path]:
+    """Giải quyết đường dẫn và đảm bảo nằm hoàn toàn trong base_dir."""
+    if not raw_path:
+        return None
+    try:
+        resolved = Path(raw_path).resolve()
+        resolved.relative_to(base_dir.resolve())
+        return resolved
+    except Exception:
+        return None
+
 # ----------------- EXTERNAL APPS / FOLDER OPENER -----------------
 async def open_external(request: web.Request) -> web.Response:
-    target = request.query.get("target", "")
-    novel_name = request.query.get("novel", "")
-    file_path = request.query.get("path", "").strip()
+    data = {}
+    if request.can_read_body:
+        try:
+            data = await request.json()
+        except Exception:
+            data = {}
+
+    target = (data.get("target") or request.query.get("target") or "").strip()
+    novel_name = (data.get("novel") or request.query.get("novel") or "").strip()
+    file_path = (data.get("path") or request.query.get("path") or "").strip()
 
     try:
         if target == "web_reader":
             webbrowser.open("http://localhost:8765/web/index.html")
-        elif target == "diff_studio":
-            webbrowser.open("http://localhost:8765/web/So_Sanh_Diff.html")
         elif target == "folder":
             if novel_name:
-                p = PROJECTS_DIR / novel_name
+                p = _safe_resolve_in_dir(str(PROJECTS_DIR / novel_name), PROJECTS_DIR)
+                if not p:
+                    return web.json_response({"success": False, "error": "Đường dẫn dự án không hợp lệ"}, status=403)
             elif state.active_novel:
                 p = state.active_novel.folder
             else:
@@ -1070,7 +1119,9 @@ async def open_external(request: web.Request) -> web.Response:
                 os.startfile(str(p))
         elif target == "raw_folder":
             if novel_name:
-                p = PROJECTS_DIR / novel_name / "raw"
+                p = _safe_resolve_in_dir(str(PROJECTS_DIR / novel_name / "raw"), PROJECTS_DIR)
+                if not p:
+                    return web.json_response({"success": False, "error": "Đường dẫn thư mục raw không hợp lệ"}, status=403)
             elif state.active_novel:
                 p = state.active_novel.raw_dir
             else:
@@ -1078,50 +1129,29 @@ async def open_external(request: web.Request) -> web.Response:
             p.mkdir(parents=True, exist_ok=True)
             os.startfile(str(p))
         elif target == "file":
-            if file_path and Path(file_path).exists():
-                os.startfile(str(Path(file_path)))
+            p = _safe_resolve_in_dir(file_path, WORKSPACE_DIR)
+            if not p:
+                return web.json_response({"success": False, "error": "Đường dẫn file ngoài phạm vi cho phép"}, status=403)
+            if p.suffix.lower() in _BLOCKED_EXEC_EXTS:
+                return web.json_response({"success": False, "error": f"Không cho phép mở file thực thi ({p.suffix})"}, status=403)
+            if p.exists():
+                os.startfile(str(p))
         elif target == "locate_file":
-            if file_path and Path(file_path).exists():
-                subprocess.Popen(["explorer.exe", f"/select,{Path(file_path)}"])
+            p = _safe_resolve_in_dir(file_path, WORKSPACE_DIR)
+            if not p:
+                return web.json_response({"success": False, "error": "Đường dẫn file ngoài phạm vi cho phép"}, status=403)
+            if p.exists():
+                subprocess.Popen(["explorer.exe", f"/select,{p}"])
+        elif target == "retranslated_folder":
+            if state.active_novel:
+                p = state.active_novel.folder / "retranslated"
+                p.mkdir(parents=True, exist_ok=True)
+                os.startfile(str(p))
         elif target == "workspace":
             os.startfile(str(WORKSPACE_DIR))
         return web.json_response({"success": True})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
-
-# ----------------- FLUX ANIME ART API -----------------
-async def generate_art(request: web.Request) -> web.Response:
-    if not state.active_novel:
-        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
-
-    data = await request.json()
-    prompt = data.get("prompt", "").strip()
-    chapter = int(data.get("chapter", 1))
-    preset = data.get("preset", "")
-
-    if preset == "dark_fantasy":
-        prompt = f"dark fantasy anime light novel, cinematic lighting, epic battle atmosphere, masterwork, {prompt}"
-    elif preset == "anime_cute":
-        prompt = f"cute anime light novel style, highly detailed, vibrant colors, charming expression, {prompt}"
-    elif preset == "action_battle":
-        prompt = f"high-octane anime action scene, dynamic perspective, magic aura sparks, impact frame, {prompt}"
-    elif preset == "maid_school":
-        prompt = f"school AU, cute maid cafe uniform, cheerful anime aesthetic, Kyoto Animation style, {prompt}"
-
-    novel = state.active_novel
-    novel.images_dir.mkdir(parents=True, exist_ok=True)
-    out_img = novel.images_dir / f"chuong_{chapter:03d}_illustration.jpg"
-
-    await state.log(f"🎨 Đang vẽ ảnh minh họa Tập {chapter} qua FLUX Engine...", "info")
-    ok = await generate_anime_illustration(prompt, out_img)
-
-    if ok:
-        await state.log(f"✅ Đã vẽ ảnh thành công: {out_img.name}!", "success")
-        rel_path = f"/projects/{novel.name}/images/{out_img.name}"
-        return web.json_response({"success": True, "image_url": rel_path, "filename": out_img.name})
-    else:
-        await state.log("❌ Không thể sinh ảnh lúc này. Vui lòng thử lại.", "error")
-        return web.json_response({"success": False, "error": "Lỗi sinh ảnh FLUX"}, status=500)
 
 # ----------------- UPLOAD TRANSLATED CHAPTERS API -----------------
 async def upload_translated_chapters(request: web.Request) -> web.Response:
@@ -1346,6 +1376,19 @@ async def get_telemetry_logs(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+# ----------------- CANON AUDIT API -----------------
+async def validate_canon_chapters(request: web.Request) -> web.Response:
+    """Kiểm tra lỗi sót tiếng Nhật, lệch ngoặc 『...』 và lỗi Convert trên toàn bộ chương."""
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn bộ truyện"}, status=400)
+
+    report = await asyncio.to_thread(audit_novel_chapters, state.active_novel)
+    await state.log(
+        f"🔍 Kiểm tra Canon: quét {report['total_chapters']} tập, phát hiện {report['issue_chapters']} tập cần lưu ý.",
+        "info" if report["issue_chapters"] == 0 else "warn"
+    )
+    return web.json_response(report)
+
 # ----------------- HTML APP ROUTE -----------------
 async def index_handler(request: web.Request) -> web.Response:
     studio_file = WEB_DIR / "studio.html"
@@ -1353,24 +1396,61 @@ async def index_handler(request: web.Request) -> web.Response:
         return web.FileResponse(studio_file)
     return web.Response(text="<h1>Novel Studio UI is loading...</h1>", content_type="text/html")
 
-async def on_startup(app: web.Application):
-    async def _launch():
-        await asyncio.sleep(1.0)
-        edge_1 = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-        edge_2 = r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"
-        chrome_1 = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-        chrome_2 = os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe")
-        url = "http://localhost:8765/studio"
+def _is_port_open(host: str, port: int) -> bool:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.5)
+        return s.connect_ex((host, port)) == 0
 
-        for b in [edge_1, edge_2, chrome_1, chrome_2]:
-            if os.path.exists(b):
-                try:
-                    subprocess.Popen([b, f"--app={url}", "--window-size=1280,840"])
-                    return
-                except Exception:
-                    pass
-        import webbrowser
-        webbrowser.open(url)
+def launch_desktop_window(url: str) -> None:
+    """Mở giao diện Novel Studio ở chế độ cửa sổ Desktop (--app)."""
+    edge_1 = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+    edge_2 = r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+    chrome_1 = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+    chrome_2 = os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe")
+
+    for b in [edge_1, edge_2, chrome_1, chrome_2]:
+        if os.path.exists(b):
+            try:
+                subprocess.Popen([b, f"--app={url}", "--window-size=1280,840"])
+                return
+            except Exception:
+                pass
+    webbrowser.open(url)
+
+async def shutdown_app(request: web.Request) -> web.Response:
+    """Tắt server Novel Studio an toàn khi người dùng yêu cầu."""
+    async def _stop():
+        await asyncio.sleep(0.3)
+        os._exit(0)
+    asyncio.create_task(_stop())
+    return web.json_response({"success": True, "message": "Đang tắt Novel Studio Server..."})
+
+async def on_startup(app: web.Application):
+    if os.environ.get("NOVEL_STUDIO_NO_BROWSER") == "1":
+        return
+
+    async def _launch():
+        await asyncio.sleep(0.8)
+        launch_desktop_window("http://localhost:8765/studio")
+
+    asyncio.create_task(_launch())
+
+_ALLOWED_ORIGIN_PREFIXES = (
+    "http://localhost:8765",
+    "http://127.0.0.1:8765",
+)
+
+@web.middleware
+async def local_origin_middleware(request: web.Request, handler):
+    if request.path.startswith("/api/"):
+        origin = request.headers.get("Origin", "").strip()
+        referer = request.headers.get("Referer", "").strip()
+        if origin and not origin.startswith(_ALLOWED_ORIGIN_PREFIXES):
+            return web.json_response({"success": False, "error": "Forbidden Origin"}, status=403)
+        if referer and not referer.startswith(_ALLOWED_ORIGIN_PREFIXES):
+            return web.json_response({"success": False, "error": "Forbidden Referer"}, status=403)
+    return await handler(request)
 
 @web.middleware
 async def no_cache_middleware(request: web.Request, handler):
@@ -1382,7 +1462,7 @@ async def no_cache_middleware(request: web.Request, handler):
     return response
 
 def make_app() -> web.Application:
-    app = web.Application(middlewares=[no_cache_middleware])
+    app = web.Application(middlewares=[local_origin_middleware, no_cache_middleware])
     app.on_startup.append(on_startup)
     app.router.add_get("/", index_handler)
     app.router.add_get("/studio", index_handler)
@@ -1405,24 +1485,25 @@ def make_app() -> web.Application:
     app.router.add_get("/api/models/gemini", get_gemini_models)
 
     app.router.add_post("/api/open/external", open_external)
-    app.router.add_get("/api/open/external", open_external)
 
     app.router.add_get("/api/syosetu/info", syosetu_info)
     app.router.add_post("/api/syosetu/scrape", syosetu_scrape)
 
     app.router.add_post("/api/translate/start", start_translation)
-    app.router.add_post("/api/edit/start", start_editing)
     app.router.add_post("/api/task/stop", stop_task)
 
     app.router.add_get("/api/glossary", get_glossary)
     app.router.add_post("/api/glossary/auto-sync", auto_sync_glossary)
     app.router.add_post("/api/glossary/term/add", add_glossary_term)
+    app.router.add_post("/api/glossary/term/update", update_glossary_term)
+    app.router.add_post("/api/glossary/term/delete", delete_glossary_term)
 
-    app.router.add_post("/api/art/generate", generate_art)
     app.router.add_post("/api/web/sync", sync_web)
     app.router.add_post("/api/git/sync", git_sync)
 
     app.router.add_get("/api/logs/telemetry", get_telemetry_logs)
+    app.router.add_post("/api/tools/validate-canon", validate_canon_chapters)
+    app.router.add_post("/api/app/shutdown", shutdown_app)
 
     # Static routes
     app.router.add_static("/web", WEB_DIR, show_index=False)
@@ -1430,13 +1511,86 @@ def make_app() -> web.Application:
 
     return app
 
+def _show_error_dialog(title: str, message: str) -> None:
+    """Hiển thị hộp thoại lỗi Windows khi chạy ẩn qua pythonw.exe."""
+    try:
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(0, str(message), str(title), 0x10)
+    except Exception:
+        pass
+
+def _run_server_background(app: web.Application, host: str, port: int, ready_evt) -> None:
+    """Chạy aiohttp server trên luồng nền để nhường luồng chính cho pywebview."""
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    runner = web.AppRunner(app)
+    loop.run_until_complete(runner.setup())
+    site = web.TCPSite(runner, host, port)
+    loop.run_until_complete(site.start())
+    ready_evt.set()
+    try:
+        loop.run_forever()
+    finally:
+        loop.run_until_complete(runner.cleanup())
+        loop.close()
+
 if __name__ == "__main__":
-    app = make_app()
+    import threading
+    import traceback
+
     port = 8765
-    print(f"\n=======================================================")
-    print(f"🌟 NOVEL STUDIO SERVER (LinguaGacha Minimalist Engine)")
-    print(f"🚀 Đang chạy tại: http://localhost:{port}/studio")
-    print(f"👉 Đang tự động mở cửa sổ giao diện Desktop...")
-    print(f"(Giữ cửa sổ này hoạt động, nhấn Ctrl+C để dừng khi thoát)")
-    print(f"=======================================================\n")
-    web.run_app(app, host="127.0.0.1", port=port)
+    host = "127.0.0.1"
+    url = f"http://{host}:{port}/studio"
+    headless = ("--headless" in sys.argv) or (os.environ.get("NOVEL_STUDIO_HEADLESS") == "1")
+
+    try:
+        if _is_port_open(host, port):
+            print(f"🌟 Novel Studio đang chạy sẵn tại {url} -> Đang mở cửa sổ Desktop...")
+            if os.environ.get("NOVEL_STUDIO_NO_BROWSER") != "1":
+                launch_desktop_window(f"http://localhost:{port}/studio")
+            sys.exit(0)
+
+        try:
+            import webview
+            has_pywebview = True
+        except ImportError:
+            has_pywebview = False
+
+        if not headless and has_pywebview:
+            os.environ["NOVEL_STUDIO_NO_BROWSER"] = "1"
+            app = make_app()
+            ready_evt = threading.Event()
+            srv_thread = threading.Thread(
+                target=_run_server_background,
+                args=(app, host, port, ready_evt),
+                daemon=True
+            )
+            srv_thread.start()
+            if not ready_evt.wait(timeout=10.0):
+                raise RuntimeError("Không thể khởi động máy chủ nội bộ trong 10 giây.")
+
+            print(f"🌟 NOVEL STUDIO DESKTOP (pywebview) đang chạy tại: {url}")
+            webview.create_window(
+                "Novel Studio",
+                url,
+                width=1320,
+                height=860,
+                min_size=(1000, 680)
+            )
+            webview.start()
+            os._exit(0)
+        else:
+            app = make_app()
+            print(f"\n=======================================================")
+            print(f"🌟 NOVEL STUDIO SERVER (Headless / Fallback Mode)")
+            print(f"🚀 Đang chạy tại: http://localhost:{port}/studio")
+            print(f"=======================================================\n")
+            web.run_app(app, host=host, port=port)
+    except Exception as exc:
+        err_trace = traceback.format_exc()
+        print(f"[FATAL] Lỗi khởi động Novel Studio:\n{err_trace}")
+        _show_error_dialog(
+            "Lỗi khởi động Novel Studio",
+            f"Không thể mở Novel Studio:\n{exc}\n\nXem chi tiết tại:\n{log_dir / 'studio_server.log'}"
+        )
+        sys.exit(1)

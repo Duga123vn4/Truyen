@@ -53,10 +53,6 @@
         <span>📖</span>
         <span>Web Đọc Truyện</span>
       </button>
-      <button onclick="openDiffStudio()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition">
-        <span>📊</span>
-        <span>Diff Studio</span>
-      </button>
       <button onclick="triggerGitSync()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition">
         <span>☁️</span>
         <span>Sync Git</span>
@@ -93,14 +89,6 @@
           <button onclick="switchTab('translate')" id="nav-translate" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
             <span class="text-sm">🌐</span>
             <span>Dịch Thuật AI</span>
-          </button>
-          <button onclick="switchTab('editor')" id="nav-editor" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">✍️</span>
-            <span>Biên Tập V6.0</span>
-          </button>
-          <button onclick="switchTab('art')" id="nav-art" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">🎨</span>
-            <span>Vẽ Ảnh FLUX</span>
           </button>
         </div>
 
@@ -247,12 +235,12 @@
               <div class="text-[11px] text-slate-500 mt-0.5">Quét thẻ bổ sung từ điển</div>
             </button>
 
-            <button onclick="switchTab('art')" class="bg-white border border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-left shadow-sm hover:shadow transition group">
-              <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-base mb-2 group-hover:bg-purple-600 group-hover:text-white transition">
-                🎨
+            <button onclick="switchTab('glossary'); runCanonAudit();" class="bg-white border border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-left shadow-sm hover:shadow transition group">
+              <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-base mb-2 group-hover:bg-amber-600 group-hover:text-white transition">
+                🛡️
               </div>
-              <div class="font-semibold text-xs text-slate-800">Vẽ Ảnh Anime FLUX</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Sinh ảnh minh họa miễn phí</div>
+              <div class="font-semibold text-xs text-slate-800">Kiểm Tra Lỗi Canon</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Quét sót tiếng Nhật & ngoặc 『...』</div>
             </button>
           </div>
 
@@ -527,6 +515,16 @@
                 </select>
               </div>
 
+              <div class="flex items-center justify-between gap-2 p-2.5 bg-amber-50/70 border border-amber-200/80 rounded-lg text-xs">
+                <label class="flex items-center space-x-2 text-amber-900 cursor-pointer select-none">
+                  <input type="checkbox" id="trans-sandbox-retranslate" checked class="rounded border-amber-400 text-amber-600 focus:ring-amber-500">
+                  <span>🧪 <strong>Dịch lại an toàn:</strong> Chương đã dịch lưu vào thư mục riêng <code>retranslated/</code> (không đụng Glossary/Web)</span>
+                </label>
+                <button type="button" onclick="postOpenExternal({target: 'retranslated_folder'})" class="px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-md text-[11px] font-medium shrink-0 transition">
+                  📁 Mở retranslated/
+                </button>
+              </div>
+
               <div class="pt-1 flex space-x-2">
                 <button onclick="startTranslation()" id="btn-start-trans" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center justify-center space-x-1.5">
                   <span>🚀</span>
@@ -537,48 +535,6 @@
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- ================= TAB 5: DEEP EDITOR ================= -->
-        <div id="tab-editor" class="tab-panel hidden space-y-4 max-w-3xl mx-auto">
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-            <div>
-              <h2 class="text-base font-bold text-slate-800">✍️ Đại Biên Tập Chuyên Sâu V6.0</h2>
-              <p class="text-xs text-slate-500">Trau chuốt văn phong Light Novel cao cấp, khử câu bị động, chuẩn hóa thoại “...”</p>
-            </div>
-
-            <!-- V6.0 Rules Checklist -->
-            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-1.5">
-              <div class="font-semibold text-slate-700">Các quy chuẩn V6.0 tự động áp dụng:</div>
-              <div class="text-slate-600 flex items-center space-x-1"><span>✓</span> <span>Chuẩn hóa dấu ngoặc kép thoại tiếng Việt “...”.</span></div>
-              <div class="text-slate-600 flex items-center space-x-1"><span>✓</span> <span>Bảo toàn 100% tên kỹ năng, bảo vật trong ngoặc 『...』.</span></div>
-              <div class="text-slate-600 flex items-center space-x-1"><span>✓</span> <span>Đẩy nhanh nhịp điệu chiến đấu sắc bén, dứt khoát.</span></div>
-              <div class="text-slate-600 flex items-center space-x-1"><span>✓</span> <span>Tự động sao lưu bản gốc vào backups/truoc_bien_tap/.</span></div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Từ tập</label>
-                <input type="number" id="edit-start" value="1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500">
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Đến tập</label>
-                <input type="number" id="edit-end" value="1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500">
-              </div>
-            </div>
-
-            <!-- Quick Selection Buttons -->
-            <div class="flex items-center space-x-2 text-xs flex-wrap gap-y-1">
-              <span class="text-slate-400 text-[11px]">Chọn nhanh:</span>
-              <button type="button" onclick="setQuickEditRange(5)" class="px-2 py-0.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded text-[11px] border border-slate-200 transition">⚡ 5 tập mới nhất</button>
-              <button type="button" onclick="setQuickEditRange(10)" class="px-2 py-0.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded text-[11px] border border-slate-200 transition">⚡ 10 tập mới nhất</button>
-              <button type="button" onclick="setQuickEditRange('all')" class="px-2 py-0.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded text-[11px] border border-slate-200 transition">⚡ Toàn bộ đã dịch</button>
-            </div>
-
-            <button onclick="startEditing()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition">
-              ✨ Bắt Đầu Đại Biên Tập V6.0
-            </button>
           </div>
         </div>
 
@@ -610,8 +566,14 @@
                   <span>🔍</span>
                   <span>Quét Mới (Auto-Sync)</span>
                 </button>
+                <button onclick="runCanonAudit()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium rounded-lg transition flex items-center space-x-1">
+                  <span>🛡️</span>
+                  <span>Kiểm Tra Lỗi</span>
+                </button>
               </div>
             </div>
+
+            <div id="canon-audit-results" class="px-4 pt-3 empty:hidden"></div>
 
             <!-- LinguaGacha Table -->
             <div class="overflow-x-auto max-h-[500px]">
@@ -623,61 +585,13 @@
                     <th class="py-2.5 px-3">Phân Loại</th>
                     <th class="py-2.5 px-3">Bản Dịch Hiện Tại</th>
                     <th class="py-2.5 px-3">Đề Xuất Mới</th>
-                    <th class="py-2.5 px-3 w-24 text-center">Trạng Thái</th>
+                    <th class="py-2.5 px-3 w-28 text-center">Thao Tác</th>
                   </tr>
                 </thead>
                 <tbody id="glossary-tbody" class="divide-y divide-slate-100 font-sans">
                   <!-- Populated via JS -->
                 </tbody>
               </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= TAB 7: FLUX ANIME ART ================= -->
-        <div id="tab-art" class="tab-panel hidden space-y-4 max-w-4xl mx-auto">
-          <div class="grid grid-cols-2 gap-5">
-            <!-- Input Form -->
-            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-              <div>
-                <h2 class="text-base font-bold text-slate-800">🎨 Sinh Ảnh Anime FLUX (Miễn Phí)</h2>
-                <p class="text-xs text-slate-500">Tạo ảnh minh họa Light Novel độ nét cao cho từng chương</p>
-              </div>
-
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Gán vào tập số</label>
-                <input type="number" id="art-chapter" value="440" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500">
-              </div>
-
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Mô tả cảnh / nhân vật (Prompt)</label>
-                <textarea id="art-prompt" rows="4" placeholder="Ví dụ: Riza trong trang phục Cự Nhân Chiến Trang, mắt rực lửa tím, đứng giữa thần điện..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
-              </div>
-
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Gợi ý phong cách 1-Click</label>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" onclick="setArtPreset('dark_fantasy')" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-[11px] text-slate-700 text-left">⚔️ Dark Fantasy Epic</button>
-                  <button type="button" onclick="setArtPreset('anime_cute')" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-[11px] text-slate-700 text-left">🌸 Anime Cute / LN</button>
-                  <button type="button" onclick="setArtPreset('action_battle')" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-[11px] text-slate-700 text-left">💥 Action Battle</button>
-                  <button type="button" onclick="setArtPreset('maid_school')" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded text-[11px] text-slate-700 text-left">☕ Maid Cafe / School</button>
-                </div>
-              </div>
-
-              <button onclick="generateArt()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-medium rounded-lg shadow-sm transition">
-                🎨 Bắt Đầu Vẽ Tranh Anime FLUX
-              </button>
-            </div>
-
-            <!-- Image Preview Card -->
-            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
-              <div class="text-xs font-semibold text-slate-700 mb-2">Khung Xem Trước Ảnh</div>
-              <div id="art-preview-box" class="flex-1 min-h-[300px] border border-dashed border-slate-300 rounded-lg flex items-center justify-center bg-slate-50 overflow-hidden">
-                <span class="text-xs text-slate-400">Chưa có ảnh nào được sinh</span>
-              </div>
-              <div id="art-actions" class="hidden mt-3 pt-3 border-t border-slate-100 flex justify-end space-x-2">
-                <button onclick="openGeneratedImage()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded border border-slate-200">Xem Ảnh Gốc</button>
-              </div>
             </div>
           </div>
         </div>
@@ -1001,41 +915,6 @@
           </div>
         </div>
 
-      </div>
-
-      <!-- BOTTOM ACTION DOCK (EXACT LINGUAGACHA DESIGN) -->
-      <div class="absolute bottom-3 left-6 right-6 z-30">
-        <div class="bg-white border border-slate-200/90 rounded-xl shadow-lg p-2.5 transition-all focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-100">
-          <div class="flex items-center space-x-2">
-            <input
-              type="text"
-              id="prompt-input"
-              onkeydown="handlePromptKey(event)"
-              placeholder="Mô tả nhiệm vụ, hoặc nhập lệnh nhanh (VD: dịch 441-450, cào raw n1234, auto-sync, sync git)..."
-              class="w-full text-xs text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent px-2"
-            >
-            <button onclick="submitPrompt()" class="w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center text-xs flex-shrink-0 transition shadow-sm">
-              ↑
-            </button>
-          </div>
-
-          <!-- Sub Info Bar -->
-          <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-slate-100 text-[10px] text-slate-400 px-2 font-sans">
-            <div class="flex items-center space-x-3">
-              <span class="flex items-center space-x-1 hover:text-slate-600 cursor-pointer" onclick="switchTab('agent')">
-                <span>📄</span>
-                <span>Nhiệm vụ mới</span>
-              </span>
-              <span class="text-slate-300">•</span>
-              <span id="dock-novel-badge" class="font-medium text-slate-600 truncate max-w-xs">Chu_Thuat_Su_Dung_Gia</span>
-              <span class="text-slate-300">•</span>
-              <span id="dock-model-badge" class="font-mono text-slate-500">Gemini 3.5 Flash</span>
-            </div>
-            <div>
-              <span>Enter gửi • Shift + Enter xuống dòng</span>
-            </div>
-          </div>
-        </div>
       </div>
 
     </main>
@@ -1648,24 +1527,32 @@
       switchTab('agent');
     }
 
+    function postOpenExternal(payload) {
+      return fetch('/api/open/external', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+    }
+
     function openNovelFolder(novelName) {
       const n = novelName || activeNovel || '';
-      fetch(`/api/open/external?target=folder&novel=${encodeURIComponent(n)}`);
+      postOpenExternal({target: 'folder', novel: n});
     }
 
     function openRawFolder(novelName) {
       const n = novelName || activeNovel || '';
-      fetch(`/api/open/external?target=raw_folder&novel=${encodeURIComponent(n)}`);
+      postOpenExternal({target: 'raw_folder', novel: n});
     }
 
     function openFileInEditor(filePath) {
       if (!filePath) return;
-      fetch(`/api/open/external?target=file&path=${encodeURIComponent(filePath)}`);
+      postOpenExternal({target: 'file', path: filePath});
     }
 
     function locateFileInExplorer(filePath) {
       if (!filePath) return;
-      fetch(`/api/open/external?target=locate_file&path=${encodeURIComponent(filePath)}`);
+      postOpenExternal({target: 'locate_file', path: filePath});
     }
 
     function escapeHtml(str) {
@@ -2847,7 +2734,8 @@
 
     async function startTranslation() {
       const concurrency = document.getElementById('trans-concurrency').value;
-      let payload = { concurrency };
+      const sandbox_if_exists = document.getElementById('trans-sandbox-retranslate')?.checked ?? true;
+      let payload = { concurrency, sandbox_if_exists };
 
       if (transSelectMode === 'list') {
         if (selectedRawEps.size === 0) {
@@ -2879,21 +2767,41 @@
       else alert(data.error || 'Có lỗi xảy ra khi bắt đầu dịch');
     }
 
-    async function startEditing() {
-      const start = document.getElementById('edit-start').value;
-      const end = document.getElementById('edit-end').value;
-      const res = await fetch('/api/edit/start', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({start, end, concurrency: 1})
-      });
-      const data = await res.json();
-      if (data.success) switchTab('agent');
-      else alert(data.error);
-    }
-
     async function stopCurrentTask() {
       await fetch('/api/task/stop', {method: 'POST'});
+    }
+
+    async function runCanonAudit() {
+      const resBox = document.getElementById('canon-audit-results');
+      if (resBox) resBox.innerHTML = '<div class="text-xs text-slate-500 p-3">⏳ Đang quét toàn bộ chương đã dịch...</div>';
+      try {
+        const res = await fetch('/api/tools/validate-canon', {method: 'POST'});
+        const data = await res.json();
+        if (!data.success) {
+          if (resBox) resBox.innerHTML = `<div class="text-xs text-rose-600 p-3">❌ ${escapeHtml(data.error)}</div>`;
+          return;
+        }
+        if (data.issue_chapters === 0) {
+          resBox.innerHTML = `<div class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3">✅ Tuyệt vời! Đã kiểm tra ${data.total_chapters} chương, không phát hiện lỗi sót tiếng Nhật, lệch ngoặc 『...』 hay lỗi Convert.</div>`;
+          return;
+        }
+        let html = `<div class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-2">⚠️ Phát hiện ${data.issue_chapters}/${data.total_chapters} chương cần kiểm tra:</div><div class="space-y-1.5 max-h-56 overflow-y-auto pb-2">`;
+        data.issues.forEach(item => {
+          html += `
+            <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-800">Tập ${item.ep} <span class="font-normal text-slate-500">(${escapeHtml(item.filename)})</span></div>
+                <ul class="list-disc list-inside text-rose-700 mt-0.5">${item.problems.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+              </div>
+              <button onclick="openFileInEditor('${escapeQuotes(item.path)}')" class="px-2 py-1 bg-white border border-slate-300 hover:bg-slate-100 rounded text-[11px] shrink-0">Mở file</button>
+            </div>
+          `;
+        });
+        html += '</div>';
+        resBox.innerHTML = html;
+      } catch (err) {
+        if (resBox) resBox.innerHTML = `<div class="text-xs text-rose-600 p-3">❌ ${escapeHtml(err.message)}</div>`;
+      }
     }
 
     // Glossary
@@ -2916,15 +2824,47 @@
           <td class="py-2.5 px-3 font-medium text-slate-900">${t.name}</td>
           <td class="py-2.5 px-3 text-slate-500">${t.category}</td>
           <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600">${t.current}</td>
-          <td class="py-2.5 px-3 font-semibold text-indigo-600 font-mono">${t.proposed}</td>
-          <td class="py-2.5 px-3 text-center">
-            <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-              Đã Chuẩn
-            </span>
+          <td class="py-2.5 px-3 font-semibold text-indigo-600 font-mono">${escapeHtml(t.proposed)}</td>
+          <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
+            <button onclick="editGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.source || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition" title="Sửa tên">✏️</button>
+            <button onclick="deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition" title="Xóa thẻ">🗑️</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    async function editGlossaryTerm(tag, oldName, oldRaw, file) {
+      const newName = prompt(`Sửa tên hiển thị cho [${tag}]:`, oldName);
+      if (newName === null || !newName.trim()) return;
+      const newRaw = prompt(`Tên gốc tiếng Nhật (Kanji/Katakana, có thể để trống):`, oldRaw === 'Nhân vật' || oldRaw === 'Canon' ? '' : oldRaw);
+      if (newRaw === null) return;
+      const res = await fetch('/api/glossary/term/update', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({tag, old_name: oldName, new_name: newName.trim(), raw_name: newRaw.trim(), file})
+      });
+      const data = await res.json();
+      if (data.success) {
+        loadGlossary();
+      } else {
+        alert(data.error || 'Lỗi cập nhật thẻ');
+      }
+    }
+
+    async function deleteGlossaryTerm(tag, name, file) {
+      if (!confirm(`Xác nhận xóa [${tag}] "${name}" khỏi ${file}?`)) return;
+      const res = await fetch('/api/glossary/term/delete', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({tag, file})
+      });
+      const data = await res.json();
+      if (data.success) {
+        loadGlossary();
+      } else {
+        alert(data.error || 'Lỗi xóa thẻ');
+      }
     }
 
     function filterGlossary() {
@@ -2984,41 +2924,6 @@
       }
     }
 
-    // Art Studio
-    function setArtPreset(preset) {
-      if (preset === 'dark_fantasy') document.getElementById('art-prompt').value = "Trận chiến hoành tráng trong đêm bão lôi điện, ma pháp hắc ám bùng nổ, ánh sáng ngọc lục bảo sắc lạnh";
-      if (preset === 'anime_cute') document.getElementById('art-prompt').value = "Nữ hiệp sĩ tóc vàng dễ thương, biểu cảm phụng phịu đáng yêu, trang phục hầu gái cách điệu";
-      if (preset === 'action_battle') document.getElementById('art-prompt').value = "Đòn chém song rìu chấn động sấm sét, luồng gió quét tan nát mặt đất, góc quay điện ảnh cực gắt";
-      if (preset === 'maid_school') document.getElementById('art-prompt').value = "Quán cà phê hầu gái học đường vui nhộn, lớp học 2-7 Hakurei rộn rã tiếng cười";
-    }
-
-    async function generateArt() {
-      const chapter = document.getElementById('art-chapter').value;
-      const prompt = document.getElementById('art-prompt').value.trim();
-      if (!prompt) return alert("Vui lòng nhập mô tả!");
-
-      const previewBox = document.getElementById('art-preview-box');
-      previewBox.innerHTML = '<span class="text-xs text-indigo-600 animate-pulse font-medium">⏳ Đang vẽ tranh Anime qua FLUX Engine...</span>';
-
-      const res = await fetch('/api/art/generate', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({chapter, prompt})
-      });
-      const data = await res.json();
-      if (data.success) {
-        lastGeneratedImageUrl = data.image_url;
-        previewBox.innerHTML = `<img src="${data.image_url}?t=${Date.now()}" class="w-full h-full object-contain rounded-lg">`;
-        document.getElementById('art-actions').classList.remove('hidden');
-      } else {
-        previewBox.innerHTML = `<span class="text-xs text-rose-500 font-medium">❌ ${data.error}</span>`;
-      }
-    }
-
-    function openGeneratedImage() {
-      if (lastGeneratedImageUrl) window.open(lastGeneratedImageUrl, '_blank');
-    }
-
     // Git Sync
     async function triggerGitSync() {
       if (!confirm("Đồng bộ toàn bộ thay đổi lên GitHub?")) return;
@@ -3057,81 +2962,8 @@
       try {
         await fetch('/api/web/sync', {method: 'POST'});
       } catch (e) {}
-      fetch('/api/open/external?target=web_reader');
+      postOpenExternal({target: 'web_reader'});
       window.open('/web/index.html', '_blank');
-    }
-
-    function openDiffStudio() {
-      fetch('/api/open/external?target=diff_studio');
-      window.open('/web/So_Sanh_Diff.html', '_blank');
-    }
-
-    // Bottom Action Prompt Bar
-    function handlePromptKey(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        submitPrompt();
-      }
-    }
-
-    async function submitPrompt() {
-      const input = document.getElementById('prompt-input');
-      const text = input.value.trim().toLowerCase();
-      if (!text) return;
-      input.value = '';
-
-      // Smart command matcher
-      if (text.startsWith('tạo truyện') || text.startsWith('thêm truyện') || text.startsWith('new novel')) {
-        const titlePart = text.replace(/^(tạo truyện|thêm truyện|new novel)\s*/i, '').trim();
-        openCreateNovelModal(titlePart);
-      } else if (text === 'dịch tiếp' || text === 'tiếp tục dịch') {
-        quickTranslateNext();
-      } else if (text.includes('dịch') || text.startsWith('trans')) {
-        const m = text.match(/(\d+)\s*[-đếnto]+\s*(\d+)/);
-        if (m) {
-          document.getElementById('trans-start').value = m[1];
-          document.getElementById('trans-end').value = m[2];
-        }
-        switchTab('translate');
-        startTranslation();
-      } else if (text.includes('biên tập') || text.includes('edit')) {
-        const m = text.match(/(\d+)\s*[-đếnto]+\s*(\d+)/);
-        if (m) {
-          document.getElementById('edit-start').value = m[1];
-          document.getElementById('edit-end').value = m[2];
-        }
-        switchTab('editor');
-        startEditing();
-      } else if (text.includes('vẽ') || text.startsWith('art')) {
-        const m = text.match(/\d+/);
-        if (m) document.getElementById('art-chapter').value = m[0];
-        switchTab('art');
-      } else if (text.includes('auto-sync') || text.includes('glossary') || text.includes('thuật ngữ')) {
-        switchTab('glossary');
-        quickAutoSyncGlossary();
-      } else if (text.includes('cập nhật web') || text.includes('cập nhật chap') || text.includes('update web') || text.includes('sync web')) {
-        syncWebReader();
-      } else if (text.includes('git') || text.includes('push') || text.includes('đồng bộ')) {
-        triggerGitSync();
-      } else if (text.includes('cào') || text.includes('scrape') || text.startsWith('syosetu')) {
-        const m = text.match(/n\d+[a-z]+/i);
-        if (m) {
-          document.getElementById('scrape-query').value = m[0];
-          fetchSyosetuInfo();
-        }
-        switchTab('scraper');
-      } else if (text.includes('folder') || text.includes('thư mục')) {
-        openNovelFolder();
-        appendLog("Đã mở thư mục bộ truyện trong Windows Explorer.", "info");
-      } else if (text.includes('web') || text.includes('đọc')) {
-        openWebReader();
-      } else if (text.includes('diff') || text.includes('so sánh')) {
-        openDiffStudio();
-      } else if (text.includes('cài đặt') || text.includes('setting')) {
-        switchTab('settings');
-      } else {
-        appendLog(`[Prompt] Lệnh chưa nhận diện: "${text}". Hãy thử "cập nhật web", "dịch 441-450", "biên tập 440", "auto-sync", "mở folder", "sync git".`, "warn");
-      }
     }
 
     function quickTranslateNext() {

@@ -81,9 +81,9 @@ class NovelContext:
                 pass
         return self.name
 
-    def get_style_guide_text(self) -> str:
+    def get_style_guide_text(self, include_master: bool = True) -> str:
         parts = []
-        if MASTER_STYLE_GUIDE_FILE.exists():
+        if include_master and MASTER_STYLE_GUIDE_FILE.exists():
             parts.append(MASTER_STYLE_GUIDE_FILE.read_text(encoding="utf-8"))
         if self.style_guide_file.exists():
             parts.append(self.style_guide_file.read_text(encoding="utf-8"))

@@ -55,6 +55,7 @@
 - **mô_tả:** Được mệnh danh là 'Băng chi Vương tử'. Sau khi điều tra làm rõ sự thật về Aurelia và Silphy, anh dần nhận ra sự thông tuệ của Aurelia và bắt đầu hối hận vì đã lạnh nhạt rồi hủy hôn ước với cô.
 
 ---
+- **xưng_hô_chi_tiết:** Felix và Gazel/Camilla: Felix xưng 'ta' - gọi 'hai người' (hoặc 'chúng ta' tùy ngữ cảnh) thể hiện uy quyền của hoàng tộc nước chủ nhà đối với người hầu cận nước láng giềng. | Felix và Cedric/Dylan: Felix xưng 'ta' - gọi 'ngươi' (với Cedric) hoặc 'cậu' (với Dylan). Cedric và Dylan xưng 'tôi' - gọi 'Điện hạ' thể hiện sự tôn kính với hoàng tộc. | Felix và Sylphy: Felix xưng 'ta' - gọi 'tiểu thư Sylphy' hoặc 'cô' để giữ khoảng cách lịch sự nhưng có phần xa cách hơn trước. Sylphy xưng 'em' - gọi 'Điện hạ'.
 
 ## [CHAR-004] Dylan Cromwell
 
@@ -181,6 +182,7 @@
 - **mô_tả:** Rất quý mến và thường xuyên dẫn đường cho Aurelia đi ăn các hàng quán ven đường.
 
 ---
+- **xưng_hô_chi_tiết:** Aurelia và Maria: Aurelia xưng 'ta' - gọi 'em' (Maria). Maria gọi Aurelia là 'Tiểu thư Aurelia' (オレーリア様) đầy kính trọng và yêu mến.
 
 ## [CHAR-011] Beatrice
 
@@ -199,6 +201,7 @@
 - **mô_tả:** Tính cách kiêu ngạo, hống hách, say mê Felix sau buổi báo cáo nghiên cứu và quyết định ở lại Melba du học ngắn hạn, liên tục gây rắc rối cho Hội học sinh.
 
 ---
+- **xưng_hô_chi_tiết:** Beatrice và Gazel: Beatrice xưng 'ta' - gọi 'ngươi' đầy trịch thượng. Gazel giữ thái độ im lặng, kính cẩn nhưng không tuân theo mệnh lệnh phi lý. | Beatrice và Aurelia: Beatrice xưng 'ta' - gọi 'cô' hoặc 'tiểu thư Aurelia' với giọng điệu trịch thượng. Aurelia xưng 'tôi' - gọi 'Công chúa Beatrice/Công chúa' với thái độ lịch sự bên ngoài nhưng mỉa mai, khiêu khích ngầm bên trong.
 
 ## [CHAR-012] Gazelle
 
