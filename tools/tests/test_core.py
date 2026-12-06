@@ -141,6 +141,238 @@ class CoreUnitTests(unittest.TestCase):
             self.assertEqual(ev_f.read_text(encoding="utf-8"), "### Tập 10:\n• Tóm tắt cũ.\n")
             self.assertNotIn("ĐÃ CHẾT", ch_f.read_text(encoding="utf-8"))
 
+    def test_glossary_lint_autofix_and_meta_strip(self):
+        from tools.src.core.novel_context import NovelContext
+
+        leaked = (
+            "Mình sẽ dịch trọn chương theo mạch xưng hô đã cho, chuẩn hóa theo glossary."
+            "# [Hồi 529] Hòn Đảo Phía Nam (2)\n\nNội dung chương."
+        )
+        cleaned = tr_mod.strip_leaked_meta_preface(leaked)
+        self.assertTrue(cleaned.startswith("# [Hồi 529] Hòn Đảo Phía Nam (2)"))
+
+        normal = "Cậu bước vào phòng.\n\n# Phần 2\nTiếp tục."
+        self.assertEqual(tr_mod.strip_leaked_meta_preface(normal), normal)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "factions_orgs.md").write_text(
+                "## [FACTION-004] 『Thánh Đường Kỵ Sĩ Đoàn』\n"
+                "- **tên_chuẩn:** 『Thánh Đường Kỵ Sĩ Đoàn』\n"
+                "- **tên_gốc:** 聖堂騎士団\n"
+                "- **tránh_dịch_thành:** Thánh đường Hiệp sĩ đoàn\n\n"
+                "## [FACTION-099] 『Cửu Long Hội』\n"
+                "- **tên_chuẩn:** 『Cửu Long Hội』\n"
+                "- **tên_gốc:** 九龍会\n",
+                encoding="utf-8",
+            )
+            raw_txt = "聖堂騎士団が前に出た。九龍会も動く。"
+            trans_txt = "Đội quân Thánh đường Hiệp sĩ đoàn bước lên phía trước."
+            fixed, autofixed, warnings = ca_mod.lint_and_autofix_translation(
+                novel, raw_txt, trans_txt, apply_autofix=True
+            )
+            self.assertIn("Thánh Đường Kỵ Sĩ Đoàn", fixed)
+            self.assertNotIn("Thánh đường Hiệp sĩ đoàn", fixed)
+            self.assertEqual(len(autofixed), 1)
+            self.assertTrue(any("九龍会" in w for w in warnings))
+
+    def test_prefix_caching_prompt_split(self):
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "characters.md").write_text(
+                "## [CHAR-001] Kuu\n- **tên_chuẩn:** Kuu\n- **tên_gốc:** クー\n",
+                encoding="utf-8",
+            )
+            p1 = tr_mod.build_translation_prompt_parts(novel, "クーが歩く。", "smart_filter", chapter_num=1)
+            p2 = tr_mod.build_translation_prompt_parts(novel, "別の章の本文。", "smart_filter", chapter_num=2)
+            self.assertEqual(p1["full_system_prompt"], p2["full_system_prompt"])
+            self.assertNotIn("クー", p1["full_system_prompt"])
+            self.assertIn("クー", p1["user_prompt"])
+            self.assertIn("クーが歩く。", p1["user_prompt"])
+
+    def test_multiline_chapter_summary_and_clean_events(self):
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "characters.md").write_text(
+                "## [CHAR-001] Ritsuki\n- **tên_chuẩn:** Ritsuki\n- **vai_trò:** Tinh linh thuật sư\n",
+                encoding="utf-8",
+            )
+            summary = (
+                "- Ritsuki gặp Kuu tại đền thờ.\n"
+                "- [NEW_ENTITIES]\n"
+                "  - CHAR | Kuu = クー | Cô bé tóc hồng | Kuu gọi Ritsuki là Riraito\n"
+                "  - PLACE | Thiên Không Long Viên = 天空龍園 | Đại Dungeon phía Tây\n"
+                "- [ENTITY_UPDATE]\n"
+                "  - Ritsuki | quan_hệ: Bảo vệ Kuu\n"
+            )
+            added = tr_mod.register_new_entities_from_summary(novel, summary, "Tập 576")
+            updated = tr_mod.apply_entity_updates_from_summary(novel, summary, "Tập 576")
+            clean = tr_mod._strip_entity_blocks_from_summary(summary)
+            self.assertEqual(added, 2)
+            self.assertEqual(updated, 1)
+            self.assertIn("Ritsuki gặp Kuu", clean)
+            self.assertNotIn("天空龍園", clean)
+            self.assertNotIn("quan_hệ:", clean)
+
+    def test_smart_filter_compaction_and_prev_tail(self):
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "characters.md").write_text(
+                "## [CHAR-001] Momokawa Kotarou (桃川小太郎)\n"
+                "- **tên_chuẩn:** Momokawa Kotarou\n"
+                "- **tên_gốc:** 桃川小太郎\n"
+                "- **xưng_hô_chi_tiết:** Kotarou và Kyouko: tớ - cậu | Kotarou và Oh-ma: ta - ngươi\n\n"
+                "## [CHAR-005] Randou Kyouko (蘭堂杏子)\n"
+                "- **tên_chuẩn:** Randou Kyouko\n"
+                "- **tên_gốc:** 蘭堂杏子\n",
+                encoding="utf-8",
+            )
+            (novel.translated_dir / "chuong_1_mo_dau.md").write_text(
+                "# Tập 1\nRandou Kyouko mỉm cười nhìn cậu.\n“Đi thôi!”\n",
+                encoding="utf-8",
+            )
+            ctx = sf_mod.build_smart_canon_context(novel, "桃川小太郎は頷いた。", chapter_num=2)
+            self.assertIn("## [CHAR-001] Momokawa Kotarou\n", ctx)
+            self.assertIn("## [CHAR-005] Randou Kyouko\n", ctx)
+            self.assertIn("Kotarou và Kyouko", ctx)
+            self.assertNotIn("Oh-ma", ctx)
+
+    def test_scanner_skipped_retry_anchor_and_miner_staging(self):
+        import asyncio
+        from tools.src.core.novel_context import NovelContext
+        from tools.src.services.glossary_scanner import (
+            backfill_missing_japanese_names,
+            scan_glossary_health,
+            reset_backfill_skipped,
+        )
+        from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "characters.md").write_text(
+                "## [CHAR-001] Kotarou\n- **tên_chuẩn:** Kotarou\n- **tên_gốc:** 小太郎\n",
+                encoding="utf-8",
+            )
+            (novel.glossary_dir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (novel.glossary_dir / "terms.md").write_text(
+                "# Terms\n\n## [SKILL-001] 『Hắc Viêm』\n- **tên_chuẩn:** 『Hắc Viêm』\n",
+                encoding="utf-8",
+            )
+            (novel.raw_dir / "chuong_2_raw.txt").write_text("全く別の話です。\n", encoding="utf-8")
+            (novel.translated_dir / "chuong_2_t.md").write_text(
+                "# Tập 2\nKotarou dùng 『Hắc Viêm』 và 『Tà Nhãn Mới』.\n", encoding="utf-8"
+            )
+            (novel.raw_dir / "chuong_1_raw.txt").write_text(
+                ("あ" * 2000) + "小太郎は『黒炎』を放った。\n", encoding="utf-8"
+            )
+            (novel.translated_dir / "chuong_1_t.md").write_text(
+                "# Tập 1\nKotarou tung 『Hắc Viêm』 và 『Tà Nhãn Mới』.\n", encoding="utf-8"
+            )
+
+            class FakeAI:
+                async def generate(self, sys_p, usr_p, **kwargs):
+                    if "黒炎" in usr_p:
+                        return '{"SKILL-001": {"tên_gốc": "黒炎", "mô_tả": "Lửa đen"}}'
+                    return '{"SKILL-001": {"tên_gốc": "NONE", "mô_tả": ""}}'
+
+            r1 = asyncio.run(backfill_missing_japanese_names(novel, FakeAI()))
+            self.assertEqual(r1["updated"], 0)
+            self.assertEqual(scan_glossary_health(novel)["skipped_count"], 1)
+
+            r2 = asyncio.run(backfill_missing_japanese_names(novel, FakeAI()))
+            self.assertEqual(r2["checked"], 0)
+
+            r3 = asyncio.run(backfill_missing_japanese_names(novel, FakeAI(), retry_skipped=True))
+            self.assertEqual(r3["updated"], 1)
+            self.assertEqual(scan_glossary_health(novel)["skipped_count"], 0)
+
+            reset_backfill_skipped(novel)
+            auto_sync_glossary_from_translated(novel)
+            self.assertNotIn("Tà Nhãn Mới", (novel.glossary_dir / "terms.md").read_text(encoding="utf-8"))
+            self.assertTrue((novel.glossary_dir / ".history" / "miner_staging.json").exists())
+
+    def test_phase1_scanner_guards_dedupe_and_snapshot_events(self):
+        import asyncio
+        from tools.src.core.novel_context import NovelContext
+        from tools.src.services.glossary_scanner import (
+            backfill_missing_japanese_names,
+            dedupe_glossary,
+            scan_suspicious_cards,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "characters.md").write_text(
+                "## [CHAR-001] Kotarou\n- **tên_chuẩn:** Kotarou\n- **tên_gốc:** 小太郎\n",
+                encoding="utf-8",
+            )
+            (novel.glossary_dir / "factions_orgs.md").write_text(
+                "# Factions\n\n## [FACTION-003] 『Hắc Phát Giáo Hội』\n- **tên_chuẩn:** 『Hắc Phát Giáo Hội』\n- **tên_gốc:** 黒髪教会\n",
+                encoding="utf-8",
+            )
+            (novel.glossary_dir / "terms.md").write_text(
+                "# Terms\n\n### 1. SKILLS\n\n"
+                "## [SKILL-001] 『Thánh Kiếm』\n- **tên_chuẩn:** 『Thánh Kiếm』\n\n"
+                "## [TERM-001] 『Cần thiết』\n- **tên_chuẩn:** 『Cần thiết』\n\n"
+                "### 3. MONSTERS\n\n### 5. TERMS\n\n"
+                "## [TERM-002] 『Giáo Hội Tóc Đen』\n- **tên_chuẩn:** 『Giáo Hội Tóc Đen』\n- **tên_gốc:** 黒髪教会\n\n"
+                "## [TERM-003] 『Kì Lân』\n- **tên_chuẩn:** 『Kì Lân』\n\n"
+                "## [TERM-004] 『Kỳ Lân』\n- **tên_chuẩn:** 『Kỳ Lân』\n\n"
+                "## [TERM-005] 『Ký Ức』\n- **tên_chuẩn:** 『Ký Ức』\n",
+                encoding="utf-8",
+            )
+            (novel.raw_dir / "chuong_1_raw.txt").write_text(
+                "小太郎は『聖剣』を抜いた。必要だ。\n" + ("あ" * 1500) + "小太郎は別の部屋へ。\n",
+                encoding="utf-8",
+            )
+            (novel.translated_dir / "chuong_1_t.md").write_text(
+                "# Tập 1\nKotarou rút 『Thánh Kiếm』. 『Cần thiết』 lắm.\n",
+                encoding="utf-8",
+            )
+
+            class FakeAI:
+                async def generate(self, sys_p, usr_p, **kwargs):
+                    return (
+                        '{"SKILL-001": {"tên_gốc": "聖剣", "mô_tả": "聖剣の説明です"}, '
+                        '"TERM-001": {"tên_gốc": "必要", "mô_tả": "Từ phổ thông"}}'
+                    )
+
+            r = asyncio.run(backfill_missing_japanese_names(novel, FakeAI(), log_changelog=False))
+            self.assertEqual(r["updated"], 1)
+            self.assertEqual(r["rejected"], 1)
+            terms_after = (novel.glossary_dir / "terms.md").read_text(encoding="utf-8")
+            # Giữ tên_gốc 聖剣, bỏ mô_tả tiếng Nhật, bảo toàn mục ### 3. MONSTERS
+            self.assertIn("- **tên_gốc:** 聖剣", terms_after)
+            self.assertNotIn("聖剣の説明です", terms_after)
+            self.assertIn("### 3. MONSTERS", terms_after)
+
+            # Dedupe theo tên_gốc NFKC (黒髪教会) và kì↔kỳ (không gộp nhầm Ký Ức)
+            d1 = dedupe_glossary(novel, log_changelog=True)
+            self.assertEqual(d1["merged_duplicates"], 2)
+            terms_ded = (novel.glossary_dir / "terms.md").read_text(encoding="utf-8")
+            self.assertNotIn("[TERM-002]", terms_ded)
+            self.assertIn("[TERM-005]", terms_ded)
+
+            # Lần 2 không còn trùng -> không ghi changelog thêm
+            ch_before = (novel.glossary_dir / "changelog.json").read_text(encoding="utf-8")
+            d2 = dedupe_glossary(novel, log_changelog=True)
+            self.assertEqual(d2["merged_duplicates"], 0)
+            self.assertEqual((novel.glossary_dir / "changelog.json").read_text(encoding="utf-8"), ch_before)
+
+            # Quét thẻ nghi vấn
+            susp = scan_suspicious_cards(novel)
+            self.assertTrue(any(it["id"] == "TERM-001" for it in susp["items"]))
+
+            # _glossary_history phải bao gồm events.md
+            _, hist_files = srv_mod._glossary_history(novel)
+            self.assertIn("events.md", hist_files)
+
 
 class StudioServerSecurityTests(AioHTTPTestCase):
     async def get_application(self):
@@ -183,6 +415,550 @@ class StudioServerSecurityTests(AioHTTPTestCase):
         data = await resp.json()
         self.assertTrue(data["success"])
         self.assertIn("total_chapters", data)
+
+    def test_compact_card_and_noise_filter(self):
+        from tools.src.services.smart_filter import _compact_card_for_prompt
+        from tools.src.services.reorganize_glossary import is_noise_term
+
+        raw_card = (
+            "## [CHAR-001] Momokawa Kotarou\n"
+            "- **id:** CHAR-001\n"
+            "- **canon:** true\n"
+            "- **độ_tin_cậy:** 0.95\n"
+            "- **nguồn:** manual\n"
+            "- **xưng_hô_chi_tiết:** Tôi - cậu\n"
+        )
+        compacted = _compact_card_for_prompt(raw_card)
+        self.assertNotIn("**id:**", compacted)
+        self.assertNotIn("**canon:**", compacted)
+        self.assertIn("**xưng_hô_chi_tiết:**", compacted)
+
+        self.assertTrue(is_noise_term("...này"))
+        self.assertTrue(is_noise_term("Sức mạnh"))
+        self.assertTrue(is_noise_term("Kỵ Sĩ"))
+        self.assertFalse(is_noise_term("Thiên Tống Môn"))
+
+    def test_audit_translated_chapter(self):
+        from tools.src.services.translator import audit_translated_chapter
+
+        with tempfile.TemporaryDirectory() as tmp:
+            gdir = Path(tmp) / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text(
+                "## [CHAR-999] Kuu\n- **tránh_dịch_thành:** Cu\n",
+                encoding="utf-8",
+            )
+            fake_novel = type("N", (), {"glossary_dir": gdir})()
+
+            clean = audit_translated_chapter(fake_novel, "Kuu mỉm cười 『Thiên Tống Môn』.")
+            self.assertTrue(clean["ok"])
+
+            dirty = audit_translated_chapter(fake_novel, "Cu nói クー và mở 『Thiên Tống Môn.")
+            self.assertFalse(dirty["ok"])
+            self.assertIn("クー", dirty["leftover_jp"])
+            self.assertIn("Cu", dirty["forbidden_hits"])
+
+    def test_auto_sync_generalized_rules(self):
+        from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+        from tools.src.services.canon_audit import audit_novel_chapters
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            tdir = root / "translated"
+            gdir.mkdir()
+            tdir.mkdir()
+            (gdir / "characters.md").write_text("# Chars\n## [CHAR-001] Kuu\n- **tránh_dịch_thành:** Cu\n", encoding="utf-8")
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+
+            (tdir / "chuong_1_a.md").write_text("『Thánh Nữ Tối Cao』 và 『Mắt』 và 『Thiên Tống Môn』", encoding="utf-8")
+            (tdir / "chuong_2_b.md").write_text("『Thiên Tống Môn』 xuất hiện lần 2, còn Cu nói 『Một Lần Thôi』", encoding="utf-8")
+            (tdir / "chuong_3_c.md").write_text("『Thiên Tống Môn』 mở ra.", encoding="utf-8")
+
+            fake_novel = type("N", (), {
+                "folder": root,
+                "glossary_dir": gdir,
+                "list_translated_chapters": lambda self=None: [
+                    (1, tdir / "chuong_1_a.md"),
+                    (2, tdir / "chuong_2_b.md"),
+                    (3, tdir / "chuong_3_c.md"),
+                ],
+            })()
+
+            added = auto_sync_glossary_from_translated(fake_novel)
+            self.assertEqual(added, 1)
+            terms_out = (gdir / "terms.md").read_text(encoding="utf-8")
+            chars_out = (gdir / "characters.md").read_text(encoding="utf-8")
+            self.assertIn("Thiên Tống Môn", terms_out)
+            self.assertNotIn("Một Lần Thôi", terms_out)
+            self.assertNotIn("Mắt", terms_out)
+            self.assertNotIn("Thánh Nữ Tối Cao", chars_out)
+
+            audit = audit_novel_chapters(fake_novel)
+            self.assertEqual(audit["issue_chapters"], 1)
+            self.assertIn("Cu", audit["issues"][0]["problems"][0])
+
+    def test_register_new_entities_multitype(self):
+        from tools.src.services.translator import register_new_entities_from_summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text("# Chars\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+
+            fake_novel = type("N", (), {"folder": root, "glossary_dir": gdir})()
+            summary = (
+                "• [NEW_ENTITIES] "
+                "CHAR: Kuu = クー | Thiếu nữ dị giới sừng rồng | Tự xưng 'Kuu'; "
+                "FACTION: Hắc Long Hội = 黒龍会 | Hội sát thủ; "
+                "PLACE: Đảo Phương Nam = 南の島 | Hòn đảo nhiệt đới; "
+                "SKILL: Giản Dị Luyện Thành Trận = 簡易錬成陣 | Vẽ trận pháp nhanh"
+            )
+            added = register_new_entities_from_summary(fake_novel, summary)
+            self.assertEqual(added, 4)
+
+            chars_txt = (gdir / "characters.md").read_text(encoding="utf-8")
+            fac_txt = (gdir / "factions_orgs.md").read_text(encoding="utf-8")
+            terms_txt = (gdir / "terms.md").read_text(encoding="utf-8")
+
+            self.assertIn("[CHAR-001] Kuu (クー)", chars_txt)
+            self.assertIn("**vai_trò:** Thiếu nữ dị giới sừng rồng", chars_txt)
+            self.assertIn("**xưng_hô_chi_tiết:** Tự xưng 'Kuu'", chars_txt)
+            self.assertIn("[FACTION-001] 『Hắc Long Hội』 (黒龍会)", fac_txt)
+            self.assertIn("[PLACE-001] 『Đảo Phương Nam』 (南の島)", terms_txt)
+            self.assertIn("[SKILL-001] 『Giản Dị Luyện Thành Trận』 (簡易錬成陣)", terms_txt)
+
+    def test_upsert_md_field_helper(self):
+        from tools.src.apps.studio_server import _upsert_md_field
+
+        lines = ["## [TERM-001] 『Phái Souma』 (蒼真流)", "- **tên_chuẩn:** 『Phái Souma』"]
+        lines = _upsert_md_field(lines, "tên_gốc", "蒼真流")
+        lines = _upsert_md_field(lines, "tránh_dịch_thành", "Souma Lưu")
+        lines = _upsert_md_field(lines, "mô_tả", "Kiếm thuật nhà Souma")
+        self.assertIn("- **tên_gốc:** 蒼真流", lines)
+        self.assertIn("- **tránh_dịch_thành:** Souma Lưu", lines)
+        self.assertIn("- **mô_tả:** Kiếm thuật nhà Souma", lines)
+        lines = _upsert_md_field(lines, "tránh_dịch_thành", "")
+        self.assertFalse(any("tránh_dịch_thành" in l for l in lines))
+
+    async def test_chapter_editor_endpoints(self):
+        resp = await self.client.request("GET", "/api/chapters/index")
+        self.assertEqual(resp.status, 200)
+        data = await resp.json()
+        self.assertIn("chapters", data)
+
+        bad_save = await self.client.request(
+            "POST",
+            "/api/chapters/save",
+            json={"source": "raw", "filename": "x.txt", "content": "hack"},
+        )
+        self.assertEqual(bad_save.status, 400)
+
+    def test_smart_filter_active_terms_and_no_quy_tac_leak(self):
+        from tools.src.services.smart_filter import _extract_recent_active_terms, build_smart_canon_context
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            tdir = root / "translated"
+            gdir.mkdir()
+            tdir.mkdir()
+            (gdir / "characters.md").write_text("# Chars\n## [CHAR-001] Main\n- **tên_gốc:** 主人公\n", encoding="utf-8")
+            (gdir / "terms.md").write_text("## [TERM-001] 『Quy Tắc Ý Niệm』\n- **tên_chuẩn:** 『Quy Tắc Ý Niệm』\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+
+            (tdir / "chuong_9_a.md").write_text("『Ảnh Dực Liên Đạn』 và 『Sức mạnh』", encoding="utf-8")
+            (tdir / "chuong_10_b.md").write_text("『Chiêu Của Tập 10』", encoding="utf-8")
+
+            fake_novel = type("N", (), {
+                "folder": root,
+                "glossary_dir": gdir,
+                "get_characters_text": lambda self=None: (gdir / "characters.md").read_text(encoding="utf-8"),
+                "get_terms_text": lambda self=None: (gdir / "terms.md").read_text(encoding="utf-8"),
+                "list_translated_chapters": lambda self=None: [
+                    (9, tdir / "chuong_9_a.md"),
+                    (10, tdir / "chuong_10_b.md"),
+                ],
+            })()
+
+            active = _extract_recent_active_terms(fake_novel, max_recent_chapters=5, chapter_num=10, limit=30)
+            self.assertIn("『Ảnh Dực Liên Đạn』", active)
+            self.assertNotIn("『Sức mạnh』", active)
+            self.assertNotIn("『Chiêu Của Tập 10』", active)
+
+            ctx = build_smart_canon_context(fake_novel, "主人公", chapter_num=10)
+            self.assertNotIn("Quy Tắc Ý Niệm", ctx)
+
+    def test_previous_chapter_tail_smart_boundaries(self):
+        from tools.src.services.smart_filter import extract_previous_chapter_tail, build_smart_canon_context
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            tdir = root / "translated"
+            gdir.mkdir()
+            tdir.mkdir()
+            (gdir / "characters.md").write_text("# Chars\n", encoding="utf-8")
+            (gdir / "terms.md").write_text("## [TERM-001] 『Ác Ma』\n- **tên_chuẩn:** 『Ác Ma』\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+
+            ch9_content = (
+                "Cảnh cũ trước chuyển cảnh về Ác Ma.\n"
+                "***\n"
+                "Sakura quay sang hỏi nhỏ:\n"
+                "“Cậu thực sự muốn đi một mình sao?”\n"
+                "“Ừ.”\n"
+                "“Nhưng ở đó nguy hiểm lắm.”\n"
+                "***\n"
+            )
+            (tdir / "chuong_9_a.md").write_text(ch9_content, encoding="utf-8")
+
+            fake_novel = type("N", (), {
+                "folder": root,
+                "glossary_dir": gdir,
+                "get_characters_text": lambda self=None: (gdir / "characters.md").read_text(encoding="utf-8"),
+                "get_terms_text": lambda self=None: (gdir / "terms.md").read_text(encoding="utf-8"),
+                "list_translated_chapters": lambda self=None: [(9, tdir / "chuong_9_a.md")],
+            })()
+
+            tail = extract_previous_chapter_tail(fake_novel, chapter_num=10)
+            self.assertNotIn("***", tail)
+            self.assertNotIn("Cảnh cũ trước chuyển cảnh", tail)
+            self.assertIn("Sakura quay sang hỏi nhỏ:", tail)
+            self.assertIn("“Nhưng ở đó nguy hiểm lắm.”", tail)
+
+            ctx = build_smart_canon_context(fake_novel, "今日は天気がいい", chapter_num=10)
+            self.assertNotIn("[TERM-001]", ctx)
+
+    def test_write_novel_prompt_log_and_pruning(self):
+        import json
+        from tools.src.services.translator import write_novel_prompt_log, _prune_novel_log_history
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_novel = type("N", (), {"folder": root, "logs_dir": root / "logs"})()
+
+            for ep in range(1, 35):
+                write_novel_prompt_log(fake_novel, ep, {
+                    "ep": ep,
+                    "parts": {"canon_database": f"CANON {ep}", "user_prompt": f"USER {ep}", "ai_response": f"RESP {ep}"},
+                })
+            # Out-of-order lower ep must NOT overwrite latest.json
+            write_novel_prompt_log(fake_novel, 10, {
+                "ep": 10,
+                "parts": {"canon_database": "CANON 10 OLD"},
+            })
+
+            latest = json.loads((root / "logs" / "latest.json").read_text(encoding="utf-8"))
+            self.assertEqual(latest["ep"], 34)
+            self.assertEqual((root / "logs" / "canon_database_latest.txt").read_text(encoding="utf-8"), "CANON 34")
+            history_files = list((root / "logs" / "history").glob("tap_*.json"))
+            self.assertEqual(len(history_files), 30)
+            self.assertFalse((root / "logs" / "history" / "tap_1.json").exists())
+
+    async def test_prompt_log_api_endpoints(self):
+        resp = await self.client.request("GET", "/api/logs/prompt-files")
+        self.assertEqual(resp.status, 200)
+        data = await resp.json()
+        self.assertIn("episodes", data)
+
+        bad_read = await self.client.request("GET", "/api/logs/prompt-read?ep=../secret")
+        self.assertEqual(bad_read.status, 400)
+
+    def test_snapshot_history_undo_redo(self):
+        from tools.src.services.snapshot_history import SnapshotHistory
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f_a = root / "terms.md"
+            f_b = root / "new_file.md"
+            f_a.write_text("v1", encoding="utf-8")
+            files = {"terms.md": f_a, "new_file.md": f_b}
+
+            hist = SnapshotHistory(root / ".history", max_steps=3)
+            s0 = hist.capture("no-op", files)
+            self.assertTrue(hist.discard_if_unchanged(s0, files))
+            self.assertEqual(hist.status()["undo_count"], 0)
+
+            hist.capture("edit v2", files)
+            f_a.write_text("v2", encoding="utf-8")
+            f_b.write_text("created", encoding="utf-8")
+
+            hist.capture("edit v3", files)
+            f_a.write_text("v3", encoding="utf-8")
+
+            u1 = hist.undo(root)
+            self.assertTrue(u1["success"])
+            self.assertEqual(f_a.read_text(encoding="utf-8"), "v2")
+            self.assertTrue(f_b.exists())
+
+            u2 = hist.undo(root)
+            self.assertTrue(u2["success"])
+            self.assertEqual(f_a.read_text(encoding="utf-8"), "v1")
+            self.assertFalse(f_b.exists())
+
+            r1 = hist.redo(root)
+            self.assertTrue(r1["success"])
+            self.assertEqual(f_a.read_text(encoding="utf-8"), "v2")
+            self.assertTrue(f_b.exists())
+
+    async def test_history_api_endpoints(self):
+        for ep_path in ("/api/glossary/history", "/api/editor/history"):
+            resp = await self.client.request("GET", ep_path)
+            self.assertEqual(resp.status, 200)
+            data = await resp.json()
+            self.assertIn("undo_count", data)
+            self.assertIn("redo_count", data)
+
+    def test_apply_entity_updates_in_place_and_dynamic_fields(self):
+        from tools.src.services.translator import apply_entity_updates_from_summary
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "NovelA"
+            gdir = root / "glossary"
+            gdir.mkdir(parents=True)
+            chars_file = gdir / "characters.md"
+            chars_file.write_text(
+                "## [CHAR-001] Kuu (クー)\n"
+                "- **tên_chuẩn:** Kuu\n"
+                "- **tên_gốc:** クー\n"
+                "- **trạng_thái_nhân_vật:** CÒN SỐNG\n"
+                "- **xưng_hô_chi_tiết:** Chưa rõ cách gọi Hayama\n\n---\n\n"
+                "## [CHAR-002] Futaba Meiko (Mei-chan)\n"
+                "- **tên_chuẩn:** Futaba Meiko (Mei-chan)\n"
+                "- **tên_gốc:** 双葉芽衣\n"
+                "- **xưng_hô_chi_tiết:** Với Kotarou: tớ - cậu\n",
+                encoding="utf-8",
+            )
+            novel = NovelContext(root)
+
+            summary = (
+                "• Kuu đã chính thức gọi Hayama là Anh.\n"
+                "• [ENTITY_UPDATE] Kuu | xưng_hô: Tự xưng 'Kuu', gọi Hayama là 'Anh' | lv: Lv.45 | quan_hệ: Thân mật với Hayama; "
+                "Futaba Meiko | xưng_hô: Với Kuu: chị - em | thiên_chức: 『Cuồng Chiến Binh』"
+            )
+            updated = apply_entity_updates_from_summary(novel, summary)
+            self.assertEqual(updated, 2)
+
+            txt = chars_file.read_text(encoding="utf-8")
+            self.assertEqual(txt.count("## [CHAR-"), 2)
+            self.assertNotIn("Chưa rõ cách gọi Hayama", txt)
+            self.assertIn("- **xưng_hô_chi_tiết:** Tự xưng 'Kuu', gọi Hayama là 'Anh'", txt)
+            self.assertIn("- **lv:** Lv.45", txt)
+            self.assertIn("- **quan_hệ:** Thân mật với Hayama", txt)
+            self.assertIn("- **xưng_hô_chi_tiết:** Với Kotarou: tớ - cậu | Với Kuu: chị - em", txt)
+            self.assertIn("- **thiên_chức:** 『Cuồng Chiến Binh』", txt)
+
+            # Updating lv in a later chapter overwrites lv in-place instead of duplicating
+            updated2 = apply_entity_updates_from_summary(novel, "• [ENTITY_UPDATE] Kuu | lv: Lv.50")
+            self.assertEqual(updated2, 1)
+            txt2 = chars_file.read_text(encoding="utf-8")
+            self.assertIn("- **lv:** Lv.50", txt2)
+            self.assertNotIn("Lv.45", txt2)
+
+    def test_autosync_class_suffix_goes_to_term(self):
+        from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "NovelB"
+            (root / "glossary").mkdir(parents=True)
+            (root / "translated").mkdir(parents=True)
+            (root / "glossary" / "terms.md").write_text("# TERMS\n", encoding="utf-8")
+            (root / "glossary" / "factions_orgs.md").write_text("# FACTIONS\n", encoding="utf-8")
+            (root / "glossary" / "characters.md").write_text("# CHARS\n", encoding="utf-8")
+            for ep in (1, 2):
+                (root / "translated" / f"chuong_{ep:03d}.md").write_text(
+                    "Cô là 『Băng Ma Thuật Sư』 và dùng 『Ảnh Dực Liên Trảm』.",
+                    encoding="utf-8",
+                )
+            novel = NovelContext(root)
+            added = auto_sync_glossary_from_translated(novel)
+            self.assertEqual(added, 2)
+            terms_txt = (root / "glossary" / "terms.md").read_text(encoding="utf-8")
+            self.assertIn("## [TERM-001] 『Băng Ma Thuật Sư』", terms_txt)
+            self.assertIn("## [SKILL-001] 『Ảnh Dực Liên Trảm』", terms_txt)
+
+    def test_new_entities_fallback_merges_existing_and_logs_changelog(self):
+        from tools.src.services.translator import register_new_entities_from_summary
+        from tools.src.services.snapshot_history import read_glossary_changelog
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "NovelC"
+            gdir = root / "glossary"
+            gdir.mkdir(parents=True)
+            chars_file = gdir / "characters.md"
+            chars_file.write_text(
+                "## [CHAR-001] Kuu (クー)\n"
+                "- **tên_chuẩn:** Kuu\n"
+                "- **tên_gốc:** クー\n"
+                "- **vai_trò:** Thiếu nữ dị giới\n"
+                "- **xưng_hô_chi_tiết:** Chưa rõ cách gọi Hayama\n",
+                encoding="utf-8",
+            )
+            (gdir / "factions_orgs.md").write_text("", encoding="utf-8")
+            (gdir / "terms.md").write_text("", encoding="utf-8")
+
+            novel = NovelContext(root)
+            summary = "• [NEW_ENTITIES] CHAR: Kuu = クー | Vai trò mới bị bỏ qua | Tự xưng 'Kuu', gọi Hayama là 'Anh'"
+            changed = register_new_entities_from_summary(novel, summary, source_label="Tập 576")
+            self.assertEqual(changed, 1)
+
+            txt = chars_file.read_text(encoding="utf-8")
+            self.assertEqual(txt.count("## [CHAR-"), 1)
+            self.assertIn("- **vai_trò:** Thiếu nữ dị giới", txt)
+            self.assertIn("- **xưng_hô_chi_tiết:** Tự xưng 'Kuu', gọi Hayama là 'Anh'", txt)
+
+            logs = read_glossary_changelog(gdir)
+            self.assertEqual(len(logs), 1)
+            self.assertEqual(logs[0]["source"], "Tập 576")
+            self.assertEqual(logs[0]["action"], "merge")
+
+    async def test_glossary_changelog_endpoint(self):
+        resp = await self.client.request("GET", "/api/glossary/changelog")
+        self.assertEqual(resp.status, 200)
+        data = await resp.json()
+        self.assertTrue(data.get("success"))
+        self.assertIn("entries", data)
+
+    async def test_llmgate_reasoning_effort_and_fallback(self):
+        from unittest.mock import patch
+        from tools.src.core.ai_client import AIClient
+
+        seen_payloads = []
+
+        class FakeRes:
+            def __init__(self, status_code, body=None, lines=None):
+                self.status_code = status_code
+                self._body = body or b""
+                self._lines = lines or []
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): pass
+            async def aread(self): return self._body
+            async def aiter_lines(self):
+                for l in self._lines:
+                    yield l
+
+        class FakeClient:
+            def __init__(self, *a, **kw): pass
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): pass
+            def stream(self, method, url, headers=None, json=None):
+                seen_payloads.append(dict(json or {}))
+                if len(seen_payloads) == 1:
+                    return FakeRes(400, body=b'{"error":"reasoning_effort unsupported"}')
+                return FakeRes(200, lines=[
+                    'data: {"choices":[{"delta":{"content":"OK"}}]}',
+                    'data: [DONE]'
+                ])
+
+        cli = AIClient({
+            "active_provider": "llmgate",
+            "llmgate": {"api_key": "k", "base_url": "https://llmgate.app/v1", "model": "deepseek-v4.1-flash-1017", "reasoning_effort": "low"},
+        })
+        with patch("tools.src.core.ai_client.httpx.AsyncClient", FakeClient), patch("tools.src.core.ai_client.log_api_telemetry"):
+            out = await cli.generate("sys", "usr")
+            self.assertEqual(out, "OK")
+            self.assertEqual(seen_payloads[0].get("reasoning_effort"), "low")
+            self.assertNotIn("reasoning_effort", seen_payloads[1])
+
+    async def test_glossary_scanner_dedupe_backfill_and_endpoints(self):
+        from tools.src.core.novel_context import NovelContext
+        from tools.src.services.glossary_scanner import (
+            scan_glossary_health,
+            dedupe_glossary,
+            backfill_missing_japanese_names,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.raw_dir / "chuong_5_raw.txt").write_text(
+                "勇星十字団と偽物ではない天空龍園が現れた。\n",
+                encoding="utf-8",
+            )
+            (novel.translated_dir / "chuong_5_test.md").write_text(
+                "# Tập 5\n『Dũng Tinh Thập Tự Đoàn』, 『Thiên Không Long Viên』 và 『Hỏa Tức』 xuất hiện.\n",
+                encoding="utf-8",
+            )
+            (novel.glossary_dir / "factions_orgs.md").write_text(
+                "# Factions\n\n## [FACTION-002] 『Dũng Tinh Thập Tự Đoàn』\n"
+                "- **tên_chuẩn:** 『Dũng Tinh Thập Tự Đoàn』\n"
+                "- **mô_tả:** Tổ chức cũ giữ nguyên\n",
+                encoding="utf-8",
+            )
+            (novel.glossary_dir / "terms.md").write_text(
+                "# Terms\n\n## [TERM-010] 『Thập Tự Đoàn Dũng Tinh』\n- **tên_chuẩn:** 『Thập Tự Đoàn Dũng Tinh』\n\n"
+                "## [TERM-011] 『Thiên Không Long Viên』\n- **tên_chuẩn:** 『Thiên Không Long Viên』\n\n"
+                "## [TERM-012] 『Hỏa Tức』\n- **tên_chuẩn:** 『Hỏa Tức』\n",
+                encoding="utf-8",
+            )
+            (novel.glossary_dir / "characters.md").write_text("# Chars\n", encoding="utf-8")
+
+            health = scan_glossary_health(novel)
+            self.assertTrue(health["success"])
+            self.assertEqual(health["duplicate_groups"], 1)
+            self.assertGreaterEqual(health["backfillable_count"], 2)
+
+            ded = dedupe_glossary(novel)
+            self.assertEqual(ded["merged_duplicates"], 1)
+            self.assertTrue(any("TERM-010" in x for x in ded["details"]))
+            self.assertNotIn("[TERM-010]", (novel.glossary_dir / "terms.md").read_text(encoding="utf-8"))
+
+            class FakeAI:
+                provider = "fake"
+                model = "fake-model"
+                async def generate(self, sys_p, usr_p, **kwargs):
+                    return (
+                        '{"FACTION-002": {"tên_gốc": "勇星十字団", "mô_tả": "Mô tả mới bị chặn ghi đè"}, '
+                        '"TERM-011": {"tên_gốc": "幻の迷宮", "mô_tả": "Bị loại"}, '
+                        '"TERM-012": {"tên_gốc": "天空龍園", "mô_tả": "Kỹ năng phun lửa hệ hỏa"}}'
+                    )
+
+            bf = await backfill_missing_japanese_names(novel, FakeAI(), batch_size=10, max_cards=20)
+            self.assertEqual(bf["updated"], 2)
+            self.assertEqual(bf["rejected"], 1)
+            self.assertEqual(len(bf["details"]), 3)
+            fac_txt = (novel.glossary_dir / "factions_orgs.md").read_text(encoding="utf-8")
+            self.assertIn("勇星十字団", fac_txt)
+            self.assertIn("Tổ chức cũ giữ nguyên", fac_txt)
+            self.assertNotIn("Mô tả mới bị chặn ghi đè", fac_txt)
+            terms_txt = (novel.glossary_dir / "terms.md").read_text(encoding="utf-8")
+            self.assertNotIn("幻の迷宮", terms_txt)
+            self.assertIn("Kỹ năng phun lửa hệ hỏa", terms_txt)
+
+            from tools.src.services.glossary_scanner import _parse_backfill_json
+            truncated = '{"TERM-012": {"tên_gốc": "天空龍園", "mô_tả": "Rồng chín đầu"}, "TERM-013": {"tên_gốc": "Cắt ngang'
+            self.assertEqual(_parse_backfill_json(truncated).get("TERM-012", {}).get("tên_gốc"), "天空龍園")
+
+            old_novel = srv_mod.state.active_novel
+            srv_mod.state.active_novel = novel
+            try:
+                r_scan = await self.client.get("/api/glossary/scan")
+                self.assertEqual(r_scan.status, 200)
+                d_scan = await r_scan.json()
+                self.assertTrue(d_scan["success"])
+                self.assertEqual(d_scan["duplicate_groups"], 0)
+
+                r_rep = await self.client.post("/api/glossary/repair", json={"mode": "dedupe"})
+                self.assertEqual(r_rep.status, 200)
+                d_rep = await r_rep.json()
+                self.assertTrue(d_rep["success"])
+
+                from unittest.mock import patch
+                with patch.object(srv_mod, "AIClient", return_value=FakeAI()):
+                    r_bf = await self.client.post("/api/glossary/repair", json={"mode": "backfill_raw", "batch_size": 10, "max_cards": 20})
+                    self.assertEqual(r_bf.status, 200)
+                    d_bf = await r_bf.json()
+                    self.assertTrue(d_bf.get("started"))
+                    if srv_mod.state.current_task:
+                        await srv_mod.state.current_task
+            finally:
+                srv_mod.state.active_novel = old_novel
 
 
 if __name__ == "__main__":

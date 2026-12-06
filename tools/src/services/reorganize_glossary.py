@@ -14,16 +14,34 @@ NOISE_WORDS = {
     "đối thoại", "xóa", "sửa", "hệ thống", "thông báo", "xe", "người", "tập", "chương",
     "bản dịch", "raw", "chuẩn hóa", "ghi chú", "tác giả", "dịch giả", "mô tả",
     "ống phun", "bình thường", "không", "có", "được", "bị", "phải", "này", "kìa",
-    "xin chào", "cảm ơn", "tài khoản", "giao diện", "nhật ký"
+    "xin chào", "cảm ơn", "tài khoản", "giao diện", "nhật ký",
+    # Từ phổ thông / khái niệm chung hay bị bọc 『...』 trong raw/dịch
+    "sức mạnh", "ma lực", "ma pháp", "ma thuật", "phép thuật", "kỵ sĩ", "kị sĩ",
+    "vương", "chú ấn", "hội tụ", "bảo vệ", "tấn công", "phòng thủ", "chiến đấu",
+    "hành động", "trạng thái", "cấp độ", "kỹ năng", "vật phẩm", "quái vật",
+    "hồi phục", "tăng cường", "bùng nổ", "chú thuật", "thiên chức", "linh hồn",
+    "năng lượng", "tốc độ", "sức bền", "thể lực", "trí lực", "may mắn",
+    "sinh mệnh", "tử vong", "hắc ám", "ánh sáng", "bóng tối", "chiến binh",
+    "kiếm sĩ", "pháp sư", "xạ thủ", "đạo tặc", "linh thú", "thức tỉnh",
+    "hiền giả", "thánh nữ", "thợ săn", "người hầu", "sứ giả",
+    "nguy hiểm", "an toàn", "thất bại", "thành công", "chiến thắng", "kết thúc",
+    "bắt đầu", "chuẩn bị", "mục tiêu", "kẻ thù", "đồng minh", "đồng đội",
+    "chỉ huy", "hiệu ứng", "kích hoạt", "tiêu hao", "giới hạn", "tối đa",
 }
 
 def is_noise_term(term: str) -> bool:
-    t_clean = term.strip().lower()
+    t_raw = term.strip()
+    t_clean = t_raw.lower()
     if len(t_clean) < 2 or len(t_clean) > 40:
+        return True
+    if any(ch in t_raw for ch in ("...", "…", "!", "?", "~", "—", "―", "♪", "\"", "“", "”")):
         return True
     if t_clean in NOISE_WORDS:
         return True
     if t_clean.isdigit():
+        return True
+    # Bỏ các mảnh câu kiểu "...này" hoặc bắt đầu bằng dấu chấm/gạch
+    if t_clean.startswith((".", "-", "_", ",")):
         return True
     return False
 
@@ -47,11 +65,12 @@ def reorganize_novel_glossary(novel_folder: Path) -> Dict[str, int]:
     for m in re.finditer(r'『([^』]+)』', chars_text + factions_text):
         seen_names.add(m.group(1).strip().lower())
 
-    cards = re.split(r'\n---\n', terms_text)
+    cards = [c for c in re.split(r'(?=^## \[)', terms_text, flags=re.M) if c.strip().startswith("## [")]
     
     skill_list = []
     item_list = []
     faction_list = []
+    place_list = []
     term_list = []
     monster_list = []
 
@@ -67,11 +86,14 @@ def reorganize_novel_glossary(novel_folder: Path) -> Dict[str, int]:
             continue
 
         name_lower = name.lower()
+        if name_lower == "alfa":
+            name = "Alpha"
+            name_lower = "alpha"
         if name_lower in seen_names:
             continue
         seen_names.add(name_lower)
 
-        # Extract desc if available
+        # Extract optional fields if available
         desc = ""
         m_desc = re.search(r'-\s*\*\*mô_tả:\*\*\s*(.*)', card)
         if m_desc:
@@ -79,18 +101,31 @@ def reorganize_novel_glossary(novel_folder: Path) -> Dict[str, int]:
             if "phát hiện tự động" in desc:
                 desc = ""
 
+        jp_raw = ""
+        m_jp = re.search(r'-\s*\*\*tên_gốc(?:_jp)?:\*\*\s*(.*)', card)
+        if m_jp:
+            jp_raw = m_jp.group(1).strip()
+
+        forbidden = ""
+        m_forb = re.search(r'-\s*\*\*tránh_dịch_thành:\*\*\s*(.*)', card)
+        if m_forb:
+            forbidden = m_forb.group(1).strip()
+
         # Route by tag or keyword
         tag_upper = tag.upper()
+        entry = (tag, name, raw, desc, jp_raw, forbidden)
         if "FACTION" in tag_upper or any(k in name_lower for k in ["giáo hội", "đoàn", "hiệp hội", "liên minh", "đế quốc", "vương quốc", "bang"]):
-            faction_list.append((tag, name, raw, desc))
+            faction_list.append(entry)
         elif "SKILL" in tag_upper:
-            skill_list.append((tag, name, raw, desc))
+            skill_list.append(entry)
         elif "ITEM" in tag_upper:
-            item_list.append((tag, name, raw, desc))
+            item_list.append(entry)
         elif "MONSTER" in tag_upper:
-            monster_list.append((tag, name, raw, desc))
+            monster_list.append(entry)
+        elif "PLACE" in tag_upper:
+            place_list.append(entry)
         else:
-            term_list.append((tag, name, raw, desc))
+            term_list.append(entry)
 
     # Re-build clean compact terms.md
     new_terms_lines = [
@@ -104,43 +139,45 @@ def reorganize_novel_glossary(novel_folder: Path) -> Dict[str, int]:
         ""
     ]
 
-    for idx, (tag, name, raw, desc) in enumerate(skill_list, 1):
-        eid = f"SKILL-{idx:03d}"
+    def _format_card(prefix: str, idx: int, entry) -> str:
+        _, name, raw, desc, jp_raw, forbidden = entry
+        eid = f"{prefix}-{idx:03d}"
         raw_str = f" ({raw})" if raw else ""
-        desc_str = f"\n- **mô_tả:** {desc}" if desc else ""
-        new_terms_lines.append(f"## [{eid}] 『{name}』{raw_str}\n- **tên_chuẩn:** 『{name}』{desc_str}\n")
+        lines = [f"## [{eid}] 『{name}』{raw_str}", f"- **tên_chuẩn:** 『{name}』"]
+        if jp_raw:
+            lines.append(f"- **tên_gốc_jp:** {jp_raw}")
+        if forbidden:
+            lines.append(f"- **tránh_dịch_thành:** {forbidden}")
+        if desc:
+            lines.append(f"- **mô_tả:** {desc}")
+        return "\n".join(lines) + "\n"
+
+    for idx, entry in enumerate(skill_list, 1):
+        new_terms_lines.append(_format_card("SKILL", idx, entry))
 
     new_terms_lines.extend(["---", "", "### 2. 🛡️ VẬT PHẨM & TRANG BỊ (ITEMS)", ""])
-    for idx, (tag, name, raw, desc) in enumerate(item_list, 1):
-        eid = f"ITEM-{idx:03d}"
-        raw_str = f" ({raw})" if raw else ""
-        desc_str = f"\n- **mô_tả:** {desc}" if desc else ""
-        new_terms_lines.append(f"## [{eid}] 『{name}』{raw_str}\n- **tên_chuẩn:** 『{name}』{desc_str}\n")
+    for idx, entry in enumerate(item_list, 1):
+        new_terms_lines.append(_format_card("ITEM", idx, entry))
 
     new_terms_lines.extend(["---", "", "### 3. 👹 MA THÚ & SINH VẬT (MONSTERS)", ""])
-    for idx, (tag, name, raw, desc) in enumerate(monster_list, 1):
-        eid = f"MONSTER-{idx:03d}"
-        raw_str = f" ({raw})" if raw else ""
-        desc_str = f"\n- **mô_tả:** {desc}" if desc else ""
-        new_terms_lines.append(f"## [{eid}] 『{name}』{raw_str}\n- **tên_chuẩn:** 『{name}』{desc_str}\n")
+    for idx, entry in enumerate(monster_list, 1):
+        new_terms_lines.append(_format_card("MONSTER", idx, entry))
 
-    new_terms_lines.extend(["---", "", "### 4. 🌐 THUẬT NGỮ THẾ GIỚI (TERMS)", ""])
-    for idx, (tag, name, raw, desc) in enumerate(term_list, 1):
-        eid = f"TERM-{idx:03d}"
-        raw_str = f" ({raw})" if raw else ""
-        desc_str = f"\n- **mô_tả:** {desc}" if desc else ""
-        new_terms_lines.append(f"## [{eid}] 『{name}』{raw_str}\n- **tên_chuẩn:** 『{name}』{desc_str}\n")
+    new_terms_lines.extend(["---", "", "### 4. 🗺️ ĐỊA DANH (PLACES)", ""])
+    for idx, entry in enumerate(place_list, 1):
+        new_terms_lines.append(_format_card("PLACE", idx, entry))
+
+    new_terms_lines.extend(["---", "", "### 5. 🌐 THUẬT NGỮ THẾ GIỚI (TERMS)", ""])
+    for idx, entry in enumerate(term_list, 1):
+        new_terms_lines.append(_format_card("TERM", idx, entry))
 
     terms_file.write_text("\n".join(new_terms_lines), encoding="utf-8")
 
     # Update factions_orgs.md if new factions exist
     if faction_list:
         faction_append = ["\n\n---", "", "### 🏰 THỰC THỂ TỔ CHỨC & PHE PHÁI MỚI", ""]
-        for idx, (tag, name, raw, desc) in enumerate(faction_list, 1):
-            eid = f"FACTION-{idx:03d}"
-            raw_str = f" ({raw})" if raw else ""
-            desc_str = f"\n- **mô_tả:** {desc}" if desc else ""
-            faction_append.append(f"## [{eid}] 『{name}』{raw_str}\n- **tên_chuẩn:** 『{name}』{desc_str}\n")
+        for idx, entry in enumerate(faction_list, 1):
+            faction_append.append(_format_card("FACTION", idx, entry))
         
         factions_file.write_text(factions_text.rstrip() + "\n".join(faction_append), encoding="utf-8")
 

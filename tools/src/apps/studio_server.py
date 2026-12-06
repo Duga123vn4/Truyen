@@ -48,13 +48,14 @@ if str(WORKSPACE_DIR) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_DIR))
 
 from tools.src.core.paths import PROJECTS_DIR, WEB_DIR, TOOLS_DIR
-from tools.src.core.config import load_config, save_config, fetch_llmgate_models
+from tools.src.core.config import load_config, save_config, fetch_llmgate_models, fetch_llmgate_models_with_pricing
 from tools.src.core.novel_context import NovelContext, discover_novels
 from tools.src.core.ai_client import AIClient
 from tools.src.services.syosetu_scraper import SyosetuNovel, extract_novel_code, clean_filename
 from tools.src.services.unified_scraper import get_novel_scraper
 from tools.src.services.translator import translate_chapter
 from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+from tools.src.services.snapshot_history import SnapshotHistory, append_glossary_changelog, read_glossary_changelog
 from tools.src.services.web_builder import build_web_chapters
 from tools.src.services.canon_audit import audit_novel_chapters
 
@@ -63,7 +64,7 @@ class StudioState:
         self.novels: List[NovelContext] = discover_novels()
         self.active_novel: Optional[NovelContext] = self.novels[0] if self.novels else None
         self.cfg: Dict[str, Any] = load_config()
-        self.ai: AIClient = AIClient(self.cfg)
+        self.ai: AIClient = AIClient(self.cfg, log_cb=self.log, stream_cb=self.on_stream_progress)
         self.sse_queues: Set[asyncio.Queue] = set()
         self.current_task: Optional[asyncio.Task] = None
         self.is_task_running: bool = False
@@ -89,6 +90,14 @@ class StudioState:
     async def log(self, message: str, level: str = "info"):
         print(f"[{level.upper()}] {message}")
         await self.broadcast("log", {"message": message, "level": level})
+
+    async def on_stream_progress(self, model: str, content_chars: int, reasoning_chars: int):
+        if self.is_task_running:
+            await self.broadcast("stream_progress", {
+                "model": model,
+                "content_chars": content_chars,
+                "reasoning_chars": reasoning_chars,
+            })
 
 state = StudioState()
 
@@ -553,8 +562,9 @@ async def update_config(request: web.Request) -> web.Response:
             cur_cfg[k] = v
     save_config(cur_cfg)
     state.cfg = load_config()
-    state.ai = AIClient(state.cfg)
-    await state.log(f"Đã cập nhật cấu hình AI thành công ({state.ai.provider} - {state.ai.model})!", "success")
+    state.ai = AIClient(state.cfg, log_cb=state.log, stream_cb=state.on_stream_progress)
+    if not set(data.keys()).issubset({"ui_theme"}):
+        await state.log(f"Đã cập nhật cấu hình AI thành công ({state.ai.provider} - {state.ai.model})!", "success")
     return web.json_response({"success": True, "config": state.cfg})
 
 async def test_config(request: web.Request) -> web.Response:
@@ -611,8 +621,13 @@ async def get_llmgate_models(request: web.Request) -> web.Response:
         base_url = request.query.get("base_url", "").strip() or cfg.get("llmgate", {}).get("base_url", "https://llmgate.app/v1")
         if not api_key:
             return web.json_response({"success": False, "error": "Chưa có LLMGate API Key"}, status=400)
-        models = await fetch_llmgate_models(api_key, base_url)
-        return web.json_response({"success": True, "models": models})
+        res = await fetch_llmgate_models_with_pricing(api_key, base_url)
+        return web.json_response({
+            "success": True,
+            "models": res["models"],
+            "pricing": res["pricing"],
+            "conversion": res["conversion"],
+        })
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
@@ -702,6 +717,8 @@ async def syosetu_scrape(request: web.Request) -> web.Response:
 
                 to_dl = [ep for ep in scraper.episodes if start_ep <= ep["ep"] <= end_ep]
                 total = len(to_dl)
+                state.task_info = {"name": f"Cào Raw {source_type.title()}", "progress": 0, "total": total, "status": "running"}
+                await state.broadcast("progress", {"pct": 0, "current": 0, "total": total, "title": f"Đang tải {total} chương..."})
                 for idx, item in enumerate(to_dl, 1):
                     ep = item["ep"]
                     fname = f"chuong_{ep:03d}_{clean_filename(item['title'])}.txt"
@@ -767,8 +784,12 @@ async def start_translation(request: web.Request) -> web.Response:
             total = len(selected)
             sem = asyncio.Semaphore(concurrency)
             await state.log(f"🚀 Khởi chạy dịch {total} tập qua {state.ai.provider} ({state.ai.model})...", "info")
+            first_ep = selected[0][0]
+            state.task_info = {"name": "Dịch Raw AI", "progress": 0, "total": total, "status": "running"}
+            await state.broadcast("progress", {"pct": 0, "current": 0, "total": total, "ep": first_ep, "title": f"Đang dịch Tập {first_ep} ({total} tập)..."})
 
             done_count = 0
+            success_count = 0
             normal_done_count = 0
             if concurrency <= 1:
                 # Chạy tuần tự tuyệt đối (Strict Sequential): Đảm bảo 100% đúng thứ tự tập và tối ưu Cache
@@ -779,6 +800,7 @@ async def start_translation(request: web.Request) -> web.Response:
                     done_count += 1
                     pct = int((done_count / total) * 100)
                     if success:
+                        success_count += 1
                         if fpath.parent == novel.translated_dir:
                             normal_done_count += 1
                         await state.log(f"✅ [Tập {ep_num}] Dịch thành công: {msg}", "success")
@@ -794,7 +816,7 @@ async def start_translation(request: web.Request) -> web.Response:
                     await queue.put(item)
 
                 async def worker():
-                    nonlocal done_count, normal_done_count
+                    nonlocal done_count, success_count, normal_done_count
                     while not queue.empty() and state.is_task_running:
                         try:
                             ep, p = queue.get_nowait()
@@ -804,6 +826,7 @@ async def start_translation(request: web.Request) -> web.Response:
                         done_count += 1
                         pct = int((done_count / total) * 100)
                         if success:
+                            success_count += 1
                             if fpath.parent == novel.translated_dir:
                                 normal_done_count += 1
                             await state.log(f"✅ [Tập {ep_num}] Dịch thành công: {msg}", "success")
@@ -817,13 +840,17 @@ async def start_translation(request: web.Request) -> web.Response:
                 workers = [asyncio.create_task(worker()) for _ in range(min(concurrency, total))]
                 await asyncio.gather(*workers)
 
-            await state.log(f"🎉 Hoàn tất dịch thuật {done_count}/{total} tập!", "success")
+            await state.log(f"🎉 Hoàn tất dịch thuật {success_count}/{total} tập!", "success")
             if normal_done_count > 0:
                 # 1. Tự động Auto-Sync Glossary trích xuất thực thể mới từ các chương vừa dịch
                 try:
-                    from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+                    g_hist, g_files = _glossary_history(novel)
+                    g_snap = g_hist.capture("Auto-Sync sau dịch", g_files)
                     synced_count = auto_sync_glossary_from_translated(novel)
-                    if synced_count > 0:
+                    if synced_count == 0:
+                        g_hist.discard_if_unchanged(g_snap, g_files)
+                    elif synced_count > 0:
+                        append_glossary_changelog(novel.glossary_dir, "Auto-Sync sau dịch", "add", f"+ Tự động bổ sung {synced_count} thực thể mới từ bản dịch")
                         await state.log(f"🔍 Tự động phát hiện và bổ sung {synced_count} thực thể Glossary mới vào từ điển terms.md!", "success")
                 except Exception as sync_err:
                     await state.log(f"⚠️ Lỗi Auto-Sync Glossary tự động: {sync_err}", "warn")
@@ -836,7 +863,7 @@ async def start_translation(request: web.Request) -> web.Response:
                         await state.log(f"📖 Tự động đóng gói Web Đọc: {b_res.get('active_chapters')} tập sẵn sàng!", "success")
                 except Exception as wb_err:
                     await state.log(f"⚠️ Không thể đóng gói web tự động: {wb_err}", "warn")
-            elif done_count > 0:
+            elif success_count > 0:
                 await state.log("🧪 Đã lưu bản dịch lại vào thư mục riêng retranslated/ — Glossary, events.md & Web Đọc Truyện giữ nguyên 100%!", "info")
         except Exception as e:
             await state.log(f"Lỗi trong quá trình dịch: {e}", "error")
@@ -858,69 +885,104 @@ async def stop_task(request: web.Request) -> web.Response:
         return web.json_response({"success": True, "message": "Đã dừng tác vụ"})
     return web.json_response({"success": False, "message": "Không có tác vụ nào đang chạy"})
 
+def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
+    """Đọc các thẻ thực thể từ file markdown kèm tên gốc JP, từ cấm và mô tả ngắn."""
+    if not fpath.exists():
+        return []
+    content = fpath.read_text(encoding="utf-8", errors="replace")
+    items = []
+    for blk in re.split(r'(?=^## \[)', content, flags=re.M):
+        lines = blk.strip().splitlines()
+        if not lines:
+            continue
+        m = re.match(r'^##\s*\[([^\]]+)\]\s*(.+)', lines[0].strip())
+        if not m:
+            continue
+        tag = m.group(1).strip()
+        full_name = m.group(2).strip()
+        name = full_name
+        mb = re.search(r'『([^』]+)』', full_name)
+        if mb:
+            name = mb.group(1).strip()
+        elif "(" in full_name:
+            name = re.sub(r'\s*\([^)]*\)\s*$', '', full_name).strip()
+
+        jp_raw = ""
+        forbidden = ""
+        edit_note = ""
+        pronouns = ""
+        note_parts = []
+        for ln in lines[1:]:
+            fm = re.match(r'^-\s*\*\*([^:*]+):\*\*\s*(.+)$', ln.strip())
+            if not fm:
+                continue
+            k, v = fm.group(1).strip().lower(), fm.group(2).strip()
+            if k in ("tên_gốc", "tên_gốc_jp"):
+                jp_raw = v
+            elif k == "tránh_dịch_thành":
+                forbidden = v
+            elif k == "xưng_hô_chi_tiết":
+                pronouns = v
+            elif k == "mô_tả":
+                if not edit_note:
+                    edit_note = v
+                if len(note_parts) < 2:
+                    note_parts.append(v[:80])
+            elif k == "vai_trò":
+                edit_note = v
+                if len(note_parts) < 2:
+                    note_parts.append(v[:80])
+            elif k == "trạng_thái_nhân_vật" and len(note_parts) < 2:
+                note_parts.append(v[:80])
+
+        if not jp_raw:
+            ms = re.search(r'\(([^)]+)\)', full_name)
+            if ms and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ms.group(1)):
+                jp_raw = ms.group(1).strip()
+
+        tag_up = tag.upper()
+        if "CHAR" in tag_up:
+            cat = "Nhân vật"
+        elif "FACTION" in tag_up or "ORG" in tag_up:
+            cat = "Tổ chức"
+        elif "SKILL" in tag_up:
+            cat = "Kỹ năng"
+        elif "ITEM" in tag_up:
+            cat = "Vật phẩm"
+        elif "MONSTER" in tag_up:
+            cat = "Ma thú"
+        elif "PLACE" in tag_up:
+            cat = "Địa danh"
+        else:
+            cat = "Thuật ngữ"
+
+        items.append({
+            "tag": tag,
+            "name": name,
+            "source": jp_raw,
+            "jp_raw": jp_raw,
+            "forbidden": forbidden,
+            "edit_note": edit_note,
+            "pronouns": pronouns,
+            "current": name,
+            "proposed": name if "CHAR" in tag_up else f"『{name}』",
+            "category": cat,
+            "file": fname,
+            "status": "approved",
+            "note": " • ".join(note_parts),
+        })
+    return items
+
+
 # ----------------- GLOSSARY API (LINGUAGACHA TABLE STYLE) -----------------
 async def get_glossary(request: web.Request) -> web.Response:
     if not state.active_novel:
         return web.json_response({"terms": [], "characters": []})
 
     novel = state.active_novel
-    terms_file = novel.glossary_dir / "terms.md"
-    chars_file = novel.glossary_dir / "characters.md"
     terms = []
-
-    # Parse characters
-    if chars_file.exists():
-        content = chars_file.read_text(encoding="utf-8", errors="replace")
-        for line in content.splitlines():
-            m = re.match(r'^##\s*\[([^\]]+)\]\s*(.*)', line.strip())
-            if m:
-                tag = m.group(1).strip()
-                full_name = m.group(2).strip()
-                terms.append({
-                    "tag": tag,
-                    "name": full_name,
-                    "source": "Nhân vật",
-                    "current": full_name,
-                    "proposed": full_name,
-                    "category": "Nhân vật",
-                    "file": "characters.md",
-                    "status": "approved",
-                    "note": "Hồ sơ nhân vật chính thức"
-                })
-
-    # Parse terms
-    if terms_file.exists():
-        content = terms_file.read_text(encoding="utf-8", errors="replace")
-        for line in content.splitlines():
-            m = re.match(r'^##\s*\[([^\]]+)\]\s*(.*)', line.strip())
-            if m:
-                tag = m.group(1).strip()
-                full_name = m.group(2).strip()
-                name = full_name
-                source = ""
-                mb = re.search(r'『([^』]+)』', full_name)
-                if mb: name = mb.group(1)
-                ms = re.search(r'\(([^)]+)\)', full_name)
-                if ms: source = ms.group(1)
-
-                cat = "Kỹ năng / Vật phẩm"
-                if "SKILL" in tag: cat = "Kỹ năng"
-                elif "ITEM" in tag: cat = "Vật phẩm"
-                elif "MONSTER" in tag: cat = "Ma thú"
-                elif "FACTION" in tag: cat = "Tổ chức"
-                elif "TERM" in tag: cat = "Thuật ngữ"
-
-                terms.append({
-                    "tag": tag,
-                    "name": name,
-                    "source": source or "Canon",
-                    "current": name,
-                    "proposed": f"『{name}』",
-                    "category": cat,
-                    "file": "terms.md",
-                    "status": "approved",
-                    "note": full_name
-                })
+    for fname in ("characters.md", "factions_orgs.md", "terms.md"):
+        terms.extend(_parse_glossary_file_cards(novel.glossary_dir / fname, fname))
 
     return web.json_response({
         "novel": novel.name,
@@ -928,17 +990,241 @@ async def get_glossary(request: web.Request) -> web.Response:
         "terms": terms[:2000]
     })
 
+def _glossary_history(novel: NovelContext) -> tuple:
+    gdir = novel.glossary_dir
+    files = {
+        name: gdir / name
+        for name in ("terms.md", "characters.md", "factions_orgs.md", "events.md", "ENTITY_INDEX.md")
+    }
+    return SnapshotHistory(gdir / ".history"), files
+
+
+def _editor_history(novel: NovelContext) -> SnapshotHistory:
+    return SnapshotHistory(novel.folder / ".editor_history")
+
+
+async def _glossary_history_status(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"undo_count": 0, "redo_count": 0, "next_undo": None, "next_redo": None})
+    hist, _ = _glossary_history(state.active_novel)
+    return web.json_response({"success": True, **hist.status()})
+
+
+async def _glossary_undo_redo(request: web.Request, direction: str) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    novel = state.active_novel
+    hist, _ = _glossary_history(novel)
+    res = hist.undo(novel.glossary_dir) if direction == "undo" else hist.redo(novel.glossary_dir)
+    if res.get("success"):
+        verb = "Hoàn tác" if direction == "undo" else "Làm lại"
+        append_glossary_changelog(novel.glossary_dir, f"Studio ({verb})", direction, f"{'↩️' if direction == 'undo' else '↪️'} {verb}: {res.get('label', '')}")
+        await state.log(f"↩️ {verb} Glossary: {res.get('label', '')} ({res.get('ts', '')})", "info")
+    return web.json_response(res, status=200 if res.get("success") else 400)
+
+
+async def get_glossary_changelog(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": True, "entries": []})
+    entries = read_glossary_changelog(state.active_novel.glossary_dir)
+    return web.json_response({"success": True, "entries": entries})
+
+
+async def _editor_history_status(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"undo_count": 0, "redo_count": 0, "next_undo": None, "next_redo": None})
+    hist = _editor_history(state.active_novel)
+    return web.json_response({"success": True, **hist.status()})
+
+
+async def _editor_undo_redo(request: web.Request, direction: str) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    novel = state.active_novel
+    hist = _editor_history(novel)
+    res = hist.undo(novel.folder) if direction == "undo" else hist.redo(novel.folder)
+    if res.get("success"):
+        verb = "Hoàn tác" if direction == "undo" else "Làm lại"
+        await state.log(f"↩️ {verb} Biên Tập Chương: {res.get('label', '')} ({res.get('ts', '')})", "info")
+    return web.json_response(res, status=200 if res.get("success") else 400)
+
+
 async def auto_sync_glossary(request: web.Request) -> web.Response:
     if not state.active_novel:
         return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
 
     try:
         novel = state.active_novel
+        hist, files = _glossary_history(novel)
+        snap_id = hist.capture("Auto-Sync Glossary", files)
         count = auto_sync_glossary_from_translated(novel)
+        if count == 0:
+            hist.discard_if_unchanged(snap_id, files)
+        else:
+            append_glossary_changelog(novel.glossary_dir, "Auto-Sync Glossary", "add", f"+ Quét bổ sung {count} thực thể mới")
         await state.log(f"🔍 Auto-Sync đã quét và bổ sung {count} thực thể mới vào Glossary!", "success")
-        return web.json_response({"success": True, "count": count})
+        return web.json_response({"success": True, "count": count, **hist.status()})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def reorganize_glossary_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    try:
+        from tools.src.services.reorganize_glossary import reorganize_novel_glossary
+        novel = state.active_novel
+        hist, files = _glossary_history(novel)
+        snap_id = hist.capture("Dọn Rác Glossary", files)
+        stats = reorganize_novel_glossary(novel.folder)
+        if not hist.discard_if_unchanged(snap_id, files):
+            append_glossary_changelog(novel.glossary_dir, "Dọn Rác Glossary", "cleanup", f"🧹 Chuẩn hóa: {stats.get('skills', 0)} kỹ năng, {stats.get('items', 0)} vật phẩm, {stats.get('terms', 0)} thuật ngữ")
+        await state.log(
+            f"🧹 Dọn rác Glossary xong: {stats.get('skills', 0)} kỹ năng, {stats.get('items', 0)} vật phẩm, {stats.get('terms', 0)} thuật ngữ.",
+            "success"
+        )
+        return web.json_response({"success": True, "stats": stats, **hist.status()})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def scan_glossary_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        from tools.src.services.glossary_scanner import scan_glossary_health
+        res = await asyncio.to_thread(scan_glossary_health, state.active_novel)
+        return web.json_response(res)
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def repair_glossary_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        data = await request.json()
+        mode = str(data.get("mode", "dedupe")).strip().lower()
+        novel = state.active_novel
+        hist, files = _glossary_history(novel)
+
+        if mode == "dedupe":
+            from tools.src.services.glossary_scanner import dedupe_glossary
+            snap_id = hist.capture("Gộp Trùng Glossary", files)
+            res = await asyncio.to_thread(dedupe_glossary, novel, True)
+            details = res.get("details") or []
+            if res.get("merged_duplicates", 0) == 0 and res.get("removed_noise", 0) == 0:
+                hist.discard_if_unchanged(snap_id, files)
+            else:
+                hist.discard_if_unchanged(snap_id, files)
+            await state.log(
+                f"🧹 Gộp trùng Glossary: {res.get('merged_duplicates', 0)} thẻ trùng, {res.get('removed_noise', 0)} nhiễu.",
+                "success",
+            )
+            for ln in details[:30]:
+                await state.log(f"  • {ln}", "info")
+            if len(details) > 30:
+                await state.log(f"  • ... và {len(details) - 30} mục khác", "info")
+            return web.json_response({"mode": mode, **res, **hist.status()})
+
+        if mode == "reset_skipped":
+            from tools.src.services.glossary_scanner import reset_backfill_skipped
+            cleared = await asyncio.to_thread(reset_backfill_skipped, novel)
+            await state.log(f"♻️ Đã xóa sổ nhớ thẻ trượt ({cleared} thẻ được giải phóng).", "info")
+            return web.json_response({"success": True, "mode": mode, "cleared": cleared})
+
+        if mode in ("backfill_raw", "retry_skipped"):
+            if state.current_task and not state.current_task.done():
+                return web.json_response({"success": False, "error": "Đang có tiến trình khác chạy ngầm"}, status=409)
+            retry_mode = (mode == "retry_skipped")
+            batch_size = max(5, min(150, int(data.get("batch_size", 60))))
+            max_cards = max(10, min(500, int(data.get("max_cards", 120))))
+            jp_window = max(150, min(1000, int(data.get("jp_window", 300))))
+
+            async def run_backfill():
+                try:
+                    from tools.src.services.glossary_scanner import backfill_missing_japanese_names
+                    snap_id = hist.capture("Thử Lại Thẻ Trượt" if retry_mode else "Bù Tên Gốc Từ Raw", files)
+                    ai = AIClient(state.cfg, log_cb=state.log)
+                    label = "thử lại thẻ trượt (né tập cũ)" if retry_mode else "quét bù tên gốc từ Raw"
+                    await state.log(
+                        f"🇯🇵 Bắt đầu {label} ({ai.provider}/{ai.model} • batch={batch_size}, tổng={max_cards}, cửa sổ=±{jp_window})...",
+                        "info",
+                    )
+                    res = await backfill_missing_japanese_names(
+                        novel,
+                        ai,
+                        batch_size=batch_size,
+                        max_cards=max_cards,
+                        jp_window=jp_window,
+                        retry_skipped=retry_mode,
+                        on_progress=lambda m: state.log(m, "info"),
+                    )
+                    details = res.get("details") or []
+                    if res.get("updated", 0) == 0:
+                        hist.discard_if_unchanged(snap_id, files)
+                    else:
+                        hist.discard_if_unchanged(snap_id, files)
+                    await state.log(
+                        f"✅ Bù tên gốc xong: +{res.get('updated', 0)} thẻ đã điền tên_gốc (kiểm tra {res.get('checked', 0)}, loại {res.get('rejected', 0)} kết quả không khớp raw).",
+                        "success",
+                    )
+                    for ln in details[:30]:
+                        await state.log(f"  • {ln}", "info")
+                    await state.broadcast("glossary_repaired", {"mode": mode, **res, **hist.status()})
+                except Exception as ex:
+                    await state.log(f"❌ Lỗi bù tên gốc Glossary: {ex}", "error")
+                finally:
+                    state.current_task = None
+
+            state.current_task = asyncio.create_task(run_backfill())
+            return web.json_response({"success": True, "started": True, "mode": mode})
+
+        return web.json_response({"success": False, "error": f"Mode không hợp lệ: {mode}"}, status=400)
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def export_glossary_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    novel = state.active_novel
+    entries = []
+    for fname, cat in (("characters.md", "character"), ("factions_orgs.md", "faction"), ("terms.md", "term")):
+        fpath = novel.glossary_dir / fname
+        if not fpath.exists():
+            continue
+        content = fpath.read_text(encoding="utf-8", errors="replace")
+        for blk in re.split(r'(?=^## \[)', content, flags=re.M):
+            m = re.match(r'^##\s*\[([^\]]+)\]\s*(.+)', blk.strip())
+            if not m:
+                continue
+            eid, title = m.group(1).strip(), m.group(2).strip()
+            jp = ""
+            m_jp = re.search(r'-\s*\*\*tên_gốc(?:_jp)?:\*\*\s*(.+)', blk)
+            if m_jp:
+                jp = m_jp.group(1).strip()
+            forb = ""
+            m_forb = re.search(r'-\s*\*\*tránh_dịch_thành:\*\*\s*(.+)', blk)
+            if m_forb:
+                forb = m_forb.group(1).strip()
+            entries.append({"id": eid, "category": cat, "title": title, "jp_raw": jp, "forbidden": forb})
+
+    fmt = (request.query.get("format") or "json").lower()
+    if fmt == "txt":
+        lines = [f"{e['id']}\t{e['title']}\t{e['jp_raw']}" for e in entries]
+        return web.Response(
+            text="\n".join(lines),
+            headers={"Content-Disposition": f'attachment; filename="{novel.name}_glossary.txt"'},
+            content_type="text/plain",
+        )
+    return web.Response(
+        text=json.dumps({"novel": novel.name, "total": len(entries), "entries": entries}, ensure_ascii=False, indent=2),
+        headers={"Content-Disposition": f'attachment; filename="{novel.name}_glossary.json"'},
+        content_type="application/json",
+    )
 
 async def add_glossary_term(request: web.Request) -> web.Response:
     if not state.active_novel:
@@ -949,21 +1235,27 @@ async def add_glossary_term(request: web.Request) -> web.Response:
         tag = data.get("tag", "TERM").strip().upper()
         vi_name = data.get("vi_name", "").strip()
         raw_name = data.get("raw_name", "").strip()
+        forbidden = data.get("forbidden", "").strip()
         note = data.get("note", "").strip()
         if not vi_name:
             return web.json_response({"success": False, "error": "Tên tiếng Việt không được để trống"}, status=400)
 
-        target_name = "characters.md" if tag == "CHAR" else "terms.md"
+        target_name = "characters.md" if tag == "CHAR" else ("factions_orgs.md" if tag in ("FACTION", "ORG") else "terms.md")
         target_file = state.active_novel.glossary_dir / target_name
+        g_hist, g_files = _glossary_history(state.active_novel)
+        g_hist.capture(f"Thêm [{tag}] {vi_name}", g_files)
         existing = target_file.read_text(encoding="utf-8") if target_file.exists() else ""
         nums = [int(n) for n in re.findall(rf'\[{re.escape(tag)}-(\d+)\]', existing)]
         eid = f"{tag}-{(max(nums) + 1) if nums else 1:03d}"
 
         if tag == "CHAR":
             raw_part = f" ({raw_name})" if raw_name else ""
-            entry = f"\n## [{eid}] {vi_name}\n- **tên_chuẩn:** {vi_name}\n"
+            entry = f"\n## [{eid}] {vi_name}{raw_part}\n- **tên_chuẩn:** {vi_name}\n"
             if raw_name:
-                entry += f"- **tên_gốc:** {vi_name} ({raw_name})\n"
+                entry += f"- **tên_gốc:** {raw_name}\n"
+            if forbidden:
+                entry += f"- **tránh_dịch_thành:** {forbidden}\n"
+            entry += "- **trạng_thái_nhân_vật:** CÒN SỐNG\n"
             if note:
                 entry += f"- **mô_tả:** {note}\n"
         else:
@@ -971,6 +1263,8 @@ async def add_glossary_term(request: web.Request) -> web.Response:
             entry = f"\n## [{eid}] 『{vi_name}』{raw_part}\n- **tên_chuẩn:** 『{vi_name}』\n"
             if raw_name:
                 entry += f"- **tên_gốc:** {raw_name}\n"
+            if forbidden:
+                entry += f"- **tránh_dịch_thành:** {forbidden}\n"
             if note:
                 entry += f"- **mô_tả:** {note}\n"
 
@@ -979,12 +1273,33 @@ async def add_glossary_term(request: web.Request) -> web.Response:
         rebuild_entity_index(state.active_novel.folder)
 
         await state.log(f"✅ Đã thêm thuật ngữ mới: {vi_name} [{eid}]", "success")
+        append_glossary_changelog(state.active_novel.glossary_dir, "Thêm thủ công", "add", f"+ Thêm [{eid}] {vi_name}")
         return web.json_response({"success": True, "id": eid})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+def _upsert_md_field(lines: List[str], field_key: str, value: Optional[str]) -> List[str]:
+    """Cập nhật, chèn hoặc xóa một dòng `- **field_key:** value` trong block thẻ."""
+    if value is None:
+        return lines
+    prefix = f"- **{field_key}:**"
+    pat = re.compile(rf'^-\s*\*\*{re.escape(field_key)}:\*\*', re.IGNORECASE)
+    idx = next((i for i in range(1, len(lines)) if pat.match(lines[i].strip())), None)
+    clean_val = value.strip()
+    if not clean_val:
+        if idx is not None:
+            lines.pop(idx)
+        return lines
+    new_line = f"{prefix} {clean_val}"
+    if idx is not None:
+        lines[idx] = new_line
+    else:
+        lines.append(new_line)
+    return lines
+
+
 async def update_glossary_term(request: web.Request) -> web.Response:
-    """Sửa tên chuẩn & tên gốc của 1 thẻ thực thể trực tiếp trong characters.md hoặc terms.md."""
+    """Sửa đầy đủ tên chuẩn, tên gốc JP, từ tránh dịch, ghi chú/vai trò và xưng hô của 1 thẻ thực thể."""
     if not state.active_novel:
         return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
 
@@ -993,9 +1308,12 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         tag = data.get("tag", "").strip()
         old_name = data.get("old_name", "").strip()
         new_name = data.get("new_name", "").strip()
-        raw_name = data.get("raw_name", "").strip()
+        raw_name = data.get("raw_name")
+        forbidden = data.get("forbidden")
+        note = data.get("note")
+        pronouns = data.get("pronouns")
         target_name = data.get("file", "terms.md").strip()
-        if target_name not in ("characters.md", "terms.md"):
+        if target_name not in ("characters.md", "factions_orgs.md", "terms.md"):
             target_name = "terms.md"
         if not tag or not new_name:
             return web.json_response({"success": False, "error": "Thiếu mã thẻ hoặc tên mới"}, status=400)
@@ -1009,30 +1327,28 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         m = re.search(blk_pat, content)
         if not m:
             return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
+        g_hist, g_files = _glossary_history(state.active_novel)
+        g_hist.capture(f"Sửa [{tag}] {new_name}", g_files)
 
-        old_blk = m.group(1)
+        old_blk = m.group(1).rstrip()
+        raw_clean = raw_name.strip() if isinstance(raw_name, str) else ""
         if target_name == "characters.md":
             new_header = f"## [{tag}] {new_name}"
         else:
-            raw_suffix = f" ({raw_name})" if raw_name else ""
+            raw_suffix = f" ({raw_clean})" if raw_clean else ""
             new_header = f"## [{tag}] 『{new_name}』{raw_suffix}"
 
         lines = old_blk.splitlines()
         lines[0] = new_header
         std_val = new_name if target_name == "characters.md" else f"『{new_name}』"
-        has_std = False
-        has_raw = False
-        for i in range(1, len(lines)):
-            if "**tên_chuẩn:**" in lines[i].lower():
-                lines[i] = f"- **tên_chuẩn:** {std_val}"
-                has_std = True
-            elif raw_name and "**tên_gốc:**" in lines[i].lower():
-                lines[i] = f"- **tên_gốc:** {raw_name}"
-                has_raw = True
-        if not has_std:
-            lines.insert(1, f"- **tên_chuẩn:** {std_val}")
-        if raw_name and not has_raw:
-            lines.insert(2, f"- **tên_gốc:** {raw_name}")
+        lines = _upsert_md_field(lines, "tên_chuẩn", std_val)
+        lines = _upsert_md_field(lines, "tên_gốc", raw_name)
+        lines = _upsert_md_field(lines, "tránh_dịch_thành", forbidden)
+        if note is not None:
+            note_key = "vai_trò" if (target_name == "characters.md" and any("**vai_trò:**" in l.lower() for l in lines[1:])) else "mô_tả"
+            lines = _upsert_md_field(lines, note_key, note)
+        if target_name == "characters.md":
+            lines = _upsert_md_field(lines, "xưng_hô_chi_tiết", pronouns)
 
         new_blk = "\n".join(lines)
         content = content.replace(old_blk, new_blk, 1)
@@ -1041,6 +1357,7 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
         await state.log(f"✏️ Đã cập nhật [{tag}]: {old_name} -> {new_name}", "success")
+        append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {old_name} -> {new_name}")
         return web.json_response({"success": True})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
@@ -1054,7 +1371,7 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
         data = await request.json()
         tag = data.get("tag", "").strip()
         target_name = data.get("file", "terms.md").strip()
-        if target_name not in ("characters.md", "terms.md"):
+        if target_name not in ("characters.md", "factions_orgs.md", "terms.md"):
             target_name = "terms.md"
         if not tag:
             return web.json_response({"success": False, "error": "Thiếu mã thẻ cần xóa"}, status=400)
@@ -1069,10 +1386,13 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
         if count == 0:
             return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
 
+        g_hist, g_files = _glossary_history(state.active_novel)
+        g_hist.capture(f"Xóa [{tag}]", g_files)
         fpath.write_text(new_content.strip() + "\n", encoding="utf-8")
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
         await state.log(f"🗑️ Đã xóa thẻ [{tag}] khỏi {target_name}", "warn")
+        append_glossary_changelog(state.active_novel.glossary_dir, "Xóa thủ công", "delete", f"🗑️ Xóa [{tag}] khỏi {target_name}")
         return web.json_response({"success": True})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
@@ -1089,6 +1409,127 @@ def _safe_resolve_in_dir(raw_path: str, base_dir: Path) -> Optional[Path]:
         return resolved
     except Exception:
         return None
+
+# ----------------- CHAPTER SIDE-BY-SIDE EDITOR API -----------------
+def _collect_retranslated_map(novel: NovelContext) -> Dict[int, List[Dict[str, str]]]:
+    retrans_dir = novel.folder / "retranslated"
+    out: Dict[int, List[Dict[str, str]]] = {}
+    if not retrans_dir.exists():
+        return out
+    for p in sorted(retrans_dir.glob("*.md")):
+        m = re.search(r'(?:chuong|tap)_(\d+)', p.stem, re.IGNORECASE)
+        if not m:
+            continue
+        ep = int(m.group(1))
+        out.setdefault(ep, []).append({"filename": p.name, "path": str(p)})
+    return out
+
+
+async def get_chapters_index(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"chapters": []})
+
+    novel = state.active_novel
+    by_ep: Dict[int, Dict[str, Any]] = {}
+    for ep, p in novel.list_raw_chapters():
+        by_ep.setdefault(ep, {"ep": ep, "raw": None, "translated": None, "retranslated": []})
+        by_ep[ep]["raw"] = {"filename": p.name, "path": str(p)}
+    for ep, p in novel.list_translated_chapters():
+        by_ep.setdefault(ep, {"ep": ep, "raw": None, "translated": None, "retranslated": []})
+        by_ep[ep]["translated"] = {"filename": p.name, "path": str(p)}
+    for ep, rlist in _collect_retranslated_map(novel).items():
+        by_ep.setdefault(ep, {"ep": ep, "raw": None, "translated": None, "retranslated": []})
+        by_ep[ep]["retranslated"] = rlist
+
+    chapters = [by_ep[ep] for ep in sorted(by_ep.keys(), reverse=True)]
+    return web.json_response({"novel": novel.name, "chapters": chapters})
+
+
+def _resolve_chapter_source_file(novel: NovelContext, ep: int, source: str, filename: str = "") -> Optional[Path]:
+    if source == "raw":
+        candidates = [p for c_ep, p in novel.list_raw_chapters() if c_ep == ep]
+    elif source == "translated":
+        candidates = [p for c_ep, p in novel.list_translated_chapters() if c_ep == ep]
+    elif source == "retranslated":
+        retrans_dir = novel.folder / "retranslated"
+        candidates = [Path(item["path"]) for item in _collect_retranslated_map(novel).get(ep, [])]
+        if filename and retrans_dir.exists():
+            exact = _safe_resolve_in_dir(str(retrans_dir / Path(filename).name), retrans_dir)
+            if exact and exact.exists():
+                return exact
+    else:
+        return None
+    if filename:
+        for c in candidates:
+            if c.name == Path(filename).name:
+                return c
+    return candidates[-1] if candidates else None
+
+
+async def get_chapter_content(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    try:
+        ep = int(request.query.get("ep", "0"))
+    except ValueError:
+        return web.json_response({"success": False, "error": "Số tập không hợp lệ"}, status=400)
+    source = (request.query.get("source") or "translated").strip().lower()
+    filename = (request.query.get("filename") or "").strip()
+
+    fpath = _resolve_chapter_source_file(state.active_novel, ep, source, filename)
+    if not fpath or not fpath.exists():
+        return web.json_response({"success": True, "exists": False, "source": source, "ep": ep, "filename": "", "text": "", "audit": None})
+
+    text = fpath.read_text(encoding="utf-8", errors="replace")
+    audit = None
+    if source in ("translated", "retranslated"):
+        from tools.src.services.translator import audit_translated_chapter
+        audit = audit_translated_chapter(state.active_novel, text)
+
+    return web.json_response({
+        "success": True,
+        "exists": True,
+        "source": source,
+        "ep": ep,
+        "filename": fpath.name,
+        "text": text,
+        "audit": audit,
+    })
+
+
+async def save_chapter_content(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    try:
+        data = await request.json()
+        source = (data.get("source") or "translated").strip().lower()
+        filename = Path((data.get("filename") or "").strip()).name
+        content = data.get("content")
+        ep = int(data.get("ep") or 0)
+        if source not in ("translated", "retranslated") or not filename or content is None:
+            return web.json_response({"success": False, "error": "Chỉ hỗ trợ lưu vào translated hoặc retranslated với tên file hợp lệ"}, status=400)
+
+        novel = state.active_novel
+        base_dir = novel.translated_dir if source == "translated" else (novel.folder / "retranslated")
+        base_dir.mkdir(parents=True, exist_ok=True)
+        target_path = _safe_resolve_in_dir(str(base_dir / filename), base_dir)
+        if not target_path or target_path.suffix.lower() != ".md":
+            return web.json_response({"success": False, "error": "Đường dẫn lưu không hợp lệ"}, status=403)
+
+        ed_hist = _editor_history(novel)
+        ed_files = {f"{source}/{filename}": target_path}
+        ed_snap = ed_hist.capture(f"Lưu {source}/{filename}", ed_files)
+        target_path.write_text(content, encoding="utf-8")
+        ed_hist.discard_if_unchanged(ed_snap, ed_files)
+        from tools.src.services.translator import audit_translated_chapter
+        audit = audit_translated_chapter(novel, content)
+        await state.log(f"✏️ Đã lưu chỉnh sửa {source}/{filename} (Tập {ep})", "success")
+        return web.json_response({"success": True, "filename": filename, "audit": audit, **ed_hist.status()})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
 
 # ----------------- EXTERNAL APPS / FOLDER OPENER -----------------
 async def open_external(request: web.Request) -> web.Response:
@@ -1302,6 +1743,66 @@ async def git_sync(request: web.Request) -> web.Response:
         await state.log(f"❌ Lỗi Git Sync: {e}", "error")
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+# ----------------- PER-NOVEL PROMPT / CANON / RESPONSE LOG API -----------------
+async def get_prompt_log_files(request: web.Request) -> web.Response:
+    """Liệt kê các tập có log Canon/Prompt riêng của bộ truyện đang mở."""
+    if not state.active_novel:
+        return web.json_response({"novel": "", "has_latest": False, "latest_ep": 0, "episodes": []})
+
+    logs_dir = state.active_novel.logs_dir
+    history_dir = logs_dir / "history"
+    latest_file = logs_dir / "latest.json"
+
+    has_latest = latest_file.exists()
+    latest_ep = 0
+    if has_latest:
+        try:
+            latest_ep = int(json.loads(latest_file.read_text(encoding="utf-8")).get("ep", 0))
+        except Exception:
+            latest_ep = 0
+
+    episodes = []
+    if history_dir.exists():
+        for p in history_dir.glob("tap_*.json"):
+            m = re.match(r'^tap_(\d+)\.json$', p.name)
+            if m:
+                episodes.append(int(m.group(1)))
+    episodes.sort(reverse=True)
+    return web.json_response({
+        "novel": state.active_novel.name,
+        "has_latest": has_latest,
+        "latest_ep": latest_ep,
+        "episodes": episodes,
+    })
+
+
+async def read_prompt_log(request: web.Request) -> web.Response:
+    """Đọc nguyên văn các phần Canon/Prompt/AI Response của một tập từ logs/ của bộ truyện đang mở."""
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+
+    logs_dir = state.active_novel.logs_dir
+    ep_param = (request.query.get("ep") or "latest").strip().lower()
+    if ep_param == "latest":
+        target = logs_dir / "latest.json"
+    else:
+        if not ep_param.isdigit():
+            return web.json_response({"success": False, "error": "Số tập không hợp lệ"}, status=400)
+        history_dir = logs_dir / "history"
+        target = _safe_resolve_in_dir(str(history_dir / f"tap_{int(ep_param)}.json"), history_dir)
+        if not target:
+            return web.json_response({"success": False, "error": "Đường dẫn log không hợp lệ"}, status=403)
+
+    if not target.exists():
+        return web.json_response({"success": True, "exists": False, "ep": ep_param, "parts": {}})
+
+    try:
+        data = json.loads(target.read_text(encoding="utf-8"))
+        return web.json_response({"success": True, "exists": True, **data})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
 # ----------------- TELEMETRY LOGS API -----------------
 async def get_telemetry_logs(request: web.Request) -> web.Response:
     """Trả về nhật ký sử dụng API, token count, chi phí và thuật ngữ mới theo từng chương."""
@@ -1339,6 +1840,8 @@ async def get_telemetry_logs(request: web.Request) -> web.Response:
         total_output = 0
         total_cache = 0
         total_cost = 0.0
+        total_credits = 0.0
+        total_vnd = 0.0
         all_unique_terms = set()
 
         for item in logs:
@@ -1356,6 +1859,8 @@ async def get_telemetry_logs(request: web.Request) -> web.Response:
             total_output += item.get("output_tokens", 0)
             total_cache += item.get("cache_tokens", 0)
             total_cost += item.get("cost", 0.0)
+            total_credits += item.get("cost_credits", 0.0) or 0.0
+            total_vnd += item.get("cost_vnd", 0.0) or 0.0
 
             item_copy = dict(item)
             item_copy["terms"] = terms
@@ -1368,6 +1873,8 @@ async def get_telemetry_logs(request: web.Request) -> web.Response:
                 "total_output": total_output,
                 "total_cache": total_cache,
                 "total_cost": round(total_cost, 5),
+                "total_credits": round(total_credits, 4),
+                "total_vnd": round(total_vnd),
                 "total_requests": len(enriched_logs),
                 "total_terms": len(all_unique_terms),
             },
@@ -1492,8 +1999,23 @@ def make_app() -> web.Application:
     app.router.add_post("/api/translate/start", start_translation)
     app.router.add_post("/api/task/stop", stop_task)
 
+    app.router.add_get("/api/chapters/index", get_chapters_index)
+    app.router.add_get("/api/chapters/content", get_chapter_content)
+    app.router.add_post("/api/chapters/save", save_chapter_content)
+    app.router.add_get("/api/editor/history", _editor_history_status)
+    app.router.add_post("/api/editor/undo", lambda req: _editor_undo_redo(req, "undo"))
+    app.router.add_post("/api/editor/redo", lambda req: _editor_undo_redo(req, "redo"))
+
     app.router.add_get("/api/glossary", get_glossary)
+    app.router.add_get("/api/glossary/history", _glossary_history_status)
+    app.router.add_get("/api/glossary/changelog", get_glossary_changelog)
+    app.router.add_post("/api/glossary/undo", lambda req: _glossary_undo_redo(req, "undo"))
+    app.router.add_post("/api/glossary/redo", lambda req: _glossary_undo_redo(req, "redo"))
     app.router.add_post("/api/glossary/auto-sync", auto_sync_glossary)
+    app.router.add_post("/api/glossary/reorganize", reorganize_glossary_handler)
+    app.router.add_get("/api/glossary/scan", scan_glossary_handler)
+    app.router.add_post("/api/glossary/repair", repair_glossary_handler)
+    app.router.add_get("/api/glossary/export", export_glossary_handler)
     app.router.add_post("/api/glossary/term/add", add_glossary_term)
     app.router.add_post("/api/glossary/term/update", update_glossary_term)
     app.router.add_post("/api/glossary/term/delete", delete_glossary_term)
@@ -1502,6 +2024,8 @@ def make_app() -> web.Application:
     app.router.add_post("/api/git/sync", git_sync)
 
     app.router.add_get("/api/logs/telemetry", get_telemetry_logs)
+    app.router.add_get("/api/logs/prompt-files", get_prompt_log_files)
+    app.router.add_get("/api/logs/prompt-read", read_prompt_log)
     app.router.add_post("/api/tools/validate-canon", validate_canon_chapters)
     app.router.add_post("/api/app/shutdown", shutdown_app)
 

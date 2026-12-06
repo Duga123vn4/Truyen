@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NovelStudio v1.0 — LinguaGacha Edition</title>
+  <script>
+    if (localStorage.getItem('novelStudioTheme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,49 +16,180 @@
   <style>
     body { font-family: 'Inter', sans-serif; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
+    textarea::selection { background-color: #4f46e5; color: #ffffff; }
+    html.dark textarea::selection { background-color: #6366f1; color: #ffffff; }
+    /* Editor Persistent Highlight Backdrop */
+    .editor-pane-wrap { position: relative; flex: 1 1 auto; min-height: 440px; height: calc(100vh - 245px); }
+    .editor-backdrop,
+    .editor-textarea-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.7;
+      letter-spacing: normal;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      border: 0;
+      box-sizing: border-box;
+    }
+    .editor-backdrop {
+      pointer-events: none;
+      color: transparent;
+      z-index: 1;
+    }
+    .editor-backdrop mark.editor-hl {
+      background-color: rgba(99, 102, 241, 0.28);
+      color: transparent;
+      border-radius: 2px;
+    }
+    .editor-backdrop mark.editor-hl-active {
+      background-color: rgba(245, 158, 11, 0.48);
+      outline: 2px solid #f59e0b;
+      color: transparent;
+      border-radius: 2px;
+    }
+    html.dark .editor-backdrop mark.editor-hl {
+      background-color: rgba(129, 140, 248, 0.30);
+    }
+    html.dark .editor-backdrop mark.editor-hl-active {
+      background-color: rgba(251, 191, 36, 0.45);
+      outline: 2px solid #fbbf24;
+    }
+    .editor-textarea-layer,
+    html.dark .editor-textarea-layer {
+      position: relative;
+      z-index: 2;
+      background: transparent !important;
+      resize: none;
+    }
     /* Custom scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Dark Mode Theme (Novel UI Taste) */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    html.dark header,
+    html.dark aside { background-color: #111827 !important; border-color: #1f2937 !important; }
+    html.dark main { background-color: #0b1120 !important; }
+    html.dark .bg-white,
+    html.dark .bg-white\/70 { background-color: #161f30 !important; }
+    html.dark .bg-\[\#f8fafc\] { background-color: #0f172a !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/80,
+    html.dark .bg-slate-50\/40 { background-color: #1c273b !important; }
+    html.dark .bg-slate-100 { background-color: #243047 !important; }
+    html.dark .bg-slate-200,
+    html.dark .bg-slate-200\/60 { background-color: #2d3b55 !important; }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover,
+    html.dark .hover\:bg-slate-200\/60:hover { background-color: #26344d !important; }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-300 { border-color: #2b384e !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #232f44 !important; }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 { color: #f1f5f9 !important; }
+    html.dark .text-slate-700 { color: #cbd5e1 !important; }
+    html.dark .text-slate-600 { color: #94a3b8 !important; }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 { color: #8494aa !important; }
+    html.dark .nav-btn.active { background-color: #1e293b !important; color: #818cf8 !important; }
+    html.dark input,
+    html.dark select,
+    html.dark textarea { background-color: #0f172a !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder { color: #64748b !important; }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/60,
+    html.dark .bg-indigo-50\/70,
+    html.dark .bg-indigo-50\/50 { background-color: rgba(79, 70, 229, 0.16) !important; }
+    html.dark .bg-indigo-100 { background-color: rgba(79, 70, 229, 0.24) !important; }
+    html.dark .border-indigo-100,
+    html.dark .border-indigo-200 { border-color: rgba(99, 102, 241, 0.35) !important; }
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-600 { color: #a5b4fc !important; }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/40 { background-color: rgba(16, 185, 129, 0.14) !important; }
+    html.dark .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.22) !important; }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.35) !important; }
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-600 { color: #6ee7b7 !important; }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.14) !important; }
+    html.dark .bg-amber-100 { background-color: rgba(245, 158, 11, 0.22) !important; }
+    html.dark .border-amber-200,
+    html.dark .border-amber-200\/80,
+    html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.35) !important; }
+    html.dark .text-amber-900,
+    html.dark .text-amber-800,
+    html.dark .text-amber-600 { color: #fcd34d !important; }
+    html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
+    html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
+    html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
+    html.dark .text-rose-700,
+    html.dark .text-rose-600,
+    html.dark .text-rose-500 { color: #fda4af !important; }
   </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 h-screen flex flex-col overflow-hidden select-none">
 
   <!-- TOPBAR WINDOW HEADER -->
-  <header class="h-10 bg-white border-b border-slate-200 flex items-center justify-between px-4 z-20 flex-shrink-0">
-    <div class="flex items-center space-x-2.5">
-      <div class="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+  <header class="h-11 bg-white border-b border-slate-200 flex items-center justify-between gap-3 px-4 z-20 flex-shrink-0">
+    <div class="flex items-center space-x-2 min-w-0">
+      <div class="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white text-xs font-bold shadow-sm shrink-0">
         N
       </div>
-      <span class="font-semibold text-xs text-slate-700 tracking-tight">NovelStudio</span>
-      <span class="text-[10px] bg-slate-100 text-slate-500 font-mono px-1.5 py-0.5 rounded border border-slate-200">v1.0.0</span>
-      <span class="text-slate-300">|</span>
-      <div class="flex items-center space-x-1.5 text-xs text-slate-600">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span id="topbar-novel-name" class="font-medium text-slate-800">Đang tải...</span>
+      <span class="font-semibold text-xs text-slate-700 tracking-tight whitespace-nowrap shrink-0">NovelStudio</span>
+      <span class="text-[10px] bg-slate-100 text-slate-500 font-mono px-1.5 py-0.5 rounded border border-slate-200 whitespace-nowrap shrink-0">v1.0.0</span>
+      <span class="text-slate-300 shrink-0">|</span>
+      <div class="flex items-center space-x-1.5 text-xs text-slate-600 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span id="topbar-novel-name" class="font-medium text-slate-800 truncate max-w-[140px] xl:max-w-[240px]">Đang tải...</span>
       </div>
     </div>
 
     <!-- Window Quick Actions -->
-    <div class="flex items-center space-x-2 text-xs">
-      <button onclick="openNovelFolder()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition" title="Mở thư mục bộ truyện trong Explorer">
+    <div class="flex items-center space-x-1.5 text-xs shrink-0">
+      <button onclick="toggleStudioTheme()" id="btn-theme-toggle" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap" title="Chuyển chế độ Sáng / Tối">
+        <span id="theme-toggle-icon">🌙</span>
+        <span id="theme-toggle-label">Tối</span>
+      </button>
+      <button onclick="openNovelFolder()" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap" title="Mở thư mục bộ truyện trong Explorer">
         <span>📂</span>
         <span>Thư Mục</span>
       </button>
-      <button onclick="openUploadModal()" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded border border-emerald-200 flex items-center space-x-1 transition font-medium text-xs cursor-pointer" title="Tải các file bản dịch (.md, .txt, .docx, .zip) từ máy tính lên Web Studio">
+      <button onclick="openUploadModal()" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded border border-emerald-200 flex items-center space-x-1 transition font-medium text-xs cursor-pointer whitespace-nowrap" title="Tải các file bản dịch (.md, .txt, .docx, .zip) từ máy tính lên Web Studio">
         <span>📤</span>
         <span>Upload Bản Dịch</span>
       </button>
-      <button onclick="syncWebReader()" id="btn-sync-web" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded border border-indigo-200 flex items-center space-x-1 transition font-medium text-xs cursor-pointer shadow-2xs" title="Quét toàn bộ chương đã dịch và đóng gói nạp vào Web Đọc Truyện">
+      <button onclick="syncWebReader()" id="btn-sync-web" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded border border-indigo-200 flex items-center space-x-1 transition font-medium text-xs cursor-pointer shadow-2xs whitespace-nowrap" title="Quét toàn bộ chương đã dịch và đóng gói nạp vào Web Đọc Truyện">
         <span>⚡</span>
         <span id="btn-sync-web-text">Cập Nhật Web</span>
       </button>
-      <button onclick="openWebReader()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition">
+      <button onclick="openWebReader()" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap">
         <span>📖</span>
         <span>Web Đọc Truyện</span>
       </button>
-      <button onclick="triggerGitSync()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition">
+      <button onclick="triggerGitSync()" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap">
         <span>☁️</span>
         <span>Sync Git</span>
       </button>
@@ -90,6 +226,10 @@
             <span class="text-sm">🌐</span>
             <span>Dịch Thuật AI</span>
           </button>
+          <button onclick="switchTab('editor')" id="nav-editor" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
+            <span class="text-sm">✏️</span>
+            <span>Biên Tập Chương</span>
+          </button>
         </div>
 
         <!-- Group 3: Lore & Glossary -->
@@ -116,12 +256,12 @@
       </div>
 
       <!-- Bottom User/Status Tag -->
-      <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-        <div class="flex items-center space-x-1.5 truncate">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+        <div class="flex items-center space-x-1.5 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
           <span id="sidebar-model-badge" class="truncate font-mono">Gemini Free</span>
         </div>
-        <span class="text-slate-400 text-xs">Ciallo～</span>
+        <span class="text-slate-400 text-xs whitespace-nowrap shrink-0">Ciallo～</span>
       </div>
     </aside>
 
@@ -155,16 +295,16 @@
 
           <!-- Hero Novel Overview Card -->
           <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <div class="flex items-start justify-between">
-              <div>
-                <div class="flex items-center space-x-2 mb-1">
-                  <span class="text-xs uppercase tracking-wider font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Bộ Truyện Đang Làm Việc</span>
+            <div class="flex items-start justify-between flex-wrap gap-4">
+              <div class="min-w-0">
+                <div class="flex items-center flex-wrap gap-2 mb-1">
+                  <span class="text-xs uppercase tracking-wider font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 whitespace-nowrap">Bộ Truyện Đang Làm Việc</span>
                   <span id="active-novel-title-tag" class="text-xs text-slate-400 font-mono">Chu_Thuat_Su_Dung_Gia</span>
                 </div>
                 <h2 id="active-novel-heading" class="text-lg font-bold text-slate-800">Đang tải thông tin...</h2>
                 <p class="text-xs text-slate-500 mt-0.5" id="active-novel-folder">d:/Novel/projects/...</p>
               </div>
-              <div class="flex items-center space-x-2">
+              <div class="flex items-center space-x-2 shrink-0">
                 <button onclick="openRenameNovelModal()" class="text-xs bg-white hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition font-medium flex items-center space-x-1" title="Đổi tên thư mục bộ truyện đang chọn">
                   <span>✏️</span>
                   <span>Đổi Tên</span>
@@ -252,6 +392,25 @@
                 <span>Nhật Ký Hoạt Động (Live Console)</span>
               </div>
               <button onclick="clearLogs()" class="text-[11px] text-slate-400 hover:text-slate-600">Xóa nhật ký</button>
+            </div>
+            <div id="live-console-progress-wrap" class="hidden mb-2 p-2 rounded-lg bg-slate-50 border border-indigo-200/80 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] gap-2">
+                <span class="flex items-center space-x-1.5 font-medium text-indigo-700 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping inline-block flex-shrink-0"></span>
+                  <span id="live-console-status-text" class="truncate">Đang xử lý...</span>
+                </span>
+                <div class="flex items-center space-x-2 flex-shrink-0">
+                  <span class="font-mono text-slate-600">
+                    <span id="live-console-pct">0%</span> · <span id="live-console-elapsed">0.0s</span>
+                  </span>
+                  <button type="button" onclick="stopCurrentTask()" class="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded text-[10px] font-semibold transition">
+                    ⏹️ Dừng
+                  </button>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="live-console-progress-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
             </div>
             <div id="live-console" class="bg-slate-900 text-slate-200 text-xs font-mono p-3 rounded-lg h-44 overflow-y-auto space-y-1">
               <div class="text-slate-500">[System] NovelStudio v1.0 đã sẵn sàng.</div>
@@ -538,8 +697,98 @@
           </div>
         </div>
 
+        <!-- ================= TAB 5B: CHAPTER SIDE-BY-SIDE EDITOR ================= -->
+        <div id="tab-editor" class="tab-panel hidden space-y-2.5 max-w-7xl mx-auto">
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-3 space-y-2.5">
+            <!-- Top Chapter Selector & Save Actions -->
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center space-x-2">
+                <span class="text-sm font-bold text-slate-800 whitespace-nowrap">✏️ Biên Tập Đối Chiếu 2 Cột</span>
+                <button onclick="stepEditorChapter(1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200" title="Tập trước">◀</button>
+                <select id="editor-ep-select" onchange="onEditorChapterChange()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-[210px]"></select>
+                <button onclick="stepEditorChapter(-1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200" title="Tập sau">▶</button>
+              </div>
+              <div class="flex items-center flex-wrap gap-1.5">
+                <button id="btn-editor-undo" onclick="editorFileUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Hoàn tác lần lưu file gần nhất">↩️ Hoàn Tác</button>
+                <button id="btn-editor-redo" onclick="editorFileUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Làm lại lần lưu file vừa hoàn tác">↪️ Làm Lại</button>
+                <button onclick="editorPromoteToTranslated()" id="btn-editor-promote" class="hidden px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium rounded-lg border border-amber-300 transition whitespace-nowrap">📤 Chép sang Dịch chính</button>
+                <button onclick="saveEditorChapter()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition whitespace-nowrap">💾 Lưu Chương</button>
+              </div>
+            </div>
+
+            <!-- Find Text / Character (Both / Left / Right) & Replace Bar -->
+            <div class="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-100">
+              <div class="flex items-center flex-wrap gap-1.5 flex-1 min-w-[320px]">
+                <select id="editor-find-target" onchange="editorUpdateFind(true)" class="px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                  <option value="both">Tìm: Cả 2 khung</option>
+                  <option value="right">Tìm: Khung Phải</option>
+                  <option value="left">Tìm: Khung Trái</option>
+                </select>
+                <input type="text" id="editor-find" oninput="editorUpdateFind(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();editorFindStep(event.shiftKey?-1:1);}" placeholder="Tìm chữ, kí tự (vd: 走)..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg flex-1 min-w-[160px] max-w-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <span id="editor-find-count" class="text-[11px] font-mono px-2 py-1 rounded bg-slate-100 text-slate-600 whitespace-nowrap min-w-[54px] text-center">0/0</span>
+                <button onclick="editorFindStep(-1)" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 transition" title="Tìm trước (Shift+Enter)">▲</button>
+                <button onclick="editorFindStep(1)" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 transition" title="Tìm tiếp (Enter)">▼</button>
+                <button onclick="editorFindJapaneseChar()" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium rounded-lg border border-rose-200 transition whitespace-nowrap" title="Tìm nhanh chữ Nhật / chữ Hán còn sót trong Khung Phải">漢 Tìm ký tự Nhật</button>
+              </div>
+              <div class="flex items-center flex-wrap gap-1.5">
+                <input type="text" id="editor-replace" placeholder="Thay bằng..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg w-44 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <button onclick="editorReplaceCurrent()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Thay thế vị trí đang tô vàng">Thay 1</button>
+                <button onclick="editorReplaceAll()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap">🔄 Thay hết</button>
+              </div>
+            </div>
+
+            <!-- Live Audit Status Bar -->
+            <div id="editor-audit-bar" class="text-xs px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600">
+              Chọn tập truyện để bắt đầu đối chiếu & chỉnh sửa.
+            </div>
+          </div>
+
+          <!-- Dual Side-by-Side Panes -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <!-- Left Pane: Reference -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
+              <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center space-x-2 min-w-0">
+                  <span class="text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0">📖 Đối chiếu:</span>
+                  <select id="editor-left-source" onchange="loadEditorPane('left')" class="px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-700 shrink-0">
+                    <option value="raw">Raw (Tiếng Nhật)</option>
+                    <option value="translated">Dịch (translated/)</option>
+                    <option value="retranslated">Dịch lại (retranslated/)</option>
+                  </select>
+                  <select id="editor-left-subfile" onchange="loadEditorPane('left', true)" class="hidden px-2 py-1 text-[11px] border border-slate-300 rounded bg-white text-slate-600 max-w-[150px] truncate"></select>
+                </div>
+                <span id="editor-left-file" class="text-[11px] font-mono text-slate-400 truncate max-w-[140px]">—</span>
+              </div>
+              <div class="editor-pane-wrap bg-slate-50/40">
+                <div id="editor-left-backdrop" class="editor-backdrop"></div>
+                <textarea id="editor-left-text" readonly spellcheck="false" onscroll="syncEditorScroll('left')" class="editor-textarea-layer text-slate-700 focus:outline-none select-text"></textarea>
+              </div>
+            </div>
+
+            <!-- Right Pane: Editable -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
+              <div class="px-3.5 py-2 bg-indigo-50/60 border-b border-indigo-100 flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center space-x-2 min-w-0">
+                  <span class="text-xs font-semibold text-indigo-900 whitespace-nowrap shrink-0">✏️ Chỉnh sửa:</span>
+                  <select id="editor-right-source" onchange="loadEditorPane('right')" class="px-2 py-1 text-xs border border-indigo-200 rounded bg-white text-indigo-800 font-medium shrink-0">
+                    <option value="translated">Dịch (translated/)</option>
+                    <option value="retranslated">Dịch lại (retranslated/)</option>
+                    <option value="raw">Raw (chỉ xem)</option>
+                  </select>
+                  <select id="editor-right-subfile" onchange="loadEditorPane('right', true)" class="hidden px-2 py-1 text-[11px] border border-indigo-200 rounded bg-white text-indigo-700 max-w-[150px] truncate"></select>
+                </div>
+                <span id="editor-right-file" class="text-[11px] font-mono text-indigo-500 truncate max-w-[140px]">—</span>
+              </div>
+              <div class="editor-pane-wrap bg-white">
+                <div id="editor-right-backdrop" class="editor-backdrop"></div>
+                <textarea id="editor-right-text" spellcheck="false" oninput="editorUpdateFind(false)" onscroll="syncEditorScroll('right')" placeholder="Nội dung chương cần chỉnh sửa..." class="editor-textarea-layer text-slate-800 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-indigo-400 select-text"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- ================= TAB 6: GLOSSARY STUDIO (LINGUAGACHA 1:1) ================= -->
-        <div id="tab-glossary" class="tab-panel hidden space-y-4 max-w-5xl mx-auto">
+        <div id="tab-glossary" class="tab-panel hidden space-y-4 max-w-6xl mx-auto">
           <!-- LinguaGacha Callout Banners -->
           <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 flex items-start space-x-3 text-xs text-amber-900">
             <span class="text-base">💡</span>
@@ -549,43 +798,143 @@
             </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-            <!-- Table Header Tools -->
-            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-              <div class="flex items-center space-x-2">
-                <span class="text-sm font-bold text-slate-800">🌟 Bảng Thuật Ngữ Canon (Terms Database)</span>
-                <span id="glossary-total-count" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">0 mục</span>
+          <!-- Glossary Scanner & Repair Bar -->
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-xs font-bold text-slate-800 flex items-center space-x-1.5">
+                  <span>🩺</span>
+                  <span>Quét &amp; Sửa Glossary</span>
+                </div>
+                <div id="glossary-health-summary" class="text-[11px] text-slate-500">
+                  Bấm “Quét sức khỏe” để kiểm tra thẻ thiếu tên gốc tiếng Nhật &amp; thẻ trùng lặp.
+                </div>
               </div>
-              <div class="flex items-center space-x-2">
-                <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Tìm kiếm thuật ngữ..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 w-48">
-                <button onclick="openAddTermModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition flex items-center space-x-1">
-                  <span>➕</span>
-                  <span>Thêm Thuật Ngữ</span>
+              <div class="flex items-center flex-wrap gap-2">
+                <button type="button" onclick="scanGlossaryHealthUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap">
+                  🔍 Quét sức khỏe
                 </button>
-                <button onclick="quickAutoSyncGlossary()" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium rounded-lg border border-indigo-200 transition flex items-center space-x-1">
-                  <span>🔍</span>
-                  <span>Quét Mới (Auto-Sync)</span>
+                <button type="button" id="btn-glossary-dedupe" onclick="dedupeGlossaryUI()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 disabled:opacity-50 disabled:cursor-not-allowed text-amber-800 text-xs font-medium rounded-lg border border-amber-200 transition whitespace-nowrap">
+                  🧹 Gộp trùng &amp; Dọn nhiễu
                 </button>
-                <button onclick="runCanonAudit()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium rounded-lg transition flex items-center space-x-1">
-                  <span>🛡️</span>
-                  <span>Kiểm Tra Lỗi</span>
+                <div class="flex items-center space-x-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] text-slate-700">
+                  <label title="Tổng số thẻ xử lý trong 1 lượt chạy">Tổng:
+                    <select id="bf-max-cards" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px]">
+                      <option value="60">60</option>
+                      <option value="120" selected>120</option>
+                      <option value="240">240</option>
+                      <option value="500">500</option>
+                    </select>
+                  </label>
+                  <label title="Số thẻ gửi trong 1 lần gọi API">Lô:
+                    <select id="bf-batch-size" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px]">
+                      <option value="20">20</option>
+                      <option value="40">40</option>
+                      <option value="60" selected>60</option>
+                      <option value="120">120</option>
+                    </select>
+                  </label>
+                  <label title="Độ rộng đoạn raw tiếng Nhật cắt quanh vị trí từ khóa">JP:
+                    <select id="bf-jp-window" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px]">
+                      <option value="300" selected>±300</option>
+                      <option value="500">±500</option>
+                      <option value="700">±700</option>
+                    </select>
+                  </label>
+                </div>
+                <button type="button" id="btn-glossary-backfill" onclick="backfillGlossaryRawUI(false)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium rounded-lg border border-indigo-200 transition whitespace-nowrap">
+                  🇯🇵 Bù Tên gốc từ Raw
+                </button>
+                <button type="button" id="btn-glossary-retry" onclick="backfillGlossaryRawUI(true)" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Quét lại các thẻ trượt ở sổ nhớ bằng cách né các tập đã thử">
+                  🔄 Thử lại thẻ trượt
                 </button>
               </div>
             </div>
+            <div id="glossary-repair-details" class="hidden border-t border-slate-100 pt-2.5">
+              <div class="flex items-center justify-between mb-1">
+                <span id="glossary-repair-details-title" class="text-[11px] font-semibold text-slate-700">Chi tiết thực hiện</span>
+                <button type="button" onclick="document.getElementById('glossary-repair-details').classList.add('hidden')" class="text-[11px] text-slate-400 hover:text-slate-600">Ẩn</button>
+              </div>
+              <ul id="glossary-repair-details-list" class="max-h-48 overflow-y-auto text-[11px] font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1"></ul>
+            </div>
+          </div>
 
-            <div id="canon-audit-results" class="px-4 pt-3 empty:hidden"></div>
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+            <!-- Table Header Tools (2 clean rows, zero cramped badges) -->
+            <div class="p-4 border-b border-slate-100 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center space-x-2.5">
+                  <span class="text-sm font-bold text-slate-800 whitespace-nowrap">🌟 Bảng Thuật Ngữ Canon</span>
+                  <span id="glossary-total-count" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-mono whitespace-nowrap shrink-0">0 mục</span>
+                </div>
+                <div class="flex items-center flex-wrap gap-2">
+                  <button onclick="openAddTermModal()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition flex items-center space-x-1.5 whitespace-nowrap">
+                    <span>➕</span>
+                    <span>Thêm Thuật Ngữ</span>
+                  </button>
+                  <button onclick="quickAutoSyncGlossary()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap">
+                    <span>🔍</span>
+                    <span>Quét Mới</span>
+                  </button>
+                  <button onclick="reorganizeGlossaryUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-amber-800 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap">
+                    <span>🧹</span>
+                    <span>Dọn Rác</span>
+                  </button>
+                  <button id="btn-glossary-undo" onclick="glossaryUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap" title="Hoàn tác Glossary (Ctrl+Z)">
+                    <span>↩️</span>
+                    <span>Hoàn Tác</span>
+                  </button>
+                  <button id="btn-glossary-redo" onclick="glossaryUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap" title="Làm lại Glossary (Ctrl+Y)">
+                    <span>↪️</span>
+                    <span>Làm Lại</span>
+                  </button>
+                  <button onclick="openGlossaryChangelog()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap" title="Xem lịch sử thêm/sửa/xóa Glossary">
+                    <span>📜</span>
+                    <span>Lịch Sử</span>
+                  </button>
+                  <button onclick="exportGlossaryJSON()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-emerald-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap">
+                    <span>📤</span>
+                    <span>Export JSON</span>
+                  </button>
+                  <button onclick="runCanonAudit()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium rounded-lg transition flex items-center space-x-1 whitespace-nowrap">
+                    <span>🛡️</span>
+                    <span>Kiểm Tra Lỗi</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center flex-wrap gap-2">
+                <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Tìm tên, mã ID, tiếng Nhật, ghi chú..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 flex-1 min-w-[200px] max-w-sm">
+                <select id="glossary-filter-cat" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                  <option value="">Tất cả loại</option>
+                  <option value="Nhân vật">Nhân vật</option>
+                  <option value="Tổ chức">Tổ chức</option>
+                  <option value="Kỹ năng">Kỹ năng</option>
+                  <option value="Vật phẩm">Vật phẩm</option>
+                  <option value="Ma thú">Ma thú</option>
+                  <option value="Địa danh">Địa danh</option>
+                  <option value="Thuật ngữ">Thuật ngữ</option>
+                </select>
+                <select id="glossary-filter-jp" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                  <option value="">Tất cả JP</option>
+                  <option value="has_jp">Có tên JP</option>
+                  <option value="no_jp">Thiếu tên JP</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="canon-audit-results" class="px-4 pt-3 empty:hidden select-text"></div>
 
             <!-- LinguaGacha Table -->
-            <div class="overflow-x-auto max-h-[500px]">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="overflow-x-auto max-h-[540px]">
+              <table class="w-full text-left border-collapse text-xs select-text">
                 <thead>
                   <tr class="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-200">
-                    <th class="py-2.5 px-3 w-20">Mã ID</th>
+                    <th class="py-2.5 px-3 w-24">Mã ID</th>
                     <th class="py-2.5 px-3">Tên Thực Thể</th>
-                    <th class="py-2.5 px-3">Phân Loại</th>
-                    <th class="py-2.5 px-3">Bản Dịch Hiện Tại</th>
-                    <th class="py-2.5 px-3">Đề Xuất Mới</th>
-                    <th class="py-2.5 px-3 w-28 text-center">Thao Tác</th>
+                    <th class="py-2.5 px-3 w-24">Phân Loại</th>
+                    <th class="py-2.5 px-3">Tên Gốc (JP)</th>
+                    <th class="py-2.5 px-3">Ghi Chú / Tránh Dịch</th>
+                    <th class="py-2.5 px-3 w-24 text-center">Thao Tác</th>
                   </tr>
                 </thead>
                 <tbody id="glossary-tbody" class="divide-y divide-slate-100 font-sans">
@@ -608,7 +957,7 @@
             <div class="space-y-1.5">
               <label class="block text-xs font-semibold text-slate-700">Kênh AI Hoạt Động (Active Provider)</label>
               <div class="grid grid-cols-2 gap-3">
-                <label id="card-prov-gemini" onclick="selectProvider('gemini_free')" class="cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
+                <label id="card-prov-gemini" onclick="selectProvider('gemini_free', true)" class="cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
                   <input type="radio" name="provider" value="gemini_free" id="cfg-prov-gemini" class="mt-0.5 text-indigo-600">
                   <div>
                     <div class="font-semibold text-xs text-slate-900 flex items-center space-x-1.5">
@@ -619,7 +968,7 @@
                   </div>
                 </label>
 
-                <label id="card-prov-llmgate" onclick="selectProvider('llmgate')" class="cursor-pointer border-2 border-slate-200 hover:border-slate-300 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
+                <label id="card-prov-llmgate" onclick="selectProvider('llmgate', true)" class="cursor-pointer border-2 border-slate-200 hover:border-slate-300 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
                   <input type="radio" name="provider" value="llmgate" id="cfg-prov-llmgate" class="mt-0.5 text-indigo-600">
                   <div>
                     <div class="font-semibold text-xs text-slate-900 flex items-center space-x-1.5">
@@ -655,7 +1004,13 @@
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="block text-xs font-medium text-slate-700">Tên Model Gemini Free</label>
-                  <span class="text-[10px] text-slate-400 font-mono">Google AI Studio</span>
+                  <div class="flex items-center space-x-2">
+                    <span id="gemini-models-badge" class="text-[10px] text-indigo-600 font-mono font-medium"></span>
+                    <button type="button" onclick="queryGeminiModels()" id="btn-fetch-gemini-models" class="text-[11px] text-indigo-600 hover:text-indigo-800 flex items-center space-x-1 font-medium transition">
+                      <span>🔄</span>
+                      <span>Tải danh sách model</span>
+                    </button>
+                  </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-1.5">
                   <div>
@@ -669,7 +1024,7 @@
                   </div>
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-0.5">Tên model gửi API:</label>
-                    <input type="text" id="cfg-gemini-model" value="gemini-3.5-flash" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
+                    <input type="text" id="cfg-gemini-model" value="gemini-3.5-flash" onchange="autoSaveConfigPatch({ gemini_free: { model: this.value.trim() } }); updateActiveModelBadges();" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
                   </div>
                 </div>
                 <div class="flex items-center space-x-1.5 mt-1 text-xs flex-wrap gap-y-1">
@@ -753,7 +1108,7 @@
                   </div>
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-0.5">Tên model gửi API (hoặc gõ tùy biến):</label>
-                    <input type="text" id="cfg-llmgate-model" value="gemini-3.8-flash" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
+                    <input type="text" id="cfg-llmgate-model" value="gemini-3.8-flash" oninput="renderLLMGateModelPricingCard()" onchange="autoSaveConfigPatch({ llmgate: { model: this.value.trim() } }); updateActiveModelBadges();" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
                   </div>
                 </div>
 
@@ -766,6 +1121,21 @@
                   <button type="button" onclick="setLLMGateModel('gpt-4o')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 rounded text-[11px] border border-slate-200 transition font-mono">gpt-4o</button>
                   <button type="button" onclick="setLLMGateModel('deepseek-v4-pro')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 rounded text-[11px] border border-slate-200 transition font-mono">deepseek-v4-pro</button>
                 </div>
+
+                <!-- LLMGate Live Model Pricing Card -->
+                <div id="llmgate-model-pricing-card" class="hidden mt-2.5 p-3 bg-white rounded-lg border border-slate-200 space-y-2"></div>
+
+                <div class="mt-2.5">
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-medium text-slate-700">Mức Suy Luận (Thinking / Reasoning)</label>
+                    <span class="text-[10px] text-slate-400">Giảm đốt Output token cho DeepSeek / GLM / GPT</span>
+                  </div>
+                  <select id="cfg-llmgate-reasoning" onchange="autoSaveConfigPatch({ llmgate: { reasoning_effort: this.value } })" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+                    <option value="default">Mặc định (Theo model — an toàn nhất)</option>
+                    <option value="low">⚡ Thấp (low — giảm mạnh thinking & tiết kiệm tiền, khuyên thử)</option>
+                    <option value="none">🚀 Tắt hẳn (none — nhanh & rẻ nhất nếu model hỗ trợ)</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -773,7 +1143,7 @@
             <div class="space-y-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Chế độ nạp Glossary (Glossary Mode)</label>
-                <select id="cfg-glossary-mode" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+                <select id="cfg-glossary-mode" onchange="autoSaveConfigPatch({ glossary_mode: this.value })" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
                   <option value="full_cache">full_cache (Khuyên dùng: Cố định System Prompt để kích hoạt Prompt Cache, tiết kiệm 75-90% chi phí)</option>
                   <option value="smart_filter">smart_filter (Không Cache: Tự động trích xuất từ điển theo từng chương, Prompt Cache = 0)</option>
                 </select>
@@ -805,15 +1175,21 @@
         </div>
 
         <!-- ================= TAB 9: LOGS & TELEMETRY ================= -->
-        <div id="tab-logs" class="tab-panel hidden space-y-4 max-w-5xl mx-auto">
+        <div id="tab-logs" class="tab-panel hidden space-y-4 max-w-6xl mx-auto">
           <!-- Sub-Tab Header Navigation -->
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <div class="flex items-center space-x-2">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-2">
+            <div class="flex items-center flex-wrap gap-2">
               <button id="subtab-btn-console" onclick="switchLogSubTab('console')" class="log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">
                 🖥️ Nhật Ký Hệ Thống
               </button>
               <button id="subtab-btn-telemetry" onclick="switchLogSubTab('telemetry')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
                 📊 Nhật Ký Token & Thuật Ngữ
+              </button>
+              <button id="subtab-btn-prompt" onclick="switchLogSubTab('prompt')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                📄 Canon & Prompt Log
+              </button>
+              <button id="subtab-btn-changelog" onclick="switchLogSubTab('changelog')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                📜 Lịch Sử Glossary
               </button>
             </div>
             <div class="flex items-center space-x-2">
@@ -822,6 +1198,12 @@
               </button>
               <button id="btn-refresh-telemetry" onclick="loadTelemetryLogs()" class="hidden px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg border border-indigo-200 font-medium transition flex items-center space-x-1">
                 <span>🔄</span> <span>Làm Mới Data</span>
+              </button>
+              <button id="btn-refresh-prompt" onclick="loadPromptLogFiles()" class="hidden px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg border border-indigo-200 font-medium transition flex items-center space-x-1">
+                <span>🔄</span> <span>Làm Mới Log</span>
+              </button>
+              <button id="btn-refresh-changelog" onclick="loadGlossaryChangelog()" class="hidden px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg border border-indigo-200 font-medium transition flex items-center space-x-1">
+                <span>🔄</span> <span>Làm Mới Lịch Sử</span>
               </button>
             </div>
           </div>
@@ -913,6 +1295,74 @@
               </div>
             </div>
           </div>
+
+          <!-- SUB-PANEL 3: PER-NOVEL PROMPT / CANON / RESPONSE INSPECTOR -->
+          <div id="log-subpanel-prompt" class="hidden space-y-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+              <div class="flex items-start justify-between flex-wrap gap-2">
+                <div class="space-y-1">
+                  <div class="flex items-center flex-wrap gap-2">
+                    <span class="text-sm font-bold text-slate-800 whitespace-nowrap">📄 Log Riêng Bộ Truyện</span>
+                    <select id="prompt-log-ep" onchange="readPromptLog()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-[180px]">
+                      <option value="latest">Mới nhất (Latest)</option>
+                    </select>
+                  </div>
+                  <div id="prompt-log-meta" class="text-[11px] font-mono text-slate-500">Chưa có log dịch</div>
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                  <span id="prompt-log-stats" class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg whitespace-nowrap">0 ký tự</span>
+                  <button onclick="copyPromptLogView()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition whitespace-nowrap">📋 Copy Đang Xem</button>
+                </div>
+              </div>
+
+              <!-- Multi-part toggles -->
+              <div class="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-100">
+                <div id="prompt-part-toggles" class="flex items-center flex-wrap gap-1.5 text-xs">
+                  <button type="button" onclick="togglePromptPart('full_system_prompt')" data-part="full_system_prompt" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🧩 Full System</button>
+                  <button type="button" onclick="togglePromptPart('master_rules')" data-part="master_rules" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">📖 Master Rules</button>
+                  <button type="button" onclick="togglePromptPart('canon_database')" data-part="canon_database" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🗂️ Canon Database</button>
+                  <button type="button" onclick="togglePromptPart('style_guide')" data-part="style_guide" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🎨 Style Guide</button>
+                  <button type="button" onclick="togglePromptPart('user_prompt')" data-part="user_prompt" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">📝 User Prompt</button>
+                  <button type="button" onclick="togglePromptPart('ai_response')" data-part="ai_response" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🤖 AI Trả Về Thô</button>
+                </div>
+                <div class="flex items-center flex-wrap gap-1 text-[11px]">
+                  <button type="button" onclick="applyPromptPreset(['canon_database'])" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Chỉ Canon</button>
+                  <button type="button" onclick="applyPromptPreset(['full_system_prompt','user_prompt'])" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Tất cả Gửi đi</button>
+                  <button type="button" onclick="applyPromptPreset(['user_prompt','ai_response'])" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Raw → AI</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+              <textarea id="prompt-log-viewer" readonly spellcheck="false" placeholder="Chưa có dữ liệu log cho tập này. Khi dịch (hoặc dịch lại) 1 chương bất kỳ, hệ thống sẽ tự ghi nguyên văn vào thư mục logs/ của bộ truyện." class="w-full p-4 text-xs leading-relaxed font-mono text-slate-800 bg-slate-50/40 focus:outline-none resize-y select-text" style="height: calc(100vh - 300px); min-height: 420px;"></textarea>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL 4: GLOSSARY CHANGELOG -->
+          <div id="log-subpanel-changelog" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">📜 Lịch Sử Thay Đổi Glossary</h3>
+                <p class="text-[11px] text-slate-500">Theo dõi các thẻ được thêm mới, cập nhật tự động bởi AI, Auto-Sync, hoặc Hoàn Tác</p>
+              </div>
+              <input type="text" id="glossary-changelog-search" oninput="filterGlossaryChangelog()" placeholder="🔍 Tìm tên, tập, thao tác..." class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-400 w-56">
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-[500px] overflow-y-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-50 text-slate-600 font-semibold sticky top-0 z-10 border-b border-slate-200">
+                  <tr>
+                    <th class="p-2.5 whitespace-nowrap">Thời Gian</th>
+                    <th class="p-2.5 whitespace-nowrap">Nguồn</th>
+                    <th class="p-2.5 whitespace-nowrap">Loại</th>
+                    <th class="p-2.5">Chi Tiết Thay Đổi</th>
+                  </tr>
+                </thead>
+                <tbody id="glossary-changelog-tbody" class="divide-y divide-slate-100 text-slate-700">
+                  <tr><td colspan="4" class="p-4 text-center text-slate-400">Chưa có lịch sử thay đổi Glossary nào.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -935,6 +1385,7 @@
             <option value="SKILL">Kỹ năng (SKILL)</option>
             <option value="ITEM">Vật phẩm / Bảo vật (ITEM)</option>
             <option value="MONSTER">Ma thú / Quái vật (MONSTER)</option>
+            <option value="PLACE">Địa danh (PLACE)</option>
             <option value="CHAR">Nhân vật (CHAR)</option>
             <option value="FACTION">Tổ chức / Quốc gia (FACTION)</option>
             <option value="TERM">Thuật ngữ chung (TERM)</option>
@@ -949,6 +1400,10 @@
           <input type="text" id="modal-term-raw" placeholder="Ví dụ: 紫の魔眼" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono">
         </div>
         <div>
+          <label class="block font-medium text-slate-700 mb-1">Tránh dịch thành (Tùy chọn)</label>
+          <input type="text" id="modal-term-forbidden" placeholder="Ví dụ: Souma Lưu, Cu (cách nhau bằng dấu phẩy)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-rose-400">
+        </div>
+        <div>
           <label class="block font-medium text-slate-700 mb-1">Ghi chú (Tùy chọn)</label>
           <input type="text" id="modal-term-note" placeholder="Ví dụ: Kỹ năng độc quyền của nhân vật..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500">
         </div>
@@ -958,6 +1413,50 @@
         <button onclick="saveNewGlossaryTerm()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium shadow-sm transition">💾 Lưu Thuật Ngữ</button>
       </div>
     </div>
+  </div>
+
+  <!-- EDIT TERM MODAL -->
+  <div id="edit-term-modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-5 space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div class="font-bold text-sm text-slate-800 flex items-center space-x-1.5">
+          <span>✏️</span>
+          <span>Chỉnh Sửa Thẻ Glossary</span>
+          <span id="edit-term-badge" class="text-[11px] font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">TERM</span>
+        </div>
+        <button onclick="closeEditTermModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <input type="hidden" id="edit-term-tag">
+        <input type="hidden" id="edit-term-file">
+        <input type="hidden" id="edit-term-old-name">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Tên chuẩn (Hiển thị)</label>
+          <input type="text" id="edit-term-vi" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-medium">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Tên gốc (JP / Raw)</label>
+          <input type="text" id="edit-term-raw" placeholder="Ví dụ: 蒼真流 hoặc クー" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Tránh dịch thành (Auto-Audit sẽ cảnh báo nếu vi phạm)</label>
+          <input type="text" id="edit-term-forbidden" placeholder="Ví dụ: Souma Lưu, Cu (cách nhau bằng dấu phẩy)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-rose-400">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Ghi chú / Vai trò</label>
+          <textarea id="edit-term-note" rows="2" spellcheck="false" placeholder="Mô tả ngắn, vai trò hoặc ngữ cảnh..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+        </div>
+        <div id="edit-term-pronouns-wrap" class="hidden">
+          <label class="block font-medium text-slate-700 mb-1">Xưng hô chi tiết (Dành cho Nhân vật)</label>
+          <textarea id="edit-term-pronouns" rows="2" spellcheck="false" placeholder="Ví dụ: Với main xưng 'tôi' - gọi 'cậu'..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100">
+        <button onclick="closeEditTermModal()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">Hủy</button>
+        <button onclick="saveEditedGlossaryTerm()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium shadow-sm transition">💾 Lưu Thay Đổi</button>
+      </div>
+    </div>
+  </div>
   <!-- CREATE NOVEL MODAL -->
   <div id="create-novel-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
@@ -1006,7 +1505,7 @@
 
         <div>
           <label class="block font-medium text-slate-700 mb-1">Mô Tả Truyện (Tùy chọn)</label>
-          <textarea id="new-novel-desc" rows="2" placeholder="Tóm tắt nội dung chính hoặc ghi chú..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"></textarea>
+          <textarea id="new-novel-desc" rows="2" spellcheck="false" placeholder="Tóm tắt nội dung chính hoặc ghi chú..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"></textarea>
         </div>
 
         <!-- Inline Status & Error Message -->
@@ -1172,8 +1671,12 @@
       if (tabId === 'novels') renderNovelsGrid();
       if (tabId === 'scraper') loadRawFilesList();
       if (tabId === 'translate') loadTransRawList();
-      if (tabId === 'settings') loadSettings();
-      if (tabId === 'logs') loadTelemetryLogs();
+      if (tabId === 'editor') { loadEditorIndex(); refreshEditorHistory(); }
+      if (tabId === 'settings' && !window._settingsLoadedOnce) loadSettings();
+      if (tabId === 'logs') {
+        if (currentLogSubTab === 'telemetry') loadTelemetryLogs();
+        else if (currentLogSubTab === 'prompt') loadPromptLogFiles();
+      }
     }
 
     // Initialize SSE (Server-Sent Events)
@@ -1186,7 +1689,19 @@
             appendLog(msg.data.message, msg.data.level);
           } else if (msg.event === 'progress') {
             updateProgressBar(msg.data);
-          } else if (msg.event === 'task_finished') {
+          } else if (msg.event === 'stream_progress') {
+            const liveStatus = document.getElementById('live-console-status-text');
+            if (liveStatus && msg.data) {
+              const cc = Number(msg.data.content_chars || 0);
+              const rc = Number(msg.data.reasoning_chars || 0);
+              const mName = msg.data.model || 'AI';
+              if (cc > 0) {
+                liveStatus.innerText = `Đang nhận từ ${mName}: ${cc.toLocaleString()} ký tự...`;
+              } else if (rc > 0) {
+                liveStatus.innerText = `${mName} đang suy luận: ${rc.toLocaleString()} ký tự...`;
+              }
+            }
+          } else if (msg.event === 'task_finished' || msg.event === 'task_cancelled') {
             hideTaskBanner();
             loadNovelInfo();
             loadRawFilesList();
@@ -1199,6 +1714,16 @@
             loadRawFilesList();
             loadTransRawList();
             loadNovelInfo();
+          } else if (msg.event === 'glossary_repaired') {
+            const btn = document.getElementById('btn-glossary-backfill');
+            const btnRetry = document.getElementById('btn-glossary-retry');
+            if (btn) btn.disabled = false;
+            if (btnRetry) btnRetry.disabled = false;
+            if (msg.data && Array.isArray(msg.data.details) && msg.data.details.length) {
+              showGlossaryRepairDetails(`Kết quả Bù Tên gốc (+${msg.data.updated || 0} thẻ)`, msg.data.details);
+            }
+            loadGlossary();
+            scanGlossaryHealthUI();
           }
         } catch (err) {
           console.error(err);
@@ -1238,29 +1763,211 @@
 
     function switchLogSubTab(sub) {
       currentLogSubTab = sub;
-      const btnConsole = document.getElementById('subtab-btn-console');
-      const btnTelemetry = document.getElementById('subtab-btn-telemetry');
-      const panelConsole = document.getElementById('log-subpanel-console');
-      const panelTelemetry = document.getElementById('log-subpanel-telemetry');
+      const subs = ['console', 'telemetry', 'prompt', 'changelog'];
+      subs.forEach(s => {
+        const btn = document.getElementById(`subtab-btn-${s}`);
+        const panel = document.getElementById(`log-subpanel-${s}`);
+        const isActive = s === sub;
+        if (btn) {
+          btn.className = isActive
+            ? 'log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition'
+            : 'log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+        if (panel) panel.classList.toggle('hidden', !isActive);
+      });
+
       const btnClearConsole = document.getElementById('btn-clear-console-log');
       const btnRefreshTelemetry = document.getElementById('btn-refresh-telemetry');
+      const btnRefreshPrompt = document.getElementById('btn-refresh-prompt');
+      const btnRefreshChangelog = document.getElementById('btn-refresh-changelog');
+      if (btnClearConsole) btnClearConsole.classList.toggle('hidden', sub !== 'console');
+      if (btnRefreshTelemetry) btnRefreshTelemetry.classList.toggle('hidden', sub !== 'telemetry');
+      if (btnRefreshPrompt) btnRefreshPrompt.classList.toggle('hidden', sub !== 'prompt');
+      if (btnRefreshChangelog) btnRefreshChangelog.classList.toggle('hidden', sub !== 'changelog');
 
-      if (sub === 'console') {
-        if (btnConsole) btnConsole.className = 'log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition';
-        if (btnTelemetry) btnTelemetry.className = 'log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-        if (panelConsole) panelConsole.classList.remove('hidden');
-        if (panelTelemetry) panelTelemetry.classList.add('hidden');
-        if (btnClearConsole) btnClearConsole.classList.remove('hidden');
-        if (btnRefreshTelemetry) btnRefreshTelemetry.classList.add('hidden');
-      } else {
-        if (btnTelemetry) btnTelemetry.className = 'log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition';
-        if (btnConsole) btnConsole.className = 'log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
-        if (panelTelemetry) panelTelemetry.classList.remove('hidden');
-        if (panelConsole) panelConsole.classList.add('hidden');
-        if (btnClearConsole) btnClearConsole.classList.add('hidden');
-        if (btnRefreshTelemetry) btnRefreshTelemetry.classList.remove('hidden');
-        loadTelemetryLogs();
+      if (sub === 'telemetry') loadTelemetryLogs();
+      if (sub === 'prompt') loadPromptLogFiles();
+      if (sub === 'changelog') loadGlossaryChangelog();
+    }
+
+    window.allGlossaryChangelog = [];
+
+    function openGlossaryChangelog() {
+      switchTab('logs');
+      switchLogSubTab('changelog');
+    }
+
+    async function loadGlossaryChangelog() {
+      const tbody = document.getElementById('glossary-changelog-tbody');
+      if (!tbody) return;
+      try {
+        const res = await fetch('/api/glossary/changelog');
+        const data = await res.json();
+        window.allGlossaryChangelog = data.entries || [];
+        filterGlossaryChangelog();
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-rose-500">Lỗi tải lịch sử Glossary.</td></tr>`;
       }
+    }
+
+    function filterGlossaryChangelog() {
+      const q = (document.getElementById('glossary-changelog-search')?.value || '').toLowerCase().trim();
+      const items = !q
+        ? window.allGlossaryChangelog
+        : window.allGlossaryChangelog.filter(it =>
+            `${it.timestamp || ''} ${it.source || ''} ${it.action || ''} ${it.summary || ''}`.toLowerCase().includes(q)
+          );
+      const tbody = document.getElementById('glossary-changelog-tbody');
+      if (!tbody) return;
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-400">Chưa có lịch sử thay đổi Glossary nào.</td></tr>`;
+        return;
+      }
+      const badgeMap = {
+        add: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        update: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        merge: 'bg-sky-50 text-sky-700 border-sky-200',
+        delete: 'bg-rose-50 text-rose-700 border-rose-200',
+        undo: 'bg-amber-50 text-amber-700 border-amber-200',
+        redo: 'bg-amber-50 text-amber-700 border-amber-200',
+        cleanup: 'bg-slate-100 text-slate-700 border-slate-200',
+      };
+      tbody.innerHTML = items.map(it => {
+        const cls = badgeMap[it.action] || 'bg-slate-100 text-slate-700 border-slate-200';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-2.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(it.timestamp || '--')}</td>
+            <td class="p-2.5 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(it.source || '--')}</td>
+            <td class="p-2.5 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded border text-[10px] font-mono ${cls}">${escapeHtml(it.action || 'info')}</span></td>
+            <td class="p-2.5 text-slate-700">${escapeHtml(it.summary || '')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    let activePromptParts = new Set(['canon_database']);
+    let currentPromptLogData = null;
+
+    function _syncPromptPartButtons() {
+      document.querySelectorAll('#prompt-part-toggles .prompt-part-btn').forEach(btn => {
+        const key = btn.dataset.part;
+        const on = activePromptParts.has(key);
+        btn.className = on
+          ? 'prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-semibold bg-indigo-600 text-white border-indigo-600 shadow-2xs transition'
+          : 'prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 transition';
+      });
+    }
+
+    function togglePromptPart(partKey) {
+      if (activePromptParts.has(partKey)) {
+        if (activePromptParts.size > 1) activePromptParts.delete(partKey);
+      } else {
+        activePromptParts.add(partKey);
+      }
+      _syncPromptPartButtons();
+      renderPromptLogView();
+    }
+
+    function applyPromptPreset(keys) {
+      activePromptParts = new Set(keys);
+      _syncPromptPartButtons();
+      renderPromptLogView();
+    }
+
+    async function loadPromptLogFiles() {
+      _syncPromptPartButtons();
+      const sel = document.getElementById('prompt-log-ep');
+      if (!sel) return;
+      const prevVal = sel.value || 'latest';
+      try {
+        const res = await fetch('/api/logs/prompt-files');
+        const data = await res.json();
+        const eps = data.episodes || [];
+        sel.innerHTML = '';
+        const latestOpt = document.createElement('option');
+        latestOpt.value = 'latest';
+        latestOpt.textContent = data.latest_ep ? `Mới nhất (Tập ${data.latest_ep})` : 'Mới nhất (Latest)';
+        sel.appendChild(latestOpt);
+        eps.forEach(ep => {
+          const opt = document.createElement('option');
+          opt.value = String(ep);
+          opt.textContent = `Tập ${ep}`;
+          sel.appendChild(opt);
+        });
+        if (prevVal === 'latest' || eps.includes(Number(prevVal))) {
+          sel.value = prevVal;
+        }
+        await readPromptLog();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function readPromptLog() {
+      const ep = document.getElementById('prompt-log-ep')?.value || 'latest';
+      const metaEl = document.getElementById('prompt-log-meta');
+      try {
+        const res = await fetch(`/api/logs/prompt-read?ep=${encodeURIComponent(ep)}`);
+        const data = await res.json();
+        if (!data.success || !data.exists) {
+          currentPromptLogData = null;
+          if (metaEl) metaEl.innerText = 'Chưa có file log cho bộ truyện / tập này.';
+          renderPromptLogView();
+          return;
+        }
+        currentPromptLogData = data;
+        if (metaEl) {
+          const sbTag = data.sandbox ? ' • Sandbox' : '';
+          const errTag = data.error ? ` • ❌ ${data.error}` : '';
+          metaEl.innerText = `Tập ${data.ep} • ${data.model || ''} • ${data.glossary_mode || ''} • ${data.elapsed_s || 0}s${sbTag}${errTag}`;
+        }
+        renderPromptLogView();
+      } catch (e) {
+        if (metaEl) metaEl.innerText = `Lỗi tải log: ${e.message}`;
+      }
+    }
+
+    function renderPromptLogView() {
+      const viewer = document.getElementById('prompt-log-viewer');
+      const statsEl = document.getElementById('prompt-log-stats');
+      if (!viewer) return;
+      if (!currentPromptLogData || !currentPromptLogData.parts) {
+        viewer.value = '';
+        if (statsEl) statsEl.innerText = '0 ký tự';
+        return;
+      }
+      const order = [
+        ['full_system_prompt', 'FULL SYSTEM PROMPT'],
+        ['master_rules', '{{MASTER_RULES}}'],
+        ['canon_database', '{{CANON_DATABASE}}'],
+        ['style_guide', '{{STYLE_GUIDE}}'],
+        ['user_prompt', 'USER PROMPT (RAW)'],
+        ['ai_response', 'AI TRẢ VỀ THÔ (RAW RESPONSE)'],
+      ];
+      const parts = currentPromptLogData.parts;
+      const selected = order.filter(([k]) => activePromptParts.has(k));
+      let out = '';
+      if (selected.length === 1) {
+        // Nếu chọn đúng 1 phần, hiển thị 100% nguyên văn thô không thêm tiêu đề bọc
+        out = parts[selected[0][0]] || '';
+      } else {
+        out = selected.map(([k, label]) => `========== ${label} ==========\n${parts[k] || '(trống)'}`).join('\n\n');
+      }
+      viewer.value = out;
+      if (statsEl) {
+        statsEl.innerText = `${out.length.toLocaleString()} ký tự (~${Math.round(out.length / 4).toLocaleString()} tokens)`;
+      }
+    }
+
+    function copyPromptLogView() {
+      const viewer = document.getElementById('prompt-log-viewer');
+      if (!viewer || !viewer.value) return alert('Chưa có nội dung để copy!');
+      navigator.clipboard.writeText(viewer.value).then(() => {
+        appendLog('📋 Đã copy nội dung log vào clipboard!', 'success');
+      }).catch(() => {
+        viewer.select();
+        document.execCommand('copy');
+      });
     }
 
     async function loadTelemetryLogs() {
@@ -1276,7 +1983,12 @@
 
           document.getElementById('stat-input-tokens').innerText = (s.total_input || 0).toLocaleString();
           document.getElementById('stat-output-tokens').innerText = (s.total_output || 0).toLocaleString();
-          document.getElementById('stat-total-cost').innerText = `$${(s.total_cost || 0).toFixed(4)}`;
+          const costEl = document.getElementById('stat-total-cost');
+          if ((s.total_vnd || 0) > 0 || (s.total_credits || 0) > 0) {
+            costEl.innerHTML = `${Math.round(s.total_vnd || 0).toLocaleString('vi-VN')} ₫ <span class="block text-[10px] font-normal text-slate-500">${(s.total_credits || 0).toFixed(3)} cr (~$${(s.total_cost || 0).toFixed(4)})</span>`;
+          } else {
+            costEl.innerText = `$${(s.total_cost || 0).toFixed(4)}`;
+          }
           document.getElementById('stat-total-terms').innerText = (s.total_terms || 0).toLocaleString();
 
           renderTelemetryTable(window.allTelemetryLogs);
@@ -1309,7 +2021,14 @@
           termsHtml = `<span class="text-slate-400 italic text-[11px]">--</span>`;
         }
 
-        const costStr = `$${(item.cost || 0).toFixed(5)}`;
+        let costStr = `$${(item.cost || 0).toFixed(5)}`;
+        if (item.pricing_source === 'gemini_free') {
+          costStr = `<span class="text-emerald-600">Free</span>`;
+        } else if (item.pricing_source === 'llmgate_live' || item.cost_vnd !== undefined) {
+          const vnd = Math.round(item.cost_vnd || 0).toLocaleString('vi-VN');
+          const cr = (item.cost_credits || 0).toFixed(4);
+          costStr = `<span title="${cr} credits (~$${(item.cost || 0).toFixed(5)})">${vnd} ₫ <span class="block text-[10px] font-normal text-slate-400">${cr} cr</span></span>`;
+        }
         const elapsedStr = item.elapsed_sec ? `${item.elapsed_sec.toFixed(1)}s` : '--';
         const modelStr = item.model || 'Gemini';
 
@@ -1351,16 +2070,74 @@
       renderTelemetryTable(filtered);
     }
 
+    function _formatElapsed(sec) {
+      if (sec < 60) return `${sec.toFixed(1)}s`;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}m ${s}s`;
+    }
+
     function updateProgressBar(data) {
       const banner = document.getElementById('task-banner');
-      banner.classList.remove('hidden');
-      document.getElementById('task-progress-bar').style.width = `${data.pct}%`;
-      document.getElementById('task-pct').innerText = `${data.pct}% (${data.current}/${data.total})`;
-      document.getElementById('task-desc').innerText = data.title || (data.ep ? `Tập ${data.ep}` : '');
+      if (banner) banner.classList.remove('hidden');
+      const pct = Number(data.pct || 0);
+      const cur = Number(data.current || 0);
+      const tot = Number(data.total || 0);
+      const desc = data.title || (data.ep ? `Tập ${data.ep}` : 'Đang xử lý...');
+
+      const topBar = document.getElementById('task-progress-bar');
+      if (topBar) topBar.style.width = `${pct}%`;
+      const topPct = document.getElementById('task-pct');
+      if (topPct) topPct.innerText = `${pct}% (${cur}/${tot})`;
+      const topDesc = document.getElementById('task-desc');
+      if (topDesc) topDesc.innerText = desc;
+
+      // Sync Live Console progress bar & elapsed timer
+      const liveWrap = document.getElementById('live-console-progress-wrap');
+      const liveStatus = document.getElementById('live-console-status-text');
+      const livePct = document.getElementById('live-console-pct');
+      const liveBar = document.getElementById('live-console-progress-bar');
+      const liveElapsed = document.getElementById('live-console-elapsed');
+
+      if (liveWrap) liveWrap.classList.remove('hidden');
+      if (liveStatus) liveStatus.innerText = `${desc} (${cur}/${tot})`;
+      if (livePct) livePct.innerText = `${pct}%`;
+      if (liveBar) {
+        if (pct <= 0) {
+          liveBar.style.width = '100%';
+          liveBar.classList.add('animate-pulse', 'opacity-70');
+        } else {
+          liveBar.classList.remove('animate-pulse', 'opacity-70');
+          liveBar.style.width = `${pct}%`;
+        }
+      }
+
+      if (!window._taskStartedAt) {
+        window._taskStartedAt = Date.now();
+      }
+      if (!window._taskTimerInterval) {
+        window._taskTimerInterval = setInterval(() => {
+          const el = document.getElementById('live-console-elapsed');
+          if (el && window._taskStartedAt) {
+            el.innerText = _formatElapsed((Date.now() - window._taskStartedAt) / 1000);
+          }
+        }, 250);
+      }
+      if (liveElapsed && window._taskStartedAt) {
+        liveElapsed.innerText = _formatElapsed((Date.now() - window._taskStartedAt) / 1000);
+      }
     }
 
     function hideTaskBanner() {
-      document.getElementById('task-banner').classList.add('hidden');
+      const banner = document.getElementById('task-banner');
+      if (banner) banner.classList.add('hidden');
+      const liveWrap = document.getElementById('live-console-progress-wrap');
+      if (liveWrap) liveWrap.classList.add('hidden');
+      if (window._taskTimerInterval) {
+        clearInterval(window._taskTimerInterval);
+        window._taskTimerInterval = null;
+      }
+      window._taskStartedAt = null;
     }
 
     // Load Novels
@@ -1368,8 +2145,8 @@
       try {
         const res = await fetch('/api/novels');
         const data = await res.json();
-        allNovels = data.novels;
-        activeNovel = data.active;
+        allNovels = Array.isArray(data.novels) ? data.novels : [];
+        activeNovel = data.active || '';
         loadNovelInfo();
         renderNovelsGrid();
       } catch (e) {
@@ -1391,40 +2168,39 @@
           transMax: data.trans_max || 1
         };
 
-        const displayName = data.title || data.name;
-        document.getElementById('topbar-novel-name').innerText = data.name;
-        document.getElementById('active-novel-heading').innerText = displayName;
-        document.getElementById('active-novel-title-tag').innerText = data.name;
-        document.getElementById('active-novel-folder').innerText = data.folder;
-        document.getElementById('dock-novel-badge').innerText = data.name;
+        const _setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+        const _setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
 
-        if (document.getElementById('scraper-novel-name')) {
-          document.getElementById('scraper-novel-name').innerText = data.name;
-        }
-        if (document.getElementById('scraper-raw-path')) {
-          document.getElementById('scraper-raw-path').innerText = data.raw_dir || `${data.folder}\\raw`;
-        }
+        const displayName = data.title || data.name;
+        _setTxt('topbar-novel-name', data.name);
+        _setTxt('active-novel-heading', displayName);
+        _setTxt('active-novel-title-tag', data.name);
+        _setTxt('active-novel-folder', data.folder);
+        _setTxt('dock-novel-badge', data.name);
+
+        _setTxt('scraper-novel-name', data.name);
+        _setTxt('scraper-raw-path', data.raw_dir || `${data.folder}\\raw`);
         loadRawFilesList();
         loadTransRawList();
 
-        document.getElementById('stat-raw-count').innerText = data.raw_count;
-        document.getElementById('stat-raw-range').innerText = `Tập ${data.raw_min} - ${data.raw_max}`;
-        document.getElementById('stat-trans-count').innerText = data.translated_count;
-        document.getElementById('stat-trans-range').innerText = `Tập ${data.trans_min} - ${data.trans_max}`;
-        document.getElementById('stat-untrans-count').innerText = data.untranslated_count;
+        _setTxt('stat-raw-count', data.raw_count);
+        _setTxt('stat-raw-range', `Tập ${data.raw_min} - ${data.raw_max}`);
+        _setTxt('stat-trans-count', data.translated_count);
+        _setTxt('stat-trans-range', `Tập ${data.trans_min} - ${data.trans_max}`);
+        _setTxt('stat-untrans-count', data.untranslated_count);
 
         // Auto pre-fill inputs
         if (data.untranslated_episodes && data.untranslated_episodes.length > 0) {
-          document.getElementById('trans-start').value = data.untranslated_episodes[0];
-          document.getElementById('trans-end').value = data.untranslated_episodes[data.untranslated_episodes.length - 1];
+          _setVal('trans-start', data.untranslated_episodes[0]);
+          _setVal('trans-end', data.untranslated_episodes[data.untranslated_episodes.length - 1]);
         } else {
-          document.getElementById('trans-start').value = data.trans_max + 1;
-          document.getElementById('trans-end').value = data.trans_max + 10;
+          _setVal('trans-start', data.trans_max + 1);
+          _setVal('trans-end', data.trans_max + 10);
         }
         updateTransSubmitBtnText();
 
-        document.getElementById('edit-start').value = data.trans_min;
-        document.getElementById('edit-end').value = data.trans_max;
+        _setVal('edit-start', data.trans_min);
+        _setVal('edit-end', data.trans_max);
       } catch (e) {
         console.error(e);
       }
@@ -2036,7 +2812,32 @@
     }
 
     // ================= SETTINGS LOGIC =================
-    function selectProvider(prov) {
+    async function autoSaveConfigPatch(patch) {
+      try {
+        await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch)
+        });
+      } catch (e) {
+        console.error('Auto-save config failed:', e);
+      }
+    }
+
+    function updateActiveModelBadges() {
+      const prov = document.querySelector('input[name="provider"]:checked')?.value || 'llmgate';
+      const isGemini = prov === 'gemini_free';
+      const activeModel = isGemini
+        ? (document.getElementById('cfg-gemini-model')?.value.trim() || 'gemini-3.5-flash')
+        : (document.getElementById('cfg-llmgate-model')?.value.trim() || 'gemini-3.8-flash');
+      const badgeText = (isGemini ? 'Gemini: ' : 'LLMGate: ') + activeModel;
+      const sbBadge = document.getElementById('sidebar-model-badge');
+      if (sbBadge) sbBadge.innerText = badgeText;
+      const dockBadge = document.getElementById('dock-model-badge');
+      if (dockBadge) dockBadge.innerText = badgeText;
+    }
+
+    function selectProvider(prov, shouldSave = false) {
       const geminiRadio = document.getElementById('cfg-prov-gemini');
       const llmgateRadio = document.getElementById('cfg-prov-llmgate');
       const geminiPanel = document.getElementById('panel-gemini-free');
@@ -2056,6 +2857,10 @@
         llmgatePanel.classList.remove('hidden');
         cardGemini.className = "cursor-pointer border-2 border-slate-200 hover:border-slate-300 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
         cardLlmgate.className = "cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
+      }
+      updateActiveModelBadges();
+      if (shouldSave) {
+        autoSaveConfigPatch({ active_provider: prov });
       }
     }
 
@@ -2086,13 +2891,125 @@
         }
         if (!found) select.value = "";
       }
+      updateActiveModelBadges();
+      autoSaveConfigPatch({ gemini_free: { model: m } });
     }
 
     function onGeminiModelSelectChange() {
       const select = document.getElementById('cfg-gemini-model-select');
       if (select && select.value) {
         document.getElementById('cfg-gemini-model').value = select.value;
+        updateActiveModelBadges();
+        autoSaveConfigPatch({ gemini_free: { model: select.value } });
       }
+    }
+
+    window.llmgatePricingMap = window.llmgatePricingMap || {};
+    window.llmgateConversion = window.llmgateConversion || { vnd_per_credit: 1000, usdt_per_credit: 25 };
+
+    function _escPricingHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function _fmtCredits(val) {
+      const n = Number(val || 0);
+      if (!n) return '0';
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(4)));
+    }
+
+    function _fmtVndFromCredits(val) {
+      const rate = Number(window.llmgateConversion?.vnd_per_credit || 1000);
+      const vnd = Number(val || 0) * rate;
+      if (!vnd) return '0 ₫';
+      return `${Math.round(vnd).toLocaleString('vi-VN')} ₫`;
+    }
+
+    function _fmtContextLen(len) {
+      const n = Number(len || 0);
+      if (!n) return '';
+      if (n >= 1000000) return `${(n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1)}M ctx`;
+      if (n >= 1000) return `${Math.round(n / 1000)}K ctx`;
+      return `${n} ctx`;
+    }
+
+    function renderLLMGateModelPricingCard() {
+      const card = document.getElementById('llmgate-model-pricing-card');
+      const input = document.getElementById('cfg-llmgate-model');
+      if (!card || !input) return;
+
+      const modelId = input.value.trim();
+      const p = window.llmgatePricingMap?.[modelId];
+      if (!modelId || !p) {
+        card.classList.add('hidden');
+        card.innerHTML = '';
+        return;
+      }
+
+      if (p.pricing_type && p.pricing_type !== 'token') {
+        card.classList.remove('hidden');
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-mono font-semibold text-slate-800">${_escPricingHtml(modelId)}</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">${_escPricingHtml(p.pricing_type)}</span>
+          </div>
+          <div class="text-[11px] text-slate-500">Model không tính phí theo token văn bản (Loại: ${_escPricingHtml(p.pricing_type)}).</div>
+        `;
+        return;
+      }
+
+      const mult = Number(p.price_multiplier || 1);
+      const multBadge = mult && mult !== 1
+        ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-mono text-[10px] font-semibold">${mult}x</span>`
+        : '';
+      const ctxStr = _fmtContextLen(p.context_length);
+      const ownerBadge = p.owned_by ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">${_escPricingHtml(p.owned_by)}</span>` : '';
+      const ctxBadge = ctxStr ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px]">${ctxStr}</span>` : '';
+
+      const threshold = Number(p.context_threshold || 0);
+      const hasTier2 = threshold > 0 && (Number(p.price_input_tier2 || 0) > 0 || Number(p.price_output_tier2 || 0) > 0);
+      const tierLabel = threshold > 0 ? `Cơ bản (≤${Math.round(threshold / 1000)}K)` : 'Giá / 1M tokens';
+      const tier2Html = hasTier2
+        ? `<div class="text-[10px] text-slate-500 pt-1 border-t border-slate-100 flex items-center justify-between">
+             <span>Vượt &gt;${Math.round(threshold / 1000)}K tokens:</span>
+             <span class="font-mono">In ${_fmtCredits(p.price_input_tier2)} · Out ${_fmtCredits(p.price_output_tier2)} · Cache ${_fmtCredits(p.price_cache_read_tier2)} cr/1M</span>
+           </div>`
+        : '';
+
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-1.5">
+          <div class="flex items-center space-x-1.5 flex-wrap">
+            <span class="font-mono font-bold text-xs text-slate-800">${_escPricingHtml(modelId)}</span>
+            ${ownerBadge}
+            ${ctxBadge}
+            ${multBadge}
+          </div>
+          <span class="text-[10px] text-slate-400 font-mono">${tierLabel} · 1 cr = ${(window.llmgateConversion?.vnd_per_credit || 1000).toLocaleString('vi-VN')} ₫</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+          <div class="p-2 rounded-md bg-slate-50 border border-slate-200/80">
+            <div class="text-[10px] text-slate-400 uppercase">Input / 1M</div>
+            <div class="font-mono font-bold text-slate-800">${_fmtCredits(p.price_input)} cr</div>
+            <div class="text-[10px] text-slate-500 font-mono">${_fmtVndFromCredits(p.price_input)}</div>
+          </div>
+          <div class="p-2 rounded-md bg-slate-50 border border-slate-200/80">
+            <div class="text-[10px] text-slate-400 uppercase">Output / 1M</div>
+            <div class="font-mono font-bold text-indigo-700">${_fmtCredits(p.price_output)} cr</div>
+            <div class="text-[10px] text-slate-500 font-mono">${_fmtVndFromCredits(p.price_output)}</div>
+          </div>
+          <div class="p-2 rounded-md bg-slate-50 border border-slate-200/80">
+            <div class="text-[10px] text-slate-400 uppercase">Cache Read / 1M</div>
+            <div class="font-mono font-semibold text-emerald-700">${_fmtCredits(p.price_cache_read)} cr</div>
+            <div class="text-[10px] text-slate-500 font-mono">${_fmtVndFromCredits(p.price_cache_read)}</div>
+          </div>
+          <div class="p-2 rounded-md bg-slate-50 border border-slate-200/80">
+            <div class="text-[10px] text-slate-400 uppercase">Cache Write / 1M</div>
+            <div class="font-mono font-semibold text-slate-700">${_fmtCredits(p.price_cache_write)} cr</div>
+            <div class="text-[10px] text-slate-500 font-mono">${_fmtVndFromCredits(p.price_cache_write)}</div>
+          </div>
+        </div>
+        ${tier2Html}
+      `;
     }
 
     function setLLMGateModel(m) {
@@ -2110,12 +3027,77 @@
         }
         if (!found) select.value = "";
       }
+      renderLLMGateModelPricingCard();
+      updateActiveModelBadges();
+      autoSaveConfigPatch({ llmgate: { model: m } });
     }
 
     function onLLMGateModelSelectChange() {
       const select = document.getElementById('cfg-llmgate-model-select');
       if (select && select.value) {
         document.getElementById('cfg-llmgate-model').value = select.value;
+        updateActiveModelBadges();
+        autoSaveConfigPatch({ llmgate: { model: select.value } });
+      }
+      renderLLMGateModelPricingCard();
+    }
+
+    async function queryGeminiModels(silent = false) {
+      const key = document.getElementById('cfg-gemini-key')?.value.trim();
+      const btn = document.getElementById('btn-fetch-gemini-models');
+      const badge = document.getElementById('gemini-models-badge');
+      if (!key) {
+        if (!silent) alert("Vui lòng nhập Gemini Free API Key trước!");
+        return;
+      }
+      if (btn) btn.innerHTML = '<span>⏳</span><span>Đang tải...</span>';
+      try {
+        const res = await fetch(`/api/models/gemini?api_key=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        if (data.success && data.models && data.models.length > 0) {
+          const select = document.getElementById('cfg-gemini-model-select');
+          const currentVal = document.getElementById('cfg-gemini-model')?.value.trim();
+          const groups = {
+            g3: { label: "🌟 Gemini 3.x", models: [] },
+            g25: { label: "⚡ Gemini 2.5", models: [] },
+            g20: { label: "🚀 Gemini 2.0", models: [] },
+            others: { label: "📦 Khác", models: [] },
+          };
+          data.models.forEach(m => {
+            const ml = m.toLowerCase();
+            if (ml.includes('gemini-3')) groups.g3.models.push(m);
+            else if (ml.includes('gemini-2.5')) groups.g25.models.push(m);
+            else if (ml.includes('gemini-2.0')) groups.g20.models.push(m);
+            else groups.others.models.push(m);
+          });
+
+          select.innerHTML = `<option value="">-- Chọn model (${data.models.length} model khả dụng) --</option>`;
+          for (const [_, grp] of Object.entries(groups)) {
+            if (grp.models.length > 0) {
+              const optGroup = document.createElement('optgroup');
+              optGroup.label = `${grp.label} (${grp.models.length})`;
+              grp.models.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                optGroup.appendChild(opt);
+              });
+              select.appendChild(optGroup);
+            }
+          }
+          if (badge) badge.innerText = `(${data.models.length} model)`;
+          if (currentVal) select.value = currentVal;
+          window._geminiModelsFetchedOnce = true;
+          if (!silent) {
+            appendLog(`Đã tải thành công ${data.models.length} model từ Google Gemini API!`, 'success');
+          }
+        } else if (!silent) {
+          alert(`Không thể lấy model Gemini: ${data.error || 'Không tìm thấy model'}`);
+        }
+      } catch (e) {
+        if (!silent) alert(`Lỗi kết nối tới server: ${e}`);
+      } finally {
+        if (btn) btn.innerHTML = '<span>🔄</span><span>Tải danh sách model</span>';
       }
     }
 
@@ -2133,6 +3115,9 @@
         const res = await fetch(`/api/models/llmgate?api_key=${encodeURIComponent(key)}&base_url=${encodeURIComponent(base)}`);
         const data = await res.json();
         if (data.success && data.models && data.models.length > 0) {
+          window.llmgatePricingMap = data.pricing || {};
+          if (data.conversion) window.llmgateConversion = data.conversion;
+
           const select = document.getElementById('cfg-llmgate-model-select');
           const currentVal = document.getElementById('cfg-llmgate-model').value.trim();
 
@@ -2169,11 +3154,14 @@
               grp.models.forEach(m => {
                 const opt = document.createElement('option');
                 opt.value = m;
+                const p = window.llmgatePricingMap[m];
                 let note = '';
-                if (m === 'gemini-3.8-flash') note = ' ⚡ (Mới nhất - Khuyên dùng)';
-                else if (m === 'gemini-3.7-flash') note = ' ⭐ (Chuẩn cân bằng)';
-                else if (m === 'gemini-3.5-flash') note = ' ⚡ (Tốc độ cao)';
-                else if (m.includes('claude-sonnet-4-5')) note = ' ⭐';
+                if (p && (!p.pricing_type || p.pricing_type === 'token')) {
+                  const multNote = p.price_multiplier && p.price_multiplier !== 1 ? ` (${p.price_multiplier}x)` : '';
+                  note = ` — In: ${_fmtCredits(p.price_input)} | Out: ${_fmtCredits(p.price_output)} cr/1M${multNote}`;
+                } else if (p && p.pricing_type) {
+                  note = ` [${p.pricing_type}]`;
+                }
                 opt.textContent = m + note;
                 optGroup.appendChild(opt);
               });
@@ -2187,6 +3175,8 @@
           if (currentVal) {
             select.value = currentVal;
           }
+          window._llmgateModelsFetchedOnce = true;
+          renderLLMGateModelPricingCard();
 
           if (!silent) {
             appendLog(`Đã tải thành công ${data.models.length} model từ LLMGate!`, 'success');
@@ -2206,6 +3196,14 @@
       try {
         const res = await fetch('/api/config');
         const cfg = await res.json();
+        window._settingsLoadedOnce = true;
+
+        if (cfg.ui_theme === 'dark' || cfg.ui_theme === 'light') {
+          const wantDark = cfg.ui_theme === 'dark';
+          document.documentElement.classList.toggle('dark', wantDark);
+          localStorage.setItem('novelStudioTheme', cfg.ui_theme);
+          syncThemeToggleLabel();
+        }
 
         selectProvider(cfg.active_provider || 'gemini_free');
 
@@ -2223,6 +3221,9 @@
         document.getElementById('cfg-llmgate-model').value = llmModel;
         const llmSelect = document.getElementById('cfg-llmgate-model-select');
         if (llmSelect) llmSelect.value = llmModel;
+        const llmReason = document.getElementById('cfg-llmgate-reasoning');
+        if (llmReason) llmReason.value = cfg.llmgate?.reasoning_effort || 'default';
+        renderLLMGateModelPricingCard();
 
         // Shared
         document.getElementById('cfg-glossary-mode').value = cfg.glossary_mode || 'full_cache';
@@ -2232,12 +3233,17 @@
         const isGemini = cfg.active_provider === 'gemini_free';
         const activeModel = isGemini ? geminiModel : llmModel;
         const badgeText = (isGemini ? 'Gemini: ' : 'LLMGate: ') + activeModel;
-        document.getElementById('sidebar-model-badge').innerText = badgeText;
-        document.getElementById('dock-model-badge').innerText = badgeText;
+        const sbBadge = document.getElementById('sidebar-model-badge');
+        if (sbBadge) sbBadge.innerText = badgeText;
+        const dockBadge = document.getElementById('dock-model-badge');
+        if (dockBadge) dockBadge.innerText = badgeText;
 
-        // Auto fetch models if API key exists
-        if (cfg.llmgate?.api_key) {
+        // Auto fetch models only once on initial load (manual refresh button always works)
+        if (cfg.llmgate?.api_key && !window._llmgateModelsFetchedOnce) {
           queryLLMGateModels(true);
+        }
+        if (cfg.gemini_free?.api_key && !window._geminiModelsFetchedOnce) {
+          queryGeminiModels(true);
         }
       } catch (e) {
         console.error(e);
@@ -2252,6 +3258,7 @@
       const llmKey = document.getElementById('cfg-llmgate-key').value.trim();
       const llmBase = document.getElementById('cfg-llmgate-base').value.trim();
       const llmModel = document.getElementById('cfg-llmgate-model').value.trim();
+      const llmReasoning = document.getElementById('cfg-llmgate-reasoning')?.value || 'default';
 
       const mode = document.getElementById('cfg-glossary-mode').value;
       const discordWebhook = document.getElementById('cfg-discord-webhook').value.trim();
@@ -2259,7 +3266,7 @@
       const payload = {
         active_provider: prov,
         gemini_free: { api_key: geminiKey, model: geminiModel },
-        llmgate: { api_key: llmKey, base_url: llmBase, model: llmModel },
+        llmgate: { api_key: llmKey, base_url: llmBase, model: llmModel, reasoning_effort: llmReasoning },
         glossary_mode: mode,
         discord_webhook_url: discordWebhook
       };
@@ -2793,7 +3800,10 @@
                 <div class="font-bold text-slate-800">Tập ${item.ep} <span class="font-normal text-slate-500">(${escapeHtml(item.filename)})</span></div>
                 <ul class="list-disc list-inside text-rose-700 mt-0.5">${item.problems.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
               </div>
-              <button onclick="openFileInEditor('${escapeQuotes(item.path)}')" class="px-2 py-1 bg-white border border-slate-300 hover:bg-slate-100 rounded text-[11px] shrink-0">Mở file</button>
+              <div class="flex items-center space-x-1.5 shrink-0">
+                <button onclick="openChapterInStudioEditor(${item.ep}, 'translated')" class="px-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded text-[11px] font-medium">✏️ Sửa trên Studio</button>
+                <button onclick="openFileInEditor('${escapeQuotes(item.path)}')" class="px-2 py-1 bg-white border border-slate-300 hover:bg-slate-100 rounded text-[11px]">Mở file</button>
+              </div>
             </div>
           `;
         });
@@ -2804,13 +3814,477 @@
       }
     }
 
+    // Chapter Side-by-Side Editor
+    let editorChapters = [];
+
+    async function loadEditorIndex(targetEp = null, rightSource = null) {
+      const res = await fetch('/api/chapters/index');
+      const data = await res.json();
+      editorChapters = data.chapters || [];
+      const sel = document.getElementById('editor-ep-select');
+      if (!sel) return;
+      sel.innerHTML = '';
+      if (editorChapters.length === 0) {
+        sel.innerHTML = '<option value="">Chưa có chương nào</option>';
+        return;
+      }
+      editorChapters.forEach(c => {
+        const flags = [
+          c.raw ? 'Raw' : '',
+          c.translated ? 'Dịch' : '',
+          (c.retranslated && c.retranslated.length) ? `Dịch lại(${c.retranslated.length})` : ''
+        ].filter(Boolean).join(' • ');
+        const opt = document.createElement('option');
+        opt.value = String(c.ep);
+        opt.textContent = `Tập ${c.ep} (${flags})`;
+        sel.appendChild(opt);
+      });
+      if (targetEp !== null && editorChapters.some(c => c.ep === Number(targetEp))) {
+        sel.value = String(targetEp);
+      }
+      if (rightSource) {
+        document.getElementById('editor-right-source').value = rightSource;
+      }
+      await onEditorChapterChange();
+    }
+
+    function stepEditorChapter(delta) {
+      const sel = document.getElementById('editor-ep-select');
+      if (!sel || sel.options.length === 0) return;
+      const nextIdx = sel.selectedIndex + delta;
+      if (nextIdx >= 0 && nextIdx < sel.options.length) {
+        sel.selectedIndex = nextIdx;
+        onEditorChapterChange();
+      }
+    }
+
+    async function onEditorChapterChange() {
+      await Promise.all([loadEditorPane('left'), loadEditorPane('right')]);
+    }
+
+    async function loadEditorPane(side, useSubfile = false) {
+      const ep = Number(document.getElementById('editor-ep-select').value || 0);
+      if (!ep) return;
+      const sourceSel = document.getElementById(`editor-${side}-source`);
+      const subSel = document.getElementById(`editor-${side}-subfile`);
+      const fileLabel = document.getElementById(`editor-${side}-file`);
+      const txtEl = document.getElementById(`editor-${side}-text`);
+      const source = sourceSel.value;
+
+      const ch = editorChapters.find(c => c.ep === ep);
+      let subfile = '';
+      if (source === 'retranslated' && ch && ch.retranslated && ch.retranslated.length > 0) {
+        if (!useSubfile) {
+          subSel.innerHTML = ch.retranslated.map(r => `<option value="${escapeHtml(r.filename)}">${escapeHtml(r.filename)}</option>`).join('');
+          subSel.value = ch.retranslated[ch.retranslated.length - 1].filename;
+        }
+        subSel.classList.remove('hidden');
+        subfile = subSel.value;
+      } else {
+        subSel.classList.add('hidden');
+        subSel.innerHTML = '';
+      }
+
+      const qs = new URLSearchParams({ep: String(ep), source, filename: subfile});
+      const res = await fetch(`/api/chapters/content?${qs.toString()}`);
+      const data = await res.json();
+      txtEl.value = data.exists ? (data.text || '') : `[Chưa có file ${source} cho Tập ${ep}]`;
+      txtEl.dataset.filename = data.exists ? data.filename : '';
+      fileLabel.innerText = data.exists ? data.filename : 'Chưa có';
+      if (!subSel.classList.contains('hidden')) fileLabel.classList.add('hidden');
+      else fileLabel.classList.remove('hidden');
+
+      if (side === 'right') {
+        const isReadOnly = source === 'raw' || !data.exists;
+        txtEl.readOnly = isReadOnly;
+        const promoteBtn = document.getElementById('btn-editor-promote');
+        if (promoteBtn) {
+          if (source === 'retranslated' && data.exists) promoteBtn.classList.remove('hidden');
+          else promoteBtn.classList.add('hidden');
+        }
+        updateEditorAuditBar(data.audit, source, data.exists);
+      }
+      editorUpdateFind(false);
+    }
+
+    function updateEditorAuditBar(audit, source, exists) {
+      const bar = document.getElementById('editor-audit-bar');
+      if (!bar) return;
+      if (source === 'raw') {
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-600';
+        bar.innerText = '📖 Khung phải đang ở chế độ xem Raw (chỉ đọc). Hãy chọn Dịch hoặc Dịch lại để chỉnh sửa.';
+        return;
+      }
+      if (!exists) {
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-500';
+        bar.innerText = 'Chưa có bản dịch cho nguồn này ở tập đang chọn.';
+        return;
+      }
+      if (!audit || audit.ok) {
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
+        bar.innerText = '✅ Hậu kiểm sạch: Không sót tiếng Nhật, cân bằng ngoặc 『』/“”, không dính từ tránh dịch.';
+      } else {
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-medium';
+        bar.innerText = '⚠️ Cảnh báo hậu kiểm: ' + (audit.warnings || []).join(' • ');
+      }
+    }
+
+    let editorMatches = []; // [{side: 'left'|'right', start, end}]
+    let editorMatchCursor = -1;
+
+    function syncEditorScroll(side) {
+      const txtEl = document.getElementById(`editor-${side}-text`);
+      const bdEl = document.getElementById(`editor-${side}-backdrop`);
+      if (txtEl && bdEl) {
+        bdEl.scrollTop = txtEl.scrollTop;
+      }
+    }
+
+    function _renderBackdropForSide(side) {
+      const txtEl = document.getElementById(`editor-${side}-text`);
+      const bdEl = document.getElementById(`editor-${side}-backdrop`);
+      if (!txtEl || !bdEl) return;
+      const text = txtEl.value || '';
+      const sideMatches = editorMatches
+        .map((m, idx) => ({...m, globalIdx: idx}))
+        .filter(m => m.side === side);
+      if (sideMatches.length === 0) {
+        bdEl.innerHTML = '';
+        return;
+      }
+      let html = '';
+      let last = 0;
+      for (const m of sideMatches) {
+        html += escapeHtml(text.slice(last, m.start));
+        const cls = (m.globalIdx === editorMatchCursor) ? 'editor-hl-active' : 'editor-hl';
+        html += `<mark class="${cls}">${escapeHtml(text.slice(m.start, m.end))}</mark>`;
+        last = m.end;
+      }
+      html += escapeHtml(text.slice(last)) + '\n';
+      bdEl.innerHTML = html;
+      bdEl.scrollTop = txtEl.scrollTop;
+    }
+
+    function _renderAllBackdrops() {
+      _renderBackdropForSide('left');
+      _renderBackdropForSide('right');
+    }
+
+    function _scrollPaneToMatch(m, focusTextarea = false) {
+      if (!m) return;
+      const txtEl = document.getElementById(`editor-${m.side}-text`);
+      if (!txtEl) return;
+      const cs = window.getComputedStyle(txtEl);
+      const mirror = document.createElement('div');
+      ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'boxSizing'].forEach(p => {
+        mirror.style[p] = cs[p];
+      });
+      mirror.style.position = 'absolute';
+      mirror.style.visibility = 'hidden';
+      mirror.style.whiteSpace = 'pre-wrap';
+      mirror.style.wordBreak = 'break-word';
+      mirror.style.width = `${txtEl.clientWidth}px`;
+      mirror.textContent = txtEl.value.slice(0, m.start);
+      const marker = document.createElement('span');
+      marker.textContent = txtEl.value.slice(m.start, m.end) || ' ';
+      mirror.appendChild(marker);
+      document.body.appendChild(mirror);
+      const targetTop = Math.max(0, marker.offsetTop - txtEl.clientHeight / 3);
+      document.body.removeChild(mirror);
+
+      txtEl.scrollTop = targetTop;
+      syncEditorScroll(m.side);
+      if (focusTextarea) {
+        txtEl.focus({preventScroll: true});
+        txtEl.setSelectionRange(m.start, m.end);
+      }
+    }
+
+    function _updateFindBadge() {
+      const cntEl = document.getElementById('editor-find-count');
+      if (!cntEl) return;
+      const n = editorMatches.length;
+      if (n === 0) {
+        cntEl.innerText = '0/0';
+        return;
+      }
+      if (editorMatchCursor < 0) {
+        cntEl.innerText = `0/${n}`;
+        return;
+      }
+      const m = editorMatches[editorMatchCursor];
+      const target = (document.getElementById('editor-find-target')?.value || 'both');
+      const sideTag = target === 'both' ? (m.side === 'left' ? ' Trái' : ' Phải') : '';
+      cntEl.innerText = `${editorMatchCursor + 1}/${n}${sideTag}`;
+    }
+
+    function editorUpdateFind(jumpToFirst = false) {
+      const q = document.getElementById('editor-find')?.value || '';
+      const target = (document.getElementById('editor-find-target')?.value || 'both');
+      editorMatches = [];
+      editorMatchCursor = -1;
+
+      if (q) {
+        const needle = q.toLowerCase();
+        const sides = target === 'both' ? ['left', 'right'] : [target];
+        for (const side of sides) {
+          const txtEl = document.getElementById(`editor-${side}-text`);
+          const hay = (txtEl?.value || '').toLowerCase();
+          if (!hay) continue;
+          let pos = 0;
+          while ((pos = hay.indexOf(needle, pos)) !== -1) {
+            editorMatches.push({side, start: pos, end: pos + q.length});
+            pos += Math.max(1, q.length);
+          }
+        }
+      }
+
+      if (editorMatches.length > 0 && jumpToFirst) {
+        editorMatchCursor = 0;
+        _scrollPaneToMatch(editorMatches[0], false);
+      }
+      _updateFindBadge();
+      _renderAllBackdrops();
+    }
+
+    function editorFindStep(delta) {
+      const q = document.getElementById('editor-find')?.value || '';
+      if (!q) return document.getElementById('editor-find')?.focus();
+      if (editorMatches.length === 0) {
+        editorUpdateFind(false);
+        if (editorMatches.length === 0) return;
+      }
+      const n = editorMatches.length;
+      if (editorMatchCursor < 0) {
+        editorMatchCursor = delta >= 0 ? 0 : n - 1;
+      } else {
+        editorMatchCursor = (editorMatchCursor + delta + n) % n;
+      }
+      _updateFindBadge();
+      _renderAllBackdrops();
+      _scrollPaneToMatch(editorMatches[editorMatchCursor], false);
+    }
+
+    function editorFindJapaneseChar() {
+      const targetSel = document.getElementById('editor-find-target');
+      if (targetSel) targetSel.value = 'right';
+      const txtEl = document.getElementById('editor-right-text');
+      const findEl = document.getElementById('editor-find');
+      if (!txtEl) return;
+      const bodyLines = txtEl.value.split('\n').filter(ln => {
+        const s = ln.trim();
+        return !s.startsWith('**Tên gốc') && !s.startsWith('**Thuộc:');
+      });
+      const bodyMatch = bodyLines.join('\n').match(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]+/);
+      if (!bodyMatch) {
+        alert('✅ Không phát hiện ký tự Nhật/Hán nào trong Khung Phải!');
+        return;
+      }
+      if (findEl) findEl.value = bodyMatch[0];
+      editorUpdateFind(false);
+      editorFindStep(1);
+    }
+
+    function editorReplaceCurrent() {
+      const findStr = document.getElementById('editor-find').value;
+      const repStr = document.getElementById('editor-replace').value;
+      const txtEl = document.getElementById('editor-right-text');
+      if (!findStr) return alert('Nhập chữ cần tìm ở ô Tìm kiếm');
+      if (txtEl.readOnly) return alert('Khung phải đang ở chế độ chỉ đọc!');
+
+      let rightIdx = -1;
+      if (editorMatchCursor >= 0 && editorMatches[editorMatchCursor]?.side === 'right') {
+        rightIdx = editorMatchCursor;
+      } else {
+        rightIdx = editorMatches.findIndex(m => m.side === 'right');
+      }
+      if (rightIdx === -1) {
+        return alert(`Không tìm thấy "${findStr}" trong Khung Phải.`);
+      }
+
+      const m = editorMatches[rightIdx];
+      txtEl.value = txtEl.value.slice(0, m.start) + repStr + txtEl.value.slice(m.end);
+      editorUpdateFind(false);
+      const nextRightIdx = editorMatches.findIndex(x => x.side === 'right' && x.start >= m.start);
+      if (nextRightIdx !== -1) {
+        editorMatchCursor = nextRightIdx;
+      } else {
+        editorMatchCursor = editorMatches.findIndex(x => x.side === 'right');
+      }
+      _updateFindBadge();
+      _renderAllBackdrops();
+      if (editorMatchCursor >= 0) {
+        _scrollPaneToMatch(editorMatches[editorMatchCursor], false);
+      }
+    }
+
+    function editorReplaceAll() {
+      const findStr = document.getElementById('editor-find').value;
+      const repStr = document.getElementById('editor-replace').value;
+      const txtEl = document.getElementById('editor-right-text');
+      if (!findStr) return alert('Nhập chữ cần tìm ở ô "Tìm chữ..."');
+      if (txtEl.readOnly) return alert('Khung phải đang ở chế độ chỉ đọc!');
+      const parts = txtEl.value.split(findStr);
+      const count = parts.length - 1;
+      if (count === 0) return alert(`Không tìm thấy "${findStr}" trong khung phải.`);
+      txtEl.value = parts.join(repStr);
+      editorUpdateFind(false);
+      appendLog(`🔄 Đã thay ${count} chỗ "${findStr}" -> "${repStr}" (hãy bấm Lưu Chương để ghi file)`, 'info');
+    }
+
+    async function saveEditorChapter() {
+      const ep = Number(document.getElementById('editor-ep-select').value || 0);
+      const source = document.getElementById('editor-right-source').value;
+      const txtEl = document.getElementById('editor-right-text');
+      const filename = (txtEl.dataset.filename || document.getElementById('editor-right-file').textContent || '').trim();
+      const content = txtEl.value;
+      if (source === 'raw' || !filename || filename === 'Chưa có') {
+        return alert('Không thể lưu: hãy chọn nguồn Dịch hoặc Dịch lại có file tồn tại.');
+      }
+      const res = await fetch('/api/chapters/save', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ep, source, filename, content})
+      });
+      const data = await res.json();
+      if (data.success) {
+        updateEditorAuditBar(data.audit, source, true);
+        syncHistoryButtons('btn-editor-undo', 'btn-editor-redo', data, 'File');
+        alert(`✅ Đã lưu ${source}/${data.filename}!`);
+        if (document.getElementById('editor-left-source').value === source) {
+          loadEditorPane('left', true);
+        }
+      } else {
+        alert(data.error || 'Lỗi lưu chương');
+      }
+    }
+
+    async function editorPromoteToTranslated() {
+      const ep = Number(document.getElementById('editor-ep-select').value || 0);
+      const ch = editorChapters.find(c => c.ep === ep);
+      const txtEl = document.getElementById('editor-right-text');
+      const curName = (txtEl.dataset.filename || document.getElementById('editor-right-file').textContent || '').trim();
+      const targetFilename = (ch && ch.translated && ch.translated.filename)
+        ? ch.translated.filename
+        : curName.replace(/_debug\.md$/i, '.md');
+      if (!confirm(`Chép đè nội dung đang sửa sang Bản Dịch chính (translated/${targetFilename})?`)) return;
+      const content = txtEl.value;
+      const res = await fetch('/api/chapters/save', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ep, source: 'translated', filename: targetFilename, content})
+      });
+      const data = await res.json();
+      if (data.success) {
+        syncHistoryButtons('btn-editor-undo', 'btn-editor-redo', data, 'File');
+        alert(`✅ Đã chép sang translated/${data.filename}!`);
+        await loadEditorIndex(ep, 'translated');
+      } else {
+        alert(data.error || 'Lỗi chép sang bản dịch chính');
+      }
+    }
+
+    async function openChapterInStudioEditor(ep, rightSource = 'translated') {
+      switchTab('editor');
+      await loadEditorIndex(ep, rightSource);
+    }
+
+    function syncHistoryButtons(undoId, redoId, data, suffix = '') {
+      const uBtn = document.getElementById(undoId);
+      const rBtn = document.getElementById(redoId);
+      const uCount = Number(data?.undo_count || 0);
+      const rCount = Number(data?.redo_count || 0);
+      const tag = suffix ? ` ${suffix}` : '';
+      if (uBtn) {
+        uBtn.disabled = uCount <= 0;
+        uBtn.innerText = uCount > 0 ? `↩️ Hoàn Tác${tag} (${uCount})` : `↩️ Hoàn Tác${tag}`;
+        uBtn.title = data?.next_undo
+          ? `Hoàn tác: ${data.next_undo.label} (${data.next_undo.ts})`
+          : `Chưa có bước để hoàn tác`;
+      }
+      if (rBtn) {
+        rBtn.disabled = rCount <= 0;
+        rBtn.innerText = rCount > 0 ? `↪️ Làm Lại${tag} (${rCount})` : `↪️ Làm Lại${tag}`;
+        rBtn.title = data?.next_redo
+          ? `Làm lại: ${data.next_redo.label} (${data.next_redo.ts})`
+          : `Chưa có bước để làm lại`;
+      }
+    }
+
+    async function refreshGlossaryHistory() {
+      try {
+        const res = await fetch('/api/glossary/history');
+        const data = await res.json();
+        syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+      } catch (e) {}
+    }
+
+    async function glossaryUndoRedo(dir) {
+      try {
+        const res = await fetch(`/api/glossary/${dir}`, { method: 'POST' });
+        const data = await res.json();
+        syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+        if (data.success) {
+          const verb = dir === 'undo' ? 'Đã hoàn tác' : 'Đã làm lại';
+          appendLog(`↩️ ${verb} Glossary: ${data.label || ''}`, 'info');
+          await loadGlossary();
+        } else {
+          alert(data.error || 'Không có bước nào để thực hiện');
+        }
+      } catch (e) {
+        alert(`Lỗi kết nối: ${e}`);
+      }
+    }
+
+    async function refreshEditorHistory() {
+      try {
+        const res = await fetch('/api/editor/history');
+        const data = await res.json();
+        syncHistoryButtons('btn-editor-undo', 'btn-editor-redo', data);
+      } catch (e) {}
+    }
+
+    async function editorFileUndoRedo(dir) {
+      try {
+        const res = await fetch(`/api/editor/${dir}`, { method: 'POST' });
+        const data = await res.json();
+        syncHistoryButtons('btn-editor-undo', 'btn-editor-redo', data);
+        if (data.success) {
+          const verb = dir === 'undo' ? 'Đã hoàn tác' : 'Đã làm lại';
+          appendLog(`↩️ ${verb} Biên Tập Chương: ${data.label || ''}`, 'info');
+          const curEp = Number(document.getElementById('editor-ep-select')?.value || 0) || null;
+          await loadEditorIndex(curEp);
+        } else {
+          alert(data.error || 'Không có bước nào để thực hiện');
+        }
+      } catch (e) {
+        alert(`Lỗi kết nối: ${e}`);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const tag = (document.activeElement?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const gTab = document.getElementById('tab-glossary');
+      if (!gTab || gTab.classList.contains('hidden')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        glossaryUndoRedo('undo');
+      } else if (k === 'y' || (k === 'z' && e.shiftKey)) {
+        e.preventDefault();
+        glossaryUndoRedo('redo');
+      }
+    });
+
     // Glossary
     async function loadGlossary() {
       const res = await fetch('/api/glossary');
       const data = await res.json();
       glossaryData = data.terms || [];
-      document.getElementById('glossary-total-count').innerText = `${glossaryData.length} mục`;
-      renderGlossaryTable(glossaryData);
+      filterGlossary();
+      refreshGlossaryHistory();
     }
 
     function renderGlossaryTable(terms) {
@@ -2819,14 +4293,19 @@
       terms.forEach(t => {
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition text-slate-700';
+        const jpHtml = t.jp_raw
+          ? `<span class="font-mono text-[11px] text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${escapeHtml(t.jp_raw)}</span>`
+          : `<span class="text-[11px] text-slate-400 italic">— Chưa có —</span>`;
+        const forbHtml = t.forbidden ? `<div class="text-[11px] text-rose-600 font-medium">Tránh: ${escapeHtml(t.forbidden)}</div>` : '';
+        const noteHtml = t.note ? `<div class="text-[11px] text-slate-500 truncate max-w-xs" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : '';
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400">${t.tag || 'TERM'}</td>
-          <td class="py-2.5 px-3 font-medium text-slate-900">${t.name}</td>
-          <td class="py-2.5 px-3 text-slate-500">${t.category}</td>
-          <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600">${t.current}</td>
-          <td class="py-2.5 px-3 font-semibold text-indigo-600 font-mono">${escapeHtml(t.proposed)}</td>
+          <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400">${escapeHtml(t.tag || 'TERM')}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(t.name)}</td>
+          <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${escapeHtml(t.category)}</td>
+          <td class="py-2.5 px-3">${jpHtml}</td>
+          <td class="py-2.5 px-3">${forbHtml}${noteHtml || (!forbHtml ? '<span class="text-slate-300">—</span>' : '')}</td>
           <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
-            <button onclick="editGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.source || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition" title="Sửa tên">✏️</button>
+            <button onclick="openEditTermModal('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition" title="Chỉnh sửa thẻ">✏️</button>
             <button onclick="deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition" title="Xóa thẻ">🗑️</button>
           </td>
         `;
@@ -2834,18 +4313,52 @@
       });
     }
 
-    async function editGlossaryTerm(tag, oldName, oldRaw, file) {
-      const newName = prompt(`Sửa tên hiển thị cho [${tag}]:`, oldName);
-      if (newName === null || !newName.trim()) return;
-      const newRaw = prompt(`Tên gốc tiếng Nhật (Kanji/Katakana, có thể để trống):`, oldRaw === 'Nhân vật' || oldRaw === 'Canon' ? '' : oldRaw);
-      if (newRaw === null) return;
+    function openEditTermModal(tag, file) {
+      const item = glossaryData.find(t => t.tag === tag && t.file === file);
+      if (!item) return;
+      document.getElementById('edit-term-tag').value = item.tag || '';
+      document.getElementById('edit-term-file').value = item.file || 'terms.md';
+      document.getElementById('edit-term-old-name').value = item.name || '';
+      document.getElementById('edit-term-badge').innerText = `${item.tag} (${item.category})`;
+      document.getElementById('edit-term-vi').value = item.name || '';
+      document.getElementById('edit-term-raw').value = item.jp_raw || '';
+      document.getElementById('edit-term-forbidden').value = item.forbidden || '';
+      document.getElementById('edit-term-note').value = item.edit_note || '';
+      const prWrap = document.getElementById('edit-term-pronouns-wrap');
+      if (item.file === 'characters.md') {
+        prWrap.classList.remove('hidden');
+        document.getElementById('edit-term-pronouns').value = item.pronouns || '';
+      } else {
+        prWrap.classList.add('hidden');
+        document.getElementById('edit-term-pronouns').value = '';
+      }
+      document.getElementById('edit-term-modal').classList.remove('hidden');
+      document.getElementById('edit-term-vi').focus();
+    }
+
+    function closeEditTermModal() {
+      document.getElementById('edit-term-modal').classList.add('hidden');
+    }
+
+    async function saveEditedGlossaryTerm() {
+      const tag = document.getElementById('edit-term-tag').value;
+      const file = document.getElementById('edit-term-file').value;
+      const old_name = document.getElementById('edit-term-old-name').value;
+      const new_name = document.getElementById('edit-term-vi').value.trim();
+      const raw_name = document.getElementById('edit-term-raw').value.trim();
+      const forbidden = document.getElementById('edit-term-forbidden').value.trim();
+      const note = document.getElementById('edit-term-note').value.trim();
+      const pronouns = file === 'characters.md' ? document.getElementById('edit-term-pronouns').value.trim() : null;
+
+      if (!new_name) return alert('Tên chuẩn không được để trống!');
       const res = await fetch('/api/glossary/term/update', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({tag, old_name: oldName, new_name: newName.trim(), raw_name: newRaw.trim(), file})
+        body: JSON.stringify({tag, file, old_name, new_name, raw_name, forbidden, note, pronouns})
       });
       const data = await res.json();
       if (data.success) {
+        closeEditTermModal();
         loadGlossary();
       } else {
         alert(data.error || 'Lỗi cập nhật thẻ');
@@ -2868,12 +4381,29 @@
     }
 
     function filterGlossary() {
-      const q = document.getElementById('glossary-search').value.toLowerCase();
-      const filtered = glossaryData.filter(t =>
-        t.name.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q) ||
-        t.current.toLowerCase().includes(q)
-      );
+      const q = (document.getElementById('glossary-search').value || '').toLowerCase();
+      const cat = (document.getElementById('glossary-filter-cat')?.value || '');
+      const jpFilter = (document.getElementById('glossary-filter-jp')?.value || '');
+      const filtered = glossaryData.filter(t => {
+        if (cat && t.category !== cat) return false;
+        if (jpFilter === 'has_jp' && !t.jp_raw) return false;
+        if (jpFilter === 'no_jp' && t.jp_raw) return false;
+        if (!q) return true;
+        return (
+          (t.tag || '').toLowerCase().includes(q) ||
+          (t.name || '').toLowerCase().includes(q) ||
+          (t.category || '').toLowerCase().includes(q) ||
+          (t.jp_raw || '').toLowerCase().includes(q) ||
+          (t.forbidden || '').toLowerCase().includes(q) ||
+          (t.note || '').toLowerCase().includes(q)
+        );
+      });
+      const cntEl = document.getElementById('glossary-total-count');
+      if (cntEl) {
+        cntEl.innerText = filtered.length === glossaryData.length
+          ? `${glossaryData.length} mục`
+          : `${filtered.length} / ${glossaryData.length} mục`;
+      }
       renderGlossaryTable(filtered);
     }
 
@@ -2889,6 +4419,129 @@
       }
     }
 
+    async function reorganizeGlossaryUI() {
+      appendLog("Đang dọn rác & chuẩn hóa Glossary...", "info");
+      const res = await fetch('/api/glossary/reorganize', {method: 'POST'});
+      const data = await res.json();
+      if (data.success) {
+        const s = data.stats || {};
+        alert(`Đã dọn sạch Glossary!\nKỹ năng: ${s.skills || 0} | Vật phẩm: ${s.items || 0} | Thuật ngữ: ${s.terms || 0}`);
+        loadGlossary();
+      } else {
+        alert(`Lỗi Dọn Rác: ${data.error}`);
+      }
+    }
+
+    function showGlossaryRepairDetails(title, items) {
+      const wrap = document.getElementById('glossary-repair-details');
+      const titleEl = document.getElementById('glossary-repair-details-title');
+      const listEl = document.getElementById('glossary-repair-details-list');
+      if (!wrap || !listEl) return;
+      if (!items || !items.length) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      if (titleEl) titleEl.innerText = title || 'Chi tiết thực hiện';
+      listEl.innerHTML = items.map(it => `<li class="break-words">• ${escapeHtml(String(it))}</li>`).join('');
+      wrap.classList.remove('hidden');
+    }
+
+    async function scanGlossaryHealthUI() {
+      const box = document.getElementById('glossary-health-summary');
+      if (box) box.innerText = 'Đang quét sức khỏe Glossary...';
+      try {
+        const res = await fetch('/api/glossary/scan');
+        const d = await res.json();
+        if (!d.success) {
+          if (box) box.innerText = d.error || 'Lỗi quét Glossary';
+          return;
+        }
+        const msg = `Tổng ${d.total_cards} thẻ • Thiếu tên gốc JP: ${d.missing_jp_total} (tra được từ Raw: ${d.backfillable_count}, chưa có Raw: ${d.legacy_no_raw_count}, trong Sổ nhớ trượt: ${d.skipped_count || 0}) • Trùng lặp: ${d.duplicate_groups} nhóm • Nhiễu: ${d.noise_count}`;
+        if (box) box.innerText = msg;
+        appendLog(`🩺 Quét Glossary: ${msg}`, 'info');
+        const preview = [];
+        if (Array.isArray(d.sample_duplicates) && d.sample_duplicates.length) {
+          d.sample_duplicates.forEach(s => preview.push(`Trùng: ${s}`));
+        }
+        if (Array.isArray(d.sample_backfillable) && d.sample_backfillable.length) {
+          d.sample_backfillable.forEach(s => preview.push(`Thiếu JP (có Raw): ${s}`));
+        }
+        if (preview.length) {
+          showGlossaryRepairDetails('Mẫu vấn đề phát hiện khi quét', preview);
+        }
+      } catch (e) {
+        if (box) box.innerText = 'Lỗi kết nối khi quét Glossary';
+      }
+    }
+
+    let _dedupeBusy = false;
+    async function dedupeGlossaryUI() {
+      if (_dedupeBusy) return;
+      _dedupeBusy = true;
+      const btn = document.getElementById('btn-glossary-dedupe');
+      if (btn) btn.disabled = true;
+      appendLog("🧹 Đang gộp thẻ trùng & dọn nhiễu Glossary...", "info");
+      try {
+        const res = await fetch('/api/glossary/repair', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({mode: 'dedupe'})
+        });
+        const d = await res.json();
+        if (d.success) {
+          const details = Array.isArray(d.details) ? d.details : [];
+          if (details.length) {
+            showGlossaryRepairDetails(`Đã gộp ${d.merged_duplicates || 0} thẻ trùng & xóa ${d.removed_noise || 0} nhiễu`, details);
+          } else {
+            showGlossaryRepairDetails('Không có thẻ trùng hay nhiễu mới', ['Glossary đã gọn sẵn.']);
+          }
+          loadGlossary();
+          scanGlossaryHealthUI();
+        } else {
+          alert(d.error || 'Lỗi gộp trùng Glossary');
+        }
+      } finally {
+        _dedupeBusy = false;
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function backfillGlossaryRawUI(retrySkipped = false) {
+      const maxCards = Number(document.getElementById('bf-max-cards')?.value || 120);
+      const batchSize = Number(document.getElementById('bf-batch-size')?.value || 60);
+      const jpWindow = Number(document.getElementById('bf-jp-window')?.value || 300);
+      const mode = retrySkipped ? 'retry_skipped' : 'backfill_raw';
+      const title = retrySkipped ? 'Thử lại các thẻ trượt (né tập cũ đã thử)' : 'Bù tên_gốc từ Raw (nhảy qua thẻ đã thử)';
+      if (!confirm(`${title}\n(Tổng: ${maxCards} thẻ, Lô: ${batchSize} thẻ/lần gọi, Cửa sổ JP: ±${jpWindow} ký tự)\n(Tự động lưu Snapshot để Hoàn tác nếu cần)`)) return;
+      const btn = document.getElementById('btn-glossary-backfill');
+      const btnRetry = document.getElementById('btn-glossary-retry');
+      if (btn) btn.disabled = true;
+      if (btnRetry) btnRetry.disabled = true;
+      try {
+        const res = await fetch('/api/glossary/repair', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({mode, batch_size: batchSize, max_cards: maxCards, jp_window: jpWindow})
+        });
+        const d = await res.json();
+        if (!d.success) {
+          alert(d.error || 'Không thể chạy bù tên gốc');
+          if (btn) btn.disabled = false;
+          if (btnRetry) btnRetry.disabled = false;
+        } else {
+          appendLog(`🇯🇵 Đã khởi chạy ${title} (xem tiến độ tại Nhật Ký Hoạt Động)...`, 'info');
+        }
+      } catch (e) {
+        alert('Lỗi kết nối khi chạy bù tên gốc');
+        if (btn) btn.disabled = false;
+        if (btnRetry) btnRetry.disabled = false;
+      }
+    }
+
+    function exportGlossaryJSON() {
+      window.location.href = '/api/glossary/export?format=json';
+    }
+
     function openAddTermModal() {
       document.getElementById('add-term-modal').classList.remove('hidden');
       document.getElementById('modal-term-vi').focus();
@@ -2898,6 +4551,7 @@
       document.getElementById('add-term-modal').classList.add('hidden');
       document.getElementById('modal-term-vi').value = '';
       document.getElementById('modal-term-raw').value = '';
+      document.getElementById('modal-term-forbidden').value = '';
       document.getElementById('modal-term-note').value = '';
     }
 
@@ -2905,6 +4559,7 @@
       const tag = document.getElementById('modal-term-tag').value;
       const vi_name = document.getElementById('modal-term-vi').value.trim();
       const raw_name = document.getElementById('modal-term-raw').value.trim();
+      const forbidden = document.getElementById('modal-term-forbidden').value.trim();
       const note = document.getElementById('modal-term-note').value.trim();
 
       if (!vi_name) return alert("Vui lòng nhập tên tiếng Việt!");
@@ -2912,7 +4567,7 @@
       const res = await fetch('/api/glossary/term/add', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({tag, vi_name, raw_name, note})
+        body: JSON.stringify({tag, vi_name, raw_name, forbidden, note})
       });
       const data = await res.json();
       if (data.success) {
@@ -2956,6 +4611,24 @@
         if (btnText) btnText.innerText = 'Cập Nhật Web';
       }
     }
+
+    function syncThemeToggleLabel() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const iconEl = document.getElementById('theme-toggle-icon');
+      const labelEl = document.getElementById('theme-toggle-label');
+      if (iconEl) iconEl.innerText = isDark ? '☀️' : '🌙';
+      if (labelEl) labelEl.innerText = isDark ? 'Sáng' : 'Tối';
+    }
+
+    function toggleStudioTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const themeVal = isDark ? 'dark' : 'light';
+      localStorage.setItem('novelStudioTheme', themeVal);
+      syncThemeToggleLabel();
+      autoSaveConfigPatch({ ui_theme: themeVal });
+    }
+
+    syncThemeToggleLabel();
 
     async function openWebReader() {
       // Auto-sync web before opening to ensure latest chapters are loaded
