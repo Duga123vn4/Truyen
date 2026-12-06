@@ -20,6 +20,7 @@ class NovelContext:
         self.raw_dir = folder_path / "raw"
         self.translated_dir = folder_path / "translated"
         self.images_dir = folder_path / "images"
+        self.logs_dir = folder_path / "logs"
         self.backups_dir = folder_path / "backups"
         self.backup_edit_dir = self.backups_dir / "truoc_bien_tap"
         self.backup_clean_dir = self.backups_dir / "truoc_chuan_hoa"

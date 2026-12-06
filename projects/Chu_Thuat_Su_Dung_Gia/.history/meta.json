@@ -1,0 +1,17 @@
+{
+  "undo": [
+    {
+      "id": "20261207_015648_161511",
+      "label": "Phase 3: Pre-cleanup snapshot",
+      "ts": "01:56:48",
+      "files": {
+        "characters.md": true,
+        "factions_orgs.md": true,
+        "terms.md": true,
+        "events.md": true,
+        "ENTITY_INDEX.md": true
+      }
+    }
+  ],
+  "redo": []
+}

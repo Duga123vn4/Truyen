@@ -53,9 +53,13 @@
 
 ## [FACTION-005] 『Vương quốc Bomber』
 - **tên_chuẩn:** 『Vương quốc Bomber』
+- **tên_gốc:** ボンバー王国
+- **mô_tả:** Tên suýt được đặt cho bom hộp do người kể và Hayama tranh quyền đặt tên.
 
 ## [FACTION-006] 『Đại Chiến Sĩ Đoàn』
 - **tên_chuẩn:** 『Đại Chiến Sĩ Đoàn』
+- **tên_gốc:** 大戦士団
+- **mô_tả:** Đội quân tinh nhuệ mạnh nhất vương quốc, gồm 37 thành viên dưới quyền Zagan.
 
 ## [FACTION-008] 『Hắc Kỵ Sĩ Đoàn』
 - **tên_chuẩn:** 『Hắc Kỵ Sĩ Đoàn』

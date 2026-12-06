@@ -45,6 +45,10 @@ desktop.ini
 backups/
 lore_vector_db/
 projects/*/lore_vector_db/
+projects/*/logs/
+projects/*/glossary/.history/
+projects/*/glossary/changelog.json
+projects/*/.editor_history/
 *.sqlite3
 *.pkl
 *.bin
