@@ -1014,6 +1014,68 @@ class StudioServerSecurityTests(AioHTTPTestCase):
         # Không ghi thêm nếu đã có chữ Nhật
         self.assertEqual(_insert_ten_goc(updated_card, "ヤマジュン"), updated_card)
 
+    def test_chapter_alignment_map_and_bracket_priority_snippets(self):
+        import tempfile
+        from tools.src.core.novel_context import NovelContext
+        from tools.src.services.glossary_scanner import build_chapter_alignment_map, extract_bilingual_snippets
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            raw_dir = root / "raw"
+            trn_dir = root / "translated"
+            gdir.mkdir()
+            raw_dir.mkdir()
+            trn_dir.mkdir()
+
+            (gdir / "characters.md").write_text(
+                "# Chars\n"
+                "## [CHAR-001] Kotarou\n- **tên_chuẩn:** Kotarou\n- **tên_gốc:** 小太郎\n\n"
+                "## [CHAR-002] Meiko\n- **tên_chuẩn:** Meiko\n- **tên_gốc:** 芽衣子\n",
+                encoding="utf-8",
+            )
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "terms.md").write_text(
+                "# Terms\n"
+                "## [SKILL-001] 『Băng Kiếm』\n- **tên_chuẩn:** 『Băng Kiếm』\n",
+                encoding="utf-8",
+            )
+
+            # Raw 353 chứa 第347話 (lệch), còn Raw 359 chứa 第353話 (đúng với translated 353!)
+            (raw_dir / "chuong_353_raw.txt").write_text(
+                "第３４７話　別の話\n別のシーンで誰もいない。\n",
+                encoding="utf-8",
+            )
+            (raw_dir / "chuong_359_raw.txt").write_text(
+                "第３５３話　氷剣の章（１）\n小太郎と芽衣子が『氷剣』を振るって戦った。\n",
+                encoding="utf-8",
+            )
+            # Tập 354 chỉ có chuỗi thường 'Băng Kiếm', Tập 353 có bọc ngoặc 『Băng Kiếm』
+            (trn_dir / "chuong_353_bang_kiem_1.md").write_text(
+                "# Chương 353: Băng Kiếm (1)\nKotarou và Meiko vung 『Băng Kiếm』 lên chiến đấu.\n",
+                encoding="utf-8",
+            )
+            (trn_dir / "chuong_354_thuong.md").write_text(
+                "# Chương 354: Thường (2)\nKotarou nói về băng kiếm bình thường.\n",
+                encoding="utf-8",
+            )
+            (raw_dir / "chuong_354_raw.txt").write_text(
+                "第３５４話　普通（２）\n小太郎が普通の話をしている。\n",
+                encoding="utf-8",
+            )
+
+            novel = NovelContext(root)
+            al = build_chapter_alignment_map(novel)
+            self.assertIn(353, al["aligned"])
+            self.assertEqual(al["aligned"][353]["raw_ep"], 359)
+            self.assertEqual(al["aligned"][353]["method"], "story_no")
+
+            snips = extract_bilingual_snippets(novel, max_cards=10, jp_window=300)
+            self.assertEqual(len(snips), 1)
+            # Ưu tiên Tập 353 (có bọc 『Băng Kiếm』) thay vì Tập 354 mới hơn (không bọc ngoặc)
+            self.assertEqual(snips[0]["ep"], 353)
+            self.assertIn("氷剣", snips[0]["jp_snippet"])
+
 
 if __name__ == "__main__":
     unittest.main()

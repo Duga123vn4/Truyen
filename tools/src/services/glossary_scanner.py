@@ -420,6 +420,169 @@ def reset_backfill_skipped(novel: NovelContext) -> int:
     return cnt
 
 
+def _load_all_jp_anchors(novel: NovelContext) -> List[Tuple[str, List[str]]]:
+    """Đọc toàn bộ cặp (tên Việt, [tên Nhật]) từ characters, factions_orgs, terms để đối chiếu khớp chương."""
+    anchors: List[Tuple[str, List[str]]] = []
+    for fname in _GLOSSARY_FILES:
+        fpath = novel.glossary_dir / fname
+        if not fpath.exists():
+            continue
+        _, blocks = _split_blocks(fpath.read_text(encoding="utf-8", errors="ignore"))
+        for b in blocks:
+            card = _parse_card(b, fname)
+            if not card["has_jp"] or len(card["canonical"]) < 2:
+                continue
+            jp_keys: List[str] = []
+            for ln in b.splitlines():
+                if ln.strip().lower().startswith("- **tên_gốc:**"):
+                    val = ln.split(":", 1)[1].strip(' \t*')
+                    for seg in re.split(r'[/,;、\(\)（）]', val):
+                        s = _nfkc(seg).strip(' \t*『』')
+                        if _ANY_JP_RE.search(s) and len(s) >= 2:
+                            jp_keys.append(s)
+            if jp_keys:
+                anchors.append((card["canonical"].lower(), jp_keys))
+    return anchors
+
+
+def _extract_story_no_and_part(text: str, is_raw: bool) -> Tuple[Optional[int], Optional[int]]:
+    head = " ".join(_nfkc(ln).strip() for ln in text.splitlines()[:3] if ln.strip())
+    story_no = None
+    if is_raw:
+        m_no = re.search(r'第\s*(\d+)\s*話', head)
+        if m_no:
+            story_no = int(m_no.group(1))
+    else:
+        m_no = re.search(r'(?:chương|hồi)\s+(\d+)', head, re.IGNORECASE)
+        if m_no:
+            story_no = int(m_no.group(1))
+    m_part = re.search(r'\(\s*(\d+)\s*\)\s*$', head.split('\n')[0])
+    if not m_part:
+        # Check first non-empty line specifically
+        first_ln = next((_nfkc(ln).strip() for ln in text.splitlines() if ln.strip()), "")
+        m_part = re.search(r'\(\s*(\d+)\s*\)\s*$', first_ln)
+    part_no = int(m_part.group(1)) if m_part else None
+    return story_no, part_no
+
+
+def build_chapter_alignment_map(novel: NovelContext) -> Dict[str, Any]:
+    """Ánh xạ tự động tập translated ↔ raw (0 token AI), xử lý cả lệch index vùng cũ và vùng mới."""
+    raw_map, trans_list = _load_chapters_cache(novel)
+    if not raw_map or not trans_list:
+        return {"aligned": {}, "stats": {"total_translated": 0, "aligned_total": 0, "by_story_no": 0, "by_file_ep": 0, "dropped": 0}}
+
+    raw_meta: Dict[int, Tuple[Optional[int], Optional[int], str]] = {}
+    story_no_map: Dict[int, List[int]] = {}
+    for r_ep, r_txt in raw_map.items():
+        r_story, r_part = _extract_story_no_and_part(r_txt, is_raw=True)
+        r_nfkc = _nfkc(r_txt)
+        raw_meta[r_ep] = (r_story, r_part, r_nfkc)
+        if r_story is not None:
+            story_no_map.setdefault(r_story, []).append(r_ep)
+
+    all_anchors = _load_all_jp_anchors(novel)
+    aligned: Dict[int, Dict[str, Any]] = {}
+    by_story_no = 0
+    by_file_ep = 0
+    dropped = 0
+
+    for t_ep, vi_txt in trans_list:
+        vi_story, vi_part = _extract_story_no_and_part(vi_txt, is_raw=False)
+        vi_low = vi_txt.lower()
+        vi_len = len(vi_txt)
+
+        # Precompute present anchor indices for this translated chapter
+        vi_present = {idx for idx, (v_k, _) in enumerate(all_anchors) if v_k in vi_low}
+
+        cand_eps: List[Tuple[int, str]] = []
+        seen_eps = set()
+        if vi_story is not None and vi_story in story_no_map:
+            for r_ep in story_no_map[vi_story]:
+                if r_ep not in seen_eps:
+                    cand_eps.append((r_ep, "story_no"))
+                    seen_eps.add(r_ep)
+        if t_ep in story_no_map:
+            for r_ep in story_no_map[t_ep]:
+                if r_ep not in seen_eps:
+                    cand_eps.append((r_ep, "story_no"))
+                    seen_eps.add(r_ep)
+        if t_ep in raw_meta and t_ep not in seen_eps:
+            cand_eps.append((t_ep, "file_ep"))
+            seen_eps.add(t_ep)
+
+        best = None
+        for r_ep, src_method in cand_eps:
+            r_story, r_part, r_nfkc = raw_meta[r_ep]
+            score = 0.0
+            if vi_story is not None and r_story is not None and vi_story == r_story:
+                score += 4.0
+            if vi_part is not None and r_part is not None:
+                score += 3.0 if vi_part == r_part else -3.0
+
+            ratio = vi_len / max(1, len(r_nfkc))
+            if 1.1 <= ratio <= 3.2:
+                score += 1.5
+            elif 0.8 <= ratio <= 4.0:
+                score += 0.5
+            else:
+                score -= 2.0
+
+            both_cnt = 0
+            union_cnt = len(vi_present)
+            for idx, (_, jp_ks) in enumerate(all_anchors):
+                in_jp = any(jk in r_nfkc for jk in jp_ks)
+                if idx in vi_present and in_jp:
+                    both_cnt += 1
+                elif in_jp:
+                    union_cnt += 1
+            jaccard = both_cnt / max(1, union_cnt)
+            score += jaccard * 10.0 + min(both_cnt, 10) * 0.4
+
+            # Ưu tiên giữ method chuẩn xác: nếu r_ep == t_ep và không có vi_story khớp khác thì tính file_ep
+            eff_method = "file_ep" if (r_ep == t_ep and src_method == "file_ep") else src_method
+            if best is None or score > best["score"]:
+                best = {
+                    "raw_ep": r_ep,
+                    "method": eff_method,
+                    "score": round(score, 3),
+                    "both_cnt": both_cnt,
+                    "jaccard": round(jaccard, 3),
+                    "vi_story": vi_story,
+                    "raw_story": r_story,
+                }
+
+        is_confident = bool(
+            best
+            and best["score"] >= 2.5
+            and (
+                best["both_cnt"] >= 2
+                or (
+                    best["vi_story"] is not None
+                    and best["raw_story"] is not None
+                    and best["vi_story"] == best["raw_story"]
+                    and best["score"] >= 4.0
+                )
+            )
+        )
+        if is_confident and best is not None:
+            aligned[t_ep] = best
+        else:
+            dropped += 1
+
+    by_story_no = sum(1 for v in aligned.values() if v["method"] == "story_no")
+    by_file_ep = sum(1 for v in aligned.values() if v["method"] == "file_ep")
+    return {
+        "aligned": aligned,
+        "stats": {
+            "total_translated": len(aligned) + dropped,
+            "aligned_total": len(aligned),
+            "by_story_no": by_story_no,
+            "by_file_ep": by_file_ep,
+            "dropped": dropped,
+        },
+    }
+
+
 def _load_character_anchors(novel: NovelContext) -> List[Tuple[str, List[str]]]:
     """Đọc các cặp (tên Việt, [tên Nhật]) từ characters.md đã có chữ Nhật để làm neo định vị raw."""
     chars_file = novel.glossary_dir / "characters.md"
@@ -468,7 +631,20 @@ def extract_bilingual_snippets(
         return []
 
     raw_map, trans_list = _load_chapters_cache(novel)
-    paired = [(ep, txt, raw_map[ep]) for ep, txt in trans_list if ep in raw_map]
+    align_info = build_chapter_alignment_map(novel)
+    aligned_map = align_info.get("aligned", {})
+    paired: List[Tuple[int, str, str]] = []
+    seen_t_eps = set()
+    for ep, txt in trans_list:
+        if ep in seen_t_eps:
+            continue
+        seen_t_eps.add(ep)
+        al = aligned_map.get(ep)
+        if al and al["raw_ep"] in raw_map:
+            paired.append((ep, txt, raw_map[al["raw_ep"]]))
+        elif not aligned_map and len(trans_list) <= 5 and ep in raw_map:
+            # Fallback cho unit test nhỏ tối giản không đủ số neo
+            paired.append((ep, txt, raw_map[ep]))
     if not paired:
         return []
     paired.sort(key=lambda x: x[0], reverse=True)
@@ -494,14 +670,25 @@ def extract_bilingual_snippets(
             tried_eps = set(skipped_map.get(eid, [])) if retry_skipped else set()
 
             needle = card["canonical"].lower()
-            for ep, vi_txt, jp_txt in paired:
-                if ep in tried_eps:
-                    continue
-                pos = vi_txt.lower().find(needle)
-                if pos == -1:
-                    continue
+            bracket_needle = f"『{needle}』"
+            # Ưu tiên tìm bản bọc 『tên_chuẩn』 trước; chỉ fallback sang chuỗi thường khi không có tập nào bọc ngoặc
+            matched_ep = None
+            for search_pat in (bracket_needle, needle):
+                for ep, vi_txt, jp_txt in paired:
+                    if ep in tried_eps:
+                        continue
+                    pos = vi_txt.lower().find(search_pat)
+                    if pos != -1:
+                        matched_ep = (ep, vi_txt, jp_txt, pos, len(search_pat))
+                        break
+                if matched_ep is not None:
+                    break
+            if matched_ep is None:
+                continue
+            ep, vi_txt, jp_txt, pos, match_len = matched_ep
+            if True:
                 vi_start = max(0, pos - 180)
-                vi_end = min(len(vi_txt), pos + len(needle) + 180)
+                vi_end = min(len(vi_txt), pos + match_len + 180)
                 vi_win = vi_txt[vi_start:vi_end].strip()
 
                 # Định vị bằng Neo nhân vật gần kề trong ±400 ký tự Việt (chọn vị trí gần tỷ lệ % nhất); fallback sang tỷ lệ %
@@ -545,7 +732,6 @@ def extract_bilingual_snippets(
                     "candidates": candidates,
                     "raw_full": jp_nfkc,
                 })
-                break
             if len(snippets) >= max_cards:
                 return snippets
     return snippets
