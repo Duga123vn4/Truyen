@@ -77,6 +77,18 @@ def auto_update_character_status(novel: NovelContext, chapter_num: int, text: st
             from tools.src.services.reorganize_glossary import rebuild_entity_index
             rebuild_entity_index(novel.folder)
 
+_ENTITY_SPLIT_RE = re.compile(
+    r';(?=\s*(?:(?:CHAR|FACTION|ORG|SKILL|ITEM|MONSTER|PLACE|TERM)\s*[|:]|[^;|=]+[|=]))',
+    re.IGNORECASE,
+)
+
+
+def _split_entity_items(text: str) -> List[str]:
+    if "|" not in text:
+        return [p.strip() for p in text.split(";") if p.strip()]
+    return [p.strip() for p in _ENTITY_SPLIT_RE.split(text) if p.strip()]
+
+
 def _collect_tagged_block_items(summary_text: str, tag: str) -> List[str]:
     """Thu thập item từ khối [TAG] hỗ trợ cả 1 dòng (ngăn cách `;`) lẫn nhiều dòng con thụt lề."""
     if not summary_text or f"[{tag.lower()}]" not in summary_text.lower():
@@ -92,7 +104,7 @@ def _collect_tagged_block_items(summary_text: str, tag: str) -> List[str]:
         if f"[{tag.lower()}]" in stripped.lower():
             inline = tag_re.sub("", line).strip()
             if inline:
-                items.extend(p.strip() for p in inline.split(";") if p.strip())
+                items.extend(_split_entity_items(inline))
             in_block = True
             continue
         if in_block:
@@ -104,7 +116,7 @@ def _collect_tagged_block_items(summary_text: str, tag: str) -> List[str]:
             if is_indented or "=" in stripped or "|" in stripped:
                 cleaned = re.sub(r'^[-•*]\s*', '', stripped).strip()
                 if cleaned:
-                    items.extend(p.strip() for p in cleaned.split(";") if p.strip())
+                    items.extend(_split_entity_items(cleaned))
             else:
                 in_block = False
     return items

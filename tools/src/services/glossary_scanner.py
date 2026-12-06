@@ -522,7 +522,10 @@ def extract_bilingual_snippets(
                     if jp_center is not None:
                         break
                 if jp_center is None:
+                    align_mode = "ratio"
                     jp_center = int(expected_center)
+                else:
+                    align_mode = "anchor"
 
                 win = max(150, int(jp_window))
                 jp_start = max(0, jp_center - win)
@@ -536,6 +539,7 @@ def extract_bilingual_snippets(
                     "canonical": card["canonical"],
                     "has_desc": card["has_desc"],
                     "ep": ep,
+                    "align_mode": align_mode,
                     "vi_snippet": vi_win,
                     "jp_snippet": jp_win,
                     "candidates": candidates,
@@ -548,6 +552,24 @@ def extract_bilingual_snippets(
 
 
 def _insert_ten_goc(block: str, jp_name: str) -> str:
+    if re.search(r'^-\s*\*\*tên_gốc:\*\*', block, flags=re.IGNORECASE | re.MULTILINE):
+        lines = block.splitlines()
+        out = []
+        changed = False
+        for ln in lines:
+            m = re.match(r'^(\s*-\s*\*\*tên_gốc:\*\*\s*)(.*)$', ln, flags=re.IGNORECASE)
+            if m and not changed:
+                existing = m.group(2).strip()
+                if not existing:
+                    out.append(f"{m.group(1)}{jp_name}")
+                    changed = True
+                    continue
+                if not _ANY_JP_RE.search(existing) and jp_name not in existing:
+                    out.append(f"{m.group(1)}{existing} ({jp_name})")
+                    changed = True
+                    continue
+            out.append(ln)
+        return "\n".join(out) if changed else block
     if "tên_gốc" in block.lower():
         return block
     lines = block.splitlines()
@@ -657,7 +679,7 @@ async def backfill_missing_japanese_names(
         "- Chỉ trả về JSON object dạng {\"ID\": {\"tên_gốc\": \"...\", \"mô_tả\": \"...\"}, ...}, không giải thích thêm."
     )
 
-    verified_updates: Dict[Tuple[str, str], Tuple[str, str, int]] = {}
+    verified_updates: Dict[Tuple[str, str], Tuple[str, str, int, str]] = {}
     rejected = 0
     details: List[str] = []
     skipped_map = _load_backfill_skipped(novel)
@@ -717,7 +739,12 @@ async def backfill_missing_japanese_names(
                     # Chỉ loại mô_tả nếu chứa tiếng Nhật; vẫn giữ nguyên tên_gốc hợp lệ
                     if 5 <= len(candidate_desc) <= 220 and not _ANY_JP_RE.search(candidate_desc):
                         clean_desc = candidate_desc
-                verified_updates[(info["file"], eid)] = (final_jp, clean_desc, info["ep"])
+                verified_updates[(info["file"], eid)] = (
+                    final_jp,
+                    clean_desc,
+                    info["ep"],
+                    info.get("align_mode", "ratio"),
+                )
                 batch_verified_ids.add(eid)
                 skipped_map.pop(eid, None)
             else:
@@ -735,6 +762,10 @@ async def backfill_missing_japanese_names(
     _save_backfill_skipped(novel, skipped_map)
 
     updated = 0
+    anchor_matched = 0
+    ratio_matched = 0
+    anchor_total = sum(1 for it in items if it.get("align_mode") == "anchor")
+    ratio_total = len(items) - anchor_total
     if verified_updates:
         gdir = novel.glossary_dir
         for fname in _GLOSSARY_FILES:
@@ -752,17 +783,22 @@ async def backfill_missing_japanese_names(
                 card = _parse_card(b, fname)
                 hit = verified_updates.get((fname, card["id"]))
                 if hit:
-                    jp_new, desc_new, ep_hit = hit
+                    jp_new, desc_new, ep_hit, hit_align = hit
                     before_b = b
                     b = _insert_missing_fields(b, jp_new, desc_new)
-                    desc_added = (b != before_b) and bool(desc_new) and ("- **mô_tả:**" in b) and ("- **mô_tả:**" not in before_b)
-                    updated += 1
-                    changed = True
-                    details.append(
-                        f"+ [{card['id']}] {card['canonical']} ← {jp_new}"
-                        + (" (+ mô_tả)" if desc_added else "")
-                        + f" (Tập {ep_hit})"
-                    )
+                    if b != before_b:
+                        desc_added = bool(desc_new) and ("- **mô_tả:**" in b) and ("- **mô_tả:**" not in before_b)
+                        updated += 1
+                        if hit_align == "anchor":
+                            anchor_matched += 1
+                        else:
+                            ratio_matched += 1
+                        changed = True
+                        details.append(
+                            f"+ [{card['id']}] {card['canonical']} ← {jp_new}"
+                            + (" (+ mô_tả)" if desc_added else "")
+                            + f" (Tập {ep_hit}, {hit_align})"
+                        )
                 new_parts.append(b)
             if changed:
                 fpath.write_text("\n\n".join(new_parts).strip() + "\n", encoding="utf-8")
@@ -783,6 +819,12 @@ async def backfill_missing_japanese_names(
         "checked": len(items),
         "updated": updated,
         "rejected": rejected,
+        "align_stats": {
+            "anchor_total": anchor_total,
+            "ratio_total": ratio_total,
+            "anchor_matched": anchor_matched,
+            "ratio_matched": ratio_matched,
+        },
         "details": details,
     }
 

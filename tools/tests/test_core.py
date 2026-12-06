@@ -992,6 +992,28 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             finally:
                 srv_mod.state.active_novel = old_novel
 
+    def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
+        from tools.src.services.translator import _collect_tagged_block_items
+        from tools.src.services.glossary_scanner import _insert_ten_goc
+
+        summary = (
+            "[NEW_ENTITIES]\n"
+            "  - CHAR | Kuu = クー | Cô bé sống tại 『Hi-no-yashiro』 | Gọi Ritsuki là “Riraito”; tự xưng “Kuu”\n"
+            "  - TERM | 『Hải Tặc』 = 海賊 | Thiên chức; không áp dụng\n"
+        )
+        items = _collect_tagged_block_items(summary, "NEW_ENTITIES")
+        self.assertEqual(len(items), 2)
+        self.assertIn("Gọi Ritsuki là “Riraito”; tự xưng “Kuu”", items[0])
+
+        legacy = "[NEW_ENTITIES] Kuu = クー; 『Hải Tặc』 = 海賊"
+        self.assertEqual(len(_collect_tagged_block_items(legacy, "NEW_ENTITIES")), 2)
+
+        romaji_card = "## [CHAR-012] Yama-Jun\n- **tên_chuẩn:** Yama-Jun\n- **tên_gốc:** Yamakawa Jun'ichirou\n"
+        updated_card = _insert_ten_goc(romaji_card, "ヤマジュン")
+        self.assertIn("- **tên_gốc:** Yamakawa Jun'ichirou (ヤマジュン)", updated_card)
+        # Không ghi thêm nếu đã có chữ Nhật
+        self.assertEqual(_insert_ten_goc(updated_card, "ヤマジュン"), updated_card)
+
 
 if __name__ == "__main__":
     unittest.main()
