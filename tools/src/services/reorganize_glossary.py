@@ -220,3 +220,62 @@ def rebuild_entity_index(novel_folder: Path):
         index_lines.append("")
 
     index_file.write_text("\n".join(index_lines), encoding="utf-8")
+
+
+def normalize_events_md(novel_folder: Path, log_changelog: bool = True) -> Dict[str, int]:
+    """Chuẩn hóa events.md: giữ nguyên bảng đầu file, xóa tập trùng với bảng (vd Tập 200), gộp tập lặp (vd Tập 408) và sắp xếp tăng dần."""
+    glossary_dir = novel_folder / "glossary"
+    events_file = glossary_dir / "events.md"
+    if not events_file.exists():
+        return {"total_blocks": 0, "deduped": 0, "reordered": 0}
+
+    text = events_file.read_text(encoding="utf-8", errors="ignore")
+    m_first = re.search(r'(?m)^###\s*Tập\s+\d+', text)
+    if not m_first:
+        return {"total_blocks": 0, "deduped": 0, "reordered": 0}
+
+    preamble = text[:m_first.start()].rstrip()
+    table_eps = {int(ep) for ep in re.findall(r'\|\s*\*\*Tập\s+(\d+)\*\*\s*\|', preamble)}
+
+    body = text[m_first.start():]
+    raw_blocks = re.split(r'(?m)(?=^###\s*Tập\s+\d+)', body)
+    parsed_order: List[int] = []
+    ep_map: Dict[int, str] = {}
+    deduped = 0
+
+    for blk in raw_blocks:
+        s = blk.strip()
+        if not s:
+            continue
+        m_ep = re.match(r'^###\s*Tập\s+(\d+)\s*:?', s)
+        if not m_ep:
+            continue
+        ep = int(m_ep.group(1))
+        if ep in table_eps:
+            deduped += 1
+            continue
+        if ep in ep_map:
+            deduped += 1
+            # Giữ bản chi tiết hơn (dài hơn) khi trùng số tập
+            if len(s) > len(ep_map[ep]):
+                ep_map[ep] = s
+        else:
+            parsed_order.append(ep)
+            ep_map[ep] = s
+
+    sorted_eps = sorted(ep_map.keys())
+    reordered = 1 if parsed_order != sorted_eps else 0
+    new_text = (preamble + "\n\n" + "\n\n\n".join(ep_map[ep] for ep in sorted_eps)).rstrip() + "\n"
+
+    if new_text != text:
+        events_file.write_text(new_text, encoding="utf-8")
+        if log_changelog:
+            from tools.src.services.snapshot_history import append_glossary_changelog
+            append_glossary_changelog(
+                glossary_dir,
+                "Chuẩn Hóa Events",
+                "cleanup",
+                f"🗓️ Sắp xếp {len(sorted_eps)} tập trong events.md (gộp {deduped} tập trùng)",
+            )
+
+    return {"total_blocks": len(sorted_eps), "deduped": deduped, "reordered": reordered}

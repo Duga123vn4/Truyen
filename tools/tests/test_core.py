@@ -373,6 +373,38 @@ class CoreUnitTests(unittest.TestCase):
             _, hist_files = srv_mod._glossary_history(novel)
             self.assertIn("events.md", hist_files)
 
+    def test_phase2_normalize_events_and_arc_summary(self):
+        from tools.src.core.novel_context import NovelContext
+        from tools.src.services.reorganize_glossary import normalize_events_md
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel = NovelContext(Path(tmp))
+            (novel.glossary_dir / "events.md").write_text(
+                "# TIMELINE\n\n| Tập | Tóm tắt |\n| :---: | :--- |\n| **Tập 200** | Bảng chuẩn Tập 200 |\n\n"
+                "### Tập 200:\n- Bản trùng lặp với bảng\n\n"
+                "### Tập 408:\n- Bản ngắn\n\n"
+                "### Tập 207:\n- Sự kiện tập 207\n\n"
+                "### Tập 408:\n- Bản đầy đủ chi tiết hơn rất nhiều của tập 408\n",
+                encoding="utf-8",
+            )
+            res = normalize_events_md(novel.folder, log_changelog=True)
+            self.assertEqual(res["deduped"], 2)
+            self.assertEqual(res["reordered"], 1)
+            ev_txt = (novel.glossary_dir / "events.md").read_text(encoding="utf-8")
+            self.assertIn("| **Tập 200** |", ev_txt)
+            self.assertNotIn("### Tập 200:", ev_txt)
+            self.assertEqual(ev_txt.count("### Tập 408:"), 1)
+            self.assertIn("Bản đầy đủ chi tiết", ev_txt)
+            self.assertLess(ev_txt.index("### Tập 207:"), ev_txt.index("### Tập 408:"))
+
+            (novel.glossary_dir / "arc_summary.md").write_text(
+                "- Arc hiện tại: Ritsuki lạc sang Đại Dungeon phía Tây.",
+                encoding="utf-8",
+            )
+            ctx = sf_mod.build_smart_canon_context(novel, "本文", chapter_num=409)
+            self.assertIn("BỐI CẢNH ARC HIỆN TẠI", ctx)
+            self.assertIn("Đại Dungeon phía Tây", ctx)
+
 
 class StudioServerSecurityTests(AioHTTPTestCase):
     async def get_application(self):

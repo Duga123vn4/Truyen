@@ -337,6 +337,11 @@ def build_smart_canon_context(novel, chapter_text: str, chapter_num: int = 0) ->
         filtered_factions = _filter_section(combined_match_lower, factions_ctx, ())
 
     parts = []
+    arc_file = novel.glossary_dir / "arc_summary.md"
+    if arc_file.exists():
+        arc_txt = arc_file.read_text(encoding="utf-8", errors="ignore").strip()
+        if arc_txt:
+            parts.append(f"--- BỐI CẢNH ARC HIỆN TẠI (MẠCH DÀI HẠN) ---\n{arc_txt}")
     if recent_events:
         parts.append(f"--- DIỄN BIẾN 2 TẬP GẦN NHẤT (NGỮ CẢNH LIỀN KỀ) ---\n{recent_events}")
     if prev_tail:
