@@ -93,7 +93,7 @@
 
 ## [CHAR-012] Yama-Jun
 - **tên_chuẩn:** Yama-Jun
-- **tên_gốc:** Yamakawa Jun'ichirou
+- **tên_gốc:** Yamakawa Jun'ichirou (ヤマジュン)
 - **trạng_thái_nhân_vật:** ĐÃ CHẾT (Cập nhật Tập 205)
 - **vai_trò:** Thành viên Lớp 2-7, Học viện Tư lập Hakurei • 『Trị Liệu Thuật Sư』 (Bạn thân Kotarou)
 - **mô_tả:** CLB / Vị trí: CLB Kịch nói • Thiên chức: 『Trị Liệu Thuật Sư』 (Bạn thân Kotarou) • Ghi chú: ✝️ ĐÃ CHẾT
@@ -323,7 +323,7 @@
 - **bí_danh:** Nữ Dũng Giả Lilith / Lilith
 - **tên_gốc:** リリス・ゴッドランド・アストリア
 - **trạng_thái_nhân_vật:** CÒN SỐNG (Xuất hiện Tập 408)
-- **vai_trò:** Nữ Dũng Giả tiền nhiệm của Nữ thần Elshion, Thánh Điện Vương quốc Astoria • 『Dũng Giả』
+- **vai_trò:** Nữ Dũng Giả tiền nhiệm của Nữ thần Elysion, Thánh Điện Vương quốc Astoria • 『Dũng Giả』
 - **đặc_trưng:** 『Thánh Kiếm Ánh Sáng』 (Holy Sword of Light) • 『Thần Thánh Ngôn Ngữ "Lời Thề"』, 『Hắc Thánh Hòm』 (Black Ark)
 - **xưng_hô_chi_tiết:** Lilith Godland Astoria và Momokawa Kotarou: Lilith gọi Kotarou là "Ngài Momokawa Kotarou" (小太郎様) đầy kính trọng nhưng mang hàm ý đe dọa, xưng "tôi". Kotarou xưng "tôi" - gọi "cô" hoặc "chị gái" (khi trêu đùa).
 - **mô_tả:** Nữ Dũng Giả ngực khủng, đeo dải băng bịt kín hai mắt nhưng sở hữu năng lực cảm nhận không gian và sinh mệnh siêu phàm. Mất 20 năm rèn luyện đạt đến cảnh giới tối cao. Có thể hóa giải toàn bộ ma pháp, tạo vật Undead và phân thân thành tro bụi chỉ bằng một vầng quang minh. Đặc biệt mang chấp niệm và ám ảnh bí ẩn nhắm vào Momokawa Kotarou.

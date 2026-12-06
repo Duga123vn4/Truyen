@@ -97,7 +97,7 @@
 * `[SKILL-029]` 『Găng tay Chú thuật sư 「Cursed Hexa」』
 * `[SKILL-030]` 『Gửi Tặng Chiến Sĩ Bước Vào Tử Địa』
 * `[SKILL-031]` 『Gửi Tặng Ma Thuật Sư Đối Mặt Thâm Uyên』
-* `[SKILL-032]` 『Hóa thân của Nữ thần Elshion』
+* `[SKILL-032]` 『Hóa thân của Nữ thần Elysion』
 * `[SKILL-033]` 『Hóa thân của ác mộng đen』
 * `[SKILL-034]` 『Hắc Hóa』
 * `[SKILL-035]` 『Hắc Lam Kiếm Phủ Gilastorm』
@@ -418,7 +418,6 @@
 * `[TERM-141]` 『Giải Mã Cổ Ngữ - Sơ Cấp』
 * `[TERM-142]` 『Giải Mã Ngôn Ngữ Tinh Linh』
 * `[TERM-143]` 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
-* `[TERM-144]` 『Giản Dị Luyện Thành Trận』
 * `[TERM-145]` 『Giản Dị Triệu Hoán Trận』
 * `[TERM-146]` 『Giọt Lệ Sinh Mệnh』
 * `[TERM-147]` 『Giọt Nước Sinh Mệnh』
@@ -930,7 +929,7 @@
 * `[TERM-696]` 『Momoko』
 * `[TERM-697]` 『Monster Stampede』
 * `[TERM-698]` 『Nhiên Đồn』
-* `[TERM-699]` 『Nữ Thần Elshion』
+* `[TERM-699]` 『Nữ Thần Elysion』
 * `[TERM-700]` 『Orichalcum』
 * `[TERM-701]` 『Quang Thạch Thủy Băng』
 * `[TERM-702]` 『Sakurako』

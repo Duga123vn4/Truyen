@@ -39,6 +39,7 @@
 
 ## [SKILL-008] 『Cuồng Hóa』 (Berserk Mode)
 - **tên_chuẩn:** 『Cuồng Hóa』
+- **tên_gốc:** ベルセルク
 - **mô_tả:** Kích hoạt trạng thái cuồng nộ tăng gấp bội sức mạnh thể chất và độ lì đòn.
 
 ## [SKILL-009] 『Băng Kết Đại Thuẫn』 (Frozen Aegis)
@@ -127,14 +128,16 @@
 ## [SKILL-031] 『Gửi Tặng Ma Thuật Sư Đối Mặt Thâm Uyên』
 - **tên_chuẩn:** 『Gửi Tặng Ma Thuật Sư Đối Mặt Thâm Uyên』
 
-## [SKILL-032] 『Hóa thân của Nữ thần Elshion』
-- **tên_chuẩn:** 『Hóa thân của Nữ thần Elshion』
+## [SKILL-032] 『Hóa thân của Nữ thần Elysion』
+- **tên_chuẩn:** 『Hóa thân của Nữ thần Elysion』
+- **tránh_dịch_thành:** Hóa thân của Nữ thần Elshion
 
 ## [SKILL-033] 『Hóa thân của ác mộng đen』
 - **tên_chuẩn:** 『Hóa thân của ác mộng đen』
 
 ## [SKILL-034] 『Hắc Hóa』
 - **tên_chuẩn:** 『Hắc Hóa』
+- **tên_gốc:** 黒化
 
 ## [SKILL-035] 『Hắc Lam Kiếm Phủ Gilastorm』
 - **tên_chuẩn:** 『Hắc Lam Kiếm Phủ Gilastorm』
@@ -267,6 +270,7 @@
 - **tên_chuẩn:** 『Trận Pháp Luyện Thành Giản Đơn』
 - **tên_gốc:** 簡易錬成陣
 - **mô_tả:** Trận pháp đơn giản hỗ trợ chế tạo potion hiệu quả từ các nguyên liệu thảo dược.
+- **bí_danh:** Giản Dị Luyện Thành Trận
 
 ## [SKILL-073] 『Trận Pháp Triệu Hoán Tinh Linh』
 - **tên_chuẩn:** 『Trận Pháp Triệu Hoán Tinh Linh』
@@ -1218,7 +1222,9 @@
 
 ## [TERM-538] 『Trực Giác Dược Học』
 - **tên_chuẩn:** 『Trực Giác Dược Học』
+- **tên_gốc:** 直感薬学
 - **bí_danh:** Dược Học Trực Giác / Dược học Trực giác (Trực Giác Dược Học)
+- **mô_tả:** Người dùng có thể nhận biết ngay liệu nguyên liệu có dùng làm thuốc nhuộm được hay không.
 
 ## [TERM-117] 『Dược Sư』
 - **tên_chuẩn:** 『Dược Sư』
@@ -1235,15 +1241,22 @@
 
 ## [TERM-121] 『Dẫn Bạch Ba』
 - **tên_chuẩn:** 『Dẫn Bạch Ba』
+- **tên_gốc:** 引き白波
+- **mô_tả:** Võ kỹ phái Souma dùng trường đao quét thấp, nhắm vào ống chân đối thủ.
 
 ## [TERM-122] 『Dịch Vụ Nô Lệ Velvet』
 - **tên_chuẩn:** 『Dịch Vụ Nô Lệ Velvet』
 
 ## [TERM-124] 『Elemental Mountain』
 - **tên_chuẩn:** 『Elemental Mountain』
+- **tên_gốc:** エレメンタルマウンテン
+- **mô_tả:** Thương hiệu cà phê nổi tiếng ở Astoria, nay thuộc trang viên New Hope.
 
 ## [TERM-125] 『Elysion』
 - **tên_chuẩn:** 『Elysion』
+- **tên_gốc:** エルシオン
+- **tránh_dịch_thành:** Elshion, Elcion, Elcyone
+- **mô_tả:** Nữ thần đã ban thiên chức Hiền Giả cho Kotori.
 
 ## [TERM-126] 『End Bolt』
 - **tên_chuẩn:** 『End Bolt』
@@ -1256,30 +1269,40 @@
 
 ## [TERM-129] 『Fenrir Pride』
 - **tên_chuẩn:** 『Fenrir Pride』
+- **tên_gốc:** フェンリルプライド
+- **mô_tả:** Doanh nghiệp quân sự sở hữu các đội chinh phục hầm ngục, trong đó có Đại đội 1 tinh nhuệ.
 
 ## [TERM-130] 『Full Boost』
 - **tên_chuẩn:** 『Full Boost』
 
 ## [TERM-131] 『Full Helgar』
 - **tên_chuẩn:** 『Full Helgar』
+- **tên_gốc:** フルヘルガー
 
 ## [TERM-132] 『Gamma Gold Paralyzer』
 - **tên_chuẩn:** 『Gamma Gold Paralyzer』
+- **tên_gốc:** ガンマ式ゴールドパラライザー
 
 ## [TERM-133] 『General Code』
 - **tên_chuẩn:** 『General Code』
 
 ## [TERM-134] 『General Guard』
 - **tên_chuẩn:** 『General Guard』
+- **tên_gốc:** ジェネラルガード
+- **mô_tả:** Đội này được quyền ưu tiên thám hiểm tầng thứ tư và sẽ sớm được vào cùng các mạo hiểm giả khác.
 
 ## [TERM-135] 『Gia Tốc Hồi Phục』
 - **tên_chuẩn:** 『Gia Tốc Hồi Phục』
+- **tên_gốc:** 加速回復
+- **mô_tả:** Một kỹ năng Yuuto kích hoạt cùng các kỹ năng khác để chống đỡ đợt tấn công của Ryuuichi và Meiko.
 
 ## [TERM-136] 『Giao Thoa』
 - **tên_chuẩn:** 『Giao Thoa』
 
 ## [TERM-137] 『Giga Michaela』
 - **tên_chuẩn:** 『Giga Michaela』
+- **tên_gốc:** ギガ・ミカエラ
+- **mô_tả:** Đại Thủ Hộ Thiên Sứ, một robot khổng lồ cổ đại đang mất kiểm soát.
 
 ## [TERM-138] 『Gilastorm』
 - **tên_chuẩn:** 『Gilastorm』
@@ -1289,6 +1312,8 @@
 
 ## [TERM-140] 『Giải Mã Cổ Ngữ』
 - **tên_chuẩn:** 『Giải Mã Cổ Ngữ』
+- **tên_gốc:** 古代語解読
+- **mô_tả:** Kỹ năng tối thiểu cần có để tiếp cận và đọc hiểu di tích cổ đại.
 
 ## [TERM-141] 『Giải Mã Cổ Ngữ - Sơ Cấp』
 - **tên_chuẩn:** 『Giải Mã Cổ Ngữ - Sơ Cấp』
@@ -1298,9 +1323,6 @@
 
 ## [TERM-143] 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
 - **tên_chuẩn:** 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
-
-## [TERM-144] 『Giản Dị Luyện Thành Trận』
-- **tên_chuẩn:** 『Giản Dị Luyện Thành Trận』
 
 ## [TERM-145] 『Giản Dị Triệu Hoán Trận』
 - **tên_chuẩn:** 『Giản Dị Triệu Hoán Trận』
@@ -2867,8 +2889,9 @@
 ## [TERM-698] 『Nhiên Đồn』
 - **tên_chuẩn:** 『Nhiên Đồn』
 
-## [TERM-699] 『Nữ Thần Elshion』
-- **tên_chuẩn:** 『Nữ Thần Elshion』
+## [TERM-699] 『Nữ Thần Elysion』
+- **tên_chuẩn:** 『Nữ Thần Elysion』
+- **tránh_dịch_thành:** Nữ Thần Elshion, Nữ thần Elcion, Nữ thần Elcyone
 
 ## [TERM-700] 『Orichalcum』
 - **tên_chuẩn:** 『Orichalcum』
