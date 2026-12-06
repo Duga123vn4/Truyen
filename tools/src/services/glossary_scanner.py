@@ -9,6 +9,7 @@ Dịch vụ Quét Sức Khỏe, Gộp Trùng & Bù Tên Gốc Từ Raw (Glossary
 import re
 import json
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Callable
 
@@ -869,6 +870,7 @@ async def backfill_missing_japanese_names(
     rejected = 0
     details: List[str] = []
     skipped_map = _load_backfill_skipped(novel)
+    batch_logs: List[Dict[str, Any]] = []
 
     for idx in range(0, len(items), max(1, batch_size)):
         batch = items[idx: idx + max(1, batch_size)]
@@ -896,6 +898,13 @@ async def backfill_missing_japanese_names(
 
         raw_reply = await ai.generate(sys_prompt, user_prompt)
         parsed = _parse_backfill_json(raw_reply) if raw_reply else {}
+        batch_logs.append({
+            "batch_index": (idx // max(1, batch_size)) + 1,
+            "card_ids": [it["id"] for it in batch],
+            "user_prompt": user_prompt,
+            "raw_reply": raw_reply or "",
+            "parsed": parsed,
+        })
 
         batch_verified_ids = set()
         for eid, val in parsed.items():
@@ -1000,17 +1009,37 @@ async def backfill_missing_japanese_names(
                     + (f": {detail_str}" if detail_str else ""),
                 )
 
+    align_stats = {
+        "anchor_total": anchor_total,
+        "ratio_total": ratio_total,
+        "anchor_matched": anchor_matched,
+        "ratio_matched": ratio_matched,
+    }
+    try:
+        log_dir = novel.logs_dir / "history"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        (log_dir / "backfill_latest.json").write_text(
+            json.dumps({
+                "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "model": f"{getattr(ai, 'provider', '')} / {getattr(ai, 'model', '')}",
+                "retry_skipped": bool(retry_skipped),
+                "checked": len(items),
+                "updated": updated,
+                "rejected": rejected,
+                "align_stats": align_stats,
+                "batches": batch_logs,
+            }, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
     return {
         "success": True,
         "checked": len(items),
         "updated": updated,
         "rejected": rejected,
-        "align_stats": {
-            "anchor_total": anchor_total,
-            "ratio_total": ratio_total,
-            "anchor_matched": anchor_matched,
-            "ratio_matched": ratio_matched,
-        },
+        "align_stats": align_stats,
         "details": details,
     }
 

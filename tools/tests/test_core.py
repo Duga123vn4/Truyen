@@ -962,6 +962,13 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             terms_txt = (novel.glossary_dir / "terms.md").read_text(encoding="utf-8")
             self.assertNotIn("幻の迷宮", terms_txt)
             self.assertIn("Kỹ năng phun lửa hệ hỏa", terms_txt)
+            bf_log = novel.logs_dir / "history" / "backfill_latest.json"
+            self.assertTrue(bf_log.exists())
+            import json
+            bf_log_data = json.loads(bf_log.read_text(encoding="utf-8"))
+            self.assertTrue(bf_log_data.get("batches"))
+            self.assertIn("raw_reply", bf_log_data["batches"][0])
+            self.assertIn("user_prompt", bf_log_data["batches"][0])
 
             from tools.src.services.glossary_scanner import _parse_backfill_json
             truncated = '{"TERM-012": {"tên_gốc": "天空龍園", "mô_tả": "Rồng chín đầu"}, "TERM-013": {"tên_gốc": "Cắt ngang'
