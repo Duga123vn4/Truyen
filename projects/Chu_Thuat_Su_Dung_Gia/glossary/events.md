@@ -16,11 +16,11 @@
 | **Tập 204** | • Thành lập Ban Chăn Nuôi tại Tháp do Futaba Meiko làm Trưởng ban, Yamada Genki làm Phó ban; thuần dưỡng gà biển lấy trứng.<br>• Kotarou dùng 『Đồng Điệu Ba Động』 thuần phục Ong Chúa, bắt đầu nuôi ong lấy mật tại Quảng trường.<br>• Phát hiện bầy Goma cướp mật ong, quyết định điều tra căn cứ của chúng để truy tìm nguồn gốc đường. | Futaba Meiko, Yamada Genki, Momokawa Kotarou | Quảng Trường Tinh Linh |
 | **Tập 205** | • Kotarou dùng Phân Thân đột nhập làng khai hoang của Goma tại Đảo Hoang.<br>• Phát hiện Goma đẻ trứng, tăng 6 con/ngày, chăn nuôi loài ếch lợn (Buta-kaeru) bằng trứng ung lấy thịt.<br>• Chứng kiến nghi lễ cầu thần 'Oh-ma' tại bệ tế đỏ trong tháp Goma: dâng hiến Lõi Ma Vật để đổi lấy Đường Kính Trắng từ Vua Goma. | Momokawa Kotarou, Vua Goma | Bản Doanh Làng Goma |
 
-### Tập 200:
-- Đội săn bắn tiêu diệt một nhóm Goma và phát hiện bọn chúng sở hữu đường cát trắng.
-- Đội thám hiểm của Souma và Lớp trưởng mang về nhiều nguyên liệu ma vật giá trị.
-- Kotarou bắt đầu kế hoạch chế tạo trang bị từ nguyên liệu mới thu thập được.
-- Kotarou ép buộc Kotarou-san (Hiền giả) phải tham gia vào công việc giải thể ma vật.
+### Tập 206:
+- Nhóm học sinh do Kotarou dẫn đầu (gồm Yuuto, Minami, Meiko, Ryouko, Ueta, Nakai, Shimokawa) bất ngờ tập kích tàn sát toàn bộ ngôi làng khai hoang của tộc Goma.
+- Con trai và hai người vợ đang mang thai của Gove thủ lĩnh bị Meiko và Living Armor tàn sát dã man trước mắt anh ta.
+- Kotarou dùng Arachne (Rem) bắt sống Gove thủ lĩnh, đồng thời thả 7 con High Zombie đuổi theo giết sạch những đứa trẻ Goma đang bỏ chạy.
+- Gove thủ lĩnh bị bắt sống để làm vật thí nghiệm độc dược cho Kotarou.
 
 
 ### Tập 207:
@@ -28,13 +28,6 @@
 - Kotarou xác nhận lũ Goma cũng có tình cảm gia đình sau khi thử nghiệm giết vợ con của thủ lĩnh Gove trước mặt hắn.
 - Kotarou ép buộc Souma Sakura và Himeno Airi thực hiện trị liệu phục hồi cho các Goma bị bắt sống (bao gồm cả Gove) để làm vật thí nghiệm tăng độ thuần thục ma pháp trị liệu và thử độc.
 - Kotarou nghiên cứu ma pháp trận trên bệ tế của Goma, phát hiện điểm tương đồng giữa ký tự Goma và cổ ngữ loài người.
-
-
-### Tập 213:
-- Kotarou dùng phân thân huấn luyện thực chiến với Ueta Youhei và bị đánh bại hoàn toàn do sự chênh lệch về thiên chức cận chiến.
-- Kotarou vận hành xưởng chế tạo tại sảnh chính Học Viện Tháp, phân công công việc cụ thể cho Himeno, Shimokawa, Randou, Ryouko và Sakura.
-- Kisaragi Ryouko chế tạo thành công Băng Tinh Thể có mật độ ma lực cực cao bằng Trận pháp Luyện thành Băng kết.
-- Cuối ngày, Shimokawa chạy đến báo tin đồn chấn động về việc Kenzaki Asuna đã lên giường với Souma Yuuto.
 
 
 ### Tập 208:
@@ -45,26 +38,12 @@
 - Minami bị dụ dỗ uống thử rượu mật ong nhưng buổi tiệc đột ngột bị gián đoạn bởi một nhân vật khác ở cuối chương.
 
 
-### Tập 212:
-- Sau 3 ngày tu luyện võ thuật, Nakajima Haruma bộc lộ tài năng kiếm thuật thiên bẩm với Kiếm phái Kenzaki do Asuna truyền dạy.
-- Trong trận đấu tập, Nakajima đỡ được một đòn của Meiko bằng chiêu Đỡ Chồng Kiếm nhưng sau đó bị cô đập kiếm xuống đất tạo xung kích thổi bay.
-- Momokawa Kotarou đấu tập với Ueta bằng cách dùng tóc đen điều khiển song đao nhưng dễ dàng bị áp sát và đánh bại.
-- Nửa đêm tại ký túc xá nam, Nakajima phát hiện Kenzaki Asuna mặc đồ ngủ mỏng manh lén lút đi vào phòng của Dũng Giả Souma Yuuto.
-
-
 ### Tập 209:
 - Lớp trưởng Kisaragi Ryouko và Souma Yuuto phát hiện nhóm Momokawa lén lút uống rượu mật ong mới ủ của Meiko.
 - Ryouko uống thử rượu mật ong và lập tức say xỉn, bộc lộ nhân cách bạo lực, chửi bới cả Yuuto và Sakura.
 - Natsukawa Minami gọi Tendou Ryuuichi và Souma Sakura đến ứng cứu. Sakura dùng ma pháp giải độc giúp Ryouko tỉnh táo.
 - Tendou Ryuuichi bế kiểu công chúa đưa Ryouko về phòng ngủ.
 - Momokawa Kotarou quyết định cấm rượu công khai và chỉ phân phát ngầm cho những người cần thiết do nhận thấy tác hại của việc say xỉn.
-
-
-### Tập 206:
-- Nhóm học sinh do Kotarou dẫn đầu (gồm Yuuto, Minami, Meiko, Ryouko, Ueta, Nakai, Shimokawa) bất ngờ tập kích tàn sát toàn bộ ngôi làng khai hoang của tộc Goma.
-- Con trai và hai người vợ đang mang thai của Gove thủ lĩnh bị Meiko và Living Armor tàn sát dã man trước mắt anh ta.
-- Kotarou dùng Arachne (Rem) bắt sống Gove thủ lĩnh, đồng thời thả 7 con High Zombie đuổi theo giết sạch những đứa trẻ Goma đang bỏ chạy.
-- Gove thủ lĩnh bị bắt sống để làm vật thí nghiệm độc dược cho Kotarou.
 
 
 ### Tập 210:
@@ -80,6 +59,20 @@
 - Randou Kyouko thức tỉnh Thiết Khoáng Luyện Kim Trận có khả năng tạo ra Quang Thiết (sắt chứa ma lực) mà không cần Quang Thạch.
 
 
+### Tập 212:
+- Sau 3 ngày tu luyện võ thuật, Nakajima Haruma bộc lộ tài năng kiếm thuật thiên bẩm với Kiếm phái Kenzaki do Asuna truyền dạy.
+- Trong trận đấu tập, Nakajima đỡ được một đòn của Meiko bằng chiêu Đỡ Chồng Kiếm nhưng sau đó bị cô đập kiếm xuống đất tạo xung kích thổi bay.
+- Momokawa Kotarou đấu tập với Ueta bằng cách dùng tóc đen điều khiển song đao nhưng dễ dàng bị áp sát và đánh bại.
+- Nửa đêm tại ký túc xá nam, Nakajima phát hiện Kenzaki Asuna mặc đồ ngủ mỏng manh lén lút đi vào phòng của Dũng Giả Souma Yuuto.
+
+
+### Tập 213:
+- Kotarou dùng phân thân huấn luyện thực chiến với Ueta Youhei và bị đánh bại hoàn toàn do sự chênh lệch về thiên chức cận chiến.
+- Kotarou vận hành xưởng chế tạo tại sảnh chính Học Viện Tháp, phân công công việc cụ thể cho Himeno, Shimokawa, Randou, Ryouko và Sakura.
+- Kisaragi Ryouko chế tạo thành công Băng Tinh Thể có mật độ ma lực cực cao bằng Trận pháp Luyện thành Băng kết.
+- Cuối ngày, Shimokawa chạy đến báo tin đồn chấn động về việc Kenzaki Asuna đã lên giường với Souma Yuuto.
+
+
 ### Tập 214:
 - Momokawa Kotarou tổ chức họp lớp khẩn cấp sau khi Nakajima Haruma phát hiện Kenzaki Asuna lẻn vào phòng ngủ của Souma Yuuto vào ban đêm.
 - Lớp trưởng (Kisaragi Ryouko) giải thích rằng Asuna bị chấn thương tâm lý sau trận thua trước Futaba Meiko nên cần ngủ cạnh Yuuto để xoa dịu nỗi sợ.
@@ -92,17 +85,11 @@
 - Kotarou phát hiện Natsukawa Minami là kẻ lén ăn vụng mật ong và dùng nó để ép cô ký kết thỏa thuận ngầm, biến cô thành đồng minh mới.
 
 
-### Tập 223:
-- Thử nghiệm phong ấn đầu của Yamata no Orochi bằng ma pháp Thổ và Băng thất bại do sức mạnh thể chất của quái vật quá lớn.
-- Futaba Meiko hiến kế găm đầu Orochi xuống đất bằng cọc nhọn dựa trên phương pháp mổ lươn.
-- Tendou Ryuuichi tiết lộ Takanashi Kotori (Hiền Giả) có khả năng sử dụng ma pháp 『Vĩnh Cửu』.
-- Kotarou lên kế hoạch chế tạo 300 bộ lao xích neo để cố định Orochi và điều động Nakajima Haruma vào xưởng hỗ trợ Himeno Airi.
-
-
-### Tập 220:
-- Nhóm học sinh tiến hành diễn tập giai đoạn hai, đào chiến hào tiếp cận núi đá đến mốc 190 mét nhưng bị Yamata no Orochi phát hiện và chuyển mục tiêu tấn công.
-- Kotarou sử dụng kỹ năng 『Song Ảnh』 kết hợp với các cơ thể dự phòng của Rem (Hắc Kị Sĩ, Gove, Raptor, Minotaur) cùng Skeleton và High Zombie để lập đội cảm tử đột nhập núi đá trinh sát.
-- Đội cảm tử của Kotarou bị đàn Gargoyle và hai con Gargoyle khổng lồ bao vây tiêu diệt hoàn toàn tại núi đá, phân thân của Kotarou bị xé xác.
+### Tập 216:
+- Nhóm học sinh (Nakajima, Juri-Mari) kiểm chứng thực lực sau thời gian huấn luyện tại võ đường Souma bằng cách tiêu diệt lũ Kị Sĩ Người Sói ở rìa Phố Hắc Ám.
+- Kotarou phát hiện ra bột mì dự trữ trong các bao tải tại pháo đài ngoại ô Phố Hắc Ám.
+- Kotarou tiếp tục dùng Gove làm vật thí nghiệm để thử nghiệm loại thuốc hồi phục tái chế Re-potion do Shimokawa chế tạo và ép Himeno Airi luyện tập ma pháp trị liệu.
+- Đội săn bắn bắt sống một con Raptor mang về cho Kotarou chế tạo thú cưỡi mới.
 
 
 ### Tập 217:
@@ -110,18 +97,11 @@
 - Momokawa Kotarou tổ chức cuộc họp kín với ba thủ lĩnh (Souma Yuuto, Kisaragi Ryouko, Tendou Ryuuichi) tại tầng 5 để thống nhất kế hoạch diễn tập tổng hợp, chuẩn bị khiêu chiến Yamata no Orochi vào ngày hôm sau.
 
 
-### Tập 222:
-- Momokawa Kotarou tổ chức họp lớp đề xuất phương án tiêu diệt Yamata no Orochi bằng cách đào sâu vào ngọn núi đá để phá hủy lõi của nó.
-- Kế hoạch bao gồm việc dùng Thổ ma pháp của Randou Kyouko để đào đất đá, dùng 『Đầm lầy thối rữa』 của Kotarou để làm tan chảy lớp vỏ giáp siêu cứng của Orochi.
-- Nhóm tiên phong sẽ khống chế vật lý 3 trong số 8 cái đầu của Orochi bằng Băng ma pháp của Ryouko, Thổ ma pháp của Kyouko, dây cáp thép và độc tê liệt.
-- Kotarou chỉ định đội hình đột kích ngọn núi đá gồm: Kotarou, Futaba Meiko (hộ vệ chính), Randou Kyouko (đào đất), Shimokawa Junnosuke (dùng sương mù che mắt Gargoyle), Yamada Genki (phòng thủ cự ly gần) và Souma Sakura (chìa khóa cuối cùng).
-
-
-### Tập 216:
-- Nhóm học sinh (Nakajima, Juri-Mari) kiểm chứng thực lực sau thời gian huấn luyện tại võ đường Souma bằng cách tiêu diệt lũ Kị Sĩ Người Sói ở rìa Phố Hắc Ám.
-- Kotarou phát hiện ra bột mì dự trữ trong các bao tải tại pháo đài ngoại ô Phố Hắc Ám.
-- Kotarou tiếp tục dùng Gove làm vật thí nghiệm để thử nghiệm loại thuốc hồi phục tái chế Re-potion do Shimokawa chế tạo và ép Himeno Airi luyện tập ma pháp trị liệu.
-- Đội săn bắn bắt sống một con Raptor mang về cho Kotarou chế tạo thú cưỡi mới.
+### Tập 218:
+- Rerite thu thập chiến lợi phẩm từ tên trùm Goma bao gồm thương sắt, dao găm, đá muối, quả óc chó Yêu tinh và một túi bột trắng (đường).
+- Kinako cảnh báo Rerite về sự nguy hiểm của túi bột trắng khiến người ta mất trí, Rerite quyết định vứt bỏ nó.
+- Rerite gặp khó khăn khi nhóm lửa bằng bật lửa Zippo hết xăng, nhưng được các Tinh Linh Lửa xuất hiện từ bật lửa giúp đỡ tạo ra đống lửa trại.
+- Rerite chia sẻ miếng gà chiên Karaage cuối cùng trong hộp bento của mình cho Kinako để cảm ơn sự giúp đỡ của chú gấu.
 
 
 ### Tập 219:
@@ -133,11 +113,10 @@
 - Kotarou công bố giai đoạn hai của kế hoạch: đào chiến hào tiến thẳng vào ngọn núi đá nơi Orochi ẩn náu.
 
 
-### Tập 218:
-- Rerite thu thập chiến lợi phẩm từ tên trùm Goma bao gồm thương sắt, dao găm, đá muối, quả óc chó Yêu tinh và một túi bột trắng (đường).
-- Kinako cảnh báo Rerite về sự nguy hiểm của túi bột trắng khiến người ta mất trí, Rerite quyết định vứt bỏ nó.
-- Rerite gặp khó khăn khi nhóm lửa bằng bật lửa Zippo hết xăng, nhưng được các Tinh Linh Lửa xuất hiện từ bật lửa giúp đỡ tạo ra đống lửa trại.
-- Rerite chia sẻ miếng gà chiên Karaage cuối cùng trong hộp bento của mình cho Kinako để cảm ơn sự giúp đỡ của chú gấu.
+### Tập 220:
+- Nhóm học sinh tiến hành diễn tập giai đoạn hai, đào chiến hào tiếp cận núi đá đến mốc 190 mét nhưng bị Yamata no Orochi phát hiện và chuyển mục tiêu tấn công.
+- Kotarou sử dụng kỹ năng 『Song Ảnh』 kết hợp với các cơ thể dự phòng của Rem (Hắc Kị Sĩ, Gove, Raptor, Minotaur) cùng Skeleton và High Zombie để lập đội cảm tử đột nhập núi đá trinh sát.
+- Đội cảm tử của Kotarou bị đàn Gargoyle và hai con Gargoyle khổng lồ bao vây tiêu diệt hoàn toàn tại núi đá, phân thân của Kotarou bị xé xác.
 
 
 ### Tập 221:
@@ -147,11 +126,18 @@
 - Kotarou nảy ra chiến thuật mới: thay vì tiêu diệt các đầu hồi phục vô hạn, cậu sẽ dùng phong ấn để khóa chặt cử động của ít nhất ba cái đầu nhằm duy trì thế cân bằng và tập trung lực lượng tấn công lõi bản thể.
 
 
-### Tập 231:
-- Souma Yuuto và Tendou Ryuuichi phối hợp tiêu diệt đầu thứ tư và thứ năm của Yamata no Orochi ở phía Tây.
-- Kenzaki Asuna cùng nhóm học sinh tiếp viện kịp thời chặn đứng hơi thở hủy diệt của đầu thứ tám.
-- Yamata no Orochi giải phóng toàn bộ 8 đầu (giai đoạn ba), nhóm Yuuto kìm chân 3 đầu đang hoạt động trong khi 2 đầu khác đang tái sinh.
-- Đội cảm tử của Kotarou sử dụng 『Thủy Vụ』 phiên bản nâng cấp (hơi nước ấm) để che mắt cơ quan cảm nhiệt (hố má) của Orochi và bắt đầu đột kích núi đá.
+### Tập 222:
+- Momokawa Kotarou tổ chức họp lớp đề xuất phương án tiêu diệt Yamata no Orochi bằng cách đào sâu vào ngọn núi đá để phá hủy lõi của nó.
+- Kế hoạch bao gồm việc dùng Thổ ma pháp của Randou Kyouko để đào đất đá, dùng 『Đầm lầy thối rữa』 của Kotarou để làm tan chảy lớp vỏ giáp siêu cứng của Orochi.
+- Nhóm tiên phong sẽ khống chế vật lý 3 trong số 8 cái đầu của Orochi bằng Băng ma pháp của Ryouko, Thổ ma pháp của Kyouko, dây cáp thép và độc tê liệt.
+- Kotarou chỉ định đội hình đột kích ngọn núi đá gồm: Kotarou, Futaba Meiko (hộ vệ chính), Randou Kyouko (đào đất), Shimokawa Junnosuke (dùng sương mù che mắt Gargoyle), Yamada Genki (phòng thủ cự ly gần) và Souma Sakura (chìa khóa cuối cùng).
+
+
+### Tập 223:
+- Thử nghiệm phong ấn đầu của Yamata no Orochi bằng ma pháp Thổ và Băng thất bại do sức mạnh thể chất của quái vật quá lớn.
+- Futaba Meiko hiến kế găm đầu Orochi xuống đất bằng cọc nhọn dựa trên phương pháp mổ lươn.
+- Tendou Ryuuichi tiết lộ Takanashi Kotori (Hiền Giả) có khả năng sử dụng ma pháp 『Vĩnh Cửu』.
+- Kotarou lên kế hoạch chế tạo 300 bộ lao xích neo để cố định Orochi và điều động Nakajima Haruma vào xưởng hỗ trợ Himeno Airi.
 
 
 ### Tập 224:
@@ -159,6 +145,28 @@
 - Kotarou bắt đầu nghiên cứu cấu trúc ma pháp trận cùng Kisaragi Ryouko và Shimokawa Junnosuke nhằm tìm cách cường hóa Nhãn Lục Mang Tinh và Đầm Lầy Thối Rữa.
 - Nữ thần Ruinhilde triệu hồi Kotarou đến không gian thần thánh và ban cho cậu chú thuật mới mang tên Giải Mã Ngoại Pháp.
 - Đầu lâu của Hinagiku Haya thức tỉnh kỹ năng Trận pháp Luyện thành Chú đạo, giúp Kotarou có thể sử dụng Lõi Ma Vật để chế tạo các vật phẩm ma pháp cao cấp như Quả cầu khói độc và Hắc Giác Cung.
+
+
+### Tập 225:
+- Momokawa Kotarou giải thích cho Futaba Meiko về bản chất của Lõi Ma Vật chứa Thuần ma lực và cách dùng Chú Đạo Luyện Thành Trận để chế tạo trang bị.
+- Kotarou lên kế hoạch chế tạo trang bị giảm tiêu hao ma lực cho Lớp trưởng (Kisaragi Ryouko), gậy phép cho Shimokawa và Himeno.
+- Souma Yuuto hẹn gặp riêng Kotarou tại tầng 5 để chất vấn về việc chọn Souma Sakura vào đội đột kích bản thể Yamata no Orochi.
+- Kotarou thuyết phục Yuuto bằng lý do năng lực của Sakura, nhưng thực chất trong thâm tâm, cậu chọn Sakura làm con tin để ngăn cô ta kích động cả lớp rút lui bỏ mặc đồng đội khi gặp nguy hiểm.
+
+
+### Tập 226:
+- Yamada cùng bộ ba Jou-Chuu-Ge và Himeno Airi đi câu cá tại hồ nước trong khu rừng rậm Đảo Hoang và chạm trán, tiêu diệt thành công con Kelpie quý hiếm.
+- Kotarou thu thập được tổng cộng 4 Lõi ma vật cỡ lớn (từ hai con Christaur, một Đại tướng Living Armor và một Kelpie).
+- Himeno Airi và Nakajima Haruma bị quá tải công việc sơ chế nguyên liệu tại xưởng của Kotarou.
+- Đội của Tendou Ryuuichi, Lớp trưởng và Natsukawa Minami trở về từ khu mỏ sa mạc, mang theo xác con Death Stalker, nâng tổng số Lõi cỡ lớn thu thập được lên 5 chiếc.
+
+
+### Tập 227:
+- Kotarou trang bị 4 vật phẩm ma pháp dư thừa (Vòng Tay Sức Mạnh, Nhẫn Phòng Ngự, Lông Vũ Tốc Hành, Vòng Tay Sinh Lực) để cải thiện chỉ số thể chất yếu ớt của mình.
+- Kotarou chế tạo thành công Súng Phóng Khí (Air Launcher) và các loại lựu đạn ma pháp thuộc tính Hỏa và Lôi để chuẩn bị cho trận chiến.
+- Randou Kyouko lén đến xưởng chế tạo động viên Kotarou và có hành động mập mờ (ôm và hôn má) với cậu.
+- Mei-chan chuẩn bị bữa tối thịnh soạn cho cả lớp và hứa sẽ luôn bảo vệ Kotarou, sẵn sàng cùng cậu bỏ trốn nếu kế hoạch thất bại.
+- Takanashi Kotori (Hiền Giả) hẹn gặp riêng anh em Souma tại phòng mật hội tầng 5 để cảnh báo về linh cảm xấu của cô (nhờ năng lực Hiền Giả) rằng Kotarou đang che giấu một bí mật khủng khiếp và có thể phản bội cả lớp.
 
 
 ### Tập 228:
@@ -176,32 +184,17 @@
 - Cả nhóm tiến vào di tích ngầm, phát hiện Lãnh địa của Yêu tinh và chứng kiến một ma pháp trận ánh sáng trắng xuất hiện đưa một nhân vật bí ẩn tới.
 
 
-### Tập 225:
-- Momokawa Kotarou giải thích cho Futaba Meiko về bản chất của Lõi Ma Vật chứa Thuần ma lực và cách dùng Chú Đạo Luyện Thành Trận để chế tạo trang bị.
-- Kotarou lên kế hoạch chế tạo trang bị giảm tiêu hao ma lực cho Lớp trưởng (Kisaragi Ryouko), gậy phép cho Shimokawa và Himeno.
-- Souma Yuuto hẹn gặp riêng Kotarou tại tầng 5 để chất vấn về việc chọn Souma Sakura vào đội đột kích bản thể Yamata no Orochi.
-- Kotarou thuyết phục Yuuto bằng lý do năng lực của Sakura, nhưng thực chất trong thâm tâm, cậu chọn Sakura làm con tin để ngăn cô ta kích động cả lớp rút lui bỏ mặc đồng đội khi gặp nguy hiểm.
-
-
-### Tập 226:
-- Yamada cùng bộ ba Jou-Chuu-Ge và Himeno Airi đi câu cá tại hồ nước trong khu rừng rậm Đảo Hoang và chạm trán, tiêu diệt thành công con Kelpie quý hiếm.
-- Kotarou thu thập được tổng cộng 4 Lõi ma vật cỡ lớn (từ hai con Christaur, một Đại tướng Living Armor và một Kelpie).
-- Himeno Airi và Nakajima Haruma bị quá tải công việc sơ chế nguyên liệu tại xưởng của Kotarou.
-- Đội của Tendou Ryuuichi, Lớp trưởng và Natsukawa Minami trở về từ khu mỏ sa mạc, mang theo xác con Death Stalker, nâng tổng số Lõi cỡ lớn thu thập được lên 5 chiếc.
-
-
 ### Tập 230:
 - Lớp 2-7 chính thức bắt đầu chiến dịch tiêu diệt Yamata no Orochi.
 - Nhóm tiên phong khống chế thành công 3 cái đầu đầu tiên của Orochi bằng cách sử dụng các ngọn Phong Ấn Thương (Băng Kết và Hắc Kim) kết hợp với ma pháp cường hóa và neo xích cố định.
 - Souma Yuuto và Tendou Ryuuichi di chuyển sang phía Tây để dụ và đối phó với các cái đầu tiếp theo (đầu thứ 4 và thứ 5), trong khi đội đột kích của Kotarou chuẩn bị tiến vào phá hủy lõi bản thể.
 
 
-### Tập 227:
-- Kotarou trang bị 4 vật phẩm ma pháp dư thừa (Vòng Tay Sức Mạnh, Nhẫn Phòng Ngự, Lông Vũ Tốc Hành, Vòng Tay Sinh Lực) để cải thiện chỉ số thể chất yếu ớt của mình.
-- Kotarou chế tạo thành công Súng Phóng Khí (Air Launcher) và các loại lựu đạn ma pháp thuộc tính Hỏa và Lôi để chuẩn bị cho trận chiến.
-- Randou Kyouko lén đến xưởng chế tạo động viên Kotarou và có hành động mập mờ (ôm và hôn má) với cậu.
-- Mei-chan chuẩn bị bữa tối thịnh soạn cho cả lớp và hứa sẽ luôn bảo vệ Kotarou, sẵn sàng cùng cậu bỏ trốn nếu kế hoạch thất bại.
-- Takanashi Kotori (Hiền Giả) hẹn gặp riêng anh em Souma tại phòng mật hội tầng 5 để cảnh báo về linh cảm xấu của cô (nhờ năng lực Hiền Giả) rằng Kotarou đang che giấu một bí mật khủng khiếp và có thể phản bội cả lớp.
+### Tập 231:
+- Souma Yuuto và Tendou Ryuuichi phối hợp tiêu diệt đầu thứ tư và thứ năm của Yamata no Orochi ở phía Tây.
+- Kenzaki Asuna cùng nhóm học sinh tiếp viện kịp thời chặn đứng hơi thở hủy diệt của đầu thứ tám.
+- Yamata no Orochi giải phóng toàn bộ 8 đầu (giai đoạn ba), nhóm Yuuto kìm chân 3 đầu đang hoạt động trong khi 2 đầu khác đang tái sinh.
+- Đội cảm tử của Kotarou sử dụng 『Thủy Vụ』 phiên bản nâng cấp (hơi nước ấm) để che mắt cơ quan cảm nhiệt (hố má) của Orochi và bắt đầu đột kích núi đá.
 
 
 ### Tập 232:
@@ -244,13 +237,6 @@
 - Kotarou sử dụng 『Đầm Lầy Thối Rữa』 thành công đục thủng lớp vỏ ngoài siêu cứng của Yamata no Orochi ở độ sâu hơn 5 mét, chạm tới phần da thịt thực sự của nó để chuẩn bị cho đòn kết liễu của Souma Sakura.
 
 
-### Tập 239:
-- Momokawa Kotarou quyết định không dùng bom lõi thông thường mà thực hiện một canh bạc tự sát bằng cách chui vào trong giáp của Hắc Kị Sĩ Rem để tiếp cận lõi của Yamata no Orochi.
-- Kotarou nhận ra bản chất chú thuật sư của mình, thay vì cầu nguyện hồi sinh, cậu đã đảo ngược hiệu ứng của Giọt Lệ Sinh Mệnh bằng Điệp Vũ Ngược để thi triển chú thuật tối thượng mới mang tên Yêu Tinh Điệp Báo Tử.
-- Chú thuật Yêu Tinh Điệp Báo Tử tạo ra cột sáng đỏ thẫm khổng lồ tiêu diệt hoàn toàn lõi bản thể của Yamata no Orochi, kết thúc chiến dịch thảo phạt Raid Boss.
-- Kotarou sống sót an toàn và khải hoàn trở về trong sự chào đón của lớp 2-7.
-
-
 ### Tập 238:
 - Sakura sử dụng ma pháp cấp cao 『閃光白矢』 bắn trúng lõi của Yamata no Orochi, khiến ngọn núi đá bị xẻ làm đôi tạo thành một thung lũng sâu.
 - Chiếc lõi khổng lồ của Orochi lộ ra nhưng hoàn toàn vô hại trước các đòn tấn công ma pháp phối hợp của nhóm học sinh.
@@ -259,26 +245,11 @@
 - Trước khi rút lui, Futaba Meiko đã trao cho Kotarou nụ hôn đầu tiên và hứa sẽ chờ cậu trở về.
 
 
-### Tập 241:
-- Cả lớp tổ chức tiệc mừng chiến thắng tiêu diệt Yamata no Orochi tại Quảng trường Tinh Linh.
-- Souma Yuuto nhận thấy kỹ năng của mình (Thiên Tinh Thuẫn) và Tendou Ryuuichi (Vương Giáp) đều đã tiến hóa trong trận chiến.
-- Momokawa Kotarou khui chai rượu bí mật (thực chất là rượu độc) mời cả lớp uống mừng tương lai.
-- Toàn bộ lớp học (ngoại trừ Tendou Ryuuichi đang đi hút thuốc và bản thân Kotarou) bị trúng độc kịch độc, nôn ra máu và ngã gục.
-- Momokawa Kotarou bộc lộ dã tâm, cười điên cuồng trước cảnh tượng các bạn học hấp hối.
-
-
-### Tập 243:
-- Takanashi Kotori lộ mặt là kẻ phản bội thực sự, dàn dựng phân thân của Kotarou để đổ tội cho cậu và đầu độc cả lớp bằng độc Death Stinger.
-- Souma Sakura thức tỉnh sức mạnh 『Thánh Nữ』, thi triển 『Phá Tà Hiển Chính』 giải độc thành công cho cả lớp (ngoại trừ Futaba Meiko vẫn bất tỉnh).
-- Souma Yuuto phát hiện kẻ trước mặt là phân thân của Kotarou và tiêu diệt nó bằng một cú bắn vào đầu, chuẩn bị truy lùng bản thể thật.
-- Kotori mở cửa phòng mật hội để dồn Kotarou vào thế bị cả lớp truy sát, Kotarou gọi Rem và lập tức bỏ chạy.
-
-
-### Tập 245:
-- Hayama Ritsuki (Rerite) hội ngộ với Momokawa Kotarou và Randou Kyouko tại Lãnh địa của Yêu tinh.
-- Rerite chia sẻ danh sách kỹ năng tinh linh của mình và phát hiện ra sự chênh lệch lớn giữa bản thân và các Tinh Linh Thuật Sư khác có thể triệu hồi Linh thú.
-- Rerite nhận ra mình có thể giao tiếp với Kinako và Beniwo là nhờ kỹ năng 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』.
-- Rerite biết được nhóm Momokawa đã ở dị giới được 3 tháng, trong khi đối với cậu mới chỉ là 1 tuần do thời điểm rơi xuống khác nhau.
+### Tập 239:
+- Momokawa Kotarou quyết định không dùng bom lõi thông thường mà thực hiện một canh bạc tự sát bằng cách chui vào trong giáp của Hắc Kị Sĩ Rem để tiếp cận lõi của Yamata no Orochi.
+- Kotarou nhận ra bản chất chú thuật sư của mình, thay vì cầu nguyện hồi sinh, cậu đã đảo ngược hiệu ứng của Giọt Lệ Sinh Mệnh bằng Điệp Vũ Ngược để thi triển chú thuật tối thượng mới mang tên Yêu Tinh Điệp Báo Tử.
+- Chú thuật Yêu Tinh Điệp Báo Tử tạo ra cột sáng đỏ thẫm khổng lồ tiêu diệt hoàn toàn lõi bản thể của Yamata no Orochi, kết thúc chiến dịch thảo phạt Raid Boss.
+- Kotarou sống sót an toàn và khải hoàn trở về trong sự chào đón của lớp 2-7.
 
 
 ### Tập 240:
@@ -289,6 +260,14 @@
 - Kotarou tiết lộ sẽ gửi phân thân 『Song Ảnh』 đi cùng 3 người làm thành viên thứ tư để duy trì liên lạc thời gian thực giữa hai nhóm.
 
 
+### Tập 241:
+- Cả lớp tổ chức tiệc mừng chiến thắng tiêu diệt Yamata no Orochi tại Quảng trường Tinh Linh.
+- Souma Yuuto nhận thấy kỹ năng của mình (Thiên Tinh Thuẫn) và Tendou Ryuuichi (Vương Giáp) đều đã tiến hóa trong trận chiến.
+- Momokawa Kotarou khui chai rượu bí mật (thực chất là rượu độc) mời cả lớp uống mừng tương lai.
+- Toàn bộ lớp học (ngoại trừ Tendou Ryuuichi đang đi hút thuốc và bản thân Kotarou) bị trúng độc kịch độc, nôn ra máu và ngã gục.
+- Momokawa Kotarou bộc lộ dã tâm, cười điên cuồng trước cảnh tượng các bạn học hấp hối.
+
+
 ### Tập 242:
 - Momokawa Kotarou bị đánh ngất và giam cầm tại phòng mật hội tầng 5 Học Viện Tháp.
 - Takanashi Kotori đầu độc toàn bộ lớp học tại tiệc mừng chiến thắng bằng độc Death Stalker và đổ tội cho phân thân của Kotarou.
@@ -296,11 +275,25 @@
 - Kotori tuyên bố toàn bộ lớp học (trừ Souma Yuuto) chỉ là vật tế để đánh thức sức mạnh của Dũng Giả.
 
 
+### Tập 243:
+- Takanashi Kotori lộ mặt là kẻ phản bội thực sự, dàn dựng phân thân của Kotarou để đổ tội cho cậu và đầu độc cả lớp bằng độc Death Stinger.
+- Souma Sakura thức tỉnh sức mạnh 『Thánh Nữ』, thi triển 『Phá Tà Hiển Chính』 giải độc thành công cho cả lớp (ngoại trừ Futaba Meiko vẫn bất tỉnh).
+- Souma Yuuto phát hiện kẻ trước mặt là phân thân của Kotarou và tiêu diệt nó bằng một cú bắn vào đầu, chuẩn bị truy lùng bản thể thật.
+- Kotori mở cửa phòng mật hội để dồn Kotarou vào thế bị cả lớp truy sát, Kotarou gọi Rem và lập tức bỏ chạy.
+
+
 ### Tập 244:
 - Momokawa Kotarou chạy trốn xuống sảnh tầng một của Học Viện Tháp và bị cả lớp vây bắt do tin lời vu khống của Takanashi Kotori.
 - Kotarou cố gắng đưa ra bằng chứng ghi âm trong điện thoại để chứng minh mình bị oan, nhưng Souma Sakura đã dùng cung bắn nát chiếc điện thoại.
 - Randou Kyouko là người duy nhất lên tiếng tin tưởng Kotarou và quyết định đi cùng cậu.
 - Kotarou sử dụng cổ ngữ để kích hoạt ma pháp trận dịch chuyển ở sảnh lớn, dùng các con rối Rem (bao gồm cả việc hy sinh Alpha) để cản đường cả lớp và cùng Kyouko dịch chuyển trốn thoát, đồng thời tuyên thệ sẽ quay lại nguyền rủa chết Takanashi Kotori.
+
+
+### Tập 245:
+- Hayama Ritsuki (Rerite) hội ngộ với Momokawa Kotarou và Randou Kyouko tại Lãnh địa của Yêu tinh.
+- Rerite chia sẻ danh sách kỹ năng tinh linh của mình và phát hiện ra sự chênh lệch lớn giữa bản thân và các Tinh Linh Thuật Sư khác có thể triệu hồi Linh thú.
+- Rerite nhận ra mình có thể giao tiếp với Kinako và Beniwo là nhờ kỹ năng 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』.
+- Rerite biết được nhóm Momokawa đã ở dị giới được 3 tháng, trong khi đối với cậu mới chỉ là 1 tuần do thời điểm rơi xuống khác nhau.
 
 
 ### Tập 246:
@@ -317,13 +310,6 @@
 - Lớp trưởng phát hiện toàn bộ các mảnh vỡ lõi khổng lồ của Yamata no Orochi đã bị Momokawa Kotarou cuỗm đi trước khi trốn thoát.
 
 
-### Tập 249:
-- Kotarou kiểm tra và sắp xếp lại toàn bộ trang bị, nguyên liệu cao cấp trộm được từ tháp trước khi đi săn.
-- Tổ đội mới gồm Kotarou, Randou Kyouko, Hayama Ritsuki cùng các sứ ma bắt đầu chuyến đi săn đầu tiên trong rừng.
-- Cả nhóm chạm trán và dễ dàng tiêu diệt đàn kiến lính Pawn Ant cùng hai con bọ ngựa đêm Night Mantis nhờ ma pháp của Kyouko và màn biến hình của Rem.
-- Hayama Ritsuki cảm thấy tự ti và bất an vì bản thân không đóng góp được gì trong trận chiến.
-
-
 ### Tập 248:
 - Momokawa Kotarou phát hiện ra mảnh vỡ lõi của Yamata no Orochi bên trong bộ giáp của Rem đã biến đổi Rem thành một bé gái tóc trắng mắt xanh.
 - Rem mới có khả năng nói chuyện ngọng nghịu, gọi Kotarou là 'Chủ nhân' và nhanh chóng học được cách sử dụng đũa ăn cơm như con người.
@@ -331,10 +317,11 @@
 - Hayama Ritsuki quyết định cùng chú gấu Kinako và chú chó đỏ Beniwo gia nhập nhóm của Kotarou và Randou Kyouko để quay lại cứu cả lớp.
 
 
-### Tập 253:
-- Cập nhật danh bạ học sinh Lớp 2-7 Học viện Hakurei lần thứ 5, xác nhận toàn bộ thiên chức và nguyên nhân tử vong của các học sinh đã chết.
-- Hé lộ các danh hiệu ẩn liên quan đến Thần linh của Souma Yuuto, Momokawa Kotarou và Takanashi Kotori.
-- Xác nhận thiên chức mới của Himeno Airi đã chuyển đổi thành Succubus.
+### Tập 249:
+- Kotarou kiểm tra và sắp xếp lại toàn bộ trang bị, nguyên liệu cao cấp trộm được từ tháp trước khi đi săn.
+- Tổ đội mới gồm Kotarou, Randou Kyouko, Hayama Ritsuki cùng các sứ ma bắt đầu chuyến đi săn đầu tiên trong rừng.
+- Cả nhóm chạm trán và dễ dàng tiêu diệt đàn kiến lính Pawn Ant cùng hai con bọ ngựa đêm Night Mantis nhờ ma pháp của Kyouko và màn biến hình của Rem.
+- Hayama Ritsuki cảm thấy tự ti và bất an vì bản thân không đóng góp được gì trong trận chiến.
 
 
 ### Tập 250:
@@ -357,23 +344,23 @@
 - Tại chân núi tuyết, nhóm Kotarou dựng trại bên bờ sông và chạm trán ma vật Loyrops. Nhờ sự phối hợp của Kyouko (dùng 『Nham Thạch Đại Khiên』 và 『Phá Nham Trường Thương』), Rem, Kinako, Beniwo và chú thuật 『Điệp Vũ Ngược』 của Kotarou, con Loyrops đã bị tiêu diệt an toàn.
 
 
-### Tập 255:
-- Kotarou giới thiệu hai con rối Grimgoa mới thu phục (Grim 1 và Grim 2) có khả năng phun hơi thở cát hệ Thổ.
-- Cả nhóm di chuyển qua địa bàn của lũ kền kền đầu đỏ (Akahagetaka) và dùng hơi thở cát bắn hạ một con để làm rối trinh sát.
-- Cả nhóm bị kẹt lại 3 ngày tại trạm số sáu do mưa lớn, trú ẩn trong boongke của Kyouko và có những giây phút nghỉ ngơi thư giãn.
-- Thời tiết hửng nắng, cả nhóm trang bị đồ lông thú chống lạnh (áo măng tô Grand Boar mới và áo khoác thỏ của Rem) để chuẩn bị vượt đỉnh núi.
-
-
-### Tập 257:
-- Kotarou dùng phân thân trinh sát khu vực tuyết mới và phát hiện một thị trấn bị đóng băng cùng các ma vật như Tuyết Hôi Lang và Voi ma mút khổng lồ.
-- Nhóm Kotarou, Randou Kyouko và Hayama Ritsuki bắt đầu hành quân vào thị trấn băng giá, tiêu diệt đàn Tuyết Hôi Lang nhờ sự khắc chế hệ hỏa của Rerite và Beniwo.
-- Cả nhóm suýt chết cóng do nhiệt độ ban đêm giảm sâu, nhưng kịp thời tìm thấy Quảng trường Tinh Linh bên trong một nhà thờ bằng đá nhờ khứu giác của Kinako.
+### Tập 253:
+- Cập nhật danh bạ học sinh Lớp 2-7 Học viện Hakurei lần thứ 5, xác nhận toàn bộ thiên chức và nguyên nhân tử vong của các học sinh đã chết.
+- Hé lộ các danh hiệu ẩn liên quan đến Thần linh của Souma Yuuto, Momokawa Kotarou và Takanashi Kotori.
+- Xác nhận thiên chức mới của Himeno Airi đã chuyển đổi thành Succubus.
 
 
 ### Tập 254:
 - Nhóm Kotarou hoàn tất việc chuẩn bị và bắt đầu hành trình vượt núi bằng cách sử dụng Loyrops làm thú thồ hàng và Jaaja làm thú cưỡi.
 - Cả nhóm bị phục kích bởi một đàn gồm ba con Grimgoa tại khu vực bãi đá dốc đứng.
 - Kotarou thi triển chú thuật mới 『Ác Linh Nhập』 khiến một con Grimgoa phát điên và cắn xé đồng bọn, giúp cả nhóm dễ dàng tiêu diệt hai con và dùng đèn bão thuộc tính Quang xua đuổi con còn lại.
+
+
+### Tập 255:
+- Kotarou giới thiệu hai con rối Grimgoa mới thu phục (Grim 1 và Grim 2) có khả năng phun hơi thở cát hệ Thổ.
+- Cả nhóm di chuyển qua địa bàn của lũ kền kền đầu đỏ (Akahagetaka) và dùng hơi thở cát bắn hạ một con để làm rối trinh sát.
+- Cả nhóm bị kẹt lại 3 ngày tại trạm số sáu do mưa lớn, trú ẩn trong boongke của Kyouko và có những giây phút nghỉ ngơi thư giãn.
+- Thời tiết hửng nắng, cả nhóm trang bị đồ lông thú chống lạnh (áo măng tô Grand Boar mới và áo khoác thỏ của Rem) để chuẩn bị vượt đỉnh núi.
 
 
 ### Tập 256:
@@ -383,11 +370,32 @@
 - Nhóm thám hiểm đi xuống một cầu thang xoắn ốc khổng lồ sâu hun hút, phá vỡ cánh cửa ở đáy và phát hiện khu vực tiếp theo là một vùng băng tuyết lạnh giá.
 
 
+### Tập 257:
+- Kotarou dùng phân thân trinh sát khu vực tuyết mới và phát hiện một thị trấn bị đóng băng cùng các ma vật như Tuyết Hôi Lang và Voi ma mút khổng lồ.
+- Nhóm Kotarou, Randou Kyouko và Hayama Ritsuki bắt đầu hành quân vào thị trấn băng giá, tiêu diệt đàn Tuyết Hôi Lang nhờ sự khắc chế hệ hỏa của Rerite và Beniwo.
+- Cả nhóm suýt chết cóng do nhiệt độ ban đêm giảm sâu, nhưng kịp thời tìm thấy Quảng trường Tinh Linh bên trong một nhà thờ bằng đá nhờ khứu giác của Kinako.
+
+
 ### Tập 258:
 - Nhóm Kotarou thiết lập bồn tắm nước nóng tại Quảng trường Tinh Linh trong nhà thờ bằng cách kết hợp ma pháp của Kyouko, Kotarou và Hayama.
 - Kotarou và Hayama hợp tác chế tạo thành công Túi sưởi tinh linh để chống lại cái lạnh khắc nghiệt của vùng tuyết.
 - Kyouko đi thu thập vật tư và thức ăn đông lạnh từ các ngôi nhà bỏ hoang lân cận.
 - Cả nhóm bắt đầu chuyến đi săn trong rừng ngoài thị trấn, sử dụng rối xác chết Sói Tro Tuyết của Rem để trinh sát trên tuyết.
+
+
+### Tập 259:
+- Nhóm Kotarou hoàn thành chuyến đi săn đầy nguy hiểm trong rừng tuyết, chạm trán nhiều ma vật mạnh như Orfrost, Bạch Hùng Giáp Sắt, Voi Ma Mút Gai, Bạo Long Đỏ và Băng Tinh Linh Cấp Cao.
+- Kotarou chế tạo hàng loạt trang bị ma pháp đa thuộc tính (Hỏa, Phong, Lôi, Thủy, Thổ, Băng) cho Rerite để tối ưu hóa năng lực Tinh Linh Thuật Sư.
+- Kotarou chế tạo khẩu súng ma pháp hệ Thổ 『Rock Blaster Sawed-off』 cho Kyouko, giáp chiến đấu cho Kinako và vòng cổ tăng hỏa lực cho Beniwo.
+- Rem thức tỉnh khả năng tiêu thụ Lõi Ma Vật để tái tạo lại các phân thân cũ đã mất, triệu hồi lại thành công con raptor Alpha.
+
+
+### Tập 260:
+- Nhóm Kotarou, Kyouko và Rerite tiến vào khu vực hồ băng giá để tìm phòng Boss.
+- Họ bị hai con ma vật dạng cá mập phục kích nhưng rút lui an toàn về rìa thị trấn.
+- Hai ngày sau, nhóm Kotarou phục kích tiêu diệt thành công hai con cá mập bằng bẫy Tóc Đen Trói Buộc và chiêu Chiêu Lôi của Rerite.
+- Cả nhóm tiến vào phòng Boss (sảnh kính dưới nước) dưới đáy hồ băng giá.
+- Họ phát hiện phòng Boss trống không nhưng bất ngờ chạm trán Yokomichi Hajime đang rình rập phía sau vách kính.
 
 
 ### Tập 261:
@@ -398,12 +406,11 @@
 - Kotarou quyết định ở lại chiến đấu tiêu diệt Yokomichi Hajime thay vì dùng ma pháp trận dịch chuyển để rút lui.
 
 
-### Tập 264:
-- Nhóm Kotarou dụ Yokomichi sập bẫy hố sâu chứa 『Đầm Lầy Thối Rữa』 và đồng loạt tổng tấn công.
-- Yokomichi mọc thêm 4 cánh tay dị dạng để leo lên, nhưng bị Kyouko và Rem phối hợp chặt đứt ngón tay để cản lại.
-- Yokomichi bộc phát sừng tích điện, phun ra luồng lôi tức cực mạnh phá hủy tầng hai nhà thờ, khiến Randou Kyouko bị đánh văng và bất tỉnh.
-- Yokomichi kích hoạt kỹ năng 『Biến Thái Hoàn Toàn』, hóa thành một con quái vật lợn khổng lồ 8 mắt vượt trội hơn cả Voi ma mút gai.
-- Hayama Ritsuki (Rerite) dù đang trọng thương vẫn dùng thanh kiếm 『Liệt Phong Đường Lang Hoàn』 kết hợp 『Hỏa Phong Luân』 chém đứt lưỡi của Yokomichi để cứu Kotarou, sau đó chặn đường cho Kotarou mang Kyouko bỏ trốn.
+### Tập 262:
+- Kotarou sử dụng phân thân Alpha và kỹ năng Song Ảnh để dụ Yokomichi Hajime đuổi theo.
+- Yokomichi Hajime bộc lộ các hình dạng biến dị mới bao gồm dạng dưới nước (nòng nọc/cá mập) và dạng trên cạn (sâu bướm khổng lồ dài 5m).
+- Kotarou xác nhận Ooyama Daisuke đã chết do bị Yokomichi nuốt chửng sau khi thấy Yokomichi sử dụng kỹ năng Cơ Bắp Bộc Nhiệt.
+- Kotarou dụ Yokomichi đến căn cứ trường học của tộc Goma để châm ngòi cho cuộc chiến giữa Yokomichi và đội quân Goma do hai con Gogma dẫn đầu.
 
 
 ### Tập 263:
@@ -413,11 +420,12 @@
 - Yokomichi dùng kỹ năng dò tìm phát hiện ra vị trí của bản thể Kotarou và trói chặt phân thân bằng rắn, buộc Kotarou phải tự sát phân thân bằng lựu đạn.
 
 
-### Tập 259:
-- Nhóm Kotarou hoàn thành chuyến đi săn đầy nguy hiểm trong rừng tuyết, chạm trán nhiều ma vật mạnh như Orfrost, Bạch Hùng Giáp Sắt, Voi Ma Mút Gai, Bạo Long Đỏ và Băng Tinh Linh Cấp Cao.
-- Kotarou chế tạo hàng loạt trang bị ma pháp đa thuộc tính (Hỏa, Phong, Lôi, Thủy, Thổ, Băng) cho Rerite để tối ưu hóa năng lực Tinh Linh Thuật Sư.
-- Kotarou chế tạo khẩu súng ma pháp hệ Thổ 『Rock Blaster Sawed-off』 cho Kyouko, giáp chiến đấu cho Kinako và vòng cổ tăng hỏa lực cho Beniwo.
-- Rem thức tỉnh khả năng tiêu thụ Lõi Ma Vật để tái tạo lại các phân thân cũ đã mất, triệu hồi lại thành công con raptor Alpha.
+### Tập 264:
+- Nhóm Kotarou dụ Yokomichi sập bẫy hố sâu chứa 『Đầm Lầy Thối Rữa』 và đồng loạt tổng tấn công.
+- Yokomichi mọc thêm 4 cánh tay dị dạng để leo lên, nhưng bị Kyouko và Rem phối hợp chặt đứt ngón tay để cản lại.
+- Yokomichi bộc phát sừng tích điện, phun ra luồng lôi tức cực mạnh phá hủy tầng hai nhà thờ, khiến Randou Kyouko bị đánh văng và bất tỉnh.
+- Yokomichi kích hoạt kỹ năng 『Biến Thái Hoàn Toàn』, hóa thành một con quái vật lợn khổng lồ 8 mắt vượt trội hơn cả Voi ma mút gai.
+- Hayama Ritsuki (Rerite) dù đang trọng thương vẫn dùng thanh kiếm 『Liệt Phong Đường Lang Hoàn』 kết hợp 『Hỏa Phong Luân』 chém đứt lưỡi của Yokomichi để cứu Kotarou, sau đó chặn đường cho Kotarou mang Kyouko bỏ trốn.
 
 
 ### Tập 265:
@@ -427,13 +435,6 @@
 - Hayama Ritsuki cạn kiệt ma lực do duy trì hai Linh thú và ngất đi ngay khi chiến thắng đã cận kề.
 
 
-### Tập 262:
-- Kotarou sử dụng phân thân Alpha và kỹ năng Song Ảnh để dụ Yokomichi Hajime đuổi theo.
-- Yokomichi Hajime bộc lộ các hình dạng biến dị mới bao gồm dạng dưới nước (nòng nọc/cá mập) và dạng trên cạn (sâu bướm khổng lồ dài 5m).
-- Kotarou xác nhận Ooyama Daisuke đã chết do bị Yokomichi nuốt chửng sau khi thấy Yokomichi sử dụng kỹ năng Cơ Bắp Bộc Nhiệt.
-- Kotarou dụ Yokomichi đến căn cứ trường học của tộc Goma để châm ngòi cho cuộc chiến giữa Yokomichi và đội quân Goma do hai con Gogma dẫn đầu.
-
-
 ### Tập 266:
 - Hayama Ritsuki kiệt quệ ma lực và gục ngã, khiến Kinako và Beniwo mất dạng Linh thú và trở lại bình thường.
 - Cơ thể biến dị của Yokomichi Hajime tự sụp đổ do vượt quá giới hạn chịu đựng, buộc hắn phải nôn ra bản thể người để tiếp tục chiến đấu.
@@ -441,24 +442,11 @@
 - Kotarou thật xuất hiện từ Rương Kho Báu, dùng 『Tóc Đen Trói Buộc』 kết hợp xích sắt trói chặt Yokomichi và kích hoạt ma pháp trận dịch chuyển để tống khứ hắn.
 
 
-### Tập 271:
-- Lớp 2-7 hoàn tất chuẩn bị và thực hiện dịch chuyển xuống tầng sâu nhất (Saikasou).
-- Họ đáp xuống một Quảng Trường Tinh Linh đã bị hủy hoại hoàn toàn ở vùng rìa ngoài của tầng sâu nhất, thay vì Tháp Trung Tâm (Central Tower) như Kotori dự tính.
-- Nhóm học sinh dựng trại tại một tòa tháp bỏ hoang trong rừng rậm và phát hiện ra vị trí của Tháp Trung Tâm thông qua phiến đá cổ.
-- Trên đường tiến về Tháp Trung Tâm, cả lớp bất ngờ chạm trán một bức tường thành đá khổng lồ cao 30 mét được canh gác bởi quân đội Goma có trang bị vũ khí sắt thép, hé lộ sự tồn tại của Vương quốc Goma.
-
-
 ### Tập 267:
 - Rem biến hình giả dạng làm Kotarou để làm mồi nhử Yokomichi bước vào trận pháp dịch chuyển.
 - Kotarou dùng Tóc Đen Trói Buộc trói chặt Yokomichi và kích hoạt dịch chuyển, đưa phần lớn cơ thể hắn đi và kích nổ bom lõi ma vật ở một nơi xa.
 - Yokomichi sống sót bằng cách chừa lại phần đầu nằm ngoài phạm vi dịch chuyển, biến dị thành dạng rết đầu người bò đến cắn nát chân trái của Kotarou.
 - Kotarou dùng dao bướm của Higuchi và Dao Đỏ đâm liên tiếp vào mặt Yokomichi, sau đó ném đầu hắn vào 『Vạc Của Phù Thủy』 thiêu rụi hoàn toàn, thu được vật phẩm 『Đầu Lâu Của Thực Nhân Quỷ』.
-
-
-### Tập 270:
-- Shimokawa Junnosuke bày tỏ sự nghi ngờ đối với Takanashi Kotori (Hiền Giả) là kẻ chủ mưu thực sự đứng sau vụ đầu độc cả lớp.
-- Shimokawa phân tích các điểm phi lý nếu Momokawa Kotarou là thủ phạm (Kotarou không thể thoát một mình mà bỏ lại Meiko, không cần đầu độc vẫn có thể thoát qua Thiên Tống Môn).
-- Shimokawa được Ueta và Nakai tôn làm thủ lĩnh mới của phe đối trọng thay thế cho Momokawa Kotarou.
 
 
 ### Tập 268:
@@ -476,13 +464,17 @@
 - Cả lớp hoàn tất việc gom lõi ma vật và chuẩn bị dịch chuyển sang tầng cuối cùng (tầng sâu nhất) của hầm ngục vào ngày hôm sau.
 
 
-### Tập 273:
-- Trong buổi họp lớp, Kenzaki Asuna vi phạm quy tắc khi khơi lại chuyện cũ và gọi Shimokawa là 'tội phạm tình dục', khơi mào cuộc tranh cãi nảy lửa.
-- Cặp đôi Juri-Mari (Nonomiya Jun'ai và Yoshizaki Hiroe) bất ngờ lên tiếng bảo vệ quy tắc chung và nghi ngờ Takanashi Kotori vì hành vi đập nát chiếc điện thoại bằng chứng.
-- Lớp trưởng Kisaragi Ryouko can thiệp để giữ trật tự, Souma Yuuto đưa Sakura và Asuna ra ngoài để tránh xung đột leo thang.
-- Cả lớp thống nhất phương án hành động song song: nhóm Shimokawa tìm lối thoát ở tầng sâu nhất, nhóm Yuuto phụ trách hướng đi về phía Tháp.
-- Đêm đó, Takanashi Kotori lẻn vào phòng ngủ chung của nam sinh, dùng năng lực làm tê liệt Shimokawa Junnosuke và thừa nhận mình là hung thủ hạ độc.
-- Kotori sử dụng kỹ năng mới 『Thiên Phạt Hình Pháp Điều 4 - Trục Xuất Hình』 để trục xuất Shimokawa, khiến cậu biến mất hoàn toàn.
+### Tập 270:
+- Shimokawa Junnosuke bày tỏ sự nghi ngờ đối với Takanashi Kotori (Hiền Giả) là kẻ chủ mưu thực sự đứng sau vụ đầu độc cả lớp.
+- Shimokawa phân tích các điểm phi lý nếu Momokawa Kotarou là thủ phạm (Kotarou không thể thoát một mình mà bỏ lại Meiko, không cần đầu độc vẫn có thể thoát qua Thiên Tống Môn).
+- Shimokawa được Ueta và Nakai tôn làm thủ lĩnh mới của phe đối trọng thay thế cho Momokawa Kotarou.
+
+
+### Tập 271:
+- Lớp 2-7 hoàn tất chuẩn bị và thực hiện dịch chuyển xuống tầng sâu nhất (Saikasou).
+- Họ đáp xuống một Quảng Trường Tinh Linh đã bị hủy hoại hoàn toàn ở vùng rìa ngoài của tầng sâu nhất, thay vì Tháp Trung Tâm (Central Tower) như Kotori dự tính.
+- Nhóm học sinh dựng trại tại một tòa tháp bỏ hoang trong rừng rậm và phát hiện ra vị trí của Tháp Trung Tâm thông qua phiến đá cổ.
+- Trên đường tiến về Tháp Trung Tâm, cả lớp bất ngờ chạm trán một bức tường thành đá khổng lồ cao 30 mét được canh gác bởi quân đội Goma có trang bị vũ khí sắt thép, hé lộ sự tồn tại của Vương quốc Goma.
 
 
 ### Tập 272:
@@ -491,6 +483,15 @@
 - Takanashi Kotori buộc phải tiết lộ thông tin các ma pháp trận dịch chuyển khác ở tầng sâu nhất đều đã bị lũ Goma phá hủy, nghĩa là Tháp Trung Tâm là con đường duy nhất để rời khỏi tầng này.
 - Shimokawa công khai bày tỏ sự nghi ngờ đối với Kotori, cho rằng cô ta cố tình giấu giếm thông tin và có thể đang lừa dối cả lớp giống như lời Momokawa Kotarou đã nói.
 - Kenzaki Asuna mất kiên nhẫn trước thái độ của Shimokawa và bất ngờ khơi lại vụ việc Shimokawa từng sàm sỡ Kotori trong quá khứ, tạo nên một xung đột mới trong cuộc họp lớp.
+
+
+### Tập 273:
+- Trong buổi họp lớp, Kenzaki Asuna vi phạm quy tắc khi khơi lại chuyện cũ và gọi Shimokawa là 'tội phạm tình dục', khơi mào cuộc tranh cãi nảy lửa.
+- Cặp đôi Juri-Mari (Nonomiya Jun'ai và Yoshizaki Hiroe) bất ngờ lên tiếng bảo vệ quy tắc chung và nghi ngờ Takanashi Kotori vì hành vi đập nát chiếc điện thoại bằng chứng.
+- Lớp trưởng Kisaragi Ryouko can thiệp để giữ trật tự, Souma Yuuto đưa Sakura và Asuna ra ngoài để tránh xung đột leo thang.
+- Cả lớp thống nhất phương án hành động song song: nhóm Shimokawa tìm lối thoát ở tầng sâu nhất, nhóm Yuuto phụ trách hướng đi về phía Tháp.
+- Đêm đó, Takanashi Kotori lẻn vào phòng ngủ chung của nam sinh, dùng năng lực làm tê liệt Shimokawa Junnosuke và thừa nhận mình là hung thủ hạ độc.
+- Kotori sử dụng kỹ năng mới 『Thiên Phạt Hình Pháp Điều 4 - Trục Xuất Hình』 để trục xuất Shimokawa, khiến cậu biến mất hoàn toàn.
 
 
 ### Tập 275:
@@ -507,28 +508,6 @@
 - Khi hang động đổ sập và cửa di tích chuẩn bị đóng lại, Kenzaki Asuna đã tàn nhẫn đẩy Himeno Airi ra ngoài cửa để thế chỗ, khiến Himeno cùng Yamada Genki bị kẹt lại bên ngoài đối mặt với đàn Goma.
 
 
-### Tập 282:
-- Momokawa Kotarou tự điều trị vết thương ở chân và hồi sinh thành công Rem (dạng bé gái) bằng chú thuật 『Con Rối Bóng Tối Lệ Thuộc』.
-- Kotarou đưa Kyouko, Rerite, Kinako và Beniwo vào khu vực an toàn tại Quảng trường Tinh Linh để nghỉ ngơi.
-- Trong giấc mơ, Nữ thần Ruinhilde khen ngợi sự phối hợp đồng đội của Kotarou và ban cho cậu một chú thuật ảo ảnh mới, khiến cơ thể cậu có cảm giác bị biến dạng.
-- Cả nhóm tỉnh lại và xác nhận Yokomichi Hajime đã chết hoàn toàn thông qua vật phẩm rơi ra là 『Đầu Lâu Của Thực Nhân Quỷ』.
-- Rem tiết lộ cô không kích nổ bom lõi vì đầu của Yokomichi đã tách ra trước đó, nghĩa là bản thể chứa lõi của Yokomichi vẫn còn nguyên vẹn tại chiến trường.
-- Kotarou đề xuất một phương án gây sốc để chữa trị cho cánh tay phải đã mất của Hayama Ritsuki: cấy ghép cánh tay phải của chính mình cho cậu ta.
-
-
-### Tập 279:
-- Đại Chiến Sĩ Trưởng Zagan khải hoàn trở về Vương quốc Goma và dâng thủ cấp của Nakai Shouta cho Vua Oh-ma.
-- Vua Oh-ma ăn não của Nakai Shouta và xác nhận sự xuất hiện của 'Quang Chi Tử' (Souma Yuuto) được bảo hộ bởi Bạch Cuồng Thần.
-- Oh-ma ra lệnh cho Đại Chiến Sĩ Đoàn thủ thế tại vương quốc và chờ đợi lũ loài người tự tìm đến Tháp Thử Thách.
-- Nhóm 5 người của Yamada Genki và Himeno Airi tạm thời an toàn trong rừng hoang, tìm thấy nguồn nước ngọt và tiếp tục sinh tồn.
-
-
-### Tập 283:
-- Kotarou thực hiện phẫu thuật ghép cánh tay phải của phân thân Song Ảnh cho Hayama Ritsuki bằng cách dùng ma pháp trận dẫn truyền ma lực của Hayama để duy trì cánh tay.
-- Kotarou chế tạo thành công cây gậy phép chuyên dụng Vô Đạo Nhất Thức từ đầu lâu và xương sống của Yokomichi Hajime.
-- Nhóm Kotarou đi thu thập xác Voi ma mút gai trong rừng tuyết và chạm trán ma vật Báo Tuyết.
-
-
 ### Tập 277:
 - Kenzaki Asuna đạp Himeno Airi ra ngoài khi cửa di tích đang đóng lại, khiến nhóm 5 người (Himeno, Ueta, Mari, Nakajima, Yamada) bị nhốt bên ngoài.
 - Nhóm 5 người bị dồn vào đường cùng nhưng Himeno thức tỉnh tinh thần chiến đấu, sử dụng 『Quang Tiễn』 tiêu diệt toán lính Goma và cùng cả nhóm hạ gục một con Gogma.
@@ -543,25 +522,39 @@
 - Takanashi Kotori lộ diện là kẻ đứng sau dàn dựng việc vu khống Himeno Airi là Succubus bằng cách dùng Tương Ảnh Thuật để tạo sừng giả, đồng thời lên kế hoạch tiêu diệt các nữ sinh còn lại để độc chiếm Souma Yuuto.
 
 
+### Tập 279:
+- Đại Chiến Sĩ Trưởng Zagan khải hoàn trở về Vương quốc Goma và dâng thủ cấp của Nakai Shouta cho Vua Oh-ma.
+- Vua Oh-ma ăn não của Nakai Shouta và xác nhận sự xuất hiện của 'Quang Chi Tử' (Souma Yuuto) được bảo hộ bởi Bạch Cuồng Thần.
+- Oh-ma ra lệnh cho Đại Chiến Sĩ Đoàn thủ thế tại vương quốc và chờ đợi lũ loài người tự tìm đến Tháp Thử Thách.
+- Nhóm 5 người của Yamada Genki và Himeno Airi tạm thời an toàn trong rừng hoang, tìm thấy nguồn nước ngọt và tiếp tục sinh tồn.
+
+
+### Tập 280:
+- Nhóm Souma Yuuto tận dụng kho lương thực và trang bị cổ đại trong pháo đài để sinh hoạt và nâng cấp vũ khí, giáp trụ dưới sự hỗ trợ của Takanashi Kotori.
+- Nhóm 5 học sinh bị trục xuất (Ueta, Yamada, Nakajima, Himeno, Mari) chật vật sinh tồn ngoài hoang dã, đối mặt với tình trạng vũ khí hư hỏng và thiếu thốn lương thực.
+- Nhóm 5 học sinh bị quân đội Goma phục kích và bao vây. Yamada Genki hy sinh thân mình chặn Gogma để đồng đội chạy trốn, nhưng nhóm vẫn bị dồn vào đường cùng trước lực lượng áp đảo của địch.
+- Momokawa Kotarou cùng Randou Kyouko và Hayama Ritsuki (Rerite) xuất hiện kịp thời, sử dụng các linh thú tiến hóa (Kinako, Beniwo) và ma pháp mạnh mẽ để giải cứu nhóm học sinh khỏi vòng vây của tộc Goma.
+
+
 ### Tập 281:
 - Shimokawa Junnosuke bị dịch chuyển đến một tàn tích sa mạc, tiêu diệt đàn Sa Khuyển và lần đầu tiên nhìn thấy một người bản địa dị giới.
 - Tendou Ryuuichi tiêu diệt hai ma vật bóng tối dạng sư tử gai, thu được các kỹ năng săn mồi 『Hắc Ảnh Nhẫn』, 『Hắc Ảnh Châm』 và 『Hắc Ảnh Hành Giả』.
 - Tendou Ryuuichi phát hiện cánh cổng phong ấn khổng lồ và đối thoại với thực thể tự xưng là Chủ nhân Khu Vực Cách Ly nhưng quyết định bỏ đi không giải phong ấn.
 
 
-### Tập 289:
-- Phân thân và đội rối của Momokawa Kotarou bị 『Kẻ Cuồng Chiến Lang Thang』 tiêu diệt chỉ bằng một đòn duy nhất.
-- Nhóm Kotarou phát hiện ra sự hiện diện của 『Kẻ Cuồng Chiến Lang Thang』 giúp đường hầm ngầm trở thành khu vực an toàn tuyệt đối khỏi tộc Goma.
-- Nhóm Kotarou tìm thấy một Quảng Trường Tinh Linh bị vô hiệu hóa dưới dạng ga tàu điện ngầm cổ đại.
-- Kotarou sử dụng Lõi Ma Vật cấp Boss và cổ ngữ để tái kích hoạt thành công Quảng Trường Tinh Linh.
-- Trong ba ngày tiếp theo, nhóm Kotarou xây dựng căn cứ vững chắc và thiết lập xưởng luyện kim hiệu suất cao nhờ chức năng của đài phun nước tinh linh.
+### Tập 282:
+- Momokawa Kotarou tự điều trị vết thương ở chân và hồi sinh thành công Rem (dạng bé gái) bằng chú thuật 『Con Rối Bóng Tối Lệ Thuộc』.
+- Kotarou đưa Kyouko, Rerite, Kinako và Beniwo vào khu vực an toàn tại Quảng trường Tinh Linh để nghỉ ngơi.
+- Trong giấc mơ, Nữ thần Ruinhilde khen ngợi sự phối hợp đồng đội của Kotarou và ban cho cậu một chú thuật ảo ảnh mới, khiến cơ thể cậu có cảm giác bị biến dạng.
+- Cả nhóm tỉnh lại và xác nhận Yokomichi Hajime đã chết hoàn toàn thông qua vật phẩm rơi ra là 『Đầu Lâu Của Thực Nhân Quỷ』.
+- Rem tiết lộ cô không kích nổ bom lõi vì đầu của Yokomichi đã tách ra trước đó, nghĩa là bản thể chứa lõi của Yokomichi vẫn còn nguyên vẹn tại chiến trường.
+- Kotarou đề xuất một phương án gây sốc để chữa trị cho cánh tay phải đã mất của Hayama Ritsuki: cấy ghép cánh tay phải của chính mình cho cậu ta.
 
 
-### Tập 287:
-- Hayama Ritsuki bày tỏ sự tin tưởng tuyệt đối vào Momokawa Kotarou trong cuộc trò chuyện đêm khuya tại ga tàu điện ngầm giả định.
-- Nhóm Kotarou quay lại tòa tháp nơi nhóm Ueta bị tấn công để thu hồi hành lý và tìm thấy các điện thoại thông minh bị bỏ lại.
-- Kotarou kích hoạt bệ tế trong tháp, phát hiện Thiên Tống Môn nằm ở tầng sâu nhất dưới đáy Tháp Trung Tâm và sao chép bản đồ khu vực.
-- Kotarou phát hiện Takanashi Kotori đang sử dụng hệ thống giám sát cổ đại để theo dõi họ và gửi lời đe dọa trực tiếp qua màn hình.
+### Tập 283:
+- Kotarou thực hiện phẫu thuật ghép cánh tay phải của phân thân Song Ảnh cho Hayama Ritsuki bằng cách dùng ma pháp trận dẫn truyền ma lực của Hayama để duy trì cánh tay.
+- Kotarou chế tạo thành công cây gậy phép chuyên dụng Vô Đạo Nhất Thức từ đầu lâu và xương sống của Yokomichi Hajime.
+- Nhóm Kotarou đi thu thập xác Voi ma mút gai trong rừng tuyết và chạm trán ma vật Báo Tuyết.
 
 
 ### Tập 285:
@@ -572,6 +565,20 @@
 - Nhóm Kotarou lên kế hoạch tập kích giải cứu các bạn học bằng cách sử dụng Linh thú và con Grimgoar mới (Guririn).
 
 
+### Tập 286:
+- Nhóm của Hayama Ritsuki, Kyouko và linh thú Kinako tập kích giải cứu thành công nhóm 5 bạn học (Ueta, Yoshizaki, Yamada, Nakajima, Himeno) khỏi vòng vây của tộc Goma.
+- Momokawa Kotarou sử dụng kỹ năng Oán Sa Thi Nhân Hình lên xác Gogma và Ác Linh Nhập lên lính Gove để tạo tiểu đội cản địa giúp cả nhóm rút lui an toàn về ga ngầm.
+- Nhóm 5 bạn học tỉnh lại tại ga ngầm, bày tỏ lòng biết ơn và đồng ý gia nhập nhóm của Kotarou để chống lại kẻ chủ mưu Takanashi Kotori.
+- Kotarou biết được thông tin về cái chết của Nakai Shouta và Nonomiya Jun'ai dưới tay Đại Chiến Sĩ Zagan, cũng như sự mất tích của Shimokawa Junnosuke.
+
+
+### Tập 287:
+- Hayama Ritsuki bày tỏ sự tin tưởng tuyệt đối vào Momokawa Kotarou trong cuộc trò chuyện đêm khuya tại ga tàu điện ngầm giả định.
+- Nhóm Kotarou quay lại tòa tháp nơi nhóm Ueta bị tấn công để thu hồi hành lý và tìm thấy các điện thoại thông minh bị bỏ lại.
+- Kotarou kích hoạt bệ tế trong tháp, phát hiện Thiên Tống Môn nằm ở tầng sâu nhất dưới đáy Tháp Trung Tâm và sao chép bản đồ khu vực.
+- Kotarou phát hiện Takanashi Kotori đang sử dụng hệ thống giám sát cổ đại để theo dõi họ và gửi lời đe dọa trực tiếp qua màn hình.
+
+
 ### Tập 288:
 - Takanashi Kotori xem được đoạn video khiêu khích của Momokawa Kotarou gửi từ tòa tháp và vô cùng tức giận.
 - Kotori phát hiện nhóm Ueta và Yoshizaki đã hội quân với Kotarou.
@@ -580,11 +587,12 @@
 - Trên đường di chuyển, nhóm Kotarou phát hiện một thực thể cực kỳ nguy hiểm mang tên 『Chiến Binh Cuồng Loạn Lang Thang』 và quyết định rút lui, để lại phân thân của Kotarou và Rem để trinh sát.
 
 
-### Tập 280:
-- Nhóm Souma Yuuto tận dụng kho lương thực và trang bị cổ đại trong pháo đài để sinh hoạt và nâng cấp vũ khí, giáp trụ dưới sự hỗ trợ của Takanashi Kotori.
-- Nhóm 5 học sinh bị trục xuất (Ueta, Yamada, Nakajima, Himeno, Mari) chật vật sinh tồn ngoài hoang dã, đối mặt với tình trạng vũ khí hư hỏng và thiếu thốn lương thực.
-- Nhóm 5 học sinh bị quân đội Goma phục kích và bao vây. Yamada Genki hy sinh thân mình chặn Gogma để đồng đội chạy trốn, nhưng nhóm vẫn bị dồn vào đường cùng trước lực lượng áp đảo của địch.
-- Momokawa Kotarou cùng Randou Kyouko và Hayama Ritsuki (Rerite) xuất hiện kịp thời, sử dụng các linh thú tiến hóa (Kinako, Beniwo) và ma pháp mạnh mẽ để giải cứu nhóm học sinh khỏi vòng vây của tộc Goma.
+### Tập 289:
+- Phân thân và đội rối của Momokawa Kotarou bị 『Kẻ Cuồng Chiến Lang Thang』 tiêu diệt chỉ bằng một đòn duy nhất.
+- Nhóm Kotarou phát hiện ra sự hiện diện của 『Kẻ Cuồng Chiến Lang Thang』 giúp đường hầm ngầm trở thành khu vực an toàn tuyệt đối khỏi tộc Goma.
+- Nhóm Kotarou tìm thấy một Quảng Trường Tinh Linh bị vô hiệu hóa dưới dạng ga tàu điện ngầm cổ đại.
+- Kotarou sử dụng Lõi Ma Vật cấp Boss và cổ ngữ để tái kích hoạt thành công Quảng Trường Tinh Linh.
+- Trong ba ngày tiếp theo, nhóm Kotarou xây dựng căn cứ vững chắc và thiết lập xưởng luyện kim hiệu suất cao nhờ chức năng của đài phun nước tinh linh.
 
 
 ### Tập 290:
@@ -601,11 +609,11 @@
 - Kotarou thủ tiêu con Goma dẫn đường bằng ngòi độc Death Stalker và bắt đầu điều tra thực địa bên trong vương quốc.
 
 
-### Tập 295:
-- Momokawa Kotarou ám sát vợ của Zagan trong ngõ hẻm bằng độc châm và dùng chú thuật Hư Ảnh để ngụy trang xác chết thành đống rác.
-- Kotarou đột nhập xưởng rèn của tộc Goma, dùng dầu hỏa kết hợp chú thuật Tóc Đen Trói Buộc phóng hỏa thiêu rụi xưởng tinh luyện thứ nhất và thứ hai.
-- Zagan đi tắt qua ngõ hẻm để đến xưởng rèn chữa cháy và phát hiện xác vợ mình bị sát hại dã man. Trong cơn phẫn nộ tột cùng, anh ta kích hoạt kỹ năng Khổng Lồ Hóa và điên cuồng tàn phá xung quanh.
-- Kotarou tận dụng sự hỗn loạn do Zagan gây ra để lên kế hoạch giúp Natsukawa Minami trốn thoát dễ dàng hơn và chuẩn bị tái xâm nhập vương cung.
+### Tập 292:
+- Phân thân của Momokawa Kotarou thành công lẻn vào Vương quốc Goma, thiết lập căn cứ ẩn náu tại khu vực cách ly dành cho người bệnh và người bị thương của tộc Goma.
+- Kotarou điều tra cấu trúc đô thị, quân sự và hệ thống dịch chuyển của Goma do Vua Oh-ma vận hành.
+- Kotarou trốn trong bao tải nông sản để thâm nhập vào kho lương thực của pháo đài trung tâm.
+- Tại kho lương thực, Kotarou bị khống chế từ phía sau và bất ngờ hội ngộ với Natsukawa Minami.
 
 
 ### Tập 293:
@@ -615,18 +623,18 @@
 - Kotarou và Minami đang ẩn nấp trên trần nhà của phòng họp Đại Chiến Sĩ để nghe lén toàn bộ cuộc họp.
 
 
-### Tập 292:
-- Phân thân của Momokawa Kotarou thành công lẻn vào Vương quốc Goma, thiết lập căn cứ ẩn náu tại khu vực cách ly dành cho người bệnh và người bị thương của tộc Goma.
-- Kotarou điều tra cấu trúc đô thị, quân sự và hệ thống dịch chuyển của Goma do Vua Oh-ma vận hành.
-- Kotarou trốn trong bao tải nông sản để thâm nhập vào kho lương thực của pháo đài trung tâm.
-- Tại kho lương thực, Kotarou bị khống chế từ phía sau và bất ngờ hội ngộ với Natsukawa Minami.
+### Tập 294:
+- Momokawa Kotarou và Natsukawa Minami thâm nhập thành công vào vương cung Goma nhờ các lối đi ẩn do Natsukawa phát hiện.
+- Kotarou chứng kiến cuộc họp của sáu thủ lĩnh Gira-Gogma tối cao của Vương quốc Goma (Zagan, Jijigogo, Bandon, Bazuzu, Gizaginzu, Bon).
+- Kotarou lên kế hoạch tạo vụ nổ tại xưởng rèn để làm mồi nhử giúp Natsukawa Minami thoát thân.
+- Kotarou (phân thân) phục kích và tàn nhẫn sát hại vợ của Đại Chiến Sĩ Trưởng Zagan để tạo hỗn loạn.
 
 
-### Tập 297:
-- Natsukawa Minami lợi dụng sự hỗn loạn do Zagan và vụ cháy xưởng rèn để trốn thoát khỏi vương quốc Goma thành công.
-- Minami được Rem dẫn đường đến ga ngầm và hội ngộ với nhóm 5 bạn học bị bỏ lại cùng Rerite, xác nhận họ vẫn an toàn.
-- Momokawa Kotarou trình bày bản đồ chi tiết của vương quốc Goma và phân tích điểm yếu của kỹ năng Khổng lồ hóa của Zagan (bị kiểm soát bởi Vua Oh-ma).
-- Minami trở về pháo đài của lớp, sau đó lén dẫn Kisaragi Ryouko ra ngoài rừng để tránh sự giám sát của Kotori và tiết lộ việc mình đã gặp lại Kotarou.
+### Tập 295:
+- Momokawa Kotarou ám sát vợ của Zagan trong ngõ hẻm bằng độc châm và dùng chú thuật Hư Ảnh để ngụy trang xác chết thành đống rác.
+- Kotarou đột nhập xưởng rèn của tộc Goma, dùng dầu hỏa kết hợp chú thuật Tóc Đen Trói Buộc phóng hỏa thiêu rụi xưởng tinh luyện thứ nhất và thứ hai.
+- Zagan đi tắt qua ngõ hẻm để đến xưởng rèn chữa cháy và phát hiện xác vợ mình bị sát hại dã man. Trong cơn phẫn nộ tột cùng, anh ta kích hoạt kỹ năng Khổng Lồ Hóa và điên cuồng tàn phá xung quanh.
+- Kotarou tận dụng sự hỗn loạn do Zagan gây ra để lên kế hoạch giúp Natsukawa Minami trốn thoát dễ dàng hơn và chuẩn bị tái xâm nhập vương cung.
 
 
 ### Tập 296:
@@ -636,23 +644,18 @@
 - Rerite sử dụng năng lực Tinh Linh Thuật Sư để bắt đầu giao tiếp với các thổ tinh linh đang bám theo Kyouko nhằm tìm kiếm manh mối về chiêu thức mới.
 
 
+### Tập 297:
+- Natsukawa Minami lợi dụng sự hỗn loạn do Zagan và vụ cháy xưởng rèn để trốn thoát khỏi vương quốc Goma thành công.
+- Minami được Rem dẫn đường đến ga ngầm và hội ngộ với nhóm 5 bạn học bị bỏ lại cùng Rerite, xác nhận họ vẫn an toàn.
+- Momokawa Kotarou trình bày bản đồ chi tiết của vương quốc Goma và phân tích điểm yếu của kỹ năng Khổng lồ hóa của Zagan (bị kiểm soát bởi Vua Oh-ma).
+- Minami trở về pháo đài của lớp, sau đó lén dẫn Kisaragi Ryouko ra ngoài rừng để tránh sự giám sát của Kotori và tiết lộ việc mình đã gặp lại Kotarou.
+
+
 ### Tập 298:
 - Kotarou giải thích kế hoạch lật đổ Vương quốc Goma bằng cách cắt nguồn ma lực duy trì cấu trúc địa hình rỗng dưới đáy Tháp Trung Tâm để đánh sập vương quốc về mặt vật lý.
 - Vua Goma Oh-ma họp bàn với 5 Đại Chiến Sĩ Gira-Gogma về việc truy lùng con người và đối phó với việc các sứ ma giám sát liên tục bị chim đen của Kotarou tiêu diệt.
 - Oh-ma ra lệnh cấm toàn bộ người dân và binh lính Goma đội mũ giáp che mặt để ngăn chặn việc Kotarou cải trang lẻn vào.
 - Tiết lộ tình trạng của Zagan: bị khóa mõm da và cùm sắt bên cạnh Oh-ma sau khi hóa điên vì mất vợ.
-
-
-### Tập 294:
-- Momokawa Kotarou và Natsukawa Minami thâm nhập thành công vào vương cung Goma nhờ các lối đi ẩn do Natsukawa phát hiện.
-- Kotarou chứng kiến cuộc họp của sáu thủ lĩnh Gira-Gogma tối cao của Vương quốc Goma (Zagan, Jijigogo, Bandon, Bazuzu, Gizaginzu, Bon).
-- Kotarou lên kế hoạch tạo vụ nổ tại xưởng rèn để làm mồi nhử giúp Natsukawa Minami thoát thân.
-- Kotarou (phân thân) phục kích và tàn nhẫn sát hại vợ của Đại Chiến Sĩ Trưởng Zagan để tạo hỗn loạn.
-
-
-### Tập 300:
-- Nhóm Kotarou thực hiện thành công kế hoạch phục kích tiêu diệt Gira-Gogma Bon bằng chiêu tất sát mới 『Thổ Tinh Pháo』 của Randou Kyouko trước khi hắn kịp hoàn thành Khổng Lồ Hóa.
-- Trong lúc nhóm học sinh đang thu dọn chiến lợi phẩm từ xác con Salamander, Gira-Gogma thứ hai là Bazuzu đột ngột xuất hiện từ phía khu rừng và lập tức kích hoạt Khổng Lồ Hóa để tấn công bọn họ.
 
 
 ### Tập 299:
@@ -662,18 +665,9 @@
 - Khi Bon định kích hoạt 『Khổng Lồ Hóa』, Randou Kyouko đã dùng một khối đá khổng lồ đập nát nửa thân trên của hắn, tiêu diệt hoàn toàn Đại chiến sĩ Bon.
 
 
-### Tập 302:
-- Momokawa Kotarou sử dụng kỹ năng 『Hệ Biến Thái Hoàn Toàn』 từ gậy Vô Đạo Nhất Thức để triệu hồi các phần cơ thể của Bon, Salamander và Spike Mammoth khống chế hoàn toàn Bazuzu.
-- Randou Kyouko dùng 『Thổ Tinh Pháo』 đập nát đầu gối của Bazuzu, tạo điều kiện cho Rem kích nổ Bom Lõi tiêu diệt đôi chân của hắn.
-- Vua Oh-ma phẫn nộ trước cái chết của Bon và Bazuzu, quyết định giải phóng phong ấn cho Zagan và tuyên chiến tổng lực với loài người.
-- Lớp trưởng Kisaragi Ryouko tiết lộ với Souma Yuuto rằng cô có một kế hoạch bí mật để chinh phục Vương quốc Goma nhưng không thể tiết lộ chi tiết vì nghi ngờ Takanashi Kotori.
-
-
-### Tập 304:
-- Nhóm học sinh phối hợp nhịp nhàng vây công và tiêu diệt thành công Đại Chiến Sĩ Bazuzu sau khi hắn bị mất trạng thái Khổng lồ hóa.
-- Cả nhóm rút lui an toàn về ga ngầm mang theo xác của Bazuzu và Salamander.
-- Tổ chức tiệc mừng chiến thắng tại ga ngầm bằng rượu đào xoài tự ủ của Kotarou.
-- Ngày hôm sau, Kotarou phân công công việc rã xác Salamander và phân loại trang bị Goma để chuẩn bị chế tạo vũ khí mới tấn công vương quốc Goma.
+### Tập 300:
+- Nhóm Kotarou thực hiện thành công kế hoạch phục kích tiêu diệt Gira-Gogma Bon bằng chiêu tất sát mới 『Thổ Tinh Pháo』 của Randou Kyouko trước khi hắn kịp hoàn thành Khổng Lồ Hóa.
+- Trong lúc nhóm học sinh đang thu dọn chiến lợi phẩm từ xác con Salamander, Gira-Gogma thứ hai là Bazuzu đột ngột xuất hiện từ phía khu rừng và lập tức kích hoạt Khổng Lồ Hóa để tấn công bọn họ.
 
 
 ### Tập 301:
@@ -683,11 +677,11 @@
 - Kotarou xuất hiện trong hình dạng phân thân trẻ con, sử dụng gậy phép 『Vô Đạo Nhất Thức』 chuẩn bị tung đòn quyết định.
 
 
-### Tập 305:
-- Natsukawa Minami báo cáo kết quả nằm vùng tại vương quốc Goma cho nhóm Souma Yuuto. Lớp trưởng Kisaragi Ryouko đề xuất kế hoạch gửi Minami quay lại cung điện để khôi phục chức năng di tích cổ nhằm tạo lối đi an toàn hoặc phong tỏa quân Goma.
-- Nhóm Kotarou nhận thấy quân Goma co cụm phòng thủ sau cái chết của Bon và Bazuzu, giúp họ dễ dàng đi săn ở tầng sâu nhất nhưng khó tấn công trực tiếp vương quốc.
-- Momokawa Kotarou dẫn theo nhóm nam sinh đến ga tàu điện ngầm gặp gỡ Natsukawa Minami để thực hiện giao dịch bí mật. Minami bàn giao Lõi ma vật cao cấp và Băng Tinh Thể do Lớp trưởng lén tuồn ra, đổi lấy thuốc đau dạ dày cho Lớp trưởng.
-- Kotarou mời Minami tạm thời gia nhập đội đi săn của mình trong thời gian cô giả vờ đi thám hiểm để tránh bị Takanashi Kotori nghi ngờ.
+### Tập 302:
+- Momokawa Kotarou sử dụng kỹ năng 『Hệ Biến Thái Hoàn Toàn』 từ gậy Vô Đạo Nhất Thức để triệu hồi các phần cơ thể của Bon, Salamander và Spike Mammoth khống chế hoàn toàn Bazuzu.
+- Randou Kyouko dùng 『Thổ Tinh Pháo』 đập nát đầu gối của Bazuzu, tạo điều kiện cho Rem kích nổ Bom Lõi tiêu diệt đôi chân của hắn.
+- Vua Oh-ma phẫn nộ trước cái chết của Bon và Bazuzu, quyết định giải phóng phong ấn cho Zagan và tuyên chiến tổng lực với loài người.
+- Lớp trưởng Kisaragi Ryouko tiết lộ với Souma Yuuto rằng cô có một kế hoạch bí mật để chinh phục Vương quốc Goma nhưng không thể tiết lộ chi tiết vì nghi ngờ Takanashi Kotori.
 
 
 ### Tập 303:
@@ -697,11 +691,31 @@
 - Tendou lập khế ước với Liberta, biến cô thành Vương Kị của mình và kích hoạt Portal xuất kích để rời khỏi Khu Vực Cách Ly ra thế giới bên ngoài.
 
 
+### Tập 304:
+- Nhóm học sinh phối hợp nhịp nhàng vây công và tiêu diệt thành công Đại Chiến Sĩ Bazuzu sau khi hắn bị mất trạng thái Khổng lồ hóa.
+- Cả nhóm rút lui an toàn về ga ngầm mang theo xác của Bazuzu và Salamander.
+- Tổ chức tiệc mừng chiến thắng tại ga ngầm bằng rượu đào xoài tự ủ của Kotarou.
+- Ngày hôm sau, Kotarou phân công công việc rã xác Salamander và phân loại trang bị Goma để chuẩn bị chế tạo vũ khí mới tấn công vương quốc Goma.
+
+
+### Tập 305:
+- Natsukawa Minami báo cáo kết quả nằm vùng tại vương quốc Goma cho nhóm Souma Yuuto. Lớp trưởng Kisaragi Ryouko đề xuất kế hoạch gửi Minami quay lại cung điện để khôi phục chức năng di tích cổ nhằm tạo lối đi an toàn hoặc phong tỏa quân Goma.
+- Nhóm Kotarou nhận thấy quân Goma co cụm phòng thủ sau cái chết của Bon và Bazuzu, giúp họ dễ dàng đi săn ở tầng sâu nhất nhưng khó tấn công trực tiếp vương quốc.
+- Momokawa Kotarou dẫn theo nhóm nam sinh đến ga tàu điện ngầm gặp gỡ Natsukawa Minami để thực hiện giao dịch bí mật. Minami bàn giao Lõi ma vật cao cấp và Băng Tinh Thể do Lớp trưởng lén tuồn ra, đổi lấy thuốc đau dạ dày cho Lớp trưởng.
+- Kotarou mời Minami tạm thời gia nhập đội đi săn của mình trong thời gian cô giả vờ đi thám hiểm để tránh bị Takanashi Kotori nghi ngờ.
+
+
 ### Tập 306:
 - Momokawa Kotarou phổ biến kế hoạch tấn công Vương quốc Goma bằng cách phong tỏa 4 cổng thành và phóng hỏa quy mô lớn.
 - Kotarou tiết lộ đã nghĩ ra phương án loại bỏ Takanashi Kotori và hòa giải với Souma Yuuto.
 - Nhóm Kotarou tiến hành diễn tập phóng hỏa và thử nghiệm các trang bị kháng nhiệt mới chế tạo tại khu di tích.
 - Nakajima Haruma sử dụng thành công Viêm Kiếm Salamandra và kỹ năng mới Trung Cấp Ma Pháp Kiếm Kỹ.
+
+
+### Tập 307:
+- Ueta Youhei bày tỏ tình cảm và rủ Yoshizaki Hiroe (Mari) về phòng nhưng bị từ chối thẳng thừng; Mari thừa nhận vẫn thích Tendou Ryuuichi.
+- Yamada Genki khuyên Nakajima Haruma nên từ bỏ tình cảm với Kenzaki Asuna vì cô ta đã mất lý trí và sẵn sàng ra tay tàn nhẫn.
+- Hayama Ritsuki (Rerite) canh gác hành lang để giúp Randou Kyouko có không gian riêng tư tiếp cận Momokawa Kotarou trước đêm quyết chiến.
 
 
 ### Tập 308:
@@ -718,6 +732,15 @@
 - Kotarou sử dụng chú thuật 『Hư Ảnh Tương Chiếu』 biến đội quân xác sống thành ảo ảnh của một đội quân loài người nhằm dụ lực lượng chủ lực của Goma.
 
 
+### Tập 310:
+- Nhóm Kotarou tấn công khu chợ của Vương quốc Goma, phóng hỏa tạo hỗn loạn để làm mồi nhử.
+- Nhóm học sinh đụng độ và nhanh chóng tiêu diệt một con Gogma cùng bầy Goma cản đường nhờ sự phối hợp của Yamada, Ueta, Mari và Nakajima.
+- Tại Nam Đại Môn, Kotarou dùng chiêu thức mới Bách Thủ Phược từ gậy Vô Đạo Nhất Thức để khóa chặt con Gogma bốn tay.
+- Kinako hóa Linh thú kết hợp với chiêu Thổ Tinh Pháo của Kyouko tiêu diệt con Gogma thứ nhất.
+- Yamada, Ueta và Mari phối hợp tiêu diệt con Gogma thứ hai. Kinako đánh bại con Gogma thứ ba.
+- Nhóm Kotarou rút lui sau khi thu hồi vũ khí ma pháp của ba con Gogma và dùng Hỏa Viêm Phòng Bích của Nakajima để phong tỏa Nam Đại Môn bằng lửa, hướng về phía Đông Môn để cố thủ.
+
+
 ### Tập 311:
 - Kotarou (phân thân) đơn độc thâm nhập Vương quốc Goma để đặt bom lõi nhằm đánh sập bệ đỡ vương quốc.
 - Kotarou sử dụng đầu lâu của Bazuzu chế tạo thành mặt nạ và thi triển chú thuật mới 『Thi hài giáp』, tự hợp nhất cơ thể vào thi nhân hình Bazuzu để chiến đấu.
@@ -731,13 +754,12 @@
 - Ba Đại Chiến Sĩ chạm trán quân đội của Kotarou tại Tây Môn và đồng loạt kích hoạt kỹ năng 『Khổng Lồ Hóa』.
 
 
-### Tập 310:
-- Nhóm Kotarou tấn công khu chợ của Vương quốc Goma, phóng hỏa tạo hỗn loạn để làm mồi nhử.
-- Nhóm học sinh đụng độ và nhanh chóng tiêu diệt một con Gogma cùng bầy Goma cản đường nhờ sự phối hợp của Yamada, Ueta, Mari và Nakajima.
-- Tại Nam Đại Môn, Kotarou dùng chiêu thức mới Bách Thủ Phược từ gậy Vô Đạo Nhất Thức để khóa chặt con Gogma bốn tay.
-- Kinako hóa Linh thú kết hợp với chiêu Thổ Tinh Pháo của Kyouko tiêu diệt con Gogma thứ nhất.
-- Yamada, Ueta và Mari phối hợp tiêu diệt con Gogma thứ hai. Kinako đánh bại con Gogma thứ ba.
-- Nhóm Kotarou rút lui sau khi thu hồi vũ khí ma pháp của ba con Gogma và dùng Hỏa Viêm Phòng Bích của Nakajima để phong tỏa Nam Đại Môn bằng lửa, hướng về phía Đông Môn để cố thủ.
+### Tập 313:
+- Đội nghi binh của Rem bị tiêu diệt hoàn toàn bởi ba Gira-Gogma (Bandon, Jiji-Gogo, Gizaginzu).
+- Kotarou phân tích hình dạng khổng lồ và năng lực của ba Gira-Gogma thông qua phân thân trinh sát trong vương cung.
+- Vua Oh-ma thực hiện nghi lễ cầu mưa bằng cách hiến tế bốn phi tần để dập tắt trận hỏa hoạn trong vương quốc.
+- Nhóm Kotarou chiếm đóng thành công Đông Môn và sử dụng Tokkan Kouji-kun Mẫu 2 cùng Thổ ma pháp của Kyouko để xây dựng pháo đài cố thủ.
+- Ba Gira-Gogma dẫn đầu quân chủ lực Goma tiếp cận Đông Môn để quyết chiến với nhóm học sinh.
 
 
 ### Tập 314:
@@ -747,11 +769,26 @@
 - Đại Chiến Sĩ Trưởng Zagan chính thức xuất trận với lòng thù hận tột cùng để trả thù cho vợ.
 
 
+### Tập 315:
+- Momokawa Kotarou kích nổ các quả bom lõi ma vật 『Vương Quốc Sụp Đổ』 nhằm phá hủy các cột trụ nâng đỡ Vương quốc Goma.
+- Cơn địa chấn dữ dội bùng phát khiến mặt đất của Vương quốc Goma sụp đổ hàng loạt xuống vực sâu.
+- Hai Đại Chiến Sĩ Goma là Bandon và Gizaginzu bị rơi xuống vực sâu do sạt lở đất.
+- Jiji-Gogo hy sinh bản thân ném rìu tạo điểm tựa giúp Zagan thực hiện cú nhảy vượt qua bức tường pháo đài để tiếp cận nhóm học sinh.
+- Hayama Ritsuki triệu hồi Linh thú Kinako đấm bay Zagan rơi xuống vực sâu vào phút chót, cứu mạng Kotarou.
+
+
 ### Tập 316:
 - Vương quốc Goma sụp đổ hoàn toàn, chỉ còn lại khu vực Tháp Trung Tâm và Vương cung nhờ các cột trụ nâng đỡ.
 - Momokawa Kotarou dùng phân thân khiêu khích Vua Oh-ma qua sứ ma giám sát.
 - Vua Oh-ma lấy lại bình tĩnh, tập hợp lực lượng tinh nhuệ còn lại để quyết chiến với nhóm Kotarou (Nguyền Chi Tử) đang tiến vào từ Nam Đại Môn.
 - Nhóm Souma Yuuto (Quang Chi Tử) bất ngờ xuất hiện tấn công từ Bắc Môn, tạo thế gọng kìm kẹp chặt quân Goma.
+
+
+### Tập 317:
+- Nhóm Souma Yuuto tiến công Bắc Môn của Vương quốc Goma và phát hiện toàn bộ vương quốc đã sụp đổ thành một hố sâu khổng lồ do sập địa hình.
+- Futaba Meiko bất ngờ mất tích bí ẩn khỏi đội hình của Souma Yuuto ngay trước khi trận chiến bắt đầu.
+- Nhóm Momokawa Kotarou tấn công Nam Đại Môn, dùng 『Trận pháp Luyện thành Giản đơn』 biến cánh cổng sắt thành khiên lớn cho các con rối 『Tank』.
+- Randou Kyouko thi triển 『Đại Sơn Thành Lũy』 kết hợp với 『Tokkan Kouji-kun Mẫu 1』 tạo ra một con dốc đá khổng lồ bắc thẳng lên tường thành, giúp nhóm Kotarou dễ dàng chiếm đóng pháo đài phía Nam.
 
 
 ### Tập 318:
@@ -771,6 +808,13 @@
 - Kotarou sử dụng chú thuật 『Thi Hài Giáp』 nhập vào xác của Bazuzu, biến thành dạng khổng lồ lông đỏ khiến Vua Oh-ma phẫn nộ tột cùng vì sự sỉ nhục người chết.
 
 
+### Tập 320:
+- Kotarou sử dụng phân thân ngụy trang đột nhập vào boongke đổ nát để cứu nhóm Kyouko, Himeno, Nakajima.
+- Kotarou chế tạo lối đi vào xe số 1 bị hỏng để lấy thuốc tăng lực Berserk A.
+- Ueta, Yoshizaki và Yamada uống Berserk A để hồi phục thể trạng và chuẩn bị cho đợt tổng tấn công cuối cùng.
+- Kotarou triệu hồi Hắc Kị Sĩ Rem cùng đội quân xác sống để làm mồi nhử, phối hợp cùng nhóm bạn học đột kích Oh-ma nhằm dụ Zagan lộ sơ hở.
+
+
 ### Tập 321:
 - Momokawa Kotarou dụ Oh-ma tấn công và dùng 『Phản Phục Thống Khổ』 để chia sẻ sát thương, khiến Oh-ma đau đớn tột cùng và buộc Zagan phải bỏ dở trận đấu với Meiko để quay về cứu giá.
 - Randou Kyouko dùng 『Thạch Tiễn』 yểm trợ Kotarou khỏi toán lính Gove.
@@ -779,11 +823,12 @@
 - Zagan chết nhưng ý chí vẫn điều khiển xác không đầu cản đường Meiko để Oh-ma chạy trốn vào vương cung. Kotarou quyết định để Oh-ma chạy thoát vì đã biết trước điểm đến của hắn.
 
 
-### Tập 320:
-- Kotarou sử dụng phân thân ngụy trang đột nhập vào boongke đổ nát để cứu nhóm Kyouko, Himeno, Nakajima.
-- Kotarou chế tạo lối đi vào xe số 1 bị hỏng để lấy thuốc tăng lực Berserk A.
-- Ueta, Yoshizaki và Yamada uống Berserk A để hồi phục thể trạng và chuẩn bị cho đợt tổng tấn công cuối cùng.
-- Kotarou triệu hồi Hắc Kị Sĩ Rem cùng đội quân xác sống để làm mồi nhử, phối hợp cùng nhóm bạn học đột kích Oh-ma nhằm dụ Zagan lộ sơ hở.
+### Tập 322:
+- Phân thân Song Ảnh của Kotarou chặn đầu Vua Goma Oh-ma ngay tại phòng vương tọa.
+- Kotarou tiết lộ đã bắt giữ và tiêu diệt hoàng tử Ozma, đập tan hy vọng phục hưng vương quốc của Oh-ma.
+- Hắc Kị Sĩ Rem chặt đứt tay chân của Oh-ma, Kotarou dùng Xích Phát Phược ăn mòn thủ tiêu Oh-ma và thu hoạch đầu lâu làm nguyên liệu.
+- Tại chiến trường ngoài vương cung, bản thể Kotarou được Himeno Airi trị liệu và hội ngộ đầy cảm xúc với Futaba Meiko.
+- Vương quốc Goma chính thức sụp đổ hoàn toàn, nhóm Kotarou chuẩn bị tiến vào vương cung hội quân với nhóm Souma Yuuto.
 
 
 ### Tập 323:
@@ -795,25 +840,10 @@
 - Souma Yuuto quyết định hạ vũ khí để đàm phán nhằm tránh thương vong, chấp nhận tham gia buổi họp lớp cuối cùng do Kotarou chủ trì.
 
 
-### Tập 328:
-- Yamada Genki và Nakajima Haruma quyết định tham gia đội chinh phục Tháp cùng Souma Yuuto bất chấp nguy hiểm.
-- Kenzaki Asuna bị giải trừ toàn bộ vũ khí (gồm 3 thanh kiếm ẩn trong không gian ma pháp) và bị đối xử như một nô lệ chiến đấu.
-- Momokawa Kotarou đề xuất điều kiện ràng buộc: đặt cược mạng sống của Takanashi Kotori vào sự an nguy của Yamada, Sakura và Nakajima (nếu một trong ba người chết, Kotori sẽ bị xử tử).
-- Takanashi Kotori mất bình tĩnh, lộ bản chất thật và gào thét chửi bới Kotarou.
-
-
 ### Tập 324:
 - Shimokawa Junnosuke bị trục xuất đến tàn tích sa mạc Avdran và chạm trán thiếu nữ da nâu Latifa, tộc trưởng bộ tộc Saladina.
 - Shimokawa dùng thủy ma pháp tạo nước cứu sống toàn bộ 300 tộc nhân Saladina đang cận kề cái chết vì khát.
 - Latifa tôn kính Shimokawa như sứ giả của thần và nguyện dâng hiến bản thân để đổi lấy sự cứu giúp cho bộ tộc, Shimokawa quyết định đồng hành cùng họ để sinh tồn.
-
-
-### Tập 327:
-- Kotarou đề xuất phương án giam giữ cực kỳ nghiêm ngặt đối với Takanashi Kotori (bịt mắt, bịt miệng, còng tay chân, đeo vòng cổ bom lõi) để tránh cô ta phản bội trong lúc chinh phục Tháp Trung Tâm.
-- Souma Yuuto đồng ý với phương án giam giữ Kotori sau khi nhận ra mình không thể chứng minh cô ta vô tội trước cả lớp.
-- Kotarou ép Souma Yuuto phải thực hiện chiến dịch chinh phục Tháp Trung Tâm một mình (solo) vì Yuuto là người duy nhất được Nữ thần Elysion bảo đảm bất tử.
-- Yuuto chấp nhận đi solo để bảo vệ mạng sống của Kotori thay vì xử tử cô ta ngay lập tức.
-- Yamada Genki dũng cảm đứng ra tuyên bố sẽ tham gia chiến đấu cùng nhóm.
 
 
 ### Tập 325:
@@ -831,6 +861,39 @@
 - Kotarou tiết lộ kế hoạch ngầm sẽ cho phân thân 『Song Ảnh』 và Rem đi cùng để ám sát Takanashi Kotori bằng 『Death Stinger』 ngay sau khi dịch chuyển.
 
 
+### Tập 327:
+- Kotarou đề xuất phương án giam giữ cực kỳ nghiêm ngặt đối với Takanashi Kotori (bịt mắt, bịt miệng, còng tay chân, đeo vòng cổ bom lõi) để tránh cô ta phản bội trong lúc chinh phục Tháp Trung Tâm.
+- Souma Yuuto đồng ý với phương án giam giữ Kotori sau khi nhận ra mình không thể chứng minh cô ta vô tội trước cả lớp.
+- Kotarou ép Souma Yuuto phải thực hiện chiến dịch chinh phục Tháp Trung Tâm một mình (solo) vì Yuuto là người duy nhất được Nữ thần Elysion bảo đảm bất tử.
+- Yuuto chấp nhận đi solo để bảo vệ mạng sống của Kotori thay vì xử tử cô ta ngay lập tức.
+- Yamada Genki dũng cảm đứng ra tuyên bố sẽ tham gia chiến đấu cùng nhóm.
+
+
+### Tập 328:
+- Yamada Genki và Nakajima Haruma quyết định tham gia đội chinh phục Tháp cùng Souma Yuuto bất chấp nguy hiểm.
+- Kenzaki Asuna bị giải trừ toàn bộ vũ khí (gồm 3 thanh kiếm ẩn trong không gian ma pháp) và bị đối xử như một nô lệ chiến đấu.
+- Momokawa Kotarou đề xuất điều kiện ràng buộc: đặt cược mạng sống của Takanashi Kotori vào sự an nguy của Yamada, Sakura và Nakajima (nếu một trong ba người chết, Kotori sẽ bị xử tử).
+- Takanashi Kotori mất bình tĩnh, lộ bản chất thật và gào thét chửi bới Kotarou.
+
+
+### Tập 329:
+- Takanashi Kotori lộ bản chất thật, sử dụng 『Thần Thánh Ngôn Ngữ "Thiên Giới Pháp Điều 15 - Đặc Quyền Kẻ Điều Đình Khoản 1"』 để khống chế toàn bộ lớp học quỳ xuống.
+- Futaba Meiko nhờ có kháng tính tích lũy nên vẫn có thể di chuyển để tấn công Kotori, buộc Kotori phải gọi Kenzaki Asuna (đang bị tẩy não) dùng vũ khí từ 『Không Gian Mở Rộng - Giai Đoạn Ba』 ra ngăn chặn.
+- Kotori dùng Sinclair Code mở cửa Tháp Trung Tâm để chiếm quyền Dungeon Master.
+- Hayama Ritsuki phát hiện sức mạnh tinh linh không bị ảnh hưởng bởi Thần Thánh Ngôn Ngữ, phối hợp cùng Randou Kyouko và Kisaragi Ryouko tấn công Kotori.
+- Momokawa Kotarou mượn sức mạnh tinh linh bóng tối thi triển 『Tóc Đen Trói Buộc』 siết cổ Kotori.
+- Trong lúc Kotori cận kề cái chết và cầu cứu Souma Yuuto, một luồng sáng trắng khổng lồ bùng lên cắt đứt tầm nhìn của Kotarou.
+
+
+### Tập 330:
+- Souma Yuuto dùng Thiên Tinh Thuẫn bảo vệ Takanashi Kotori khỏi đòn tấn công của nhóm Kotarou, giúp cô ta trốn thoát vào trong Tháp Trung Tâm.
+- Takanashi Kotori nhận quyền quản trị Tháp Trung Tâm, kích hoạt Thánh Thiên Cấp Binh Trang và tiến hóa thiên chức thành Thiên Sứ.
+- Kotori thú nhận mọi tội ác (hạ độc, hiến tế bạn học) trước mặt Yuuto và ép cậu ta phải thức tỉnh sức mạnh Dũng Giả.
+- Yamada Genki tấn công Kotori nhưng bị Thánh Thiên Kết Giới chặn lại và bị trục xuất bởi Thiên Phạt Hình Pháp Điều 4 - Trục Xuất Hình.
+- Ueta Youhei và Yoshizaki Hiroe (Mari) cũng bị Kotori trục xuất ngay sau đó, trong khi Kenzaki Asuna quyết định tiếp tục đi theo bảo vệ Kotori.
+- Tendou Ryuuichi bất ngờ xuất hiện từ bức tường đổ nát cùng hắc long Liberta để trả thù Kotori.
+
+
 ### Tập 331:
 - Tendou Ryuuichi cưỡi phi long Liberta quay trở lại Tháp Trung Tâm từ Khu Vực Cách Ly.
 - Tendou Ryuuichi sử dụng quyền hạn 'Chỉ huy trưởng lâm thời' của Căn cứ Albion để vô hiệu hóa đặc quyền của Takanashi Kotori, ngăn chặn cô ta sử dụng cổng dịch chuyển.
@@ -846,18 +909,25 @@
 - Cả nhóm quyết định di chuyển đến Pháo đài ẩn (căn cứ cũ của nhóm Yuuto) để nghỉ ngơi và chuẩn bị cho kế hoạch chinh phục Tháp tiếp theo.
 
 
-### Tập 335:
-- Hayama Ritsuki (Rerite) ấp nở thành công một quả trứng Salamander màu xanh lam và đặt tên là Aoi.
-- Koyuki (mèo con báo tuyết) tấn công Aoi vì tranh giành lãnh thổ trên đùi Rerite.
-- Nhóm Kotarou chuẩn bị bữa tối thịnh soạn với cơm trắng và tempura sâu bướm tôm tại pháo đài.
-- Kotarou lên kế hoạch ép Souma Sakura (Thánh Nữ) cống hiến toàn bộ sức mạnh cho chiến dịch chinh phục Tháp Trung Tâm sau khi cô ta suy sụp vì Yuuto bị bắt.
-
-
 ### Tập 333:
 - Nhóm Kotarou di chuyển đến Pháo đài ẩn thông qua lối đi bí mật từ Tháp Trung Tâm.
 - Tendou Ryuuichi sử dụng quyền hạn quân sự General Code để phong tỏa toàn bộ hệ thống dịch chuyển Portal của Tháp, cô lập Takanashi Kotori.
 - Liberta tiết lộ nguồn gốc của mình là vũ khí sinh học cổ đại được chế tạo bằng sức mạnh của Ma thần bóng tối.
 - Kotarou quyết định dành thời gian chuẩn bị kỹ lưỡng trước khi tiến công Tháp Trung Tâm và đạt được thỏa thuận hợp tác với Tendou Ryuuichi.
+
+
+### Tập 334:
+- Kotarou, Tendou, Liberta và Momoko tập hợp tại phòng chỉ huy của Albion Base để giải mã cổ ngữ và thu thập thông tin về Takanashi Kotori.
+- Kotarou sử dụng phân thân số một để giam lỏng và ép buộc Himeno Airi phân loại, tháo rã trang bị cũ trong kho vũ khí để lấy nguyên liệu chế tạo.
+- Kotarou sử dụng phân thân số hai để động viên và tư vấn tâm lý cho Hayama Ritsuki (Rerite), chuẩn bị phương án đối phó nếu Kinako bị tẩy não biến thành Boss.
+- Quả trứng Salamander mà Rerite cất giấu trong ba lô đột ngột nứt vỏ và chuẩn bị nở.
+
+
+### Tập 335:
+- Hayama Ritsuki (Rerite) ấp nở thành công một quả trứng Salamander màu xanh lam và đặt tên là Aoi.
+- Koyuki (mèo con báo tuyết) tấn công Aoi vì tranh giành lãnh thổ trên đùi Rerite.
+- Nhóm Kotarou chuẩn bị bữa tối thịnh soạn với cơm trắng và tempura sâu bướm tôm tại pháo đài.
+- Kotarou lên kế hoạch ép Souma Sakura (Thánh Nữ) cống hiến toàn bộ sức mạnh cho chiến dịch chinh phục Tháp Trung Tâm sau khi cô ta suy sụp vì Yuuto bị bắt.
 
 
 ### Tập 336:
@@ -888,12 +958,10 @@
 - Kotarou thử nghiệm thành công kỹ năng khắc ấn mới 『Chú Đạo Khắc Ấn: Mãnh Thú』 lên lưng của Rem (dạng bé gái) để tăng cường thể chất cho cô.
 
 
-### Tập 343:
-- Hayama Ritsuki (Rerite) buồn bã vì tiến độ tập luyện tinh linh ma pháp chậm chạp so với các bạn học.
-- Hầu gái Momoko lén hoán đổi trang phục với Momokawa Kotarou đang ngủ say, mặc đồng phục nam sinh để giả dạng cậu đi trêu chọc mọi người.
-- Momoko (giả dạng Kotarou) nắm tay và cho Rerite gối đầu lên đùi, khiến Rerite đỏ mặt tía tai và hoang mang về giới tính của Kotarou trước khi phát hiện ra sự thật.
-- Momoko (giả dạng Kotarou) đến xưởng chế tạo cho Himeno Airi nghỉ phép hai ngày để trì hoãn công việc.
-- Momoko ôm ấp và sàm sỡ vòng một của Futaba Meiko nhằm bôi nhọ danh tiếng của Kotarou, nhưng lập tức bị Meiko nhận ra thân phận thật.
+### Tập 340:
+- Phân thân của Momokawa Kotarou sử dụng Tóc Đen Trói Buộc đu mình xuống đáy hố sâu hoắm nơi Vương quốc Goma sụp đổ để tìm kiếm xác của các Gira-Gogma (Bandon, Jiji-Gogo, Gizaginzu).
+- Một phân thân khác của Kotarou cưỡi Raptor Alpha tiến hành trinh sát cưỡng chế bên trong Tháp Trung Tâm.
+- Kotarou phát hiện ra các bức tượng yêu tinh tại Quảng Trường Tinh Linh bên trong Tháp thực chất là các trụ súng laser tự động (turret) bắn tia sáng chết người cực mạnh, khiến việc đột phá bằng phương pháp thông thường là bất khả thi.
 
 
 ### Tập 341:
@@ -903,6 +971,20 @@
 - Kyouko triệu hồi được Guririn bằng đất đá, Ryouko triệu hồi Ice Golem, Sakura triệu hồi chim ưng Bạch Tật Phong. Rerite tự ti vì bản thân là Tinh Linh Thuật Sư nhưng tiến bộ chậm nhất.
 
 
+### Tập 342:
+- Momokawa Kotarou triệu tập cuộc họp cơ mật cùng Souma Sakura, Kisaragi Ryouko và Tendou Ryuuichi để triển khai kế hoạch bắt sống Dũng Giả Souma Yuuto.
+- Kotarou phân tích kế hoạch đánh vào tâm lý và điểm yếu trực giác của Yuuto; Sakura kịch liệt phản đối vì cho là phi nhân tính nhưng bị Ryouko và Tendou bác bỏ để bảo đảm tỷ lệ thành công tối đa.
+- Nhóm thống nhất phương án phối hợp chế tác mô hình giả và chuẩn bị bẫy khống chế Dũng Giả.
+
+
+### Tập 343:
+- Hayama Ritsuki (Rerite) buồn bã vì tiến độ tập luyện tinh linh ma pháp chậm chạp so với các bạn học.
+- Hầu gái Momoko lén hoán đổi trang phục với Momokawa Kotarou đang ngủ say, mặc đồng phục nam sinh để giả dạng cậu đi trêu chọc mọi người.
+- Momoko (giả dạng Kotarou) nắm tay và cho Rerite gối đầu lên đùi, khiến Rerite đỏ mặt tía tai và hoang mang về giới tính của Kotarou trước khi phát hiện ra sự thật.
+- Momoko (giả dạng Kotarou) đến xưởng chế tạo cho Himeno Airi nghỉ phép hai ngày để trì hoãn công việc.
+- Momoko ôm ấp và sàm sỡ vòng một của Futaba Meiko nhằm bôi nhọ danh tiếng của Kotarou, nhưng lập tức bị Meiko nhận ra thân phận thật.
+
+
 ### Tập 344:
 - Kotarou và Momoko cãi nhau và đấu võ mồm trong bếp, vô tình thể hiện sự ăn ý kỳ lạ trước mặt Sakura và Meiko.
 - Kotarou và Sakura phối hợp diễn kịch lừa Lớp trưởng Ryouko để giấu việc Kotarou đang mặc đồ hầu gái.
@@ -910,23 +992,17 @@
 - Randou Kyouko tìm thấy một băng đạn cổ đại được yểm ma pháp không gian chứa lượng đạn khổng lồ tại xưởng chế tạo.
 
 
-### Tập 340:
-- Phân thân của Momokawa Kotarou sử dụng Tóc Đen Trói Buộc đu mình xuống đáy hố sâu hoắm nơi Vương quốc Goma sụp đổ để tìm kiếm xác của các Gira-Gogma (Bandon, Jiji-Gogo, Gizaginzu).
-- Một phân thân khác của Kotarou cưỡi Raptor Alpha tiến hành trinh sát cưỡng chế bên trong Tháp Trung Tâm.
-- Kotarou phát hiện ra các bức tượng yêu tinh tại Quảng Trường Tinh Linh bên trong Tháp thực chất là các trụ súng laser tự động (turret) bắn tia sáng chết người cực mạnh, khiến việc đột phá bằng phương pháp thông thường là bất khả thi.
+### Tập 345:
+- Nhóm Kotarou hoàn tất chuẩn bị chiến dịch chinh phục Tháp Trung Tâm sau một tháng ẩn náu tại pháo đài ẩn.
+- Hayama Ritsuki (Rerite) học được 『Trận pháp Luyện thành Giản đơn』 và tự tay làm món gà rán Karaage từ thịt Kokko để chuẩn bị đón gấu Kinako trở về.
+- Kotarou phân công nhiệm vụ giải cứu cụ thể dựa trên mức độ tình cảm: Sakura cứu Yuuto, Rerite cứu Kinako, Nakajima cứu Asuna.
+- Nhóm nữ sinh (Ryouko, Sakura, Minami) trò chuyện đêm trước trận chiến, hé lộ quá khứ mâu thuẫn giữa Sakura và Kotarou liên quan đến vụ Asuna bắt quả tang Kotarou thu thập tinh dịch làm nguyên liệu chú thuật.
 
 
 ### Tập 346:
 - Nakajima Haruma đến phòng Himeno Airi nhờ cô hỗ trợ trị liệu cho Kenzaki Asuna sau khi giải cứu, chấp nhận điều kiện "hợp tác" (hấp thụ ma lực/thân mật) của Himeno (Succubus).
 - Tendou Ryuuichi từ chối sự quyến rũ của Momoko trong trang phục mèo đen gợi cảm và bắt cô ngủ riêng giường.
 - Futaba Meiko và Randou Kyouko chạm trán trước cửa phòng Momokawa Kotarou trong trang phục nội y gợi cảm do Himeno may, cả hai quyết định cùng lúc vào phòng Kotarou khiến cậu hoảng loạn gọi Rem cứu giúp.
-
-
-### Tập 345:
-- Nhóm Kotarou hoàn tất chuẩn bị chiến dịch chinh phục Tháp Trung Tâm sau một tháng ẩn náu tại pháo đài ẩn.
-- Hayama Ritsuki (Rerite) học được 『Trận pháp Luyện thành Giản đơn』 và tự tay làm món gà rán Karaage từ thịt Kokko để chuẩn bị đón gấu Kinako trở về.
-- Kotarou phân công nhiệm vụ giải cứu cụ thể dựa trên mức độ tình cảm: Sakura cứu Yuuto, Rerite cứu Kinako, Nakajima cứu Asuna.
-- Nhóm nữ sinh (Ryouko, Sakura, Minami) trò chuyện đêm trước trận chiến, hé lộ quá khứ mâu thuẫn giữa Sakura và Kotarou liên quan đến vụ Asuna bắt quả tang Kotarou thu thập tinh dịch làm nguyên liệu chú thuật.
 
 
 ### Tập 347:
@@ -943,12 +1019,18 @@
 - Ngay khi vừa xâm nhập vào nhà kho, nhóm học sinh lập tức bị phục kích bởi đàn cuồng chiến sĩ màu trắng do Takanashi điều khiển.
 
 
-### Tập 352:
-- Nhóm Kotarou hội quân với Meiko và Tendou, tiêu diệt nhóm Boss gồm General Armor và Vampire ở lối xuống cầu thang.
-- Kyouko dùng 『Nham Thạch Phòng Bích』 chặn lối xuống để ngăn quái vật tầng trên đuổi theo.
-- Nhóm tiến xuống tầng tiếp theo, một khu vực nhà máy sạch sẽ không tì vết nhưng đầy bẫy rập ẩn giấu.
-- Kotarou dùng High Zombie để kích hoạt và dọn dẹp các bẫy rập trên đường đi.
-- Phân thân của Kotarou bị tiêu diệt lập tức bởi độc khí của Basilisk tại một hành lang thẳng tắp, hé lộ bẫy rập mới do Takanashi Kotori bố trí.
+### Tập 349:
+- Nhóm học sinh bị phục kích bởi đội quân Ma Đạo Nhân Hình (Magic Dolls) do Takanashi Kotori điều khiển tại nhà kho Tháp Trung Tâm.
+- Futaba Meiko thể hiện sức mạnh áp đảo với hai vũ khí mới là Hắc Lam Kiếm Phủ Gilastorm và Zagan's Pride (thanh kiếm có khả năng tự do thay đổi kích thước).
+- Tendou Ryuuichi dùng kỹ năng Nega Wave kết hợp với hầu gái Momoko để quét sạch kẻ địch ở cổng bên phải.
+- Souma Sakura sử dụng vũ khí mới Anh Hoa Liêu Loạn và triệu hoán thú Bạch Tật Phong để bảo vệ thành công cổng bên trái.
+- Sau khi tiêu diệt toàn bộ kẻ địch, Kotarou cho Skeleton thu thập súng Blaster của lũ rối và chuẩn bị tiến sâu vào tháp bằng đội hình trinh sát cảm tử.
+
+
+### Tập 350:
+- Nhóm Kotarou tiếp tục tiến sâu xuống các tầng dưới của Tháp Trung Tâm bằng cầu thang bộ do dịch chuyển bị phong tỏa hoàn toàn.
+- Họ tiến vào một tầng có cấu trúc giống như nhà xưởng cổ đại và bị đàn High Zombie cùng Zombie thường bao vây tấn công.
+- Souma Sakura xuất hiện hỗ trợ, sử dụng ma pháp Quang Pháo tiêu diệt lượng lớn Zombie và yểm Hộ Vệ Ánh Sáng lên súng trường của Skeleton giúp gia tăng hỏa lực vượt trội.
 
 
 ### Tập 351:
@@ -957,10 +1039,12 @@
 - Kyouko sử dụng súng cải tiến Rock Blaster E3 triệu hồi Grimgoar, còn Lớp trưởng Ryouko triệu hồi Ice Golem để chặn chân hai con Boss Minotaur và Lizardman dạng cá sấu, giúp cả nhóm tiếp tục tiến lên hội quân với Mei-chan và Tendou.
 
 
-### Tập 350:
-- Nhóm Kotarou tiếp tục tiến sâu xuống các tầng dưới của Tháp Trung Tâm bằng cầu thang bộ do dịch chuyển bị phong tỏa hoàn toàn.
-- Họ tiến vào một tầng có cấu trúc giống như nhà xưởng cổ đại và bị đàn High Zombie cùng Zombie thường bao vây tấn công.
-- Souma Sakura xuất hiện hỗ trợ, sử dụng ma pháp Quang Pháo tiêu diệt lượng lớn Zombie và yểm Hộ Vệ Ánh Sáng lên súng trường của Skeleton giúp gia tăng hỏa lực vượt trội.
+### Tập 352:
+- Nhóm Kotarou hội quân với Meiko và Tendou, tiêu diệt nhóm Boss gồm General Armor và Vampire ở lối xuống cầu thang.
+- Kyouko dùng 『Nham Thạch Phòng Bích』 chặn lối xuống để ngăn quái vật tầng trên đuổi theo.
+- Nhóm tiến xuống tầng tiếp theo, một khu vực nhà máy sạch sẽ không tì vết nhưng đầy bẫy rập ẩn giấu.
+- Kotarou dùng High Zombie để kích hoạt và dọn dẹp các bẫy rập trên đường đi.
+- Phân thân của Kotarou bị tiêu diệt lập tức bởi độc khí của Basilisk tại một hành lang thẳng tắp, hé lộ bẫy rập mới do Takanashi Kotori bố trí.
 
 
 ### Tập 353:
@@ -997,28 +1081,26 @@
 - Khi thoát khỏi khu rừng tiến vào thảo nguyên, Kotarou và Sakura chứng kiến Yamata no Orochi (dạng 4 đầu khổng lồ) bất ngờ trỗi dậy cản đường.
 
 
-### Tập 360:
-- Nakajima Haruma chạy đến ngăn cản Futaba Meiko giết Kenzaki Asuna để bảo vệ người mình yêu.
-- Meiko đồng ý nhường cơ hội cho Haruma, nhưng Asuna bất ngờ dùng võ kỹ 『Song Trảm』 chém đứt đôi người Haruma từ phía sau.
-- Asuna chém trọng thương bụng của Meiko bằng kiếm ánh sáng.
-- Himeno Airi kịp thời dùng 『Cấp Cứu Hồi Phục』 trị thương cho Meiko.
-- Phẫn nộ trước cái chết của Haruma, Meiko dùng 『Bát Táp Ngưu Ma Đao』 găm kết giới của Asuna xuống đất và dùng liên hoàn đấm 『Khải Triệt』 đập tan 『Thánh Thiên Kết Giới』, đấm thẳng vào mặt Asuna.
-
-
-### Tập 362:
-- Takanashi Kotori kích hoạt bẫy thả rơi toàn bộ tầng của Tháp Trung Tâm.
-- Tendou Ryuuichi, Kisaragi Ryouko và Momoko thoát nạn nhờ cưỡi phi long Liberta.
-- Nhóm học sinh rơi xuống tầng dưới, một khu vườn nhân tạo khổng lồ, và xác nhận tất cả đều sống sót nhờ đệm khí.
-- Takanashi Kotori triệu hồi phiên bản Yamata no Orochi lỗi (chỉ có 4 đầu) để tấn công nhóm học sinh.
-- Tendou Ryuuichi và Liberta ở lại chặn đánh Orochi, trong khi nhóm Ryouko, Kyouko, Rerite và Minami tiến xuống tầng sâu nhất (Saikasou).
-
-
 ### Tập 358:
 - Hayama Ritsuki (Rerite) bị con Death Stalker truy đuổi gắt gao trong khu di tích và suýt phải dùng đến Linh thú hóa.
 - Natsukawa Minami và Randou Kyouko kịp thời xuất hiện, phối hợp cùng Rerite tiêu diệt con Death Stalker bằng chiêu Hồi Thiên Song Liệt và Thổ Tinh Pháo.
 - Rerite phát hiện ra con Tento-Rem dẫn đường của mình đã bị mèo con Koyuki nghịch ngợm phá hỏng từ trước.
 - Yamata no Orochi bất ngờ xuất hiện tại khu vực này với kích thước khổng lồ và tấn công nhóm học sinh bằng lôi tức, buộc họ phải trốn dưới chiến hào do Kyouko đào.
 - Tendou Ryuuichi cưỡi hắc long Liberta cùng hầu gái Momoko xuất hiện yểm trợ, dụ con Orochi đi nơi khác để nhóm Ryouko dẫn Rerite rút lui an toàn xuống tầng dưới.
+
+
+### Tập 359:
+- Trận quyết đấu sinh tử giữa Cuồng Chiến Binh Futaba Meiko và Song Kiếm Sĩ Kenzaki Asuna diễn ra vô cùng khốc liệt.
+- Meiko sử dụng kỹ năng 『Hắc Nại』 từ thanh 『Bát Táp Ngưu Ma Đao』 để chém rách và ăn mòn 『Thánh Thiên Kết Giới』 của Asuna, khiến Asuna bị thương nặng ở bụng.
+- Khi Meiko chuẩn bị tung đòn kết liễu Asuna, Nakajima Haruma bất ngờ lao ra chắn giữa hai người để bảo vệ Asuna, theo sau là Himeno Airi.
+
+
+### Tập 360:
+- Nakajima Haruma chạy đến ngăn cản Futaba Meiko giết Kenzaki Asuna để bảo vệ người mình yêu.
+- Meiko đồng ý nhường cơ hội cho Haruma, nhưng Asuna bất ngờ dùng võ kỹ 『Song Trảm』 chém đứt đôi người Haruma từ phía sau.
+- Asuna chém trọng thương bụng của Meiko bằng kiếm ánh sáng.
+- Himeno Airi kịp thời dùng 『Cấp Cứu Hồi Phục』 trị thương cho Meiko.
+- Phẫn nộ trước cái chết của Haruma, Meiko dùng 『Bát Táp Ngưu Ma Đao』 găm kết giới của Asuna xuống đất và dùng liên hoàn đấm 『Khải Triệt』 đập tan 『Thánh Thiên Kết Giới』, đấm thẳng vào mặt Asuna.
 
 
 ### Tập 361:
@@ -1029,11 +1111,12 @@
 - Màn hình giám sát hiển thị Momokawa Kotarou đang cưỡi ngựa cùng Souma Sakura tiến đến tầng của Kotori.
 
 
-### Tập 366:
-- Momokawa Kotarou sử dụng xác của Oh-ma để kích hoạt kỹ năng Khổng Lồ Hóa cho Rem thông qua Mũ Giáp Khổng Lồ, biến cô bé thành gã khổng lồ bọc giáp Rem Gigas.
-- Rem Gigas đối đầu trực diện với thánh thú Kinako đang bị tẩy não.
-- Kotarou phân tích điểm yếu của Kinako nhờ kỹ năng Mai Táng Thần Học, phát hiện ra hai chiếc Vòng Thiên Sứ ở gốc tai dùng để tẩy não và Thiết Bị Đẩy Cao Cơ Động Kiểu Bạch Dực trên lưng cung cấp năng lượng Ether.
-- Nhóm học sinh trang bị súng phóng đa năng (Multi-Launcher) bắn bom lõi để yểm trợ phá hủy đôi cánh của Kinako, chuẩn bị cơ hội cho Hayama Ritsuki tiếp cận giải cứu.
+### Tập 362:
+- Takanashi Kotori kích hoạt bẫy thả rơi toàn bộ tầng của Tháp Trung Tâm.
+- Tendou Ryuuichi, Kisaragi Ryouko và Momoko thoát nạn nhờ cưỡi phi long Liberta.
+- Nhóm học sinh rơi xuống tầng dưới, một khu vườn nhân tạo khổng lồ, và xác nhận tất cả đều sống sót nhờ đệm khí.
+- Takanashi Kotori triệu hồi phiên bản Yamata no Orochi lỗi (chỉ có 4 đầu) để tấn công nhóm học sinh.
+- Tendou Ryuuichi và Liberta ở lại chặn đánh Orochi, trong khi nhóm Ryouko, Kyouko, Rerite và Minami tiến xuống tầng sâu nhất (Saikasou).
 
 
 ### Tập 364:
@@ -1044,11 +1127,17 @@
 - Kyouko và Ryouko sử dụng các ma pháp cấp cao mới (Thạch Hóa Kết Hợp Pháo Đạn, Băng Tuyết Cự Thuẫn, Nham Sơn Cự Thuẫn) để hoàn toàn phong ấn và khống chế Linh thú Kinako thành công.
 
 
-### Tập 368:
-- Nhóm Kotarou phối hợp khống chế thành công Thánh thú Kinako bằng cách sử dụng Hắc Xích Chú Phát, Thổ Tinh Pháo của Kyouko và Ice Titan của Lớp trưởng.
-- Rem sử dụng kỹ năng khóa đất của phái Souma để ghìm chặt Kinako xuống đất.
-- Hayama Ritsuki (Rerite) tiếp cận Kinako và phát hiện chiếc vòng tẩy não mang sức mạnh ánh sáng giả tạo tương tự như sức mạnh của Dũng Giả.
-- Rerite sử dụng cánh tay phải bóng tối (cấy ghép từ phân thân của Kotarou) và các tinh linh bóng tối để can thiệp, vô hiệu hóa chiếc vòng tẩy não của Kinako.
+### Tập 365:
+- Thánh thú Kinako đột phá phong ấn đá băng của nhóm Ryouko, thức tỉnh sức mạnh mới, mọc cánh ánh sáng xanh lam và khổng lồ hóa vượt quá 10 mét.
+- Souma Sakura và Momokawa Kotarou kịp thời xuất hiện cứu nhóm Ryouko khỏi luồng hơi thở hủy diệt của Kinako bằng 『Thánh Thiên Kết Giới』.
+- Kotarou chuẩn bị đối đầu với Kinako khổng lồ bằng cách triệu hồi Rem và sử dụng hai trang bị tối thượng mới: 『Mũ Giáp Khổng Lồ』 và 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』 để kích hoạt khổng lồ hóa cho Rem.
+
+
+### Tập 366:
+- Momokawa Kotarou sử dụng xác của Oh-ma để kích hoạt kỹ năng Khổng Lồ Hóa cho Rem thông qua Mũ Giáp Khổng Lồ, biến cô bé thành gã khổng lồ bọc giáp Rem Gigas.
+- Rem Gigas đối đầu trực diện với thánh thú Kinako đang bị tẩy não.
+- Kotarou phân tích điểm yếu của Kinako nhờ kỹ năng Mai Táng Thần Học, phát hiện ra hai chiếc Vòng Thiên Sứ ở gốc tai dùng để tẩy não và Thiết Bị Đẩy Cao Cơ Động Kiểu Bạch Dực trên lưng cung cấp năng lượng Ether.
+- Nhóm học sinh trang bị súng phóng đa năng (Multi-Launcher) bắn bom lõi để yểm trợ phá hủy đôi cánh của Kinako, chuẩn bị cơ hội cho Hayama Ritsuki tiếp cận giải cứu.
 
 
 ### Tập 367:
@@ -1056,6 +1145,13 @@
 - Souma Sakura sử dụng mũi tên ma pháp mới 『Xuyên Quán Hoàn』 bắn xuyên thủng cánh phải của Kinako.
 - Kinako kích hoạt kỹ năng bộc phát ether, hy sinh hoàn toàn đôi cánh để cường hóa sức mạnh nắm đấm, đánh bay Rem khổng lồ.
 - Momokawa Kotarou sử dụng gậy phép 『Vô Đạo Nhất Thức』 thi triển chiêu thức mới 『Hắc Xích Chú Phát』 để trói buộc Kinako.
+
+
+### Tập 368:
+- Nhóm Kotarou phối hợp khống chế thành công Thánh thú Kinako bằng cách sử dụng Hắc Xích Chú Phát, Thổ Tinh Pháo của Kyouko và Ice Titan của Lớp trưởng.
+- Rem sử dụng kỹ năng khóa đất của phái Souma để ghìm chặt Kinako xuống đất.
+- Hayama Ritsuki (Rerite) tiếp cận Kinako và phát hiện chiếc vòng tẩy não mang sức mạnh ánh sáng giả tạo tương tự như sức mạnh của Dũng Giả.
+- Rerite sử dụng cánh tay phải bóng tối (cấy ghép từ phân thân của Kotarou) và các tinh linh bóng tối để can thiệp, vô hiệu hóa chiếc vòng tẩy não của Kinako.
 
 
 ### Tập 369:
@@ -1066,18 +1162,18 @@
 - Rerite rơi vào trạng thái phẫn nộ tột cùng trước cái chết của Kinako, nửa mặt biến thành màu đen kịt và bộc phát ma lực bóng tối nhắm vào Yuuto.
 
 
-### Tập 371:
-- Rerite sử dụng sức mạnh bóng tối tấn công Souma Yuuto nhưng bị Yuuto dùng song kiếm và Thương Công Ba Động khắc chế.
-- Takanashi Kotori lộ diện bản thể thật trước nhóm Kotarou nhờ bị Kotarou dùng nhãn thuật Hư Ảnh Tương Chiếu nhìn thấu.
-- Kotori triệu hồi 10 Thủ Hộ Thiên Sứ trang bị vũ khí cổ đại để bảo vệ bản thân và kích hoạt kỹ năng hỗ trợ giúp Yuuto giải phóng kỹ năng đặc hữu thứ ba Bí Thạch Trắng.
-
-
 ### Tập 370:
 - Kinako tan biến hoàn toàn thành đốm sáng sau khi bị chém, để lại một viên lõi có độ tinh khiết cực cao.
 - Souma Yuuto nhặt viên lõi để kích hoạt Thiên Tống Môn.
 - Momokawa Kotarou (phân thân/ảo ảnh) tác động tâm lý giúp Hayama Ritsuki thức tỉnh trạng thái hắc hóa 'Dark Rerite', bao phủ toàn thân bằng sức mạnh bóng tối.
 - Dark Rerite tấn công Souma Yuuto điên cuồng, gây sát thương lớn lên 『Thiên Tinh Thuẫn』 nhờ thuộc tính bóng tối khắc chế ánh sáng.
 - Takanashi Kotori (Hiền Giả) xuất hiện từ trên không với đôi cánh trắng để đối đầu trực diện với nhóm Kotarou.
+
+
+### Tập 371:
+- Rerite sử dụng sức mạnh bóng tối tấn công Souma Yuuto nhưng bị Yuuto dùng song kiếm và Thương Công Ba Động khắc chế.
+- Takanashi Kotori lộ diện bản thể thật trước nhóm Kotarou nhờ bị Kotarou dùng nhãn thuật Hư Ảnh Tương Chiếu nhìn thấu.
+- Kotori triệu hồi 10 Thủ Hộ Thiên Sứ trang bị vũ khí cổ đại để bảo vệ bản thân và kích hoạt kỹ năng hỗ trợ giúp Yuuto giải phóng kỹ năng đặc hữu thứ ba Bí Thạch Trắng.
 
 
 ### Tập 372:
@@ -1110,11 +1206,10 @@
 - Trong tình thế ngàn cân treo sợi tóc trước đòn kết liễu của hai người, Yuuto kích hoạt kỹ năng đặc hữu thứ tư 『Hoàng Linh Trang』.
 
 
-### Tập 383:
-- Momokawa Kotarou ra lệnh rút lui sau khi nhận thấy Takanashi Kotori chuẩn bị triệu hồi Đại Thủ Hộ Thiên Sứ.
-- Souma Yuuto cố gắng ngăn cản nhưng bị Tendou Ryuuichi và Futaba Meiko chặn đường bằng ma pháp 『Hắc Lam Thành Lũy』 và bom khói.
-- Nhóm bạn học (Sakura, Ryouko, Minami, Kotarou) bao vây tấn công Yuuto bằng chiến thuật phối hợp nhịp nhàng, dùng xác sống làm bia chắn tầm nhìn.
-- Yuuto dùng ma pháp 『Đại Thổ Tinh Linh』 tạo ngục tinh thể để phong tỏa Kotarou mà không kích hoạt 『Phản Phục Thống Khổ』, nhưng phát hiện đó chỉ là phân thân.
+### Tập 380:
+- Momokawa Kotarou kích hoạt dạng biến hình mới 『Thi Hài Giáp「Nghiệp Ma Hồng Ma」』 bằng cách kết hợp đầu lâu của Bazuzu và Oh-ma.
+- Kotarou và Souma Sakura phối hợp tác chiến tiêu diệt các thủ hộ thiên sứ do Takanashi Kotori triệu hồi.
+- Kotarou tận dụng hiệu ứng môi trường của cổ đại đô thị Albion để liên tục triệu hồi ác linh nhập vào skeleton làm bia đỡ đạn.
 
 
 ### Tập 381:
@@ -1131,17 +1226,18 @@
 - Phân thân của Kotarou áp sát Takanashi Kotori, hy sinh nửa thân dưới để bám chặt vào 『Thánh Thiên Kết Giới』 của cô ta, tạo cơ hội cho Rem dạng khổng lồ (Rem Gigas) rơi tự do từ trên cao xuống đè bẹp kết giới.
 
 
+### Tập 383:
+- Momokawa Kotarou ra lệnh rút lui sau khi nhận thấy Takanashi Kotori chuẩn bị triệu hồi Đại Thủ Hộ Thiên Sứ.
+- Souma Yuuto cố gắng ngăn cản nhưng bị Tendou Ryuuichi và Futaba Meiko chặn đường bằng ma pháp 『Hắc Lam Thành Lũy』 và bom khói.
+- Nhóm bạn học (Sakura, Ryouko, Minami, Kotarou) bao vây tấn công Yuuto bằng chiến thuật phối hợp nhịp nhàng, dùng xác sống làm bia chắn tầm nhìn.
+- Yuuto dùng ma pháp 『Đại Thổ Tinh Linh』 tạo ngục tinh thể để phong tỏa Kotarou mà không kích hoạt 『Phản Phục Thống Khổ』, nhưng phát hiện đó chỉ là phân thân.
+
+
 ### Tập 385:
 - Nhóm Kotarou sử dụng Rem giả dạng Reina làm mồi nhử để đóng băng hành động của Souma Yuuto vào phút chót.
 - Lớp trưởng Ryouko sử dụng kết hợp Băng Vụ và Huyễn Ảnh Băng Tượng để che giấu Rem cho đến khi tiếp cận sát Yuuto.
 - Futaba Meiko phục kích từ trong sương mù, dùng chiêu Hắc Nại chém trọng thương Yuuto.
 - Khi Yuuto cố gắng bộc phát chiêu tất sát cuối cùng trong tuyệt vọng, Tendou Ryuuichi xuất hiện chém đứt hai tay của cậu ta.
-
-
-### Tập 380:
-- Momokawa Kotarou kích hoạt dạng biến hình mới 『Thi Hài Giáp「Nghiệp Ma Hồng Ma」』 bằng cách kết hợp đầu lâu của Bazuzu và Oh-ma.
-- Kotarou và Souma Sakura phối hợp tác chiến tiêu diệt các thủ hộ thiên sứ do Takanashi Kotori triệu hồi.
-- Kotarou tận dụng hiệu ứng môi trường của cổ đại đô thị Albion để liên tục triệu hồi ác linh nhập vào skeleton làm bia đỡ đạn.
 
 
 ### Tập 386:
@@ -1195,18 +1291,19 @@
 - Nhóm phân thân phối hợp dồn ép và khống chế thành công Thánh Thiên Kết Giới của Takanashi bằng các kỹ năng Bạch Ngân Thần Nhạc, Bách Thủ Phược và kiếm kỹ phái Souma.
 
 
+### Tập 394:
+- Momokawa Kotarou cùng các phân thân, Rem và Momoko phối hợp phá vỡ thành công Thánh Thiên Kết Giới của Takanashi Kotori.
+- Kotori sử dụng nội y cổ đại (giáp cường hóa) và thanh kiếm cổ đại Kiếm Lực Lượng chém bay bốn sứ ma/phân thân của Kotarou trong tích tắc.
+- Kotarou triệu hồi thi nhân hình của Kenzaki Asuna, Nakajima Haruma và toàn bộ các bạn học đã chết của Lớp 2-7 để khống chế Kotori.
+- Thi nhân hình Higuchi Kyouya cướp viên Giọt Lệ Sinh Mệnh cuối cùng từ ngực Kotori và ném cho Kotarou.
+- Kotarou kích hoạt Lò Luyện Ngục Của Hắc Ma Nữ để kết liễu và nguyền rủa linh hồn Kotori.
+
+
 ### Tập 395:
 - Momokawa Kotarou kích hoạt chú thuật tối thượng mới 『Lò Luyện Ngục Của Hắc Ma Nữ』 (tiến hóa từ Vạc Của Phù Thủy) để giam cầm Takanashi Kotori.
 - Kotarou triệu hồi các xác sống và linh hồn của các bạn học đã chết (Kenzaki Asuna, Nakajima Haruma, Yamajun...) để kéo Kotori xuống đầm lầy hắc ám.
 - Kotori cố gắng dùng mỹ nhân kế (khoe ngực) để cầu xin Kotarou nhưng bị cậu thẳng thừng từ chối và dùng roi tóc đánh đập dã man.
 - Takanashi Kotori bị dìm chết và tan biến hoàn toàn trong 『Lò Luyện Ngục Của Hắc Ma Nữ』, kết thúc cuộc đời của Hiền Giả phản bội.
-
-
-### Tập 398:
-- Randou Kyouko tỉnh lại an toàn sau trạng thái Ma Nhân Hóa và chủ động tiến tới mối quan hệ thể xác với Momokawa Kotarou tại Quảng Trường Tinh Linh.
-- Xác nhận số lượng học sinh sống sót của lớp 2-7 chỉ còn lại 6 người (Tendou Ryuuichi, Momokawa Kotarou, Souma Sakura, Himeno Airi, Futaba Meiko, Randou Kyouko).
-- Kotarou phân tích tình trạng và khả năng sống sót của các bạn học bị trục xuất (Shimokawa, Yamada, Ueta, Mari, Hayama, Yuuto, Ryouko, Minami) và lên kế hoạch tìm kiếm họ ở thế giới bên ngoài.
-- Quyền quản trị Tháp Trung Tâm được chuyển giao hoàn toàn cho Tendou Ryuuichi, mở thông đường dịch chuyển từ tầng sâu nhất lên sảnh tầng một.
 
 
 ### Tập 396:
@@ -1224,12 +1321,11 @@
 - Tendou Ryuuichi hồi phục và báo tin Randou Kyouko đã tỉnh lại, khiến Kotarou hoang mang lo sợ về một cuộc xung đột tình cảm mới.
 
 
-### Tập 394:
-- Momokawa Kotarou cùng các phân thân, Rem và Momoko phối hợp phá vỡ thành công Thánh Thiên Kết Giới của Takanashi Kotori.
-- Kotori sử dụng nội y cổ đại (giáp cường hóa) và thanh kiếm cổ đại Kiếm Lực Lượng chém bay bốn sứ ma/phân thân của Kotarou trong tích tắc.
-- Kotarou triệu hồi thi nhân hình của Kenzaki Asuna, Nakajima Haruma và toàn bộ các bạn học đã chết của Lớp 2-7 để khống chế Kotori.
-- Thi nhân hình Higuchi Kyouya cướp viên Giọt Lệ Sinh Mệnh cuối cùng từ ngực Kotori và ném cho Kotarou.
-- Kotarou kích hoạt Lò Luyện Ngục Của Hắc Ma Nữ để kết liễu và nguyền rủa linh hồn Kotori.
+### Tập 398:
+- Randou Kyouko tỉnh lại an toàn sau trạng thái Ma Nhân Hóa và chủ động tiến tới mối quan hệ thể xác với Momokawa Kotarou tại Quảng Trường Tinh Linh.
+- Xác nhận số lượng học sinh sống sót của lớp 2-7 chỉ còn lại 6 người (Tendou Ryuuichi, Momokawa Kotarou, Souma Sakura, Himeno Airi, Futaba Meiko, Randou Kyouko).
+- Kotarou phân tích tình trạng và khả năng sống sót của các bạn học bị trục xuất (Shimokawa, Yamada, Ueta, Mari, Hayama, Yuuto, Ryouko, Minami) và lên kế hoạch tìm kiếm họ ở thế giới bên ngoài.
+- Quyền quản trị Tháp Trung Tâm được chuyển giao hoàn toàn cho Tendou Ryuuichi, mở thông đường dịch chuyển từ tầng sâu nhất lên sảnh tầng một.
 
 
 ### Tập 400:
@@ -1275,11 +1371,11 @@
 
 
 ### Tập 408:
-- Lilith chặn đường nhóm Kotarou, tiết lộ Elshion muốn dùng Souma Yuuto để ngăn chặn sự tái lâm của Ma Vương.
-- Kotarou nhận ra Chú thần Ruinhilde có mối liên hệ mật thiết (con gái) với Ma Vương trong quá khứ.
-- Kotarou và Meiko phối hợp tổng tấn công nhưng Lilith dễ dàng dùng Thánh Kiếm Ánh Sáng xóa sổ toàn bộ triệu hoán thú và ma pháp của Kotarou chỉ bằng một vầng sáng.
-- Lilith sử dụng Thần Thánh Ngôn Ngữ "Lời Thề" và Hắc Thánh Hòm để cô lập Meiko vào một chiều không gian trắng để quyết đấu một chọi một.
-- Meiko dồn toàn lực thi triển chiêu tất sát Kẻ Diệt Khổng Lồ bằng thanh đao Zagan's Pride, buộc Lilith phải tháo dải băng bịt mắt.
+- Momokawa Kotarou và Futaba Meiko chạm trán Nữ Dũng Giả Lilith Godland Astoria (người được Nữ thần Elshion ban thiên chức Dũng Giả tiền nhiệm) tại lối ra đại thánh đường.
+- Lilith hé lộ thần thoại cổ đại: Nữ thần Elshion từng thảm bại dưới tay Ma Vương, Chú Thần Ruinhilde là con gái của Ma Vương sở hữu đại kiếm 『Vô Mệnh Thủ Đoạn』, thế giới đang giằng co giữa phe Nữ thần và phe Ma Vương.
+- Kotarou và Meiko dốc toàn lực liên hoàn công kích (Phân thân rối bóng, Tank, Cự Long Đại Ngạc, Hoang Thiên Lạc Lôi của Oh-ma, Hắc Nại của Meiko) nhưng toàn bộ ma pháp và tạo vật Undead bị 『Thánh Kiếm Ánh Sáng』 của Lilith thanh tẩy về hư vô chỉ bằng một câu "Ánh sáng ơi, hãy hiện hữu".
+- Lilith sử dụng 『Thần Thánh Ngôn Ngữ "Lời Thề"』 kích hoạt 『Hắc Thánh Hòm』, giáng cột sáng nuốt chửng Futaba Meiko vào không gian màu trắng vô tận để tiến hành quyết đấu 1vs1.
+- Meiko kích hoạt 『Zagan's Pride』 tụ lực 10 giây tung tuyệt kỹ 『Kẻ Diệt Khổng Lồ』 ngưng tụ lôi điện đỏ đen đâm toạc bầu trời, buộc Lilith phải chạm tay mở dải băng bịt mắt.
 
 
 ### Tập 412:
@@ -1306,13 +1402,6 @@
 - Kotarou đề xuất chiến dịch dồn ngân sách trang phục cho Souma Yuuto làm hầu gái chính, nhưng cuối cùng bị Futaba Meiko đề cử làm hầu gái chính thứ hai cùng Yuuto.
 
 
-### Tập 417:
-- Yamakawa Jun'ichirou (Yama-Jun) thẳng thắn phê bình Souma Yuuto vì đã gây áp lực lên Momokawa và Meiko trong bữa trưa cùng dàn harem.
-- Đội hầu gái thống nhất chọn Souma Yuuto và Momokawa Kotarou làm hai Hầu gái át chủ bài (Ace Maid) cho lễ hội trường.
-- Yama-Jun tiết lộ với Kotarou rằng cậu và Takanashi Kotori từng học chung trường cấp hai; Kotori vốn có tính cách rất xấu xa, giả tạo và từng bị các nữ sinh khác cô lập.
-- Yama-Jun khen ngợi sự thông minh và dũng cảm của Kotarou khi đã đứng ra bảo vệ Futaba Meiko.
-
-
 ### Tập 416:
 - Winston quyết định tách Caron và Latina khỏi Momoka bằng cách giao họ làm nô lệ riêng cho con trai Wonta.
 - Wonta lập tức lạm dụng quyền lực, bắt Caron và Latina cởi đồ để thực hành quất roi, khiến Latina ngất đi vì đau đớn.
@@ -1320,6 +1409,13 @@
 - Winston nghi ngờ Momoka có đồng phạm bên ngoài và quyết định tìm cách bán tống bán tháo cậu ta đi nơi khác.
 - Togo bàn với Riza về việc khởi nghĩa khi thể chất các nô lệ đã hồi phục nhờ thức ăn và nước nóng ma pháp của Momoka, nhưng Riza khuyên nên kiên nhẫn chờ lệnh.
 - Momoka âm thầm dùng thuốc mỡ trị thương cho Caron và Latina trong phòng giam với gương mặt lạnh lùng không cảm xúc.
+
+
+### Tập 417:
+- Yamakawa Jun'ichirou (Yama-Jun) thẳng thắn phê bình Souma Yuuto vì đã gây áp lực lên Momokawa và Meiko trong bữa trưa cùng dàn harem.
+- Đội hầu gái thống nhất chọn Souma Yuuto và Momokawa Kotarou làm hai Hầu gái át chủ bài (Ace Maid) cho lễ hội trường.
+- Yama-Jun tiết lộ với Kotarou rằng cậu và Takanashi Kotori từng học chung trường cấp hai; Kotori vốn có tính cách rất xấu xa, giả tạo và từng bị các nữ sinh khác cô lập.
+- Yama-Jun khen ngợi sự thông minh và dũng cảm của Kotarou khi đã đứng ra bảo vệ Futaba Meiko.
 
 
 ### Tập 418:
@@ -1379,12 +1475,6 @@
 - Malcolm đàm phán thành công với Pringlut Velvet để thu mua toàn bộ nô lệ Diana (kể cả người già, trẻ nhỏ, người bệnh tật) nhằm mở rộng lực lượng lao động dưới trướng Kotarou.
 
 
-### Tập 427:
-- Yokomichi Hajime làm việc uể oải trong ban đại cụ cùng Sugino, Higuchi và Tendou, luôn mơ tưởng về việc có được năng lực gian lận 『Kẻ Nuốt Chửng Kỹ Năng』 ở dị giới để trả thù lớp học.
-- Momokawa Kotarou trong trang phục hầu gái mang cà phê sữa và bánh quy đến tiếp tế cho ban đại cụ, chủ động quan tâm và tặng quà cho Yokomichi khiến cậu ta vô cùng cảm động.
-- Kotarou và Tendou Ryuuichi trò chuyện thân mật; Tendou đồng ý nhận vai trò bảo vệ mặc đồ đen cho quán cà phê hầu gái và trêu chọc về sở thích ngực khủng của Kotarou.
-
-
 ### Tập 426:
 - Cả lớp 2-7 chính thức bước vào tuần chuẩn bị cao điểm cho lễ hội trường, tạm dừng mọi tiết học.
 - Sugino Takashi dẫn dắt đội hậu cần bắt đầu dựng gian hàng theo đúng kế hoạch.
@@ -1392,113 +1482,11 @@
 - Reina Adelheid Ayase tự bỏ tiền túi mua sẵn trang phục cao cấp cho Souma Yuuto, Souma Sakura và bản thân cô để chuẩn bị cho buổi chụp ảnh.
 
 
-### Tập 313:
-- Đội nghi binh của Rem bị tiêu diệt hoàn toàn bởi ba Gira-Gogma (Bandon, Jiji-Gogo, Gizaginzu).
-- Kotarou phân tích hình dạng khổng lồ và năng lực của ba Gira-Gogma thông qua phân thân trinh sát trong vương cung.
-- Vua Oh-ma thực hiện nghi lễ cầu mưa bằng cách hiến tế bốn phi tần để dập tắt trận hỏa hoạn trong vương quốc.
-- Nhóm Kotarou chiếm đóng thành công Đông Môn và sử dụng Tokkan Kouji-kun Mẫu 2 cùng Thổ ma pháp của Kyouko để xây dựng pháo đài cố thủ.
-- Ba Gira-Gogma dẫn đầu quân chủ lực Goma tiếp cận Đông Môn để quyết chiến với nhóm học sinh.
+### Tập 427:
+- Yokomichi Hajime làm việc uể oải trong ban đại cụ cùng Sugino, Higuchi và Tendou, luôn mơ tưởng về việc có được năng lực gian lận 『Kẻ Nuốt Chửng Kỹ Năng』 ở dị giới để trả thù lớp học.
+- Momokawa Kotarou trong trang phục hầu gái mang cà phê sữa và bánh quy đến tiếp tế cho ban đại cụ, chủ động quan tâm và tặng quà cho Yokomichi khiến cậu ta vô cùng cảm động.
+- Kotarou và Tendou Ryuuichi trò chuyện thân mật; Tendou đồng ý nhận vai trò bảo vệ mặc đồ đen cho quán cà phê hầu gái và trêu chọc về sở thích ngực khủng của Kotarou.
 
-
-### Tập 260:
-- Nhóm Kotarou, Kyouko và Rerite tiến vào khu vực hồ băng giá để tìm phòng Boss.
-- Họ bị hai con ma vật dạng cá mập phục kích nhưng rút lui an toàn về rìa thị trấn.
-- Hai ngày sau, nhóm Kotarou phục kích tiêu diệt thành công hai con cá mập bằng bẫy Tóc Đen Trói Buộc và chiêu Chiêu Lôi của Rerite.
-- Cả nhóm tiến vào phòng Boss (sảnh kính dưới nước) dưới đáy hồ băng giá.
-- Họ phát hiện phòng Boss trống không nhưng bất ngờ chạm trán Yokomichi Hajime đang rình rập phía sau vách kính.
-
-
-### Tập 329:
-- Takanashi Kotori lộ bản chất thật, sử dụng 『Thần Thánh Ngôn Ngữ "Thiên Giới Pháp Điều 15 - Đặc Quyền Kẻ Điều Đình Khoản 1"』 để khống chế toàn bộ lớp học quỳ xuống.
-- Futaba Meiko nhờ có kháng tính tích lũy nên vẫn có thể di chuyển để tấn công Kotori, buộc Kotori phải gọi Kenzaki Asuna (đang bị tẩy não) dùng vũ khí từ 『Không Gian Mở Rộng - Giai Đoạn Ba』 ra ngăn chặn.
-- Kotori dùng Sinclair Code mở cửa Tháp Trung Tâm để chiếm quyền Dungeon Master.
-- Hayama Ritsuki phát hiện sức mạnh tinh linh không bị ảnh hưởng bởi Thần Thánh Ngôn Ngữ, phối hợp cùng Randou Kyouko và Kisaragi Ryouko tấn công Kotori.
-- Momokawa Kotarou mượn sức mạnh tinh linh bóng tối thi triển 『Tóc Đen Trói Buộc』 siết cổ Kotori.
-- Trong lúc Kotori cận kề cái chết và cầu cứu Souma Yuuto, một luồng sáng trắng khổng lồ bùng lên cắt đứt tầm nhìn của Kotarou.
-
-
-### Tập 322:
-- Phân thân Song Ảnh của Kotarou chặn đầu Vua Goma Oh-ma ngay tại phòng vương tọa.
-- Kotarou tiết lộ đã bắt giữ và tiêu diệt hoàng tử Ozma, đập tan hy vọng phục hưng vương quốc của Oh-ma.
-- Hắc Kị Sĩ Rem chặt đứt tay chân của Oh-ma, Kotarou dùng Xích Phát Phược ăn mòn thủ tiêu Oh-ma và thu hoạch đầu lâu làm nguyên liệu.
-- Tại chiến trường ngoài vương cung, bản thể Kotarou được Himeno Airi trị liệu và hội ngộ đầy cảm xúc với Futaba Meiko.
-- Vương quốc Goma chính thức sụp đổ hoàn toàn, nhóm Kotarou chuẩn bị tiến vào vương cung hội quân với nhóm Souma Yuuto.
-
-
-### Tập 334:
-- Kotarou, Tendou, Liberta và Momoko tập hợp tại phòng chỉ huy của Albion Base để giải mã cổ ngữ và thu thập thông tin về Takanashi Kotori.
-- Kotarou sử dụng phân thân số một để giam lỏng và ép buộc Himeno Airi phân loại, tháo rã trang bị cũ trong kho vũ khí để lấy nguyên liệu chế tạo.
-- Kotarou sử dụng phân thân số hai để động viên và tư vấn tâm lý cho Hayama Ritsuki (Rerite), chuẩn bị phương án đối phó nếu Kinako bị tẩy não biến thành Boss.
-- Quả trứng Salamander mà Rerite cất giấu trong ba lô đột ngột nứt vỏ và chuẩn bị nở.
-
-
-### Tập 307:
-- Ueta Youhei bày tỏ tình cảm và rủ Yoshizaki Hiroe (Mari) về phòng nhưng bị từ chối thẳng thừng; Mari thừa nhận vẫn thích Tendou Ryuuichi.
-- Yamada Genki khuyên Nakajima Haruma nên từ bỏ tình cảm với Kenzaki Asuna vì cô ta đã mất lý trí và sẵn sàng ra tay tàn nhẫn.
-- Hayama Ritsuki (Rerite) canh gác hành lang để giúp Randou Kyouko có không gian riêng tư tiếp cận Momokawa Kotarou trước đêm quyết chiến.
-
-
-### Tập 286:
-- Nhóm của Hayama Ritsuki, Kyouko và linh thú Kinako tập kích giải cứu thành công nhóm 5 bạn học (Ueta, Yoshizaki, Yamada, Nakajima, Himeno) khỏi vòng vây của tộc Goma.
-- Momokawa Kotarou sử dụng kỹ năng Oán Sa Thi Nhân Hình lên xác Gogma và Ác Linh Nhập lên lính Gove để tạo tiểu đội cản địa giúp cả nhóm rút lui an toàn về ga ngầm.
-- Nhóm 5 bạn học tỉnh lại tại ga ngầm, bày tỏ lòng biết ơn và đồng ý gia nhập nhóm của Kotarou để chống lại kẻ chủ mưu Takanashi Kotori.
-- Kotarou biết được thông tin về cái chết của Nakai Shouta và Nonomiya Jun'ai dưới tay Đại Chiến Sĩ Zagan, cũng như sự mất tích của Shimokawa Junnosuke.
-
-
-### Tập 317:
-- Nhóm Souma Yuuto tiến công Bắc Môn của Vương quốc Goma và phát hiện toàn bộ vương quốc đã sụp đổ thành một hố sâu khổng lồ do sập địa hình.
-- Futaba Meiko bất ngờ mất tích bí ẩn khỏi đội hình của Souma Yuuto ngay trước khi trận chiến bắt đầu.
-- Nhóm Momokawa Kotarou tấn công Nam Đại Môn, dùng 『Trận pháp Luyện thành Giản đơn』 biến cánh cổng sắt thành khiên lớn cho các con rối 『Tank』.
-- Randou Kyouko thi triển 『Đại Sơn Thành Lũy』 kết hợp với 『Tokkan Kouji-kun Mẫu 1』 tạo ra một con dốc đá khổng lồ bắc thẳng lên tường thành, giúp nhóm Kotarou dễ dàng chiếm đóng pháo đài phía Nam.
-
-
-### Tập 315:
-- Momokawa Kotarou kích nổ các quả bom lõi ma vật 『Vương Quốc Sụp Đổ』 nhằm phá hủy các cột trụ nâng đỡ Vương quốc Goma.
-- Cơn địa chấn dữ dội bùng phát khiến mặt đất của Vương quốc Goma sụp đổ hàng loạt xuống vực sâu.
-- Hai Đại Chiến Sĩ Goma là Bandon và Gizaginzu bị rơi xuống vực sâu do sạt lở đất.
-- Jiji-Gogo hy sinh bản thân ném rìu tạo điểm tựa giúp Zagan thực hiện cú nhảy vượt qua bức tường pháo đài để tiếp cận nhóm học sinh.
-- Hayama Ritsuki triệu hồi Linh thú Kinako đấm bay Zagan rơi xuống vực sâu vào phút chót, cứu mạng Kotarou.
-
-
-### Tập 330:
-- Souma Yuuto dùng Thiên Tinh Thuẫn bảo vệ Takanashi Kotori khỏi đòn tấn công của nhóm Kotarou, giúp cô ta trốn thoát vào trong Tháp Trung Tâm.
-- Takanashi Kotori nhận quyền quản trị Tháp Trung Tâm, kích hoạt Thánh Thiên Cấp Binh Trang và tiến hóa thiên chức thành Thiên Sứ.
-- Kotori thú nhận mọi tội ác (hạ độc, hiến tế bạn học) trước mặt Yuuto và ép cậu ta phải thức tỉnh sức mạnh Dũng Giả.
-- Yamada Genki tấn công Kotori nhưng bị Thánh Thiên Kết Giới chặn lại và bị trục xuất bởi Thiên Phạt Hình Pháp Điều 4 - Trục Xuất Hình.
-- Ueta Youhei và Yoshizaki Hiroe (Mari) cũng bị Kotori trục xuất ngay sau đó, trong khi Kenzaki Asuna quyết định tiếp tục đi theo bảo vệ Kotori.
-- Tendou Ryuuichi bất ngờ xuất hiện từ bức tường đổ nát cùng hắc long Liberta để trả thù Kotori.
-
-
-### Tập 349:
-- Nhóm học sinh bị phục kích bởi đội quân Ma Đạo Nhân Hình (Magic Dolls) do Takanashi Kotori điều khiển tại nhà kho Tháp Trung Tâm.
-- Futaba Meiko thể hiện sức mạnh áp đảo với hai vũ khí mới là Hắc Lam Kiếm Phủ Gilastorm và Zagan's Pride (thanh kiếm có khả năng tự do thay đổi kích thước).
-- Tendou Ryuuichi dùng kỹ năng Nega Wave kết hợp với hầu gái Momoko để quét sạch kẻ địch ở cổng bên phải.
-- Souma Sakura sử dụng vũ khí mới Anh Hoa Liêu Loạn và triệu hoán thú Bạch Tật Phong để bảo vệ thành công cổng bên trái.
-- Sau khi tiêu diệt toàn bộ kẻ địch, Kotarou cho Skeleton thu thập súng Blaster của lũ rối và chuẩn bị tiến sâu vào tháp bằng đội hình trinh sát cảm tử.
-
-
-### Tập 359:
-- Trận quyết đấu sinh tử giữa Cuồng Chiến Binh Futaba Meiko và Song Kiếm Sĩ Kenzaki Asuna diễn ra vô cùng khốc liệt.
-- Meiko sử dụng kỹ năng 『Hắc Nại』 từ thanh 『Bát Táp Ngưu Ma Đao』 để chém rách và ăn mòn 『Thánh Thiên Kết Giới』 của Asuna, khiến Asuna bị thương nặng ở bụng.
-- Khi Meiko chuẩn bị tung đòn kết liễu Asuna, Nakajima Haruma bất ngờ lao ra chắn giữa hai người để bảo vệ Asuna, theo sau là Himeno Airi.
-
-
-### Tập 365:
-- Thánh thú Kinako đột phá phong ấn đá băng của nhóm Ryouko, thức tỉnh sức mạnh mới, mọc cánh ánh sáng xanh lam và khổng lồ hóa vượt quá 10 mét.
-- Souma Sakura và Momokawa Kotarou kịp thời xuất hiện cứu nhóm Ryouko khỏi luồng hơi thở hủy diệt của Kinako bằng 『Thánh Thiên Kết Giới』.
-- Kotarou chuẩn bị đối đầu với Kinako khổng lồ bằng cách triệu hồi Rem và sử dụng hai trang bị tối thượng mới: 『Mũ Giáp Khổng Lồ』 và 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』 để kích hoạt khổng lồ hóa cho Rem.
-
-### Tập 342:
-- Momokawa Kotarou triệu tập cuộc họp cơ mật cùng Souma Sakura, Kisaragi Ryouko và Tendou Ryuuichi để triển khai kế hoạch bắt sống Dũng Giả Souma Yuuto.
-- Kotarou phân tích kế hoạch đánh vào tâm lý và điểm yếu trực giác của Yuuto; Sakura kịch liệt phản đối vì cho là phi nhân tính nhưng bị Ryouko và Tendou bác bỏ để bảo đảm tỷ lệ thành công tối đa.
-- Nhóm thống nhất phương án phối hợp chế tác mô hình giả và chuẩn bị bẫy khống chế Dũng Giả.
-
-### Tập 408:
-- Momokawa Kotarou và Futaba Meiko chạm trán Nữ Dũng Giả Lilith Godland Astoria (người được Nữ thần Elshion ban thiên chức Dũng Giả tiền nhiệm) tại lối ra đại thánh đường.
-- Lilith hé lộ thần thoại cổ đại: Nữ thần Elshion từng thảm bại dưới tay Ma Vương, Chú Thần Ruinhilde là con gái của Ma Vương sở hữu đại kiếm 『Vô Mệnh Thủ Đoạn』, thế giới đang giằng co giữa phe Nữ thần và phe Ma Vương.
-- Kotarou và Meiko dốc toàn lực liên hoàn công kích (Phân thân rối bóng, Tank, Cự Long Đại Ngạc, Hoang Thiên Lạc Lôi của Oh-ma, Hắc Nại của Meiko) nhưng toàn bộ ma pháp và tạo vật Undead bị 『Thánh Kiếm Ánh Sáng』 của Lilith thanh tẩy về hư vô chỉ bằng một câu "Ánh sáng ơi, hãy hiện hữu".
-- Lilith sử dụng 『Thần Thánh Ngôn Ngữ "Lời Thề"』 kích hoạt 『Hắc Thánh Hòm』, giáng cột sáng nuốt chửng Futaba Meiko vào không gian màu trắng vô tận để tiến hành quyết đấu 1vs1.
-- Meiko kích hoạt 『Zagan's Pride』 tụ lực 10 giây tung tuyệt kỹ 『Kẻ Diệt Khổng Lồ』 ngưng tụ lôi điện đỏ đen đâm toạc bầu trời, buộc Lilith phải chạm tay mở dải băng bịt mắt.
 
 ### Tập 554:
 • Hai hoàng tử ngoại quốc Allen (Eldreich) và Ryback (Vulcania) bàn luận về Meiko và quầy ăn của cô; Ryback tiết lộ ý định muốn lấy Meiko làm chính thất vì tiêu chuẩn chọn vợ chuộng thể chất mạnh mẽ để sinh con nối dõi của xứ Vulcania.
@@ -1682,3 +1670,10 @@
 • Đội hình hiện tại của Ritsuki gồm có: Beniwo (át chủ bài chiến đấu), Koyuki, Aoi, Momokage và bản thân Ritsuki.
 • Cả nhóm tìm thấy một khu vực an toàn không có thiên địch, bắt được loài chim ăn thịt thời cổ đại và chọn chân cầu của một tàn tích đá bắc qua sông để dựng trại dã ngoại bằng 『Giản Dị Luyện Thành Trận』.
 • Ritsuki cởi áo gakuran để đi nhặt củi, khi quay lại thì chạm trán một mỹ thiếu nữ dị giới (tóc anh đào, mắt tím, sừng rồng, tai elf) tự xưng là "Kuu", người đã nhặt và đang mặc chiếc áo gakuran của cậu.
+
+
+### Tập 576:
+• Hayama Ritsuki gặp Kuu, một cô bé dị giới sống tại đền 『Hỏa Xã』 trên một hòn đảo an toàn. Kuu không có cha mẹ hay người giám hộ là con người, mà chỉ sống cùng các tiểu linh thú.
+• Ritsuki được Kuu dẫn đến 『Hỏa Xã』, hướng dẫn cô bé và các tiểu linh thú cách đi lễ đền thần đạo, rồi quyết định ở lại bầu bạn và bảo vệ Kuu.
+• Tại tầng 4 của Đại Dungeon phía Tây 『Thiên Không Long Viên』, 『Hạm Đội Công Lược Tầng 5』 chuẩn bị xuất quân. Đô đốc Robies Netherhood tiết lộ cho Freeji Arclight thông tin về chủ tầng cuối cùng Cửu Long.
+• Cửu Long có lõi mang hình dáng một bé gái tóc màu hoa anh đào, mắt tím, có thể ăn tinh linh để hồi phục. Giai đoạn đầu tiên của chiến dịch là quét sạch toàn bộ tinh linh trên đảo.

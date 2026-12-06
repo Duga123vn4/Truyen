@@ -24,14 +24,17 @@
 
 ## [SKILL-005] 『Thánh Kiếm』 (Holy Sword)
 - **tên_chuẩn:** 『Thánh Kiếm』
+- **tên_gốc:** 聖剣
 - **mô_tả:** Phóng thích kiếm khí ánh sáng cực mạnh, gây sát thương chí mạng cho ma vật bóng tối.
 
 ## [SKILL-006] 『Súc Địa』 (Shukuchi)
 - **tên_chuẩn:** 『Súc Địa』
+- **tên_gốc:** 縮地
 - **mô_tả:** Kỹ thuật di chuyển thu ngắn khoảng cách thần tốc trong nháy mắt.
 
 ## [SKILL-007] 『Bạch Ảnh Thương』 (White Shadow Spear)
 - **tên_chuẩn:** 『Bạch Ảnh Thương』
+- **tên_gốc:** 白影槍
 - **mô_tả:** Kỹ năng đâm thương ánh sáng tốc độ cao phá vỡ giáp trụ.
 
 ## [SKILL-008] 『Cuồng Hóa』 (Berserk Mode)
@@ -68,10 +71,12 @@
 
 ## [SKILL-016] 『Thi Hài Giáp』 (Corpse Armor)
 - **tên_chuẩn:** 『Thi Hài Giáp』
+- **tên_gốc:** 屍鎧
 - **mô_tả:** Chú thuật độc môn cho phép Kotarou tự dung hợp cơ thể vào thi nhân hình của Đại Chiến Sĩ Bazuzu, biến thành cự nhân lông đỏ sở hữu sức mạnh cận chiến kinh hoàng.
 
 ## [SKILL-017] 『Bách Thủ Phược』 (Hundred Hands Binding)
 - **tên_chuẩn:** 『Bách Thủ Phược』
+- **tên_gốc:** 百腕掴み
 - **mô_tả:** Phóng thích hàng trăm cánh tay hắc ám từ gậy Vô Đạo để tước đoạt vũ khí và khóa cứng mục tiêu.
 
 ## [SKILL-018] 『Hoang Thiên Lạc Lôi & Nhục Thể Tái Sinh』
@@ -80,340 +85,489 @@
 
 ## [SKILL-019] 『Khổng Lồ Hóa』 (Gigantification)
 - **tên_chuẩn:** 『Khổng Lồ Hóa』
+- **tên_gốc:** 巨人化
 - **mô_tả:** Năng lực đặc trưng của chủng tộc Đại Chiến Sĩ (Gira-Goma), biến đổi cơ thể thành cự nhân cao 5 - 10 mét với sức mạnh tàn phá khủng khiếp.
 
 ## [SKILL-020] 『Chiến dịch Quảng cáo Đi trước một bước』
 - **tên_chuẩn:** 『Chiến dịch Quảng cáo Đi trước một bước』
+- **tên_gốc:** フライング広告戦略
 
 ## [SKILL-021] 『Chú Thuật Ngự Tử』
 - **tên_chuẩn:** 『Chú Thuật Ngự Tử』
 
 ## [SKILL-022] 『Chú Đạo Khắc Ấn』
 - **tên_chuẩn:** 『Chú Đạo Khắc Ấn』
+- **tên_gốc:** 呪導刻印
+- **mô_tả:** Loại thần kỹ do Ngự Tử được thần linh ban tặng, phát huy nhiều hiệu quả từ ma pháp đến cường hóa thể chất và giác quan.
 
-## [SKILL-023] 『Chú Ấn』
-- **tên_chuẩn:** 『Chú Ấn』
-
-## [SKILL-024] 『Cuồng Hóa A』
+## [SKILL-023] 『Cuồng Hóa A』
 - **tên_chuẩn:** 『Cuồng Hóa A』
 
-## [SKILL-025] 『Cấm Chú Giải Pháp』
+## [SKILL-024] 『Cấm Chú Giải Pháp』
 - **tên_chuẩn:** 『Cấm Chú Giải Pháp』
 
-## [SKILL-026] 『Dịch chuyển ma pháp』
+## [SKILL-025] 『Dịch chuyển ma pháp』
 - **tên_chuẩn:** 『Dịch chuyển ma pháp』
 
-## [SKILL-027] 『Giải Mã Ngoại Pháp』
+## [SKILL-026] 『Giải Mã Ngoại Pháp』
 - **tên_chuẩn:** 『Giải Mã Ngoại Pháp』
 
-## [SKILL-028] 『Giải Mã Trận Pháp - Sơ Cấp』
+## [SKILL-027] 『Giải Mã Trận Pháp - Sơ Cấp』
 - **tên_chuẩn:** 『Giải Mã Trận Pháp - Sơ Cấp』
 
-## [SKILL-029] 『Giải Phóng Cấm Chú』
+## [SKILL-028] 『Giải Phóng Cấm Chú』
 - **tên_chuẩn:** 『Giải Phóng Cấm Chú』
 
-## [SKILL-030] 『Găng tay Chú thuật sư 「Cursed Hexa」』
+## [SKILL-029] 『Găng tay Chú thuật sư 「Cursed Hexa」』
 - **tên_chuẩn:** 『Găng tay Chú thuật sư 「Cursed Hexa」』
 
-## [SKILL-031] 『Gửi Tặng Chiến Sĩ Bước Vào Tử Địa』
+## [SKILL-030] 『Gửi Tặng Chiến Sĩ Bước Vào Tử Địa』
 - **tên_chuẩn:** 『Gửi Tặng Chiến Sĩ Bước Vào Tử Địa』
 
-## [SKILL-032] 『Gửi Tặng Ma Thuật Sư Đối Mặt Thâm Uyên』
+## [SKILL-031] 『Gửi Tặng Ma Thuật Sư Đối Mặt Thâm Uyên』
 - **tên_chuẩn:** 『Gửi Tặng Ma Thuật Sư Đối Mặt Thâm Uyên』
 
-## [SKILL-033] 『Hóa thân của Nữ thần Elshion』
+## [SKILL-032] 『Hóa thân của Nữ thần Elshion』
 - **tên_chuẩn:** 『Hóa thân của Nữ thần Elshion』
 
-## [SKILL-034] 『Hóa thân của ác mộng đen』
+## [SKILL-033] 『Hóa thân của ác mộng đen』
 - **tên_chuẩn:** 『Hóa thân của ác mộng đen』
 
-## [SKILL-035] 『Hắc Hóa』
+## [SKILL-034] 『Hắc Hóa』
 - **tên_chuẩn:** 『Hắc Hóa』
 
-## [SKILL-036] 『Hắc Lam Kiếm Phủ Gilastorm』
+## [SKILL-035] 『Hắc Lam Kiếm Phủ Gilastorm』
 - **tên_chuẩn:** 『Hắc Lam Kiếm Phủ Gilastorm』
 
-## [SKILL-037] 『Hắc Xích Chú Phát』
+## [SKILL-036] 『Hắc Xích Chú Phát』
 - **tên_chuẩn:** 『Hắc Xích Chú Phát』
 
-## [SKILL-038] 『Hỏa Long Kiếm - Salamandra』
+## [SKILL-037] 『Hỏa Long Kiếm - Salamandra』
 - **tên_chuẩn:** 『Hỏa Long Kiếm - Salamandra』
 
-## [SKILL-039] 『KIẾM THÁNH』
+## [SKILL-038] 『KIẾM THÁNH』
 - **tên_chuẩn:** 『KIẾM THÁNH』
+- **tên_gốc:** 剣聖
+- **mô_tả:** Danh hiệu Kiếm Thánh gắn liền với Kyle, người sở hữu sức mạnh tuyệt đối.
 
-## [SKILL-040] 『Kho Kiếm』
+## [SKILL-039] 『Kho Kiếm』
 - **tên_chuẩn:** 『Kho Kiếm』
 
-## [SKILL-041] 『Khắc Ấn Thuật』
+## [SKILL-040] 『Khắc Ấn Thuật』
 - **tên_chuẩn:** 『Khắc Ấn Thuật』
 
-## [SKILL-042] 『Kiếm Hào』
+## [SKILL-041] 『Kiếm Hào』
 - **tên_chuẩn:** 『Kiếm Hào』
+- **tên_gốc:** 剣豪
+- **mô_tả:** Souma phô diễn kiếm kỹ hoàn mỹ với phong thái của một kiếm hào dày dạn.
 
-## [SKILL-043] 『Kiếm Lực Lượng』
+## [SKILL-042] 『Kiếm Lực Lượng』
 - **tên_chuẩn:** 『Kiếm Lực Lượng』
 
-## [SKILL-044] 『Kiếm đạo tam bội đoạn』
+## [SKILL-043] 『Kiếm đạo tam bội đoạn』
 - **tên_chuẩn:** 『Kiếm đạo tam bội đoạn』
 
-## [SKILL-045] 『Kẻ Nuốt Chửng Kỹ Năng』
+## [SKILL-044] 『Kẻ Nuốt Chửng Kỹ Năng』
 - **tên_chuẩn:** 『Kẻ Nuốt Chửng Kỹ Năng』
+- **tên_gốc:** スキルイーター
+- **mô_tả:** Kỹ năng cho phép người dùng cướp đoạt kỹ năng của quái vật.
 
-## [SKILL-046] 『Linh Thú Hóa』
+## [SKILL-045] 『Linh Thú Hóa』
 - **tên_chuẩn:** 『Linh Thú Hóa』
+- **tên_gốc:** 霊獣化
+- **mô_tả:** Kỹ năng giúp Kinako biến thành linh thú hệ Quang nhờ sức mạnh Hiền Giả và Triệu Hồi Linh Thú.
 
-## [SKILL-047] 『Loạn Trảm』
+## [SKILL-046] 『Loạn Trảm』
 - **tên_chuẩn:** 『Loạn Trảm』
 
-## [SKILL-048] 『Loạn Trảm - Diên Vĩ』
+## [SKILL-047] 『Loạn Trảm - Diên Vĩ』
 - **tên_chuẩn:** 『Loạn Trảm - Diên Vĩ』
 
-## [SKILL-049] 『Loạn Trảm - Hoa Trà』
+## [SKILL-048] 『Loạn Trảm - Hoa Trà』
 - **tên_chuẩn:** 『Loạn Trảm - Hoa Trà』
 
-## [SKILL-050] 『Luyện Kim Cường Hóa』
+## [SKILL-049] 『Luyện Kim Cường Hóa』
 - **tên_chuẩn:** 『Luyện Kim Cường Hóa』
 
-## [SKILL-051] 『Ma Nhân Hóa』
+## [SKILL-050] 『Ma Nhân Hóa』
 - **tên_chuẩn:** 『Ma Nhân Hóa』
+- **tên_gốc:** 魔人化
+- **mô_tả:** Riza sở hữu năng lực ma nhân hóa và đã thể hiện sức mạnh đó trong trận chiến với Ác Ma Long.
 
-## [SKILL-052] 『Ma Nhân Hóa - Thổ Tinh Linh』
+## [SKILL-051] 『Ma Nhân Hóa - Thổ Tinh Linh』
 - **tên_chuẩn:** 『Ma Nhân Hóa - Thổ Tinh Linh』
+- **tên_gốc:** 魔人化・土精霊
+- **mô_tả:** Kỹ năng ma nhân hóa hệ Thổ Tinh Linh mà Kyouko kích hoạt khi chiến đấu.
 
-## [SKILL-053] 『Minh Kiếm - Zamd』
+## [SKILL-052] 『Minh Kiếm - Zamd』
 - **tên_chuẩn:** 『Minh Kiếm - Zamd』
 
-## [SKILL-054] 『Minh Thổ Lưu Ma Kiếm Thuật』
+## [SKILL-053] 『Minh Thổ Lưu Ma Kiếm Thuật』
 - **tên_chuẩn:** 『Minh Thổ Lưu Ma Kiếm Thuật』
 
-## [SKILL-055] 『Minh Tướng Chi Đại Kiếm - Zamdringer』
+## [SKILL-054] 『Minh Tướng Chi Đại Kiếm - Zamdringer』
 - **tên_chuẩn:** 『Minh Tướng Chi Đại Kiếm - Zamdringer』
 
-## [SKILL-056] 『Ngân Phát Trảm』
+## [SKILL-055] 『Ngân Phát Trảm』
 - **tên_chuẩn:** 『Ngân Phát Trảm』
+- **tên_gốc:** 銀髪断ち
+- **mô_tả:** Đường chém phóng từ đầu ngón tay, xé toạc không khí.
 
-## [SKILL-057] 『Ooyama Daisuke Chi Viêm Ma Pháp』
+## [SKILL-056] 『Ooyama Daisuke Chi Viêm Ma Pháp』
 - **tên_chuẩn:** 『Ooyama Daisuke Chi Viêm Ma Pháp』
 
-## [SKILL-058] 『Phong Kiếm』
+## [SKILL-057] 『Phong Kiếm』
 - **tên_chuẩn:** 『Phong Kiếm』
+- **tên_gốc:** 風刃
+- **mô_tả:** Ma pháp kiếm hệ Phong phóng ra lưỡi chém gió, với hiệu năng tấn công vốn có của thanh kiếm.
 
-## [SKILL-059] 『Phong Ma Pháp Tối Cao』
+## [SKILL-058] 『Phong Ma Pháp Tối Cao』
 - **tên_chuẩn:** 『Phong Ma Pháp Tối Cao』
 
-## [SKILL-060] 『Song Trảm』
+## [SKILL-059] 『Song Trảm』
 - **tên_chuẩn:** 『Song Trảm』
 
-## [SKILL-061] 『Sức Mạnh Phi Thường Để Vung Đại Kiếm』
+## [SKILL-060] 『Sức Mạnh Phi Thường Để Vung Đại Kiếm』
 - **tên_chuẩn:** 『Sức Mạnh Phi Thường Để Vung Đại Kiếm』
 
-## [SKILL-062] 『Sức Mạnh Để Nắm Chặt Kiếm』
+## [SKILL-061] 『Sức Mạnh Để Nắm Chặt Kiếm』
 - **tên_chuẩn:** 『Sức Mạnh Để Nắm Chặt Kiếm』
 
-## [SKILL-063] 『Sự chúc phúc của tám tinh linh』
+## [SKILL-062] 『Sự chúc phúc của tám tinh linh』
 - **tên_chuẩn:** 『Sự chúc phúc của tám tinh linh』
 
-## [SKILL-064] 『Thiên Mệnh Kiếm - Thánh Điểu Phách Vũ』
+## [SKILL-063] 『Thiên Mệnh Kiếm - Thánh Điểu Phách Vũ』
 - **tên_chuẩn:** 『Thiên Mệnh Kiếm - Thánh Điểu Phách Vũ』
 
-## [SKILL-065] 『Thiên Mệnh Kiếm - Thánh Điểu Vũ Kích』
+## [SKILL-064] 『Thiên Mệnh Kiếm - Thánh Điểu Vũ Kích』
 - **tên_chuẩn:** 『Thiên Mệnh Kiếm - Thánh Điểu Vũ Kích』
 
-## [SKILL-066] 『Thánh Thiên Huy Hoàng Dũng Giả Kiếm』
+## [SKILL-065] 『Thánh Thiên Huy Hoàng Dũng Giả Kiếm』
 - **tên_chuẩn:** 『Thánh Thiên Huy Hoàng Dũng Giả Kiếm』
 
-## [SKILL-067] 『Thương Lôi Kiếm』
+## [SKILL-066] 『Thương Lôi Kiếm』
 - **tên_chuẩn:** 『Thương Lôi Kiếm』
 
-## [SKILL-068] 『Thương Viêm Kiếm』
+## [SKILL-067] 『Thương Viêm Kiếm』
 - **tên_chuẩn:** 『Thương Viêm Kiếm』
 
-## [SKILL-069] 『Thạch Hóa Kết Hợp Pháo Đạn』
+## [SKILL-068] 『Thạch Hóa Kết Hợp Pháo Đạn』
 - **tên_chuẩn:** 『Thạch Hóa Kết Hợp Pháo Đạn』
 
-## [SKILL-070] 『Thần Thiết Thánh Kiếm』
+## [SKILL-069] 『Thần Thiết Thánh Kiếm』
 - **tên_chuẩn:** 『Thần Thiết Thánh Kiếm』
 
-## [SKILL-071] 『Trung Cấp Ma Pháp Kiếm Kỹ』
+## [SKILL-070] 『Trung Cấp Ma Pháp Kiếm Kỹ』
 - **tên_chuẩn:** 『Trung Cấp Ma Pháp Kiếm Kỹ』
 
-## [SKILL-072] 『Trận Pháp Luyện Kim Sơ Cấp』
+## [SKILL-071] 『Trận Pháp Luyện Kim Sơ Cấp』
 - **tên_chuẩn:** 『Trận Pháp Luyện Kim Sơ Cấp』
 
-## [SKILL-073] 『Trận Pháp Luyện Thành Giản Đơn』
+## [SKILL-072] 『Trận Pháp Luyện Thành Giản Đơn』
 - **tên_chuẩn:** 『Trận Pháp Luyện Thành Giản Đơn』
+- **tên_gốc:** 簡易錬成陣
+- **mô_tả:** Trận pháp đơn giản hỗ trợ chế tạo potion hiệu quả từ các nguyên liệu thảo dược.
 
-## [SKILL-074] 『Trận Pháp Triệu Hoán Tinh Linh』
+## [SKILL-073] 『Trận Pháp Triệu Hoán Tinh Linh』
 - **tên_chuẩn:** 『Trận Pháp Triệu Hoán Tinh Linh』
 
-## [SKILL-075] 『Trận pháp Luyện thành Băng kết』
+## [SKILL-074] 『Trận pháp Luyện thành Băng kết』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Băng kết』
 
-## [SKILL-076] 『Trận pháp Luyện thành Chú đạo』
+## [SKILL-075] 『Trận pháp Luyện thành Chú đạo』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Chú đạo』
 
-## [SKILL-077] 『Trận pháp Luyện thành Cơ bản』
+## [SKILL-076] 『Trận pháp Luyện thành Cơ bản』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Cơ bản』
+- **tên_gốc:** 簡易錬成陣セット
+- **mô_tả:** Dụng cụ giúp Touna luyện thành nhiều loại nguyên liệu suốt đêm.
 
-## [SKILL-078] 『Trận pháp Luyện thành Nước』
+## [SKILL-077] 『Trận pháp Luyện thành Nước』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Nước』
 
-## [SKILL-079] 『Trận pháp Luyện thành Thiết quặng』
+## [SKILL-078] 『Trận pháp Luyện thành Thiết quặng』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Thiết quặng』
 
-## [SKILL-080] 『Trận pháp Luyện thành Ánh sáng』
+## [SKILL-079] 『Trận pháp Luyện thành Ánh sáng』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Ánh sáng』
 
-## [SKILL-081] 『Trận pháp dịch chuyển』
+## [SKILL-080] 『Trận pháp dịch chuyển』
 - **tên_chuẩn:** 『Trận pháp dịch chuyển』
+- **mô_tả:** Trận pháp ở lối vào mê cung đưa người bước lên đó đến khu vực bên trong.
 
-## [SKILL-082] 『Tương Ảnh Thuật』
+## [SKILL-081] 『Tương Ảnh Thuật』
 - **tên_chuẩn:** 『Tương Ảnh Thuật』
 
-## [SKILL-083] 『Tối Đại Cuồng Hóa』
+## [SKILL-082] 『Tối Đại Cuồng Hóa』
 - **tên_chuẩn:** 『Tối Đại Cuồng Hóa』
 
-## [SKILL-084] 『U Minh Vương Kiếm Zamd』
+## [SKILL-083] 『U Minh Vương Kiếm Zamd』
 - **tên_chuẩn:** 『U Minh Vương Kiếm Zamd』
 
-## [SKILL-085] 『Uyển Lực Cường Hóa』
+## [SKILL-084] 『Uyển Lực Cường Hóa』
 - **tên_chuẩn:** 『Uyển Lực Cường Hóa』
 
-## [SKILL-086] 『Viêm Kiếm Salamander』
+## [SKILL-085] 『Viêm Kiếm Salamander』
 - **tên_chuẩn:** 『Viêm Kiếm Salamander』
 
-## [SKILL-087] 『Viêm Kiếm Thuật Sĩ』
+## [SKILL-086] 『Viêm Kiếm Thuật Sĩ』
 - **tên_chuẩn:** 『Viêm Kiếm Thuật Sĩ』
 
-## [SKILL-088] 『Viêm Ma Thuật Sư』
+## [SKILL-087] 『Viêm Ma Thuật Sư』
 - **tên_chuẩn:** 『Viêm Ma Thuật Sư』
 
-## [SKILL-089] 『Vô Song Kiếm Vũ』
+## [SKILL-088] 『Vô Song Kiếm Vũ』
 - **tên_chuẩn:** 『Vô Song Kiếm Vũ』
 
-## [SKILL-090] 『Vĩnh Cửu Hóa』
+## [SKILL-089] 『Vĩnh Cửu Hóa』
 - **tên_chuẩn:** 『Vĩnh Cửu Hóa』
 
-## [SKILL-091] 『Đoản Kiếm Kịch Độc Death Stinger』
+## [SKILL-090] 『Đoản Kiếm Kịch Độc Death Stinger』
 - **tên_chuẩn:** 『Đoản Kiếm Kịch Độc Death Stinger』
 
-## [SKILL-092] 『Đoản Kiếm Trì Hoãn』
+## [SKILL-091] 『Đoản Kiếm Trì Hoãn』
 - **tên_chuẩn:** 『Đoản Kiếm Trì Hoãn』
 
-## [SKILL-093] 『Đại Sơn Lưu Viêm Quyền Thuật』
+## [SKILL-092] 『Đại Sơn Lưu Viêm Quyền Thuật』
 - **tên_chuẩn:** 『Đại Sơn Lưu Viêm Quyền Thuật』
 
-## [SKILL-094] 『Đầu Lâu Của Chú Thuật Sư』
+## [SKILL-093] 『Đầu Lâu Của Chú Thuật Sư』
 - **tên_chuẩn:** 『Đầu Lâu Của Chú Thuật Sư』
+- **mô_tả:** Chiếc đầu lâu của Triệu Hoán Thuật Sư được gắn vào Cây Gậy Của Kẻ Ngốc.
 
-## [SKILL-095] 『Đầu Lâu Của Triệu Hoán Thuật Sư』
+## [SKILL-094] 『Đầu Lâu Của Triệu Hoán Thuật Sư』
 - **tên_chuẩn:** 『Đầu Lâu Của Triệu Hoán Thuật Sư』
 
-## [SKILL-096] 『Đầu lâu Chú thuật sư』
+## [SKILL-095] 『Đầu lâu Chú thuật sư』
 - **tên_chuẩn:** 『Đầu lâu Chú thuật sư』
 
-## [SKILL-097] 『Đầu lâu Triệu Hoán Thuật Sư』
+## [SKILL-096] 『Đầu lâu Triệu Hoán Thuật Sư』
 - **tên_chuẩn:** 『Đầu lâu Triệu Hoán Thuật Sư』
 
-## [SKILL-098] 『Độc tê liệt hóa học hệ Gamma』
+## [SKILL-097] 『Độc tê liệt hóa học hệ Gamma』
 - **tên_chuẩn:** 『Độc tê liệt hóa học hệ Gamma』
 
-## [SKILL-099] 『Độc tê liệt hóa học kiểu Gamma』
+## [SKILL-098] 『Độc tê liệt hóa học kiểu Gamma』
 - **tên_chuẩn:** 『Độc tê liệt hóa học kiểu Gamma』
 
-## [SKILL-100] 『Đỡ Chồng Kiếm』
+## [SKILL-099] 『Đỡ Chồng Kiếm』
 - **tên_chuẩn:** 『Đỡ Chồng Kiếm』
 
-## [SKILL-101] 『Đứa con của Chú thần Ruinhilde』
+## [SKILL-100] 『Đứa con của Chú thần Ruinhilde』
 - **tên_chuẩn:** 『Đứa con của Chú thần Ruinhilde』
+- **tên_gốc:** 呪神ルインヒルデの御子
 
-## [SKILL-102] 『Đứa trẻ được chúc phúc』
+## [SKILL-101] 『Đứa trẻ được chúc phúc』
 - **tên_chuẩn:** 『Đứa trẻ được chúc phúc』
 
-## [SKILL-103] 『Chú phát』
+## [SKILL-102] 『Chú phát』
 - **tên_chuẩn:** 『Chú phát』
+- **mô_tả:** Những sợi tóc đen bị điều khiển bằng ý chí, quấn chặt lấy chân và tay Junior.
 
-## [SKILL-104] 『Hắc Hóa Salamander』
+## [SKILL-103] 『Hắc Hóa Salamander』
 - **tên_chuẩn:** 『Hắc Hóa Salamander』
+- **tên_gốc:** 黒化サラマンダー
 
-## [SKILL-105] 『Ma thuật sư hệ Băng』
+## [SKILL-104] 『Ma thuật sư hệ Băng』
 - **tên_chuẩn:** 『Ma thuật sư hệ Băng』
+- **tên_gốc:** 氷魔術師
 
-## [SKILL-106] 『Chú Thuật Sư Tỉnh Giấc』
+## [SKILL-105] 『Chú Thuật Sư Tỉnh Giấc』
 - **tên_chuẩn:** 『Chú Thuật Sư Tỉnh Giấc』
+- **tên_gốc:** 目覚める呪術師
 
-## [SKILL-107] 『Chúng Nghị Viện』
+## [SKILL-106] 『Chúng Nghị Viện』
 - **tên_chuẩn:** 『Chúng Nghị Viện』
+- **tên_gốc:** 衆議院
 
-## [SKILL-108] 『Cuồng Hóa Tối Đa』
+## [SKILL-107] 『Cuồng Hóa Tối Đa』
 - **tên_chuẩn:** 『Cuồng Hóa Tối Đa』
+- **tên_gốc:** 最大狂化
+- **bí_danh:** Cực Cuồng Hóa
 
-## [SKILL-109] 『Cường Hóa Cước Lực』
+## [SKILL-108] 『Cường Hóa Cước Lực』
 - **tên_chuẩn:** 『Cường Hóa Cước Lực』
+- **tên_gốc:** 脚力強化
 
-## [SKILL-110] 『Cường Hóa Uy Lực』
+## [SKILL-109] 『Cường Hóa Uy Lực』
 - **tên_chuẩn:** 『Cường Hóa Uy Lực』
+- **tên_gốc:** 腕力強化
+- **mô_tả:** Ma pháp cường hóa thể chất, giúp tăng sức mạnh cho người thi triển và hai đồng đội.
 
-## [SKILL-111] 『Cự Đại Hóa』
+## [SKILL-110] 『Cự Đại Hóa』
 - **tên_chuẩn:** 『Cự Đại Hóa』
+- **tên_gốc:** 巨大化
 
-## [SKILL-112] 『Cực Cuồng Hóa』
-- **tên_chuẩn:** 『Cực Cuồng Hóa』
-
-## [SKILL-113] 『Huyết Đấu Thuật』
+## [SKILL-112] 『Huyết Đấu Thuật』
 - **tên_chuẩn:** 『Huyết Đấu Thuật』
+- **tên_gốc:** 血闘術
 
-## [SKILL-114] 『Khinh Kiếm Sĩ』
+## [SKILL-113] 『Khinh Kiếm Sĩ』
 - **tên_chuẩn:** 『Khinh Kiếm Sĩ』
+- **tên_gốc:** 軽剣士
 
-## [SKILL-115] 『Kho Chứa Kiếm』
+## [SKILL-114] 『Kho Chứa Kiếm』
 - **tên_chuẩn:** 『Kho Chứa Kiếm』
+- **tên_gốc:** ソードストレージ
+- **bí_danh:** Kho Lưu Trữ Kiếm
 
-## [SKILL-116] 『Kho Lưu Trữ Kiếm』
-- **tên_chuẩn:** 『Kho Lưu Trữ Kiếm』
-
-## [SKILL-117] 『Luyện Thành Thuật Sĩ』
+## [SKILL-116] 『Luyện Thành Thuật Sĩ』
 - **tên_chuẩn:** 『Luyện Thành Thuật Sĩ』
+- **tên_gốc:** 錬成術士
 
-## [SKILL-118] 『Lôi Kiếm Sĩ』
+## [SKILL-117] 『Lôi Kiếm Sĩ』
 - **tên_chuẩn:** 『Lôi Kiếm Sĩ』
+- **tên_gốc:** 雷剣士
 
-## [SKILL-119] 『Nguyệt Quang Chi Ngự Kiếm』
+## [SKILL-118] 『Nguyệt Quang Chi Ngự Kiếm』
 - **tên_chuẩn:** 『Nguyệt Quang Chi Ngự Kiếm』
+- **tên_gốc:** 月光の御剣
+- **bí_danh:** Nguyệt Quang Ngự Kiếm / Ánh Nguyệt Ngự Kiếm
 
-## [SKILL-120] 『Ngụy Trang Thuật - Sơ Cấp』
+## [SKILL-119] 『Ngụy Trang Thuật - Sơ Cấp』
 - **tên_chuẩn:** 『Ngụy Trang Thuật - Sơ Cấp』
+- **tên_gốc:** 偽装術・初歩
 
-## [SKILL-121] 『Phá Niệm Chú』
+## [SKILL-120] 『Phá Niệm Chú』
 - **tên_chuẩn:** 『Phá Niệm Chú』
+- **tên_gốc:** 詠唱潰し
 
-## [SKILL-122] 『Quang Chi Thánh Kiếm』
+## [SKILL-121] 『Quang Chi Thánh Kiếm』
 - **tên_chuẩn:** 『Quang Chi Thánh Kiếm』
+- **tên_gốc:** 光の聖剣
 
-## [SKILL-123] 『Thi Linh Thuật』
+## [SKILL-122] 『Thi Linh Thuật』
 - **tên_chuẩn:** 『Thi Linh Thuật』
+- **tên_gốc:** 屍霊術
 
-## [SKILL-124] 『Thi Linh Thuật Sư』
+## [SKILL-123] 『Thi Linh Thuật Sư』
 - **tên_chuẩn:** 『Thi Linh Thuật Sư』
+- **tên_gốc:** 屍霊術師
 
-## [SKILL-125] 『Thiên Chú Khanh』
+## [SKILL-124] 『Thiên Chú Khanh』
 - **tên_chuẩn:** 『Thiên Chú Khanh』
+- **tên_gốc:** 千呪卿
 
-## [SKILL-126] 『Thứ Nguyên Ma Pháp』
+## [SKILL-125] 『Thứ Nguyên Ma Pháp』
 - **tên_chuẩn:** 『Thứ Nguyên Ma Pháp』
+- **tên_gốc:** 次元魔法
 
-## [SKILL-127] 『Tinh Linh Thuật Sĩ』
+## [SKILL-126] 『Tinh Linh Thuật Sĩ』
 - **tên_chuẩn:** 『Tinh Linh Thuật Sĩ』
+- **tên_gốc:** 精霊術士
 
-## [SKILL-128] 『Trị Liệu Thuật Sĩ』
+## [SKILL-127] 『Trị Liệu Thuật Sĩ』
 - **tên_chuẩn:** 『Trị Liệu Thuật Sĩ』
+- **tên_gốc:** 治癒術士
 
-## [SKILL-129] 『Viêm Kiếm Sĩ』
+## [SKILL-128] 『Viêm Kiếm Sĩ』
 - **tên_chuẩn:** 『Viêm Kiếm Sĩ』
+- **tên_gốc:** 炎剣士
 
-## [SKILL-130] 『Ý Niệm Khóa』
+## [SKILL-129] 『Ý Niệm Khóa』
 - **tên_chuẩn:** 『Ý Niệm Khóa』
+- **tên_gốc:** イデアコード
+
+## [SKILL-130] 『Potion Thoái Hóa』
+- **tên_chuẩn:** 『Potion Thoái Hóa』
+
+## [SKILL-131] 『Trường Kiếm Hoen Rỉ』
+- **tên_chuẩn:** 『Trường Kiếm Hoen Rỉ』
+
+## [SKILL-133] 『Thánh Kiếm Kỹ』
+- **tên_chuẩn:** 『Thánh Kiếm Kỹ』
+- **tên_gốc:** 聖剣技
+- **mô_tả:** Kỹ nghệ phủ quang thuộc tính mạnh lên lưỡi kiếm để tung ra nhiều đòn tấn công biến hóa.
+
+## [SKILL-136] 『Kiềm Khóa』
+- **tên_chuẩn:** 『Kiềm Khóa』
+- **tên_gốc:** 鍵固め
+- **mô_tả:** Đòn khóa khớp của phái Souma, nhanh chóng quật ngã và buộc Airi phải đầu hàng.
+
+## [SKILL-137] 『Ngân Thiết Kiếm』
+- **tên_chuẩn:** 『Ngân Thiết Kiếm』
+
+## [SKILL-138] 『Tinh Linh Thuật Sư Quang và Ám』
+- **tên_chuẩn:** 『Tinh Linh Thuật Sư Quang và Ám』
+- **tên_gốc:** 光と闇の精霊術士
+- **mô_tả:** Danh hiệu hoặc năng lực của Tinh Linh Thuật Sư sử dụng sức mạnh của cả ánh sáng và bóng tối.
+
+## [SKILL-139] 『Triệu Hoán Thuật』
+- **tên_chuẩn:** 『Triệu Hoán Thuật』
+- **mô_tả:** Latina có tài năng triệu hồi, gọi được nhiều loại triệu thú và điều khiển chúng thành thạo.
+
+## [SKILL-140] 『Vương Kiếm』
+- **tên_chuẩn:** 『Vương Kiếm』
+- **tên_gốc:** 王剣
+- **mô_tả:** Thanh kiếm được Ryuuichi cầm trên tay rồi thu hồi sau khi chiếm quyền quản lý căn cứ.
+
+## [SKILL-141] 『Vương Kiếm Zamd』
+- **tên_chuẩn:** 『Vương Kiếm Zamd』
+- **tên_gốc:** 冥剣・ザムド
+- **mô_tả:** Thanh ma kiếm bóng tối mà Ryuuichi vung lên để tung đòn Nether Vortex.
+
+## [SKILL-142] 『Độc Chú』
+- **tên_chuẩn:** 『Độc Chú』
+
+---
+
+## [SKILL-143] 『Băng Ma Thuật Sư』
+- **tên_chuẩn:** 『Băng Ma Thuật Sư』
+
+---
+
+## [SKILL-144] 『Chú thuật sư』
+- **tên_chuẩn:** 『Chú thuật sư』
+
+---
+
+## [SKILL-145] 『Hỏa Ma Thuật Sư』
+- **tên_chuẩn:** 『Hỏa Ma Thuật Sư』
+
+---
+
+## [SKILL-146] 『Ma Pháp Kiếm Sĩ』
+- **tên_chuẩn:** 『Ma Pháp Kiếm Sĩ』
+
+---
+
+## [SKILL-147] 『Phong Ma Thuật Sư』
+- **tên_chuẩn:** 『Phong Ma Thuật Sư』
+
+---
+
+## [SKILL-148] 『Song Kiếm Sĩ』
+- **tên_chuẩn:** 『Song Kiếm Sĩ』
+
+---
+
+## [SKILL-149] 『Thánh Kiếm Ánh Sáng』
+- **tên_chuẩn:** 『Thánh Kiếm Ánh Sáng』
+
+---
+
+## [SKILL-150] 『Thổ Ma Thuật Sư』
+- **tên_chuẩn:** 『Thổ Ma Thuật Sư』
+
+---
+
+## [SKILL-151] 『Thủy Ma Thuật Sư』
+- **tên_chuẩn:** 『Thủy Ma Thuật Sư』
+
+---
+
+## [SKILL-152] 『Tinh Linh Thuật Sư』
+- **tên_chuẩn:** 『Tinh Linh Thuật Sư』
+
+---
+
+## [SKILL-153] 『Triệu Hoán Thuật Sư』
+- **tên_chuẩn:** 『Triệu Hoán Thuật Sư』
+
+---
+
+## [SKILL-154] 『Trị Liệu Thuật Sư』
+- **tên_chuẩn:** 『Trị Liệu Thuật Sư』
 
 ---
 
@@ -492,9 +646,13 @@
 
 ## [ITEM-023] 『PHẢN HỒI SÁT THƯƠNG』
 - **tên_chuẩn:** 『PHẢN HỒI SÁT THƯƠNG』
+- **tên_gốc:** 痛み返し
+- **mô_tả:** Kỹ năng phản lại sát thương, nhưng không kích hoạt khi Kotarou là phân thân.
 
 ## [ITEM-024] 『Phi Đao Phái Momokawa』
 - **tên_chuẩn:** 『Phi Đao Phái Momokawa』
+- **tên_gốc:** 桃川飛刀流
+- **mô_tả:** Tuyệt kỹ mà người kể chuyện cân nhắc dùng để kết liễu kẻ địch.
 
 ## [ITEM-025] 『Phong Lưu Yển Nguyệt Đao』
 - **tên_chuẩn:** 『Phong Lưu Yển Nguyệt Đao』
@@ -519,99 +677,138 @@
 
 ## [ITEM-032] 『Thi Hài Giáp「Nghiệp Ma Hồng Ma」』
 - **tên_chuẩn:** 『Thi Hài Giáp「Nghiệp Ma Hồng Ma」』
+- **tên_gốc:** 屍鎧「業魔紅魔」
+- **mô_tả:** Bộ Thi Hài Giáp mà Xích Thái Lang chỉ là phiên bản giáng cấp.
 
 ## [ITEM-033] 『Thiết Giáp Hùng』
 - **tên_chuẩn:** 『Thiết Giáp Hùng』
 
-## [ITEM-034] 『Thiết Giáp Ngưu Xa "Raging Bull"』
-- **tên_chuẩn:** 『Thiết Giáp Ngưu Xa "Raging Bull"』
-
-## [ITEM-035] 『Thuốc Giảm Đau』
-- **tên_chuẩn:** 『Thuốc Giảm Đau』
-
-## [ITEM-036] 『Thuốc Thử X』
+## [ITEM-035] 『Thuốc Thử X』
 - **tên_chuẩn:** 『Thuốc Thử X』
 
-## [ITEM-037] 『Thuốc Trị Thương A』
+## [ITEM-036] 『Thuốc Trị Thương A』
 - **tên_chuẩn:** 『Thuốc Trị Thương A』
 
-## [ITEM-038] 『Thánh Huyết Đao Thân』
+## [ITEM-037] 『Thánh Huyết Đao Thân』
 - **tên_chuẩn:** 『Thánh Huyết Đao Thân』
 
-## [ITEM-039] 『Thánh Hỏa Thương Lôi』
+## [ITEM-038] 『Thánh Hỏa Thương Lôi』
 - **tên_chuẩn:** 『Thánh Hỏa Thương Lôi』
 
-## [ITEM-040] 『Thương Công Ba Động』
+## [ITEM-039] 『Thương Công Ba Động』
 - **tên_chuẩn:** 『Thương Công Ba Động』
 
-## [ITEM-041] 『Thương Lam Ba』
+## [ITEM-040] 『Thương Lam Ba』
 - **tên_chuẩn:** 『Thương Lam Ba』
 
-## [ITEM-042] 『Thương Lam Cương Cầu』
+## [ITEM-041] 『Thương Lam Cương Cầu』
 - **tên_chuẩn:** 『Thương Lam Cương Cầu』
 
-## [ITEM-043] 『Thương Lôi』
+## [ITEM-042] 『Thương Lôi』
 - **tên_chuẩn:** 『Thương Lôi』
+- **tên_gốc:** 雷槍
+- **mô_tả:** Mũi thương lôi đình bị Silva đánh bật bằng Nhất Thiểm - Đòn Bật.
 
-## [ITEM-044] 『Thương Lôi Xung』
+## [ITEM-043] 『Thương Lôi Xung』
 - **tên_chuẩn:** 『Thương Lôi Xung』
 
-## [ITEM-045] 『Thương Nguyệt』
+## [ITEM-044] 『Thương Nguyệt』
 - **tên_chuẩn:** 『Thương Nguyệt』
 
-## [ITEM-046] 『Thương Phong Nhẫn』
+## [ITEM-045] 『Thương Phong Nhẫn』
 - **tên_chuẩn:** 『Thương Phong Nhẫn』
 
-## [ITEM-047] 『Thương Sừng』
+## [ITEM-046] 『Thương Sừng』
 - **tên_chuẩn:** 『Thương Sừng』
+- **tên_gốc:** 角の槍
 
-## [ITEM-048] 『Thương Viêm Ba』
+## [ITEM-047] 『Thương Viêm Ba』
 - **tên_chuẩn:** 『Thương Viêm Ba』
 
-## [ITEM-049] 『Vương Giáp』
+## [ITEM-048] 『Vương Giáp』
 - **tên_chuẩn:** 『Vương Giáp』
+- **tên_gốc:** 王鎧
+- **mô_tả:** Trang bị của người mang thiên chức Vương  trong đoạn này được so sánh với Vương Y.
 
-## [ITEM-050] 『Vương Giáp - Phantom Mail Full Armored』
+## [ITEM-049] 『Vương Giáp - Phantom Mail Full Armored』
 - **tên_chuẩn:** 『Vương Giáp - Phantom Mail Full Armored』
 
-## [ITEM-051] 『Vỏ Giáp Cứng』
+## [ITEM-050] 『Vỏ Giáp Cứng』
 - **tên_chuẩn:** 『Vỏ Giáp Cứng』
+- **bí_danh:** Giáp Vỏ Cứng
 
-## [ITEM-052] 『Xà cạp và Giáp tay Hắc Thiết』
+## [ITEM-051] 『Xà cạp và Giáp tay Hắc Thiết』
 - **tên_chuẩn:** 『Xà cạp và Giáp tay Hắc Thiết』
 
-## [ITEM-053] 『Xà cạp và Giáp tay Ngân Thiết』
+## [ITEM-052] 『Xà cạp và Giáp tay Ngân Thiết』
 - **tên_chuẩn:** 『Xà cạp và Giáp tay Ngân Thiết』
 
-## [ITEM-054] 『Ái Dạ Hắc Thương』
+## [ITEM-053] 『Ái Dạ Hắc Thương』
 - **tên_chuẩn:** 『Ái Dạ Hắc Thương』
 
-## [ITEM-055] 『Đóng Băng Trường Thương』
+## [ITEM-054] 『Đóng Băng Trường Thương』
 - **tên_chuẩn:** 『Đóng Băng Trường Thương』
 
-## [ITEM-056] 『Bom Lõi』
+## [ITEM-055] 『Bom Lõi』
 - **tên_chuẩn:** 『Bom Lõi』
+- **tên_gốc:** コア爆弾
 
-## [ITEM-057] 『Gấu Giáp Sắt』
+## [ITEM-056] 『Gấu Giáp Sắt』
 - **tên_chuẩn:** 『Gấu Giáp Sắt』
 
-## [ITEM-058] 『Thiết Giáp Ngưu Xa Raging Bull』
+## [ITEM-057] 『Thiết Giáp Ngưu Xa Raging Bull』
 - **tên_chuẩn:** 『Thiết Giáp Ngưu Xa Raging Bull』
+- **tên_gốc:** レイジングブル
 
-## [ITEM-059] 『Crash Axe』
+## [ITEM-058] 『Crash Axe』
 - **tên_chuẩn:** 『Crash Axe』
+- **tên_gốc:** クラッシュアックス
+- **mô_tả:** Chiếc rìu làm từ hợp kim đỏ thẫm mang thuộc tính Thủy, chém sâu bằng luồng nước áp suất cao.
 
-## [ITEM-060] 『Giác Thương』
+## [ITEM-059] 『Giác Thương』
 - **tên_chuẩn:** 『Giác Thương』
+- **tên_gốc:** ホーンランス
+- **mô_tả:** Ngọn thương có mũi sừng dài sắc nhọn và cán xương, gắn liền trực tiếp vào cánh tay.
 
-## [ITEM-061] 『Giáp Vỏ Cứng』
-- **tên_chuẩn:** 『Giáp Vỏ Cứng』
-
-## [ITEM-062] 『Lưỡi Đao Gió Đỏ』
+## [ITEM-061] 『Lưỡi Đao Gió Đỏ』
 - **tên_chuẩn:** 『Lưỡi Đao Gió Đỏ』
+- **tên_gốc:** 赤風の刃
 
-## [ITEM-063] 『Ngưu Ma Đao Phanh Thây』
+## [ITEM-062] 『Ngưu Ma Đao Phanh Thây』
 - **tên_chuẩn:** 『Ngưu Ma Đao Phanh Thây』
+- **tên_gốc:** 八つ裂き牛魔刀
+- **mô_tả:** Thanh Ngưu Ma Đao được vung xuống trong luồng khí tức nguyền rủa cuộn xoáy.
+- **bí_danh:** Bát Tuyệt Ngưu Ma Đao
+
+## [ITEM-064] 『Đông Kết Trường Thương』
+- **tên_chuẩn:** 『Đông Kết Trường Thương』
+- **tên_gốc:** 凍結長槍
+- **mô_tả:** Ma pháp công kích thượng cấp thuộc tính Băng do Lớp trưởng thi triển.
+
+## [ITEM-066] 『Áo Giáp Khổng Lồ』
+- **tên_chuẩn:** 『Áo Giáp Khổng Lồ』
+- **tên_gốc:** 巨人の鎧
+- **mô_tả:** Chú ấn tạo lớp giáp xác dày và cơ bắp vạm vỡ, giúp người đeo to lớn và mạnh mẽ hơn.
+- **bí_danh:** Cự Nhân Chi Giáp
+
+## [ITEM-067] 『Hồng Đao Phong』
+- **tên_chuẩn:** 『Hồng Đao Phong』
+- **tên_gốc:** 紅太刀風
+- **mô_tả:** Song kiếm kỹ mang tên Gió Đỏ do Gerald thi triển.
+
+## [ITEM-068] 『Bát Táp Ngưu Ma Đao』
+- **tên_chuẩn:** 『Bát Táp Ngưu Ma Đao』
+
+## [ITEM-069] 『Phi Đao』
+- **tên_chuẩn:** 『Phi Đao』
+
+## [ITEM-070] 『Red Axe』
+- **tên_chuẩn:** 『Red Axe』
+
+## [ITEM-071] 『Vuốt Đao』
+- **tên_chuẩn:** 『Vuốt Đao』
+- **tên_gốc:** クローブレイド
+- **mô_tả:** Trang bị gắn lên tay chân như móng vuốt dài sắc bén, dùng như kiếm hoặc dao.
 
 ---
 
@@ -619,3478 +816,3180 @@
 
 ---
 
-### 4. 🌐 THUẬT NGỮ THẾ GIỚI (TERMS)
+### 4. 🗺️ ĐỊA DANH (PLACES)
 
-## [TERM-001] 『...Hãy tỉnh giấc đi』
-- **tên_chuẩn:** 『...Hãy tỉnh giấc đi』
+---
 
-## [TERM-002] 『...này』
-- **tên_chuẩn:** 『...này』
+### 5. 🌐 THUẬT NGỮ THẾ GIỚI (TERMS)
 
-## [TERM-003] 『A-xít Thuẫn』
+## [TERM-001] 『A-xít Thuẫn』
 - **tên_chuẩn:** 『A-xít Thuẫn』
 
-## [TERM-004] 『Alfa』
-- **tên_chuẩn:** 『Alfa』
-
-## [TERM-005] 『Alpha』
+## [TERM-002] 『Alpha』
 - **tên_chuẩn:** 『Alpha』
+- **tên_gốc:** ロードラプター・アルファ
+- **mô_tả:** Chiến cơ chuyên dụng được Rem biến đổi dựa trên mẫu máy bay chiến đấu đỏ trong ký ức.
 
-## [TERM-006] 『Ancient Villains』
+## [TERM-003] 『Ancient Villains』
 - **tên_chuẩn:** 『Ancient Villains』
 
-## [TERM-007] 『Anh Hoa Liêu Loạn』
+## [TERM-004] 『Anh Hoa Liêu Loạn』
 - **tên_chuẩn:** 『Anh Hoa Liêu Loạn』
 
-## [TERM-008] 『Arachne』
+## [TERM-005] 『Arachne』
 - **tên_chuẩn:** 『Arachne』
 
-## [TERM-009] 『Assassin Suit』
+## [TERM-006] 『Assassin Suit』
 - **tên_chuẩn:** 『Assassin Suit』
 
-## [TERM-010] 『Avdran』
+## [TERM-007] 『Avdran』
 - **tên_chuẩn:** 『Avdran』
+- **tên_gốc:** アヴドラン
+- **mô_tả:** Vùng sa mạc rộng lớn trải dài ở phía nam vương quốc Astoria.
 
-## [TERM-011] 『Balo Goma』
+## [TERM-008] 『Balo Goma』
 - **tên_chuẩn:** 『Balo Goma』
 
-## [TERM-012] 『Ban Kỷ Luật』
+## [TERM-009] 『Ban Kỷ Luật』
 - **tên_chuẩn:** 『Ban Kỷ Luật』
+- **tên_gốc:** 風紀委員
+- **mô_tả:** Ủy ban kỷ luật mà Kotarou từng tham gia khi còn học ở Học Viện Tháp.
 
-## [TERM-013] 『Ban Tuyên Truyền』
+## [TERM-010] 『Ban Tuyên Truyền』
 - **tên_chuẩn:** 『Ban Tuyên Truyền』
 
-## [TERM-014] 『Ban Y Tế』
+## [TERM-011] 『Ban Y Tế』
 - **tên_chuẩn:** 『Ban Y Tế』
 
-## [TERM-015] 『Binh lính Gove』
+## [TERM-012] 『Binh lính Gove』
 - **tên_chuẩn:** 『Binh lính Gove』
 
-## [TERM-016] 『Biến Thái Hoàn Toàn』
+## [TERM-013] 『Biến Thái Hoàn Toàn』
 - **tên_chuẩn:** 『Biến Thái Hoàn Toàn』
 
-## [TERM-017] 『Blast Knuckle』
+## [TERM-014] 『Blast Knuckle』
 - **tên_chuẩn:** 『Blast Knuckle』
 
-## [TERM-018] 『Bullwhip』
+## [TERM-015] 『Bullwhip』
 - **tên_chuẩn:** 『Bullwhip』
+- **tên_gốc:** ブルウィップ
+- **mô_tả:** Loại roi dạng dây thừng dài, đòi hỏi người dùng phải luyện tập thành thạo.
 
-## [TERM-019] 『Bách Liệt Tán Hoa』
+## [TERM-016] 『Bách Liệt Tán Hoa』
 - **tên_chuẩn:** 『Bách Liệt Tán Hoa』
 
-## [TERM-020] 『Bão Tuyết Cuồng Phong』
+## [TERM-017] 『Bão Tuyết Cuồng Phong』
 - **tên_chuẩn:** 『Bão Tuyết Cuồng Phong』
+- **tên_gốc:** 吹き荒ぶ白雪
+- **mô_tả:** Chú ấn cường hóa thuộc tính Băng, chỉ phát huy hiệu quả với người có tư chất ma lực Băng.
 
-## [TERM-021] 『Bí Thạch Trắng』
-- **tên_chuẩn:** 『Bí Thạch Trắng』
-
-## [TERM-022] 『Bích Hành』
+## [TERM-019] 『Bích Hành』
 - **tên_chuẩn:** 『Bích Hành』
 
-## [TERM-023] 『Búp Bê Bùn Dơ Bẩn』
+## [TERM-020] 『Búp Bê Bùn Dơ Bẩn』
 - **tên_chuẩn:** 『Búp Bê Bùn Dơ Bẩn』
 
-## [TERM-024] 『Băng Hộ Phù』
+## [TERM-021] 『Băng Hộ Phù』
 - **tên_chuẩn:** 『Băng Hộ Phù』
 
-## [TERM-025] 『Băng Kết Phong Tinh』
+## [TERM-022] 『Băng Kết Phong Tinh』
 - **tên_chuẩn:** 『Băng Kết Phong Tinh』
+- **tên_gốc:** 氷結封晶
+- **mô_tả:** Chiêu thức của Lớp trưởng dùng để đóng băng thanh kiếm cùng hai cánh tay bị chém đứt.
 
-## [TERM-026] 『Băng Mỏng Tiễn』
+## [TERM-023] 『Băng Mỏng Tiễn』
 - **tên_chuẩn:** 『Băng Mỏng Tiễn』
 
-## [TERM-027] 『Băng Pháo』
+## [TERM-024] 『Băng Pháo』
 - **tên_chuẩn:** 『Băng Pháo』
 
-## [TERM-028] 『Băng Sơn Thành Lũy』
+## [TERM-025] 『Băng Sơn Thành Lũy』
 - **tên_chuẩn:** 『Băng Sơn Thành Lũy』
 
-## [TERM-029] 『Băng Tinh Linh』
+## [TERM-026] 『Băng Tinh Linh』
 - **tên_chuẩn:** 『Băng Tinh Linh』
 
-## [TERM-030] 『Băng Tinh Linh Cấp Cao』
+## [TERM-027] 『Băng Tinh Linh Cấp Cao』
 - **tên_chuẩn:** 『Băng Tinh Linh Cấp Cao』
 
-## [TERM-031] 『Băng Tinh Thể』
+## [TERM-028] 『Băng Tinh Thể』
 - **tên_chuẩn:** 『Băng Tinh Thể』
 
-## [TERM-032] 『Băng Tiễn』
+## [TERM-029] 『Băng Tiễn』
 - **tên_chuẩn:** 『Băng Tiễn』
 
-## [TERM-033] 『Băng Tuyết Cự Thuẫn』
+## [TERM-030] 『Băng Tuyết Cự Thuẫn』
 - **tên_chuẩn:** 『Băng Tuyết Cự Thuẫn』
+- **tên_gốc:** 氷雪巨盾
+- **mô_tả:** Ma pháp phòng ngự thượng cấp thuộc tính Băng do Milene thi triển.
 
-## [TERM-034] 『Băng Vụ』
+## [TERM-031] 『Băng Vụ』
 - **tên_chuẩn:** 『Băng Vụ』
+- **tên_gốc:** 氷霧
+- **mô_tả:** Ma pháp tạo màn sương băng bao phủ xung quanh để làm lóa mắt kẻ địch.
 
-## [TERM-035] 『BẠCH CHI BÍ THẠCH』
+## [TERM-032] 『BẠCH CHI BÍ THẠCH』
 - **tên_chuẩn:** 『BẠCH CHI BÍ THẠCH』
+- **tên_gốc:** 白の秘石
+- **mô_tả:** Kỹ năng đặc hữu của Dũng Giả, phong ấn sức mạnh bóng tối cuồng bạo thành bảo ngọc trên mu bàn tay trái.
+- **bí_danh:** Bí Thạch Trắng / Bạch Bí Thạch
 
-## [TERM-036] 『BẠCH DIỆN CHI VŨ - CỬU VĨ』
+## [TERM-033] 『BẠCH DIỆN CHI VŨ - CỬU VĨ』
 - **tên_chuẩn:** 『BẠCH DIỆN CHI VŨ - CỬU VĨ』
+- **tên_gốc:** 白面の舞・九尾
+- **mô_tả:** Bí kỹ của phái Momokawa Phi Đao Lưu, điều khiển chín cây roi tấn công từ bốn phương.
 
-## [TERM-037] 『Bạc Âm』
+## [TERM-034] 『Bạc Âm』
 - **tên_chuẩn:** 『Bạc Âm』
 
-## [TERM-038] 『Bạc Đăng』
+## [TERM-035] 『Bạc Đăng』
 - **tên_chuẩn:** 『Bạc Đăng』
 
-## [TERM-039] 『Bạch Bí Thạch』
-- **tên_chuẩn:** 『Bạch Bí Thạch』
-
-## [TERM-040] 『Bạch Giao』
+## [TERM-037] 『Bạch Giao』
 - **tên_chuẩn:** 『Bạch Giao』
 
-## [TERM-041] 『Bạch Ngân Thần Nhạc』
+## [TERM-038] 『Bạch Ngân Thần Nhạc』
 - **tên_chuẩn:** 『Bạch Ngân Thần Nhạc』
+- **tên_gốc:** 白銀神楽
+- **mô_tả:** Cây roi của Shirotarou được bện từ dây kim loại Orichalcum.
 
-## [TERM-042] 『Bạch Quang Tiễn』
+## [TERM-039] 『Bạch Quang Tiễn』
 - **tên_chuẩn:** 『Bạch Quang Tiễn』
 
-## [TERM-043] 『Bạch Tật Phong』
+## [TERM-040] 『Bạch Tật Phong』
 - **tên_chuẩn:** 『Bạch Tật Phong』
 
-## [TERM-044] 『Bạo Long Đỏ』
+## [TERM-041] 『Bạo Long Đỏ』
 - **tên_chuẩn:** 『Bạo Long Đỏ』
 
-## [TERM-045] 『BẢO VỆ』
-- **tên_chuẩn:** 『BẢO VỆ』
-
-## [TERM-046] 『BẤT THOÁI CHUYỂN CHI THỆ ƯỚC』
+## [TERM-042] 『BẤT THOÁI CHUYỂN CHI THỆ ƯỚC』
 - **tên_chuẩn:** 『BẤT THOÁI CHUYỂN CHI THỆ ƯỚC』
+- **tên_gốc:** 不退転の誓約
+- **mô_tả:** Kỹ năng mang lại sức mạnh vượt trội hơn cho Yamada.
 
-## [TERM-047] 『Bất Thối Chuyển Thệ Ước』
+## [TERM-043] 『Bất Thối Chuyển Thệ Ước』
 - **tên_chuẩn:** 『Bất Thối Chuyển Thệ Ước』
 
-## [TERM-048] 『Bắt đầu』
-- **tên_chuẩn:** 『Bắt đầu』
-
-## [TERM-049] 『Bốn Dạ Dày Của Christaur』
+## [TERM-044] 『Bốn Dạ Dày Của Christaur』
 - **tên_chuẩn:** 『Bốn Dạ Dày Của Christaur』
 
-## [TERM-050] 『Bộ Đồ Sát Thủ Cải Tiến - Bản Cách Điện』
+## [TERM-045] 『Bộ Đồ Sát Thủ Cải Tiến - Bản Cách Điện』
 - **tên_chuẩn:** 『Bộ Đồ Sát Thủ Cải Tiến - Bản Cách Điện』
 
-## [TERM-051] 『Bộc Nhiệt Cân Nhục』
+## [TERM-046] 『Bộc Nhiệt Cân Nhục』
 - **tên_chuẩn:** 『Bộc Nhiệt Cân Nhục』
 
-## [TERM-052] 『Bộc Phá』
+## [TERM-047] 『Bộc Phá』
 - **tên_chuẩn:** 『Bộc Phá』
 
-## [TERM-053] 『CHIẾN BINH TRIỆU HỒI』
+## [TERM-048] 『CHIẾN BINH TRIỆU HỒI』
 - **tên_chuẩn:** 『CHIẾN BINH TRIỆU HỒI』
 
-## [TERM-054] 『Che Giấu Hiện Diện』
+## [TERM-049] 『Che Giấu Hiện Diện』
 - **tên_chuẩn:** 『Che Giấu Hiện Diện』
 
-## [TERM-055] 『Che Giấu Khí Tức』
+## [TERM-050] 『Che Giấu Khí Tức』
 - **tên_chuẩn:** 『Che Giấu Khí Tức』
 
-## [TERM-056] 『Chiêu Lôi』
+## [TERM-051] 『Chiêu Lôi』
 - **tên_chuẩn:** 『Chiêu Lôi』
 
-## [TERM-057] 『Chiến Binh Cuồng Loạn Lang Thang』
+## [TERM-052] 『Chiến Binh Cuồng Loạn Lang Thang』
 - **tên_chuẩn:** 『Chiến Binh Cuồng Loạn Lang Thang』
 
-## [TERM-058] 『Chiến Khiếu』
+## [TERM-053] 『Chiến Khiếu』
 - **tên_chuẩn:** 『Chiến Khiếu』
 
-## [TERM-059] 『Chronos』
+## [TERM-054] 『Chronos』
 - **tên_chuẩn:** 『Chronos』
+- **tên_gốc:** 邪神クロノス
+- **mô_tả:** Tà thần bị phong ấn ở nơi sâu nhất của Đại Mê Cung Sigrune, mang sức mạnh bóng tối có thể gây ra Long Tai.
 
-## [TERM-060] 『Chuyển Hồn (Đổi Thân Xác)』
+## [TERM-055] 『Chuyển Hồn (Đổi Thân Xác)』
 - **tên_chuẩn:** 『Chuyển Hồn (Đổi Thân Xác)』
 
-## [TERM-061] 『Chân Cơ Bắp』
+## [TERM-056] 『Chân Cơ Bắp』
 - **tên_chuẩn:** 『Chân Cơ Bắp』
+- **tên_gốc:** マッスルレッグ
+- **mô_tả:** Một bộ phận của giáp cơ bắp, có thể dùng riêng để tăng sức mạnh cho chân.
 
-## [TERM-062] 『Chân Nhất Thiểm』
+## [TERM-057] 『Chân Nhất Thiểm』
 - **tên_chuẩn:** 『Chân Nhất Thiểm』
 
-## [TERM-063] 『Chín Mươi Chín Linh Hồn』
+## [TERM-058] 『Chín Mươi Chín Linh Hồn』
 - **tên_chuẩn:** 『Chín Mươi Chín Linh Hồn』
 
-## [TERM-064] 『Clan Mạo Hiểm Giả』
+## [TERM-059] 『Clan Mạo Hiểm Giả』
 - **tên_chuẩn:** 『Clan Mạo Hiểm Giả』
+- **tên_gốc:** 冒険者クラン
+- **mô_tả:** Clan như Dũng Tinh Thập Tự Đoàn được quốc gia và Thánh giáo công nhận, có lối vào Đại Dungeon riêng.
 
-## [TERM-065] 『Coffee Trent』
+## [TERM-060] 『Coffee Trent』
 - **tên_chuẩn:** 『Coffee Trent』
+- **tên_gốc:** コーヒートレント
+- **mô_tả:** Ma vật được đồn là nguồn thu hoạch cà phê, khiến các nô lệ lo sợ sẽ trở thành mồi cho chúng.
 
-## [TERM-066] 『Con Rối Bóng Tối Lệ Thuộc』
+## [TERM-061] 『Con Rối Bóng Tối Lệ Thuộc』
 - **tên_chuẩn:** 『Con Rối Bóng Tối Lệ Thuộc』
 
-## [TERM-067] 『Con Rối Bùn Ô Uế』
+## [TERM-062] 『Con Rối Bùn Ô Uế』
 - **tên_chuẩn:** 『Con Rối Bùn Ô Uế』
 
-## [TERM-068] 『Cool Cutlass Cải tiến』
+## [TERM-063] 『Cool Cutlass Cải tiến』
 - **tên_chuẩn:** 『Cool Cutlass Cải tiến』
 
-## [TERM-069] 『Crimson Grilleen』
+## [TERM-064] 『Crimson Grilleen』
 - **tên_chuẩn:** 『Crimson Grilleen』
 
-## [TERM-070] 『Crimson Rex』
+## [TERM-065] 『Crimson Rex』
 - **tên_chuẩn:** 『Crimson Rex』
 
-## [TERM-071] 『Cursed Hexa』
+## [TERM-066] 『Cursed Hexa』
 - **tên_chuẩn:** 『Cursed Hexa』
 
-## [TERM-072] 『Cursed Soil』
+## [TERM-067] 『Cursed Soil』
 - **tên_chuẩn:** 『Cursed Soil』
 
-## [TERM-073] 『Cà Phê Maid & Quản Gia Đảo Ngược』
+## [TERM-068] 『Cà Phê Maid & Quản Gia Đảo Ngược』
 - **tên_chuẩn:** 『Cà Phê Maid & Quản Gia Đảo Ngược』
+- **tên_gốc:** 逆転メイド＆執事喫茶
+- **mô_tả:** Gian hàng lớp 2-7, nơi kết hợp phong cách maid và quản gia đảo ngược.
 
-## [TERM-074] 『Cánh Tay Cơ Bắp』
+## [TERM-069] 『Cánh Tay Cơ Bắp』
 - **tên_chuẩn:** 『Cánh Tay Cơ Bắp』
 
-## [TERM-075] 『Cánh Vệ Thần』
+## [TERM-070] 『Cánh Vệ Thần』
 - **tên_chuẩn:** 『Cánh Vệ Thần』
 
-## [TERM-076] 『Cánh Vỗ Trói Buộc』
+## [TERM-071] 『Cánh Vỗ Trói Buộc』
 - **tên_chuẩn:** 『Cánh Vỗ Trói Buộc』
 
-## [TERM-077] 『Cây Gậy Ẩn Mật』
+## [TERM-072] 『Cây Gậy Ẩn Mật』
 - **tên_chuẩn:** 『Cây Gậy Ẩn Mật』
 
-## [TERM-078] 『Cơ Quan Tăng Ma Lực』
+## [TERM-073] 『Cơ Quan Tăng Ma Lực』
 - **tên_chuẩn:** 『Cơ Quan Tăng Ma Lực』
 
-## [TERM-079] 『Cơn Sốt Đỏ』
+## [TERM-074] 『Cơn Sốt Đỏ』
 - **tên_chuẩn:** 『Cơn Sốt Đỏ』
 
-## [TERM-080] 『CƯƠNG KÍCH』
+## [TERM-075] 『CƯƠNG KÍCH』
 - **tên_chuẩn:** 『CƯƠNG KÍCH』
+- **tên_gốc:** 剛撃
+- **mô_tả:** Võ kỹ lao thẳng vào đối thủ, có thể phát huy hiệu quả dù không cầm khiên.
 
-## [TERM-081] 『CƯƠNG THÂN』
+## [TERM-076] 『CƯƠNG THÂN』
 - **tên_chuẩn:** 『CƯƠNG THÂN』
+- **tên_gốc:** 鋼身
+- **mô_tả:** Kỹ năng phòng ngự biến cơ thể Yamada thành thép.
+- **bí_danh:** Cương Thân (Steel Body)
 
-## [TERM-082] 『CƯƠNG THỂ』
+## [TERM-077] 『CƯƠNG THỂ』
 - **tên_chuẩn:** 『CƯƠNG THỂ』
+- **tên_gốc:** 剛体
+- **mô_tả:** Kỹ năng phòng ngự góp phần biến cơ thể Yamada thành thép.
 
-## [TERM-083] 『Cương Lực』
+## [TERM-078] 『Cương Lực』
 - **tên_chuẩn:** 『Cương Lực』
 
-## [TERM-084] 『Cương Thân (Steel Body)』
-- **tên_chuẩn:** 『Cương Thân (Steel Body)』
-
-## [TERM-085] 『Cương Đại Đả Kích』
+## [TERM-080] 『Cương Đại Đả Kích』
 - **tên_chuẩn:** 『Cương Đại Đả Kích』
 
-## [TERM-086] 『Cường Đại Đả』
+## [TERM-081] 『Cường Đại Đả』
 - **tên_chuẩn:** 『Cường Đại Đả』
+- **tên_gốc:** 強大打
+- **mô_tả:** Võ kỹ đòn đánh tầm trung được Victoria tung ra bằng vũ khí của mình.
 
-## [TERM-087] 『Cảm Nhận Hiện Diện』
+## [TERM-082] 『Cảm Nhận Hiện Diện』
 - **tên_chuẩn:** 『Cảm Nhận Hiện Diện』
+- **tên_gốc:** 気配察知能力
+- **mô_tả:** Năng lực cảm nhận hiện diện giúp nữ đội trưởng phát hiện Goma mai phục quanh nhóm.
 
-## [TERM-088] 『Cảm Nhận Khí Biến』
+## [TERM-083] 『Cảm Nhận Khí Biến』
 - **tên_chuẩn:** 『Cảm Nhận Khí Biến』
 
-## [TERM-089] 『Cảm Nhận Khí Tức』
+## [TERM-084] 『Cảm Nhận Khí Tức』
 - **tên_chuẩn:** 『Cảm Nhận Khí Tức』
+- **tên_gốc:** 気配察知
+- **mô_tả:** Kỹ năng Dairick sử dụng để dò tìm khí tức trong dinh thự.
 
-## [TERM-090] 『Cấm giết người』
+## [TERM-085] 『Cấm giết người』
 - **tên_chuẩn:** 『Cấm giết người』
 
-## [TERM-091] 『Cấp Cứu Hồi Phục』
+## [TERM-086] 『Cấp Cứu Hồi Phục』
 - **tên_chuẩn:** 『Cấp Cứu Hồi Phục』
 
-## [TERM-092] 『Cần thiết』
-- **tên_chuẩn:** 『Cần thiết』
-
-## [TERM-093] 『Cầu Mưa Đại Tế』
+## [TERM-088] 『Cầu Mưa Đại Tế』
 - **tên_chuẩn:** 『Cầu Mưa Đại Tế』
 
-## [TERM-094] 『Cặp học sinh』
+## [TERM-089] 『Cặp học sinh』
 - **tên_chuẩn:** 『Cặp học sinh』
+- **tên_gốc:** 学生鞄
+- **mô_tả:** Chiếc cặp học sinh được yểm Không Gian Ma Pháp, nhưng hiện đã mất cùng các trang bị khác.
 
-## [TERM-095] 『CỔNG KHÔNG GIAN』
+## [TERM-090] 『CỔNG KHÔNG GIAN』
 - **tên_chuẩn:** 『CỔNG KHÔNG GIAN』
 
-## [TERM-096] 『Cổ Đại Ngữ Giải Độc - Tự (Cấp Nhập Môn)』
+## [TERM-091] 『Cổ Đại Ngữ Giải Độc - Tự (Cấp Nhập Môn)』
 - **tên_chuẩn:** 『Cổ Đại Ngữ Giải Độc - Tự (Cấp Nhập Môn)』
 
-## [TERM-097] 『Cổ Độc Chi Khí』
+## [TERM-092] 『Cổ Độc Chi Khí』
 - **tên_chuẩn:** 『Cổ Độc Chi Khí』
 
-## [TERM-098] 『Cộng Sự Đến Đây Capsule』
+## [TERM-093] 『Cộng Sự Đến Đây Capsule』
 - **tên_chuẩn:** 『Cộng Sự Đến Đây Capsule』
 
-## [TERM-099] 『Cứng Cáp』
-- **tên_chuẩn:** 『Cứng Cáp』
-
-## [TERM-100] 『Cửu Thập Cửu Chi Ngự Linh』
+## [TERM-095] 『Cửu Thập Cửu Chi Ngự Linh』
 - **tên_chuẩn:** 『Cửu Thập Cửu Chi Ngự Linh』
 
-## [TERM-101] 『Cự Long Đại Ngạc』
+## [TERM-096] 『Cự Long Đại Ngạc』
 - **tên_chuẩn:** 『Cự Long Đại Ngạc』
+- **tên_gốc:** 巨竜大顎
+- **mô_tả:** Đầu rồng khổng lồ chắp vá được dùng làm đòn tấn công trực diện.
 
-## [TERM-102] 『Cự Nhân Chiến Trang』
+## [TERM-097] 『Cự Nhân Chiến Trang』
 - **tên_chuẩn:** 『Cự Nhân Chiến Trang』
+- **tên_gốc:** 巨人戦装
+- **mô_tả:** Sức mạnh của Tinh Linh Chiến Sĩ mà nhân vật kích hoạt để chiến đấu.
 
-## [TERM-103] 『Cự Nhân Sát』
+## [TERM-098] 『Cự Nhân Sát』
 - **tên_chuẩn:** 『Cự Nhân Sát』
+- **tên_gốc:** 巨人殺し
+- **mô_tả:** Đòn mạnh nhất của Cuồng Chiến Sĩ, tạo ra cự kiếm đen khổng lồ từ tia lôi đỏ đen.
+- **bí_danh:** Trảm Cự Nhân
 
-## [TERM-104] 『Cự Thần Vĩ Đại』
+## [TERM-099] 『Cự Thần Vĩ Đại』
 - **tên_chuẩn:** 『Cự Thần Vĩ Đại』
+- **tên_gốc:** 大いなる巨神
+- **mô_tả:** Vị thần được các chiến sĩ Diana tôn kính, khác với thần bảo hộ của Momoka.
 
-## [TERM-105] 『Dao Phế Liệu』
+## [TERM-100] 『Dao Phế Liệu』
 - **tên_chuẩn:** 『Dao Phế Liệu』
 
-## [TERM-106] 『Dao bướm của Higuchi』
+## [TERM-101] 『Dao bướm của Higuchi』
 - **tên_chuẩn:** 『Dao bướm của Higuchi』
 
-## [TERM-107] 『Dao Đỏ』
+## [TERM-102] 『Dao Đỏ』
 - **tên_chuẩn:** 『Dao Đỏ』
 
-## [TERM-108] 『Dark Tower Shield』
+## [TERM-103] 『Dark Tower Shield』
 - **tên_chuẩn:** 『Dark Tower Shield』
 
-## [TERM-109] 『Death Crimson Stinger』
+## [TERM-104] 『Death Crimson Stinger』
 - **tên_chuẩn:** 『Death Crimson Stinger』
 
-## [TERM-110] 『Death Stalker』
+## [TERM-105] 『Death Stalker』
 - **tên_chuẩn:** 『Death Stalker』
 
-## [TERM-111] 『Death Stinger』
+## [TERM-106] 『Death Stinger』
 - **tên_chuẩn:** 『Death Stinger』
 
-## [TERM-112] 『Decakokko』
+## [TERM-107] 『Decakokko』
 - **tên_chuẩn:** 『Decakokko』
 
-## [TERM-113] 『Deka-Kokko Đóng Băng』
+## [TERM-108] 『Deka-Kokko Đóng Băng』
 - **tên_chuẩn:** 『Deka-Kokko Đóng Băng』
 
-## [TERM-114] 『Diamond Duster』
+## [TERM-109] 『Diamond Duster』
 - **tên_chuẩn:** 『Diamond Duster』
 
-## [TERM-115] 『Diên Vĩ』
+## [TERM-110] 『Diên Vĩ』
 - **tên_chuẩn:** 『Diên Vĩ』
 
-## [TERM-116] 『Dungeon Master』
+## [TERM-111] 『Dungeon Master』
 - **tên_chuẩn:** 『Dungeon Master』
+- **tên_gốc:** ダンジョンマスター
+- **mô_tả:** Người kể chuyện trở lại tiếp quản Đại Mê Cung Albion sau thời gian vắng mặt.
 
-## [TERM-117] 『Dâm Ma』
+## [TERM-112] 『Dâm Ma』
 - **tên_chuẩn:** 『Dâm Ma』
+- **tên_gốc:** 淫魔
+- **mô_tả:** Airi tự nhận mình và Greg là những người phàm thường, không được ưu ái như Sakura.
 
-## [TERM-118] 『Dâm Môn Hàng Ma Nghi Lễ』
+## [TERM-113] 『Dâm Môn Hàng Ma Nghi Lễ』
 - **tên_chuẩn:** 『Dâm Môn Hàng Ma Nghi Lễ』
 
-## [TERM-119] 『Dâm Văn』
+## [TERM-114] 『Dâm Văn』
 - **tên_chuẩn:** 『Dâm Văn』
+- **tên_gốc:** 淫紋
 
-## [TERM-120] 『Dược Hiệu Thánh Thủy』
+## [TERM-115] 『Dược Hiệu Thánh Thủy』
 - **tên_chuẩn:** 『Dược Hiệu Thánh Thủy』
 
-## [TERM-121] 『Dược Học Trực Giác』
-- **tên_chuẩn:** 『Dược Học Trực Giác』
+## [TERM-538] 『Trực Giác Dược Học』
+- **tên_chuẩn:** 『Trực Giác Dược Học』
+- **bí_danh:** Dược Học Trực Giác / Dược học Trực giác (Trực Giác Dược Học)
 
-## [TERM-122] 『Dược Sư』
+## [TERM-117] 『Dược Sư』
 - **tên_chuẩn:** 『Dược Sư』
+- **tên_gốc:** 薬師
+- **mô_tả:** Người có chuyên môn điều chế thuốc từ nguyên liệu do nhóm tự thu thập.
 
-## [TERM-123] 『Dược học Trực giác (Trực Giác Dược Học)』
-- **tên_chuẩn:** 『Dược học Trực giác (Trực Giác Dược Học)』
-
-## [TERM-124] 『Dạ Dày Không Đáy』
+## [TERM-119] 『Dạ Dày Không Đáy』
 - **tên_chuẩn:** 『Dạ Dày Không Đáy』
+- **tên_gốc:** 底無胃袋
+- **mô_tả:** Chiếc dạ dày bên trong Vô Đạo Nhất Thức có thể tổng hợp ma thạch vụn thành lõi bom.
 
-## [TERM-125] 『Dạng Sóng』
+## [TERM-120] 『Dạng Sóng』
 - **tên_chuẩn:** 『Dạng Sóng』
 
-## [TERM-126] 『Dẫn Bạch Ba』
+## [TERM-121] 『Dẫn Bạch Ba』
 - **tên_chuẩn:** 『Dẫn Bạch Ba』
 
-## [TERM-127] 『Dịch Vụ Nô Lệ Velvet』
+## [TERM-122] 『Dịch Vụ Nô Lệ Velvet』
 - **tên_chuẩn:** 『Dịch Vụ Nô Lệ Velvet』
 
-## [TERM-128] 『Dừng lại』
-- **tên_chuẩn:** 『Dừng lại』
-
-## [TERM-129] 『Elemental Mountain』
+## [TERM-124] 『Elemental Mountain』
 - **tên_chuẩn:** 『Elemental Mountain』
 
-## [TERM-130] 『Elysion』
+## [TERM-125] 『Elysion』
 - **tên_chuẩn:** 『Elysion』
 
-## [TERM-131] 『End Bolt』
+## [TERM-126] 『End Bolt』
 - **tên_chuẩn:** 『End Bolt』
 
-## [TERM-132] 『Fairy Walnut』
+## [TERM-127] 『Fairy Walnut』
 - **tên_chuẩn:** 『Fairy Walnut』
 
-## [TERM-133] 『Fear Gaze』
+## [TERM-128] 『Fear Gaze』
 - **tên_chuẩn:** 『Fear Gaze』
 
-## [TERM-134] 『Fenrir Pride』
+## [TERM-129] 『Fenrir Pride』
 - **tên_chuẩn:** 『Fenrir Pride』
 
-## [TERM-135] 『Full Boost』
+## [TERM-130] 『Full Boost』
 - **tên_chuẩn:** 『Full Boost』
 
-## [TERM-136] 『Full Helgar』
+## [TERM-131] 『Full Helgar』
 - **tên_chuẩn:** 『Full Helgar』
 
-## [TERM-137] 『Gamma Gold Paralyzer』
+## [TERM-132] 『Gamma Gold Paralyzer』
 - **tên_chuẩn:** 『Gamma Gold Paralyzer』
 
-## [TERM-138] 『General Code』
+## [TERM-133] 『General Code』
 - **tên_chuẩn:** 『General Code』
 
-## [TERM-139] 『General Guard』
+## [TERM-134] 『General Guard』
 - **tên_chuẩn:** 『General Guard』
 
-## [TERM-140] 『Gia Tốc Hồi Phục』
+## [TERM-135] 『Gia Tốc Hồi Phục』
 - **tên_chuẩn:** 『Gia Tốc Hồi Phục』
 
-## [TERM-141] 『Giao Thoa』
+## [TERM-136] 『Giao Thoa』
 - **tên_chuẩn:** 『Giao Thoa』
 
-## [TERM-142] 『Giga Michaela』
+## [TERM-137] 『Giga Michaela』
 - **tên_chuẩn:** 『Giga Michaela』
 
-## [TERM-143] 『Gilastorm』
+## [TERM-138] 『Gilastorm』
 - **tên_chuẩn:** 『Gilastorm』
 
-## [TERM-144] 『Gira-Gogma』
+## [TERM-139] 『Gira-Gogma』
 - **tên_chuẩn:** 『Gira-Gogma』
 
-## [TERM-145] 『Giải Mã Cổ Ngữ』
+## [TERM-140] 『Giải Mã Cổ Ngữ』
 - **tên_chuẩn:** 『Giải Mã Cổ Ngữ』
 
-## [TERM-146] 『Giải Mã Cổ Ngữ - Sơ Cấp』
+## [TERM-141] 『Giải Mã Cổ Ngữ - Sơ Cấp』
 - **tên_chuẩn:** 『Giải Mã Cổ Ngữ - Sơ Cấp』
 
-## [TERM-147] 『Giải Mã Ngôn Ngữ Tinh Linh』
+## [TERM-142] 『Giải Mã Ngôn Ngữ Tinh Linh』
 - **tên_chuẩn:** 『Giải Mã Ngôn Ngữ Tinh Linh』
 
-## [TERM-148] 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
+## [TERM-143] 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
 - **tên_chuẩn:** 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
 
-## [TERM-149] 『Giản Dị Luyện Thành Trận』
+## [TERM-144] 『Giản Dị Luyện Thành Trận』
 - **tên_chuẩn:** 『Giản Dị Luyện Thành Trận』
 
-## [TERM-150] 『Giản Dị Triệu Hoán Trận』
+## [TERM-145] 『Giản Dị Triệu Hoán Trận』
 - **tên_chuẩn:** 『Giản Dị Triệu Hoán Trận』
 
-## [TERM-151] 『Giọt Lệ Sinh Mệnh』
+## [TERM-146] 『Giọt Lệ Sinh Mệnh』
 - **tên_chuẩn:** 『Giọt Lệ Sinh Mệnh』
 
-## [TERM-152] 『Giọt Nước Sinh Mệnh』
+## [TERM-147] 『Giọt Nước Sinh Mệnh』
 - **tên_chuẩn:** 『Giọt Nước Sinh Mệnh』
 
-## [TERM-153] 『Giọt Nước Tinh Khiết』
+## [TERM-148] 『Giọt Nước Tinh Khiết』
 - **tên_chuẩn:** 『Giọt Nước Tinh Khiết』
 
-## [TERM-154] 『Goarex』
+## [TERM-149] 『Goarex』
 - **tên_chuẩn:** 『Goarex』
 
-## [TERM-155] 『Gogma』
+## [TERM-150] 『Gogma』
 - **tên_chuẩn:** 『Gogma』
 
-## [TERM-156] 『Grim Gore』
+## [TERM-151] 『Grim Gore』
 - **tên_chuẩn:** 『Grim Gore』
 
-## [TERM-157] 『Gậy Kelpie』
+## [TERM-152] 『Gậy Kelpie』
 - **tên_chuẩn:** 『Gậy Kelpie』
 
-## [TERM-158] 『Gậy Kẻ Ngốc』
+## [TERM-153] 『Gậy Kẻ Ngốc』
 - **tên_chuẩn:** 『Gậy Kẻ Ngốc』
 
-## [TERM-159] 『HOANG NGHỊCH BA』
+## [TERM-154] 『HOANG NGHỊCH BA』
 - **tên_chuẩn:** 『HOANG NGHỊCH BA』
 
-## [TERM-160] 『HOÀNG CHI LINH TRANG』
+## [TERM-155] 『HOÀNG CHI LINH TRANG』
 - **tên_chuẩn:** 『HOÀNG CHI LINH TRANG』
 
-## [TERM-161] 『Hang động ác mộng』
+## [TERM-156] 『Hang động ác mộng』
 - **tên_chuẩn:** 『Hang động ác mộng』
 
-## [TERM-162] 『Hard Counter』
+## [TERM-157] 『Hard Counter』
 - **tên_chuẩn:** 『Hard Counter』
 
-## [TERM-163] 『High Slash』
+## [TERM-158] 『High Slash』
 - **tên_chuẩn:** 『High Slash』
 
-## [TERM-164] 『High Zombie』
+## [TERM-159] 『High Zombie』
 - **tên_chuẩn:** 『High Zombie』
+- **bí_danh:** High Zombie (Cương Thi Cao Cấp)
 
-## [TERM-165] 『High Zombie (Cương Thi Cao Cấp)』
-- **tên_chuẩn:** 『High Zombie (Cương Thi Cao Cấp)』
-
-## [TERM-166] 『Highlander』
+## [TERM-161] 『Highlander』
 - **tên_chuẩn:** 『Highlander』
 
-## [TERM-167] 『Hoa Trà』
+## [TERM-162] 『Hoa Trà』
 - **tên_chuẩn:** 『Hoa Trà』
 
-## [TERM-168] 『Horror Break』
+## [TERM-163] 『Horror Break』
 - **tên_chuẩn:** 『Horror Break』
 
-## [TERM-169] 『Hoàng Linh Trang』
+## [TERM-164] 『Hoàng Linh Trang』
 - **tên_chuẩn:** 『Hoàng Linh Trang』
 
-## [TERM-170] 『Hoạt động』
-- **tên_chuẩn:** 『Hoạt động』
-
-## [TERM-171] 『Huy Chương Dũng Cảm』
+## [TERM-166] 『Huy Chương Dũng Cảm』
 - **tên_chuẩn:** 『Huy Chương Dũng Cảm』
 
-## [TERM-172] 『Huy Quang Linh Trang』
+## [TERM-167] 『Huy Quang Linh Trang』
 - **tên_chuẩn:** 『Huy Quang Linh Trang』
 
-## [TERM-173] 『Huy Quang Phòng Bích』
+## [TERM-168] 『Huy Quang Phòng Bích』
 - **tên_chuẩn:** 『Huy Quang Phòng Bích』
 
-## [TERM-174] 『Huyết Mạch Hắc Ám』
+## [TERM-169] 『Huyết Mạch Hắc Ám』
 - **tên_chuẩn:** 『Huyết Mạch Hắc Ám』
 
-## [TERM-175] 『Huyễn Ảnh Băng Tượng』
+## [TERM-170] 『Huyễn Ảnh Băng Tượng』
 - **tên_chuẩn:** 『Huyễn Ảnh Băng Tượng』
 
-## [TERM-176] 『Huệ Thể』
+## [TERM-171] 『Huệ Thể』
 - **tên_chuẩn:** 『Huệ Thể』
 
-## [TERM-177] 『Hài Trang Bazuzu』
+## [TERM-172] 『Hài Trang Bazuzu』
 - **tên_chuẩn:** 『Hài Trang Bazuzu』
 
-## [TERM-178] 『Hào Quang Dũng Cảm』
+## [TERM-173] 『Hào Quang Dũng Cảm』
 - **tên_chuẩn:** 『Hào Quang Dũng Cảm』
 
-## [TERM-179] 『Hào Quyền』
+## [TERM-174] 『Hào Quyền』
 - **tên_chuẩn:** 『Hào Quyền』
 
-## [TERM-180] 『Hãy Giương Cao Quyền Trượng』
+## [TERM-175] 『Hãy Giương Cao Quyền Trượng』
 - **tên_chuẩn:** 『Hãy Giương Cao Quyền Trượng』
 
-## [TERM-181] 『Hãy Ngâm Vịnh Chân Lý Giữa Trời Cao』
+## [TERM-176] 『Hãy Ngâm Vịnh Chân Lý Giữa Trời Cao』
 - **tên_chuẩn:** 『Hãy Ngâm Vịnh Chân Lý Giữa Trời Cao』
 
-## [TERM-182] 『Hình Nhân Bùn Dơ Bẩn』
+## [TERM-177] 『Hình Nhân Bùn Dơ Bẩn』
 - **tên_chuẩn:** 『Hình Nhân Bùn Dơ Bẩn』
+- **bí_danh:** Hình Nhân Bùn Dơ Bẩn (Mud Golem)
 
-## [TERM-183] 『Hình Nhân Bùn Dơ Bẩn (Mud Golem)』
-- **tên_chuẩn:** 『Hình Nhân Bùn Dơ Bẩn (Mud Golem)』
-
-## [TERM-184] 『Hình Nhân Tử Thi Oán Hận』
+## [TERM-179] 『Hình Nhân Tử Thi Oán Hận』
 - **tên_chuẩn:** 『Hình Nhân Tử Thi Oán Hận』
+- **bí_danh:** Hình Nhân Tử Thi Oán Hận (Corpse Doll)
 
-## [TERM-185] 『Hình Nhân Tử Thi Oán Hận (Corpse Doll)』
-- **tên_chuẩn:** 『Hình Nhân Tử Thi Oán Hận (Corpse Doll)』
-
-## [TERM-186] 『Hòm Thư Góp Ý』
+## [TERM-181] 『Hòm Thư Góp Ý』
 - **tên_chuẩn:** 『Hòm Thư Góp Ý』
 
-## [TERM-187] 『Hũ Cổ Độc』
+## [TERM-182] 『Hũ Cổ Độc』
 - **tên_chuẩn:** 『Hũ Cổ Độc』
 
-## [TERM-188] 『Hơi Thở Lửa』
+## [TERM-183] 『Hơi Thở Lửa』
 - **tên_chuẩn:** 『Hơi Thở Lửa』
 
-## [TERM-189] 『Hơi Thở Đỏ』
+## [TERM-184] 『Hơi Thở Đỏ』
 - **tên_chuẩn:** 『Hơi Thở Đỏ』
 
-## [TERM-190] 『Hư Ảnh』
+## [TERM-185] 『Hư Ảnh』
 - **tên_chuẩn:** 『Hư Ảnh』
 
-## [TERM-191] 『Hư Ảnh Tương Chiếu』
+## [TERM-186] 『Hư Ảnh Tương Chiếu』
 - **tên_chuẩn:** 『Hư Ảnh Tương Chiếu』
 
-## [TERM-192] 『Hầu Gái』
+## [TERM-187] 『Hầu Gái』
 - **tên_chuẩn:** 『Hầu Gái』
 
-## [TERM-193] 『HẮC CHI THÁNH QUỸ』
+## [TERM-188] 『HẮC CHI THÁNH QUỸ』
 - **tên_chuẩn:** 『HẮC CHI THÁNH QUỸ』
 
-## [TERM-194] 『HẮC MA NỮ CHI LUYỆN NGỤC LÔ』
+## [TERM-189] 『HẮC MA NỮ CHI LUYỆN NGỤC LÔ』
 - **tên_chuẩn:** 『HẮC MA NỮ CHI LUYỆN NGỤC LÔ』
 
-## [TERM-195] 『HẮC PHÁT PHƯỢC』
+## [TERM-190] 『HẮC PHÁT PHƯỢC』
 - **tên_chuẩn:** 『HẮC PHÁT PHƯỢC』
 
-## [TERM-196] 『Hắc Chi Huyết Mạch』
+## [TERM-191] 『Hắc Chi Huyết Mạch』
 - **tên_chuẩn:** 『Hắc Chi Huyết Mạch』
 
-## [TERM-197] 『Hắc Giác Cung』
+## [TERM-192] 『Hắc Giác Cung』
 - **tên_chuẩn:** 『Hắc Giác Cung』
 
-## [TERM-198] 『Hắc Huyết Mạch』
+## [TERM-193] 『Hắc Huyết Mạch』
 - **tên_chuẩn:** 『Hắc Huyết Mạch』
 
-## [TERM-199] 『Hắc Kim Chi Phủ』
+## [TERM-194] 『Hắc Kim Chi Phủ』
 - **tên_chuẩn:** 『Hắc Kim Chi Phủ』
 
-## [TERM-200] 『Hắc Kim Đại Phủ』
+## [TERM-195] 『Hắc Kim Đại Phủ』
 - **tên_chuẩn:** 『Hắc Kim Đại Phủ』
 
-## [TERM-201] 『Hắc Lam Thành Lũy』
+## [TERM-196] 『Hắc Lam Thành Lũy』
 - **tên_chuẩn:** 『Hắc Lam Thành Lũy』
 
-## [TERM-202] 『Hắc Long』
+## [TERM-197] 『Hắc Long』
 - **tên_chuẩn:** 『Hắc Long』
 
-## [TERM-203] 『Hắc Lưu Tinh』
+## [TERM-198] 『Hắc Lưu Tinh』
 - **tên_chuẩn:** 『Hắc Lưu Tinh』
 
-## [TERM-204] 『Hắc Nại』
+## [TERM-199] 『Hắc Nại』
 - **tên_chuẩn:** 『Hắc Nại』
 
-## [TERM-205] 『Hắc Thiết Hoàn』
+## [TERM-200] 『Hắc Thiết Hoàn』
 - **tên_chuẩn:** 『Hắc Thiết Hoàn』
 
-## [TERM-206] 『Hắc Thiết Kích』
+## [TERM-201] 『Hắc Thiết Kích』
 - **tên_chuẩn:** 『Hắc Thiết Kích』
 
-## [TERM-207] 『Hắc Tiễn』
+## [TERM-202] 『Hắc Tiễn』
 - **tên_chuẩn:** 『Hắc Tiễn』
 
-## [TERM-208] 『Hắc Tĩnh』
+## [TERM-203] 『Hắc Tĩnh』
 - **tên_chuẩn:** 『Hắc Tĩnh』
 
-## [TERM-209] 『Hắc Yên (Black Smoke)』
+## [TERM-204] 『Hắc Yên (Black Smoke)』
 - **tên_chuẩn:** 『Hắc Yên (Black Smoke)』
+- **bí_danh:** Hắc Yên (Smoke)
 
-## [TERM-210] 『Hắc Yên (Smoke)』
-- **tên_chuẩn:** 『Hắc Yên (Smoke)』
-
-## [TERM-211] 『Hắc Ám Ma Nhân』
+## [TERM-206] 『Hắc Ám Ma Nhân』
 - **tên_chuẩn:** 『Hắc Ám Ma Nhân』
 
-## [TERM-212] 『Hắc Ảnh Châm』
+## [TERM-207] 『Hắc Ảnh Châm』
 - **tên_chuẩn:** 『Hắc Ảnh Châm』
 
-## [TERM-213] 『Hắc Ảnh Hành Giả』
+## [TERM-208] 『Hắc Ảnh Hành Giả』
 - **tên_chuẩn:** 『Hắc Ảnh Hành Giả』
 
-## [TERM-214] 『Hắc Ảnh Nhẫn』
+## [TERM-209] 『Hắc Ảnh Nhẫn』
 - **tên_chuẩn:** 『Hắc Ảnh Nhẫn』
 
-## [TERM-215] 『Hệ Biến Thái Hoàn Toàn』
+## [TERM-210] 『Hệ Biến Thái Hoàn Toàn』
 - **tên_chuẩn:** 『Hệ Biến Thái Hoàn Toàn』
+- **bí_danh:** Hoàn Toàn Biến Thái Hệ
 
-## [TERM-216] 『Học Viện Tháp』
-- **tên_chuẩn:** 『Học Viện Tháp』
-
-## [TERM-217] 『Hỏa Hình Địa Ngục』
+## [TERM-212] 『Hỏa Hình Địa Ngục』
 - **tên_chuẩn:** 『Hỏa Hình Địa Ngục』
 
-## [TERM-218] 『Hỏa Phong Luân』
+## [TERM-213] 『Hỏa Phong Luân』
 - **tên_chuẩn:** 『Hỏa Phong Luân』
 
-## [TERM-219] 『Hỏa Phủ』
+## [TERM-214] 『Hỏa Phủ』
 - **tên_chuẩn:** 『Hỏa Phủ』
 
-## [TERM-220] 『Hỏa Sơn Thần Điện』
+## [TERM-215] 『Hỏa Sơn Thần Điện』
 - **tên_chuẩn:** 『Hỏa Sơn Thần Điện』
 
-## [TERM-221] 『Hỏa Tinh Linh』
+## [TERM-216] 『Hỏa Tinh Linh』
 - **tên_chuẩn:** 『Hỏa Tinh Linh』
 
-## [TERM-222] 『Hỏa Tiễn』
+## [TERM-217] 『Hỏa Tiễn』
 - **tên_chuẩn:** 『Hỏa Tiễn』
+- **bí_danh:** Hỏa Tiễn (Fire Arrow)
 
-## [TERM-223] 『Hỏa Tiễn (Fire Arrow)』
-- **tên_chuẩn:** 『Hỏa Tiễn (Fire Arrow)』
-
-## [TERM-224] 『Hỏa Viêm Pháo』
+## [TERM-219] 『Hỏa Viêm Pháo』
 - **tên_chuẩn:** 『Hỏa Viêm Pháo』
 
-## [TERM-225] 『Hỏa Viêm Phòng Bích (Flame Wall)』
+## [TERM-220] 『Hỏa Viêm Phòng Bích (Flame Wall)』
 - **tên_chuẩn:** 『Hỏa Viêm Phòng Bích (Flame Wall)』
 
-## [TERM-226] 『HỐI KÍCH CHẤN』
+## [TERM-221] 『HỐI KÍCH CHẤN』
 - **tên_chuẩn:** 『HỐI KÍCH CHẤN』
 
-## [TERM-227] 『Hồi Thiên Song Liệt』
+## [TERM-222] 『Hồi Thiên Song Liệt』
 - **tên_chuẩn:** 『Hồi Thiên Song Liệt』
 
-## [TERM-228] 『Hộ Vệ Ánh Sáng』
+## [TERM-223] 『Hộ Vệ Ánh Sáng』
 - **tên_chuẩn:** 『Hộ Vệ Ánh Sáng』
 
-## [TERM-229] 『Hội Tụ』
-- **tên_chuẩn:** 『Hội Tụ』
-
-## [TERM-230] 『Hộp Kotori』
+## [TERM-224] 『Hộp Kotori』
 - **tên_chuẩn:** 『Hộp Kotori』
 
-## [TERM-231] 『Hợp Lưu』
+## [TERM-225] 『Hợp Lưu』
 - **tên_chuẩn:** 『Hợp Lưu』
 
-## [TERM-232] 『Ice Golem』
+## [TERM-226] 『Ice Golem』
 - **tên_chuẩn:** 『Ice Golem』
 
-## [TERM-233] 『Ice Titan』
+## [TERM-227] 『Ice Titan』
 - **tên_chuẩn:** 『Ice Titan』
 
-## [TERM-234] 『KIẾN TRIỆT』
+## [TERM-228] 『KIẾN TRIỆT』
 - **tên_chuẩn:** 『KIẾN TRIỆT』
 
-## [TERM-235] 『Khoai Bùn』
+## [TERM-229] 『Khoai Bùn』
 - **tên_chuẩn:** 『Khoai Bùn』
 
-## [TERM-236] 『Khu Rừng Của Yêu Tinh』
+## [TERM-230] 『Khu Rừng Của Yêu Tinh』
 - **tên_chuẩn:** 『Khu Rừng Của Yêu Tinh』
 
-## [TERM-237] 『Khu Vực Cách Ly』
+## [TERM-231] 『Khu Vực Cách Ly』
 - **tên_chuẩn:** 『Khu Vực Cách Ly』
 
-## [TERM-238] 『Khu Vực Phế Tích Cung Điện』
+## [TERM-232] 『Khu Vực Phế Tích Cung Điện』
 - **tên_chuẩn:** 『Khu Vực Phế Tích Cung Điện』
 
-## [TERM-239] 『Khu Vực Phố Hắc Ám』
+## [TERM-233] 『Khu Vực Phố Hắc Ám』
 - **tên_chuẩn:** 『Khu Vực Phố Hắc Ám』
 
-## [TERM-240] 『Khu Vực Sa Mạc Cổ Đại』
+## [TERM-234] 『Khu Vực Sa Mạc Cổ Đại』
 - **tên_chuẩn:** 『Khu Vực Sa Mạc Cổ Đại』
 
-## [TERM-241] 『Khu Vực Đảo Hoang Ven Biển』
+## [TERM-235] 『Khu Vực Đảo Hoang Ven Biển』
 - **tên_chuẩn:** 『Khu Vực Đảo Hoang Ven Biển』
 
-## [TERM-242] 『Kháng Dịch』
+## [TERM-236] 『Kháng Dịch』
 - **tên_chuẩn:** 『Kháng Dịch』
 
-## [TERM-243] 『Kháng Độc』
+## [TERM-237] 『Kháng Độc』
 - **tên_chuẩn:** 『Kháng Độc』
 
-## [TERM-244] 『Khí Tức Sát Tri (Sensor)』
+## [TERM-238] 『Khí Tức Sát Tri (Sensor)』
 - **tên_chuẩn:** 『Khí Tức Sát Tri (Sensor)』
 
-## [TERM-245] 『Không Gian Mở Rộng』
+## [TERM-239] 『Không Gian Mở Rộng』
 - **tên_chuẩn:** 『Không Gian Mở Rộng』
 
-## [TERM-246] 『Không Gian Mở Rộng - Giai Đoạn Ba』
+## [TERM-240] 『Không Gian Mở Rộng - Giai Đoạn Ba』
 - **tên_chuẩn:** 『Không Gian Mở Rộng - Giai Đoạn Ba』
 
-## [TERM-247] 『Không Gian Mở Rộng - Giai Đoạn Hai』
+## [TERM-241] 『Không Gian Mở Rộng - Giai Đoạn Hai』
 - **tên_chuẩn:** 『Không Gian Mở Rộng - Giai Đoạn Hai』
 
-## [TERM-248] 『Không có』
-- **tên_chuẩn:** 『Không có』
-
-## [TERM-249] 『Khải Triệt』
+## [TERM-243] 『Khải Triệt』
 - **tên_chuẩn:** 『Khải Triệt』
 
-## [TERM-250] 『Khế ước』
+## [TERM-244] 『Khế ước』
 - **tên_chuẩn:** 『Khế ước』
 
-## [TERM-251] 『Kiên Cường』
+## [TERM-245] 『Kiên Cường』
 - **tên_chuẩn:** 『Kiên Cường』
 
-## [TERM-252] 『Knight Halberd』
+## [TERM-246] 『Knight Halberd』
 - **tên_chuẩn:** 『Knight Halberd』
 
-## [TERM-253] 『Kokko』
+## [TERM-247] 『Kokko』
 - **tên_chuẩn:** 『Kokko』
 
-## [TERM-254] 『KÍCH CHẤN』
+## [TERM-248] 『KÍCH CHẤN』
 - **tên_chuẩn:** 『KÍCH CHẤN』
 
-## [TERM-255] 『Kích Lưu Pháo』
+## [TERM-249] 『Kích Lưu Pháo』
 - **tên_chuẩn:** 『Kích Lưu Pháo』
 
-## [TERM-256] 『Kích Lưu Tiên (Torrent Whip)』
+## [TERM-250] 『Kích Lưu Tiên (Torrent Whip)』
 - **tên_chuẩn:** 『Kích Lưu Tiên (Torrent Whip)』
 
-## [TERM-257] 『Kích hoạt cơ thể』
+## [TERM-251] 『Kích hoạt cơ thể』
 - **tên_chuẩn:** 『Kích hoạt cơ thể』
 
-## [TERM-258] 『Kẻ Cuồng Chiến Lang Thang』
+## [TERM-252] 『Kẻ Cuồng Chiến Lang Thang』
 - **tên_chuẩn:** 『Kẻ Cuồng Chiến Lang Thang』
 
-## [TERM-259] 『Kẻ Diệt Khổng Lồ』
+## [TERM-253] 『Kẻ Diệt Khổng Lồ』
 - **tên_chuẩn:** 『Kẻ Diệt Khổng Lồ』
 
-## [TERM-260] 『Kẻ diệt Thiên Sứ』
+## [TERM-254] 『Kẻ diệt Thiên Sứ』
 - **tên_chuẩn:** 『Kẻ diệt Thiên Sứ』
 
-## [TERM-261] 『Kẻ lập khế ước với Hắc Long』
+## [TERM-255] 『Kẻ lập khế ước với Hắc Long』
 - **tên_chuẩn:** 『Kẻ lập khế ước với Hắc Long』
 
-## [TERM-262] 『Kẻ xảo quyệt』
+## [TERM-256] 『Kẻ xảo quyệt』
 - **tên_chuẩn:** 『Kẻ xảo quyệt』
 
-## [TERM-263] 『Kết Giới Cơ Làm Mát』
+## [TERM-257] 『Kết Giới Cơ Làm Mát』
 - **tên_chuẩn:** 『Kết Giới Cơ Làm Mát』
 
-## [TERM-264] 『Kết thúc』
-- **tên_chuẩn:** 『Kết thúc』
-
-## [TERM-265] 『Kịch Nghệ』
+## [TERM-258] 『Kịch Nghệ』
 - **tên_chuẩn:** 『Kịch Nghệ』
 
-## [TERM-266] 『LINH CẢM GIẢI PHẪU HỌC』
+## [TERM-259] 『LINH CẢM GIẢI PHẪU HỌC』
 - **tên_chuẩn:** 『LINH CẢM GIẢI PHẪU HỌC』
 
-## [TERM-267] 『LIỆT PHÁ ĐOẠN』
+## [TERM-260] 『LIỆT PHÁ ĐOẠN』
 - **tên_chuẩn:** 『LIỆT PHÁ ĐOẠN』
 
-## [TERM-268] 『LONG TAI』
+## [TERM-261] 『LONG TAI』
 - **tên_chuẩn:** 『LONG TAI』
 
-## [TERM-269] 『Large Skeleton』
+## [TERM-262] 『Large Skeleton』
 - **tên_chuẩn:** 『Large Skeleton』
 
-## [TERM-270] 『Lightning Armament』
+## [TERM-263] 『Lightning Armament』
 - **tên_chuẩn:** 『Lightning Armament』
 
-## [TERM-271] 『Linh Trang Hào Quang』
+## [TERM-264] 『Linh Trang Hào Quang』
 - **tên_chuẩn:** 『Linh Trang Hào Quang』
 
-## [TERM-272] 『Lizard Type Gamma Biến Dị Thử Nghiệm』
+## [TERM-265] 『Lizard Type Gamma Biến Dị Thử Nghiệm』
 - **tên_chuẩn:** 『Lizard Type Gamma Biến Dị Thử Nghiệm』
 
-## [TERM-273] 『Liệt Phong Đường Lang Hoàn』
+## [TERM-266] 『Liệt Phong Đường Lang Hoàn』
 - **tên_chuẩn:** 『Liệt Phong Đường Lang Hoàn』
 
-## [TERM-274] 『Loyrops Số 2 - Bản Đột Kích Trọng Trang』
+## [TERM-267] 『Loyrops Số 2 - Bản Đột Kích Trọng Trang』
 - **tên_chuẩn:** 『Loyrops Số 2 - Bản Đột Kích Trọng Trang』
 
-## [TERM-275] 『Loạn Vũ - Bát Kỳ Đại Xà』
+## [TERM-268] 『Loạn Vũ - Bát Kỳ Đại Xà』
 - **tên_chuẩn:** 『Loạn Vũ - Bát Kỳ Đại Xà』
 
-## [TERM-276] 『Luyện Thành』
+## [TERM-269] 『Luyện Thành』
 - **tên_chuẩn:** 『Luyện Thành』
 
-## [TERM-277] 『Luyện Thành Trận Cơ Bản』
+## [TERM-270] 『Luyện Thành Trận Cơ Bản』
 - **tên_chuẩn:** 『Luyện Thành Trận Cơ Bản』
+- **bí_danh:** Cơ Bản Luyện Thành Trận
 
-## [TERM-278] 『Lãng Tai』
+## [TERM-271] 『Lãng Tai』
 - **tên_chuẩn:** 『Lãng Tai』
 
-## [TERM-279] 『Lãnh địa của Yêu tinh』
+## [TERM-272] 『Lãnh địa của Yêu tinh』
 - **tên_chuẩn:** 『Lãnh địa của Yêu tinh』
 
-## [TERM-280] 『Lò Luyện Ngục Của Hắc Ma Nữ』
+## [TERM-273] 『Lò Luyện Ngục Của Hắc Ma Nữ』
 - **tên_chuẩn:** 『Lò Luyện Ngục Của Hắc Ma Nữ』
 
-## [TERM-281] 『Lôi Tinh Linh』
+## [TERM-274] 『Lôi Tinh Linh』
 - **tên_chuẩn:** 『Lôi Tinh Linh』
 
-## [TERM-282] 『Lông Vũ Tốc Hành』
+## [TERM-275] 『Lông Vũ Tốc Hành』
 - **tên_chuẩn:** 『Lông Vũ Tốc Hành』
 
-## [TERM-283] 『Lõi Death Stalker』
+## [TERM-276] 『Lõi Death Stalker』
 - **tên_chuẩn:** 『Lõi Death Stalker』
 
-## [TERM-284] 『Lưu Tinh』
+## [TERM-277] 『Lưu Tinh』
 - **tên_chuẩn:** 『Lưu Tinh』
 
-## [TERM-285] 『Lệnh Cấm Yêu Đương』
+## [TERM-278] 『Lệnh Cấm Yêu Đương』
 - **tên_chuẩn:** 『Lệnh Cấm Yêu Đương』
 
-## [TERM-286] 『Lớp Trưởng』
+## [TERM-279] 『Lớp Trưởng』
 - **tên_chuẩn:** 『Lớp Trưởng』
 
-## [TERM-287] 『Lời Cự Tuyệt』
+## [TERM-280] 『Lời Cự Tuyệt』
 - **tên_chuẩn:** 『Lời Cự Tuyệt』
 
-## [TERM-288] 『Lời Nguyền』
+## [TERM-281] 『Lời Nguyền』
 - **tên_chuẩn:** 『Lời Nguyền』
 
-## [TERM-289] 『Lời Từ Chối』
+## [TERM-282] 『Lời Từ Chối』
 - **tên_chuẩn:** 『Lời Từ Chối』
 
-## [TERM-290] 『Lựa chọn』
-- **tên_chuẩn:** 『Lựa chọn』
-
-## [TERM-291] 『Lựu Đạn Phóng Hỏa』
+## [TERM-284] 『Lựu Đạn Phóng Hỏa』
 - **tên_chuẩn:** 『Lựu Đạn Phóng Hỏa』
 
-## [TERM-292] 『Ma Lực Giải Tích』
+## [TERM-285] 『Ma Lực Giải Tích』
 - **tên_chuẩn:** 『Ma Lực Giải Tích』
+- **bí_danh:** Ma Lực Giải Tích (Mana Analysis)
 
-## [TERM-293] 『Ma Lực Giải Tích (Mana Analysis)』
-- **tên_chuẩn:** 『Ma Lực Giải Tích (Mana Analysis)』
-
-## [TERM-294] 『Ma Nhãn Mê Hoặc』
+## [TERM-287] 『Ma Nhãn Mê Hoặc』
 - **tên_chuẩn:** 『Ma Nhãn Mê Hoặc』
 
-## [TERM-295] 『Ma Tí (Paralyze)』
+## [TERM-288] 『Ma Tí (Paralyze)』
 - **tên_chuẩn:** 『Ma Tí (Paralyze)』
 
-## [TERM-296] 『Ma Tí Độc Tiễn』
+## [TERM-289] 『Ma Tí Độc Tiễn』
 - **tên_chuẩn:** 『Ma Tí Độc Tiễn』
 
-## [TERM-297] 『Ma Vương』
+## [TERM-290] 『Ma Vương』
 - **tên_chuẩn:** 『Ma Vương』
 
-## [TERM-298] 『Ma lực』
-- **tên_chuẩn:** 『Ma lực』
-
-## [TERM-299] 『Ma Đạo Nhân Hình』
+## [TERM-291] 『Ma Đạo Nhân Hình』
 - **tên_chuẩn:** 『Ma Đạo Nhân Hình』
 
-## [TERM-300] 『Mai Táng Thần Học』
+## [TERM-292] 『Mai Táng Thần Học』
 - **tên_chuẩn:** 『Mai Táng Thần Học』
 
-## [TERM-301] 『Mandragora Các Vùng』
+## [TERM-293] 『Mandragora Các Vùng』
 - **tên_chuẩn:** 『Mandragora Các Vùng』
 
-## [TERM-302] 『Minogorilla (Bò Rừng Gorilla)』
+## [TERM-294] 『Minogorilla (Bò Rừng Gorilla)』
 - **tên_chuẩn:** 『Minogorilla (Bò Rừng Gorilla)』
 
-## [TERM-303] 『Minogorilla Đóng Băng』
+## [TERM-295] 『Minogorilla Đóng Băng』
 - **tên_chuẩn:** 『Minogorilla Đóng Băng』
 
-## [TERM-304] 『Miên Ngọc』
+## [TERM-296] 『Miên Ngọc』
 - **tên_chuẩn:** 『Miên Ngọc』
 
-## [TERM-305] 『Mukotsu』
+## [TERM-297] 『Mukotsu』
 - **tên_chuẩn:** 『Mukotsu』
+- **bí_danh:** Mukotsu (Vô Cốt)
 
-## [TERM-306] 『Mukotsu (Vô Cốt)』
-- **tên_chuẩn:** 『Mukotsu (Vô Cốt)』
-
-## [TERM-307] 『MÃNH ĐỘC LONG PHÁO』
+## [TERM-299] 『MÃNH ĐỘC LONG PHÁO』
 - **tên_chuẩn:** 『MÃNH ĐỘC LONG PHÁO』
 
-## [TERM-308] 『Mãnh Thú』
+## [TERM-300] 『Mãnh Thú』
 - **tên_chuẩn:** 『Mãnh Thú』
 
-## [TERM-309] 『Mãnh Độc』
+## [TERM-301] 『Mãnh Độc』
 - **tên_chuẩn:** 『Mãnh Độc』
+- **bí_danh:** Mãnh Độc (Viola Poison)
 
-## [TERM-310] 『Mãnh Độc (Viola Poison)』
-- **tên_chuẩn:** 『Mãnh Độc (Viola Poison)』
-
-## [TERM-311] 『Mãnh Độc Tiễn』
+## [TERM-303] 『Mãnh Độc Tiễn』
 - **tên_chuẩn:** 『Mãnh Độc Tiễn』
 
-## [TERM-312] 『Mê Cung Quản Lý Cục』
-- **tên_chuẩn:** 『Mê Cung Quản Lý Cục』
+## [TERM-761] 『Cục Quản Lý Dungeon』
+- **tên_chuẩn:** 『Cục Quản Lý Dungeon』
+- **bí_danh:** Dungeon Quản Lý Cục
+- **tránh_dịch_thành:** Cục Quản Lý Mê Cung, Mê Cung Quản Lý Cục
 
-## [TERM-313] 『Môi trường』
-- **tên_chuẩn:** 『Môi trường』
-
-## [TERM-314] 『Mũi tên độc』
+## [TERM-306] 『Mũi tên độc』
 - **tên_chuẩn:** 『Mũi tên độc』
 
-## [TERM-315] 『Mật Lâm Tháp』
+## [TERM-307] 『Mật Lâm Tháp』
 - **tên_chuẩn:** 『Mật Lâm Tháp』
 
-## [TERM-316] 『Mắt』
-- **tên_chuẩn:** 『Mắt』
-
-## [TERM-317] 『Mặt nạ Goma』
+## [TERM-309] 『Mặt nạ Goma』
 - **tên_chuẩn:** 『Mặt nạ Goma』
 
-## [TERM-318] 『Mối Gắn Kết Của Lửa』
+## [TERM-310] 『Mối Gắn Kết Của Lửa』
 - **tên_chuẩn:** 『Mối Gắn Kết Của Lửa』
 
-## [TERM-319] 『NGỰ TỬ』
+## [TERM-311] 『NGỰ TỬ』
 - **tên_chuẩn:** 『NGỰ TỬ』
 
-## [TERM-320] 『Nega Wave』
+## [TERM-312] 『Nega Wave』
 - **tên_chuẩn:** 『Nega Wave』
 
-## [TERM-321] 『Nghịch Điệp Vũ』
+## [TERM-313] 『Nghịch Điệp Vũ』
 - **tên_chuẩn:** 『Nghịch Điệp Vũ』
 
-## [TERM-322] 『Ngu Giả Chi Trượng』
+## [TERM-314] 『Ngu Giả Chi Trượng』
 - **tên_chuẩn:** 『Ngu Giả Chi Trượng』
 
-## [TERM-323] 『Nguyền Chi Tử』
+## [TERM-315] 『Nguyền Chi Tử』
 - **tên_chuẩn:** 『Nguyền Chi Tử』
 
-## [TERM-324] 『Ngòi Độc Death Stalker』
+## [TERM-316] 『Ngòi Độc Death Stalker』
 - **tên_chuẩn:** 『Ngòi Độc Death Stalker』
 
-## [TERM-325] 『Ngươi, hãy trở thành 『Hiền Giả』
-- **tên_chuẩn:** 『Ngươi, hãy trở thành 『Hiền Giả』
-
-## [TERM-326] 『Ngự Ảnh Loạn Vũ』
+## [TERM-318] 『Ngự Ảnh Loạn Vũ』
 - **tên_chuẩn:** 『Ngự Ảnh Loạn Vũ』
 
-## [TERM-327] 『Nham Khắc Trảo Vết』
+## [TERM-319] 『Nham Khắc Trảo Vết』
 - **tên_chuẩn:** 『Nham Khắc Trảo Vết』
 
-## [TERM-328] 『Nham Lịch Băng』
+## [TERM-320] 『Nham Lịch Băng』
 - **tên_chuẩn:** 『Nham Lịch Băng』
 
-## [TERM-329] 『Nham Pháo』
+## [TERM-321] 『Nham Pháo』
 - **tên_chuẩn:** 『Nham Pháo』
 
-## [TERM-330] 『Nham Sơn Băng Lở』
+## [TERM-322] 『Nham Sơn Băng Lở』
 - **tên_chuẩn:** 『Nham Sơn Băng Lở』
 
-## [TERM-331] 『Nham Sơn Cự Thuẫn』
+## [TERM-323] 『Nham Sơn Cự Thuẫn』
 - **tên_chuẩn:** 『Nham Sơn Cự Thuẫn』
 
-## [TERM-332] 『Nham Thạch Phòng Bích』
+## [TERM-324] 『Nham Thạch Phòng Bích』
 - **tên_chuẩn:** 『Nham Thạch Phòng Bích』
 
-## [TERM-333] 『Nham Thạch Đại Khiên』
+## [TERM-325] 『Nham Thạch Đại Khiên』
 - **tên_chuẩn:** 『Nham Thạch Đại Khiên』
 
-## [TERM-334] 『Nham Thạch Đại Thuẫn』
+## [TERM-326] 『Nham Thạch Đại Thuẫn』
 - **tên_chuẩn:** 『Nham Thạch Đại Thuẫn』
 
-## [TERM-335] 『Nhiệt Huyết Viêm Khí』
+## [TERM-327] 『Nhiệt Huyết Viêm Khí』
 - **tên_chuẩn:** 『Nhiệt Huyết Viêm Khí』
 
-## [TERM-336] 『Nhân Tự Sát』
+## [TERM-328] 『Nhân Tự Sát』
 - **tên_chuẩn:** 『Nhân Tự Sát』
 
-## [TERM-337] 『Nhãn Lục Mang Tinh』
+## [TERM-329] 『Nhãn Lục Mang Tinh』
 - **tên_chuẩn:** 『Nhãn Lục Mang Tinh』
 
-## [TERM-338] 『Nhãn Quan』
+## [TERM-330] 『Nhãn Quan』
 - **tên_chuẩn:** 『Nhãn Quan』
 
-## [TERM-339] 『Nhãn Quan Nhìn Vào Thâm Uyên』
+## [TERM-331] 『Nhãn Quan Nhìn Vào Thâm Uyên』
 - **tên_chuẩn:** 『Nhãn Quan Nhìn Vào Thâm Uyên』
 
-## [TERM-340] 『Nhãn Thần Chân Giả』
+## [TERM-332] 『Nhãn Thần Chân Giả』
 - **tên_chuẩn:** 『Nhãn Thần Chân Giả』
 
-## [TERM-341] 『Nhất Kích Xuyên』
+## [TERM-333] 『Nhất Kích Xuyên』
 - **tên_chuẩn:** 『Nhất Kích Xuyên』
 
-## [TERM-342] 『Nhất Thiểm』
+## [TERM-334] 『Nhất Thiểm』
 - **tên_chuẩn:** 『Nhất Thiểm』
 
-## [TERM-343] 『Nhẫn Phòng Ngự』
+## [TERM-335] 『Nhẫn Phòng Ngự』
 - **tên_chuẩn:** 『Nhẫn Phòng Ngự』
 
-## [TERM-344] 『Nhục Thể Hoạt Tính』
+## [TERM-336] 『Nhục Thể Hoạt Tính』
 - **tên_chuẩn:** 『Nhục Thể Hoạt Tính』
 
-## [TERM-345] 『Nise-corn』
+## [TERM-337] 『Nise-corn』
 - **tên_chuẩn:** 『Nise-corn』
 
-## [TERM-346] 『Nồng độ』
-- **tên_chuẩn:** 『Nồng độ』
-
-## [TERM-347] 『Nộ Đào Thổ Thạch』
+## [TERM-339] 『Nộ Đào Thổ Thạch』
 - **tên_chuẩn:** 『Nộ Đào Thổ Thạch』
 
-## [TERM-348] 『Nụ Hôn Của Nữ Thần』
+## [TERM-340] 『Nụ Hôn Của Nữ Thần』
 - **tên_chuẩn:** 『Nụ Hôn Của Nữ Thần』
 
-## [TERM-349] 『Nữ Hoàng Yêu Tinh』
+## [TERM-341] 『Nữ Hoàng Yêu Tinh』
 - **tên_chuẩn:** 『Nữ Hoàng Yêu Tinh』
 
-## [TERM-350] 『Nữ Thần Lời Nguyền』
+## [TERM-342] 『Nữ Thần Lời Nguyền』
 - **tên_chuẩn:** 『Nữ Thần Lời Nguyền』
 
-## [TERM-351] 『Nữ Thần Đang Dõi Theo』
+## [TERM-343] 『Nữ Thần Đang Dõi Theo』
 - **tên_chuẩn:** 『Nữ Thần Đang Dõi Theo』
 
-## [TERM-352] 『Orfrost』
+## [TERM-344] 『Orfrost』
 - **tên_chuẩn:** 『Orfrost』
 
-## [TERM-353] 『Orthros』
+## [TERM-345] 『Orthros』
 - **tên_chuẩn:** 『Orthros』
 
-## [TERM-354] 『Oán Sa Thi Nhân Hình』
+## [TERM-346] 『Oán Sa Thi Nhân Hình』
 - **tên_chuẩn:** 『Oán Sa Thi Nhân Hình』
 
-## [TERM-355] 『PHI LÔI THIỂM』
+## [TERM-347] 『PHI LÔI THIỂM』
 - **tên_chuẩn:** 『PHI LÔI THIỂM』
 
-## [TERM-356] 『PHI TƯỜNG THIỂM』
+## [TERM-348] 『PHI TƯỜNG THIỂM』
 - **tên_chuẩn:** 『PHI TƯỜNG THIỂM』
 
-## [TERM-357] 『PHÁ ĐOẠN』
+## [TERM-349] 『PHÁ ĐOẠN』
 - **tên_chuẩn:** 『PHÁ ĐOẠN』
 
-## [TERM-358] 『PHÂN THÂN DUNG HỢP』
+## [TERM-350] 『PHÂN THÂN DUNG HỢP』
 - **tên_chuẩn:** 『PHÂN THÂN DUNG HỢP』
 
-## [TERM-359] 『Pandora Thánh Giáo』
+## [TERM-351] 『Pandora Thánh Giáo』
 - **tên_chuẩn:** 『Pandora Thánh Giáo』
 
-## [TERM-360] 『Phantom Mail』
+## [TERM-352] 『Phantom Mail』
 - **tên_chuẩn:** 『Phantom Mail』
 
-## [TERM-361] 『Phe Giải Phóng』
+## [TERM-353] 『Phe Giải Phóng』
 - **tên_chuẩn:** 『Phe Giải Phóng』
 
-## [TERM-362] 『Phong Nhẫn』
+## [TERM-354] 『Phong Nhẫn』
 - **tên_chuẩn:** 『Phong Nhẫn』
+- **bí_danh:** Phong Nhẫn (Air Sagitta)
 
-## [TERM-363] 『Phong Nhẫn (Air Sagitta)』
-- **tên_chuẩn:** 『Phong Nhẫn (Air Sagitta)』
-
-## [TERM-364] 『Phong Nhận』
+## [TERM-356] 『Phong Nhận』
 - **tên_chuẩn:** 『Phong Nhận』
 
-## [TERM-365] 『Phong Thuẫn』
+## [TERM-357] 『Phong Thuẫn』
 - **tên_chuẩn:** 『Phong Thuẫn』
 
-## [TERM-366] 『Phong Tiễn』
+## [TERM-358] 『Phong Tiễn』
 - **tên_chuẩn:** 『Phong Tiễn』
+- **bí_danh:** Phong Tiễn (Air Sagitta)
 
-## [TERM-367] 『Phong Tiễn (Air Sagitta)』
-- **tên_chuẩn:** 『Phong Tiễn (Air Sagitta)』
-
-## [TERM-368] 『Phong Độc』
+## [TERM-360] 『Phong Độc』
 - **tên_chuẩn:** 『Phong Độc』
 
-## [TERM-369] 『Phá Tà Hiển Chính』
+## [TERM-361] 『Phá Tà Hiển Chính』
 - **tên_chuẩn:** 『Phá Tà Hiển Chính』
 
-## [TERM-370] 『Pháo đài ẩn』
+## [TERM-362] 『Pháo đài ẩn』
 - **tên_chuẩn:** 『Pháo đài ẩn』
 
-## [TERM-371] 『Phát Điện Khí Quan』
+## [TERM-363] 『Phát Điện Khí Quan』
 - **tên_chuẩn:** 『Phát Điện Khí Quan』
 
-## [TERM-372] 『Phân Thân』
+## [TERM-364] 『Phân Thân』
 - **tên_chuẩn:** 『Phân Thân』
+- **bí_danh:** Phân Thân (Song Ảnh - Song Ảnh) / Phân Thân (Song Ảnh)
 
-## [TERM-373] 『Phân Thân (Song Ảnh - Song Ảnh)』
-- **tên_chuẩn:** 『Phân Thân (Song Ảnh - Song Ảnh)』
-
-## [TERM-374] 『Phân Thân (Song Ảnh)』
-- **tên_chuẩn:** 『Phân Thân (Song Ảnh)』
-
-## [TERM-375] 『Phân Tán』
+## [TERM-367] 『Phân Tán』
 - **tên_chuẩn:** 『Phân Tán』
 
-## [TERM-376] 『Phó Gia』
+## [TERM-368] 『Phó Gia』
 - **tên_chuẩn:** 『Phó Gia』
 
-## [TERM-377] 『Phản Phục Thống Khổ』
+## [TERM-369] 『Phản Phục Thống Khổ』
 - **tên_chuẩn:** 『Phản Phục Thống Khổ』
 
-## [TERM-378] 『Phản Đau Đớn』
+## [TERM-370] 『Phản Đau Đớn』
 - **tên_chuẩn:** 『Phản Đau Đớn』
 
-## [TERM-379] 『Phố Hắc Ám』
+## [TERM-371] 『Phố Hắc Ám』
 - **tên_chuẩn:** 『Phố Hắc Ám』
 
-## [TERM-380] 『Phụ Gia (Enchant)』
+## [TERM-372] 『Phụ Gia (Enchant)』
 - **tên_chuẩn:** 『Phụ Gia (Enchant)』
 
-## [TERM-381] 『Phụ trách Cơm nước』
+## [TERM-373] 『Phụ trách Cơm nước』
 - **tên_chuẩn:** 『Phụ trách Cơm nước』
 
-## [TERM-382] 『Phụ trách Giám sát Yamata no Orochi』
+## [TERM-374] 『Phụ trách Giám sát Yamata no Orochi』
 - **tên_chuẩn:** 『Phụ trách Giám sát Yamata no Orochi』
 
-## [TERM-383] 『Phụ trách Trang Bị & Dịch Chuyển』
+## [TERM-375] 『Phụ trách Trang Bị & Dịch Chuyển』
 - **tên_chuẩn:** 『Phụ trách Trang Bị & Dịch Chuyển』
 
-## [TERM-384] 『Player Summon Portable』
+## [TERM-376] 『Player Summon Portable』
 - **tên_chuẩn:** 『Player Summon Portable』
 
-## [TERM-385] 『Portal』
+## [TERM-377] 『Portal』
 - **tên_chuẩn:** 『Portal』
 
-## [TERM-386] 『Power Inner』
+## [TERM-378] 『Power Inner』
 - **tên_chuẩn:** 『Power Inner』
 
-## [TERM-387] 『Power Seed』
+## [TERM-379] 『Power Seed』
 - **tên_chuẩn:** 『Power Seed』
 
-## [TERM-388] 『Prim Heart』
-- **tên_chuẩn:** 『Prim Heart』
+## [TERM-382] 『Primheart』
+- **tên_chuẩn:** 『Primheart』
+- **bí_danh:** Prim Heart
 
-## [TERM-389] 『Prim Tact - Love & Double Peace』
+## [TERM-381] 『Prim Tact - Love & Double Peace』
 - **tên_chuẩn:** 『Prim Tact - Love & Double Peace』
 
-## [TERM-390] 『Primheart』
-- **tên_chuẩn:** 『Primheart』
-
-## [TERM-391] 『Pure Pink』
+## [TERM-383] 『Pure Pink』
 - **tên_chuẩn:** 『Pure Pink』
 
-## [TERM-392] 『Quang Chi Tử』
+## [TERM-384] 『Quang Chi Tử』
 - **tên_chuẩn:** 『Quang Chi Tử』
 
-## [TERM-393] 『Quang Pháo』
+## [TERM-385] 『Quang Pháo』
 - **tên_chuẩn:** 『Quang Pháo』
 
-## [TERM-394] 『Quang Thiết』
+## [TERM-386] 『Quang Thiết』
 - **tên_chuẩn:** 『Quang Thiết』
 
-## [TERM-395] 『Quang Thuẫn』
+## [TERM-387] 『Quang Thuẫn』
 - **tên_chuẩn:** 『Quang Thuẫn』
 
-## [TERM-396] 『Quang Thạch hệ Băng』
+## [TERM-388] 『Quang Thạch hệ Băng』
 - **tên_chuẩn:** 『Quang Thạch hệ Băng』
 
-## [TERM-397] 『Quang Thạch hệ Hỏa』
+## [TERM-389] 『Quang Thạch hệ Hỏa』
 - **tên_chuẩn:** 『Quang Thạch hệ Hỏa』
 
-## [TERM-398] 『Quang Thạch hệ Thủy』
+## [TERM-390] 『Quang Thạch hệ Thủy』
 - **tên_chuẩn:** 『Quang Thạch hệ Thủy』
 
-## [TERM-399] 『Quang Tiễn』
+## [TERM-391] 『Quang Tiễn』
 - **tên_chuẩn:** 『Quang Tiễn』
 
-## [TERM-400] 『Quang Độ』
+## [TERM-392] 『Quang Độ』
 - **tên_chuẩn:** 『Quang Độ』
 
-## [TERM-401] 『Quy Tắc Ý Niệm』
+## [TERM-393] 『Quy Tắc Ý Niệm』
 - **tên_chuẩn:** 『Quy Tắc Ý Niệm』
 
-## [TERM-402] 『Quyến Thuộc』
+## [TERM-394] 『Quyến Thuộc』
 - **tên_chuẩn:** 『Quyến Thuộc』
 
-## [TERM-403] 『Quyến Tộc』
+## [TERM-395] 『Quyến Tộc』
 - **tên_chuẩn:** 『Quyến Tộc』
+- **bí_danh:** Quyến Tộc (Kin / Retainer)
 
-## [TERM-404] 『Quyến Tộc (Kin / Retainer)』
-- **tên_chuẩn:** 『Quyến Tộc (Kin / Retainer)』
-
-## [TERM-405] 『Quán Cà Phê Hầu Gái & Quản Gia Đảo Ngược』
+## [TERM-397] 『Quán Cà Phê Hầu Gái & Quản Gia Đảo Ngược』
 - **tên_chuẩn:** 『Quán Cà Phê Hầu Gái & Quản Gia Đảo Ngược』
 
-## [TERM-406] 『Quán cà phê hầu gái』
+## [TERM-398] 『Quán cà phê hầu gái』
 - **tên_chuẩn:** 『Quán cà phê hầu gái』
 
-## [TERM-407] 『Quả Xà Phòng』
+## [TERM-399] 『Quả Xà Phòng』
 - **tên_chuẩn:** 『Quả Xà Phòng』
 
-## [TERM-408] 『Quả cầu khói』
+## [TERM-400] 『Quả cầu khói』
 - **tên_chuẩn:** 『Quả cầu khói』
 
-## [TERM-409] 『Quả cầu khói độc』
+## [TERM-401] 『Quả cầu khói độc』
 - **tên_chuẩn:** 『Quả cầu khói độc』
 
-## [TERM-410] 『Quả cầu ánh sáng』
+## [TERM-402] 『Quả cầu ánh sáng』
 - **tên_chuẩn:** 『Quả cầu ánh sáng』
 
-## [TERM-411] 『Quảng Trường Tinh Linh』
-- **tên_chuẩn:** 『Quảng Trường Tinh Linh』
-
-## [TERM-412] 『REQUIEM HEART』
+## [TERM-404] 『REQUIEM HEART』
 - **tên_chuẩn:** 『REQUIEM HEART』
 
-## [TERM-413] 『Re-potion』
+## [TERM-405] 『Re-potion』
 - **tên_chuẩn:** 『Re-potion』
+- **bí_danh:** Repotion
 
-## [TERM-414] 『Red Berry』
+## [TERM-406] 『Red Berry』
 - **tên_chuẩn:** 『Red Berry』
 
-## [TERM-415] 『Requiem Heart - Smart Guy』
+## [TERM-407] 『Requiem Heart - Smart Guy』
 - **tên_chuẩn:** 『Requiem Heart - Smart Guy』
 
-## [TERM-416] 『Rock Blaster E3』
+## [TERM-408] 『Rock Blaster E3』
 - **tên_chuẩn:** 『Rock Blaster E3』
 
-## [TERM-417] 『Rock Blaster Sawed-off』
+## [TERM-409] 『Rock Blaster Sawed-off』
 - **tên_chuẩn:** 『Rock Blaster Sawed-off』
 
-## [TERM-418] 『Rock Golem』
+## [TERM-410] 『Rock Golem』
 - **tên_chuẩn:** 『Rock Golem』
 
-## [TERM-419] 『Rìu Rực Lửa』
+## [TERM-411] 『Rìu Rực Lửa』
 - **tên_chuẩn:** 『Rìu Rực Lửa』
 
-## [TERM-420] 『SOUMA YUUTO』
-- **tên_chuẩn:** 『SOUMA YUUTO』
-
-## [TERM-421] 『Sa Khuyển』
+## [TERM-412] 『Sa Khuyển』
 - **tên_chuẩn:** 『Sa Khuyển』
 
-## [TERM-422] 『Sai Khiến Tinh Linh Tí Hon』
+## [TERM-413] 『Sai Khiến Tinh Linh Tí Hon』
 - **tên_chuẩn:** 『Sai Khiến Tinh Linh Tí Hon』
 
-## [TERM-423] 『Saladina』
+## [TERM-414] 『Saladina』
 - **tên_chuẩn:** 『Saladina』
 
-## [TERM-424] 『Salamand Mail MK I』
+## [TERM-415] 『Salamand Mail MK I』
 - **tên_chuẩn:** 『Salamand Mail MK I』
 
-## [TERM-425] 『Seilam』
+## [TERM-416] 『Seilam』
 - **tên_chuẩn:** 『Seilam』
 
-## [TERM-426] 『Shield Protector』
+## [TERM-417] 『Shield Protector』
 - **tên_chuẩn:** 『Shield Protector』
 
-## [TERM-427] 『Sinclair Code』
+## [TERM-418] 『Sinclair Code』
 - **tên_chuẩn:** 『Sinclair Code』
 
-## [TERM-428] 『Sinh Mệnh Chi Đích』
+## [TERM-419] 『Sinh Mệnh Chi Đích』
 - **tên_chuẩn:** 『Sinh Mệnh Chi Đích』
+- **bí_danh:** Sinh Mệnh Chi Đích (Drop of Life)
 
-## [TERM-429] 『Sinh Mệnh Chi Đích (Drop of Life)』
-- **tên_chuẩn:** 『Sinh Mệnh Chi Đích (Drop of Life)』
-
-## [TERM-430] 『Skeleton』
+## [TERM-421] 『Skeleton』
 - **tên_chuẩn:** 『Skeleton』
 
-## [TERM-431] 『Snow White Bloom』
+## [TERM-422] 『Snow White Bloom』
 - **tên_chuẩn:** 『Snow White Bloom』
 
-## [TERM-432] 『Song Kích Liệt』
+## [TERM-423] 『Song Kích Liệt』
 - **tên_chuẩn:** 『Song Kích Liệt』
 
-## [TERM-433] 『Song Liệt』
+## [TERM-424] 『Song Liệt』
 - **tên_chuẩn:** 『Song Liệt』
 
-## [TERM-434] 『Song Song』
+## [TERM-425] 『Song Song』
 - **tên_chuẩn:** 『Song Song』
 
-## [TERM-435] 『Song Ảnh』
+## [TERM-426] 『Song Ảnh』
 - **tên_chuẩn:** 『Song Ảnh』
 
-## [TERM-436] 『Streamer』
+## [TERM-427] 『Streamer』
 - **tên_chuẩn:** 『Streamer』
 
-## [TERM-437] 『Succubus』
+## [TERM-428] 『Succubus』
 - **tên_chuẩn:** 『Succubus』
 
-## [TERM-438] 『Sách Địch』
+## [TERM-429] 『Sách Địch』
 - **tên_chuẩn:** 『Sách Địch』
 
-## [TERM-439] 『Sát Na Nhất Thiểm』
+## [TERM-430] 『Sát Na Nhất Thiểm』
 - **tên_chuẩn:** 『Sát Na Nhất Thiểm』
 
-## [TERM-440] 『Sòng Bạc』
+## [TERM-431] 『Sòng Bạc』
 - **tên_chuẩn:** 『Sòng Bạc』
 
-## [TERM-441] 『Sóng U Minh』
+## [TERM-432] 『Sóng U Minh』
 - **tên_chuẩn:** 『Sóng U Minh』
 
-## [TERM-442] 『Súng Phóng Khí』
+## [TERM-433] 『Súng Phóng Khí』
 - **tên_chuẩn:** 『Súng Phóng Khí』
 
-## [TERM-443] 『Sắc Bén』
+## [TERM-434] 『Sắc Bén』
 - **tên_chuẩn:** 『Sắc Bén』
 
-## [TERM-444] 『Sốt nhẹ』
-- **tên_chuẩn:** 『Sốt nhẹ』
-
-## [TERM-445] 『Sợi dây liên kết vượt qua chủng tộc』
+## [TERM-436] 『Sợi dây liên kết vượt qua chủng tộc』
 - **tên_chuẩn:** 『Sợi dây liên kết vượt qua chủng tộc』
 
-## [TERM-446] 『Sứ giả của Nữ thần Elysion』
+## [TERM-437] 『Sứ giả của Nữ thần Elysion』
 - **tên_chuẩn:** 『Sứ giả của Nữ thần Elysion』
 
-## [TERM-447] 『THIẾT BÌ』
+## [TERM-438] 『THIẾT BÌ』
 - **tên_chuẩn:** 『THIẾT BÌ』
+- **bí_danh:** Thiết Bì (Iron Skin)
 
-## [TERM-448] 『THIỂM QUANG』
+## [TERM-439] 『THIỂM QUANG』
 - **tên_chuẩn:** 『THIỂM QUANG』
 
-## [TERM-449] 『THIỂM QUANG BẠCH THỈ』
+## [TERM-440] 『THIỂM QUANG BẠCH THỈ』
 - **tên_chuẩn:** 『THIỂM QUANG BẠCH THỈ』
 
-## [TERM-450] 『THÁC HỒ ĐỌA』
+## [TERM-441] 『THÁC HỒ ĐỌA』
 - **tên_chuẩn:** 『THÁC HỒ ĐỌA』
 
-## [TERM-451] 『THÁC THĂNG』
+## [TERM-442] 『THÁC THĂNG』
 - **tên_chuẩn:** 『THÁC THĂNG』
 
-## [TERM-452] 『THÁNH THIÊN KẾT GIỚI』
+## [TERM-443] 『THÁNH THIÊN KẾT GIỚI』
 - **tên_chuẩn:** 『THÁNH THIÊN KẾT GIỚI』
 
-## [TERM-453] 『THỔI TUNG BẠCH TUYẾT』
+## [TERM-444] 『THỔI TUNG BẠCH TUYẾT』
 - **tên_chuẩn:** 『THỔI TUNG BẠCH TUYẾT』
 
-## [TERM-454] 『THỦ HỘ CHIẾN SĨ』
+## [TERM-445] 『THỦ HỘ CHIẾN SĨ』
 - **tên_chuẩn:** 『THỦ HỘ CHIẾN SĨ』
 
-## [TERM-455] 『TRỌNG CƯƠNG ĐỘT TIẾN』
+## [TERM-446] 『TRỌNG CƯƠNG ĐỘT TIẾN』
 - **tên_chuẩn:** 『TRỌNG CƯƠNG ĐỘT TIẾN』
 
-## [TERM-456] 『Tam Liệt Thiểm』
+## [TERM-447] 『Tam Liệt Thiểm』
 - **tên_chuẩn:** 『Tam Liệt Thiểm』
 
-## [TERM-457] 『Tank』
+## [TERM-448] 『Tank』
 - **tên_chuẩn:** 『Tank』
 
-## [TERM-458] 『Terra Fortis Sagitta』
+## [TERM-449] 『Terra Fortis Sagitta』
 - **tên_chuẩn:** 『Terra Fortis Sagitta』
 
-## [TERM-459] 『Terror Break』
+## [TERM-450] 『Terror Break』
 - **tên_chuẩn:** 『Terror Break』
 
-## [TERM-460] 『Thi Nhân Hình』
+## [TERM-451] 『Thi Nhân Hình』
 - **tên_chuẩn:** 『Thi Nhân Hình』
+- **bí_danh:** Thi Nhân Hình (Corpse Doll)
 
-## [TERM-461] 『Thi Nhân Hình (Corpse Doll)』
-- **tên_chuẩn:** 『Thi Nhân Hình (Corpse Doll)』
-
-## [TERM-462] 『Thi Thể Nhân Hình』
+## [TERM-453] 『Thi Thể Nhân Hình』
 - **tên_chuẩn:** 『Thi Thể Nhân Hình』
 
-## [TERM-463] 『Thiên Chức』
-- **tên_chuẩn:** 『Thiên Chức』
-
-## [TERM-464] 『Thiên Lý Tật Khu』
+## [TERM-454] 『Thiên Lý Tật Khu』
 - **tên_chuẩn:** 『Thiên Lý Tật Khu』
 
-## [TERM-465] 『Thiên Sứ』
+## [TERM-455] 『Thiên Sứ』
 - **tên_chuẩn:** 『Thiên Sứ』
 
-## [TERM-466] 『Thiên Tinh Thuẫn』
+## [TERM-456] 『Thiên Tinh Thuẫn』
 - **tên_chuẩn:** 『Thiên Tinh Thuẫn』
 
-## [TERM-467] 『Thiết Bì (Iron Skin)』
-- **tên_chuẩn:** 『Thiết Bì (Iron Skin)』
-
-## [TERM-468] 『Thiết Bích Bì (Iron Wall Skin)』
+## [TERM-458] 『Thiết Bích Bì (Iron Wall Skin)』
 - **tên_chuẩn:** 『Thiết Bích Bì (Iron Wall Skin)』
 
-## [TERM-469] 『Thiết Bị Phun』
+## [TERM-459] 『Thiết Bị Phun』
 - **tên_chuẩn:** 『Thiết Bị Phun』
 
-## [TERM-470] 『Thiết Cương Thể (Iron Steel Body)』
+## [TERM-460] 『Thiết Cương Thể (Iron Steel Body)』
 - **tên_chuẩn:** 『Thiết Cương Thể (Iron Steel Body)』
 
-## [TERM-471] 『Thung Lũng Tận Cùng』
+## [TERM-461] 『Thung Lũng Tận Cùng』
 - **tên_chuẩn:** 『Thung Lũng Tận Cùng』
 
-## [TERM-472] 『Thành viên Đội Trinh Sát Rem - Quạ』
+## [TERM-462] 『Thành viên Đội Trinh Sát Rem - Quạ』
 - **tên_chuẩn:** 『Thành viên Đội Trinh Sát Rem - Quạ』
 
-## [TERM-473] 『Thánh Chiến Sĩ』
+## [TERM-463] 『Thánh Chiến Sĩ』
 - **tên_chuẩn:** 『Thánh Chiến Sĩ』
 
-## [TERM-474] 『Thánh Giả Nước』
+## [TERM-464] 『Thánh Giả Nước』
 - **tên_chuẩn:** 『Thánh Giả Nước』
 
-## [TERM-475] 『Thánh Kỵ Sĩ』
+## [TERM-465] 『Thánh Kỵ Sĩ』
 - **tên_chuẩn:** 『Thánh Kỵ Sĩ』
+- **bí_danh:** Thánh Kị Sĩ
 
-## [TERM-476] 『Thánh Nữ Chi Hòa Cung』
+## [TERM-466] 『Thánh Nữ Chi Hòa Cung』
 - **tên_chuẩn:** 『Thánh Nữ Chi Hòa Cung』
 
-## [TERM-477] 『Thánh Nữ Hòa Cung』
+## [TERM-467] 『Thánh Nữ Hòa Cung』
 - **tên_chuẩn:** 『Thánh Nữ Hòa Cung』
 
-## [TERM-478] 『Thánh Nữ Đại Hòa Cung』
+## [TERM-468] 『Thánh Nữ Đại Hòa Cung』
 - **tên_chuẩn:** 『Thánh Nữ Đại Hòa Cung』
 
-## [TERM-479] 『Thánh Phá Đoạn』
+## [TERM-469] 『Thánh Phá Đoạn』
 - **tên_chuẩn:** 『Thánh Phá Đoạn』
 
-## [TERM-480] 『Thánh Quang Giải Độc』
+## [TERM-470] 『Thánh Quang Giải Độc』
 - **tên_chuẩn:** 『Thánh Quang Giải Độc』
 
-## [TERM-481] 『Thánh Thiên Cấp Binh Trang』
+## [TERM-471] 『Thánh Thiên Cấp Binh Trang』
 - **tên_chuẩn:** 『Thánh Thiên Cấp Binh Trang』
 
-## [TERM-482] 『Thánh Điểu Phách Vũ』
+## [TERM-472] 『Thánh Điểu Phách Vũ』
 - **tên_chuẩn:** 『Thánh Điểu Phách Vũ』
 
-## [TERM-483] 『Thánh Ấn - Thanh Phong Ban Tặng』
+## [TERM-473] 『Thánh Ấn - Thanh Phong Ban Tặng』
 - **tên_chuẩn:** 『Thánh Ấn - Thanh Phong Ban Tặng』
 
-## [TERM-484] 『Tháp Thử Thách』
+## [TERM-474] 『Tháp Thử Thách』
 - **tên_chuẩn:** 『Tháp Thử Thách』
 
-## [TERM-485] 『Thạch Bích』
+## [TERM-475] 『Thạch Bích』
 - **tên_chuẩn:** 『Thạch Bích』
 
-## [TERM-486] 『Thạch Thuẫn』
+## [TERM-476] 『Thạch Thuẫn』
 - **tên_chuẩn:** 『Thạch Thuẫn』
 
-## [TERM-487] 『Thạch Tiễn』
+## [TERM-477] 『Thạch Tiễn』
 - **tên_chuẩn:** 『Thạch Tiễn』
+- **bí_danh:** Thạch Tiễn (Stone Arrow)
 
-## [TERM-488] 『Thạch Tiễn (Stone Arrow)』
-- **tên_chuẩn:** 『Thạch Tiễn (Stone Arrow)』
-
-## [TERM-489] 『Thất Thiên Bảo Kính』
+## [TERM-479] 『Thất Thiên Bảo Kính』
 - **tên_chuẩn:** 『Thất Thiên Bảo Kính』
 
-## [TERM-490] 『Thần Phán Chi Chưởng Trảo Thánh Thiên』
+## [TERM-480] 『Thần Phán Chi Chưởng Trảo Thánh Thiên』
 - **tên_chuẩn:** 『Thần Phán Chi Chưởng Trảo Thánh Thiên』
 
-## [TERM-491] 『Thần Phán Chi Thủ』
+## [TERM-481] 『Thần Phán Chi Thủ』
 - **tên_chuẩn:** 『Thần Phán Chi Thủ』
 
-## [TERM-492] 『Thần Thiết』
+## [TERM-482] 『Thần Thiết』
 - **tên_chuẩn:** 『Thần Thiết』
 
-## [TERM-493] 『Thần Thánh Ngôn Ngữ』
+## [TERM-483] 『Thần Thánh Ngôn Ngữ』
 - **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ』
 
-## [TERM-494] 『Thần Thánh Ngôn Ngữ "Lời Từ Chối"』
-- **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ "Lời Từ Chối"』
-
-## [TERM-495] 『Thần Thánh Ngôn Ngữ: Lời Cự Tuyệt』
+## [TERM-484] 『Thần Thánh Ngôn Ngữ: Lời Cự Tuyệt』
 - **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ: Lời Cự Tuyệt』
 
-## [TERM-496] 『Thần Thánh Ngôn Ngữ: Lời Từ Chối』
+## [TERM-485] 『Thần Thánh Ngôn Ngữ: Lời Từ Chối』
 - **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ: Lời Từ Chối』
+- **bí_danh:** Thần Thánh Ngôn Ngữ「Lời Từ Chối」
 
-## [TERM-497] 『Thần Thánh Ngôn Ngữ「Lời Từ Chối」』
-- **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ「Lời Từ Chối」』
-
-## [TERM-498] 『Thần Thụ Tháp』
+## [TERM-487] 『Thần Thụ Tháp』
 - **tên_chuẩn:** 『Thần Thụ Tháp』
 
-## [TERM-499] 『Thần Tử』
+## [TERM-488] 『Thần Tử』
 - **tên_chuẩn:** 『Thần Tử』
 
-## [TERM-500] 『Thần Uy Vạn Biệt』
+## [TERM-489] 『Thần Uy Vạn Biệt』
 - **tên_chuẩn:** 『Thần Uy Vạn Biệt』
 
-## [TERM-501] 『Thần Điện Kết Giới』
+## [TERM-490] 『Thần Điện Kết Giới』
 - **tên_chuẩn:** 『Thần Điện Kết Giới』
 
-## [TERM-502] 『Thề Nguyện Trinh Khiết Với Nữ Thần』
+## [TERM-491] 『Thề Nguyện Trinh Khiết Với Nữ Thần』
 - **tên_chuẩn:** 『Thề Nguyện Trinh Khiết Với Nữ Thần』
 
-## [TERM-503] 『Thể Băng』
+## [TERM-492] 『Thể Băng』
 - **tên_chuẩn:** 『Thể Băng』
+- **bí_danh:** Thể Băng (Body Collapse)
 
-## [TERM-504] 『Thể Băng (Body Collapse)』
-- **tên_chuẩn:** 『Thể Băng (Body Collapse)』
-
-## [TERM-505] 『Thệ Ước』
+## [TERM-494] 『Thệ Ước』
 - **tên_chuẩn:** 『Thệ Ước』
 
-## [TERM-506] 『Thỏa Thuận Đại Xá』
+## [TERM-495] 『Thỏa Thuận Đại Xá』
 - **tên_chuẩn:** 『Thỏa Thuận Đại Xá』
 
-## [TERM-507] 『Thổ Tinh Pháo』
+## [TERM-496] 『Thổ Tinh Pháo』
 - **tên_chuẩn:** 『Thổ Tinh Pháo』
 
-## [TERM-508] 『Thổ Trư』
+## [TERM-497] 『Thổ Trư』
 - **tên_chuẩn:** 『Thổ Trư』
 
-## [TERM-509] 『Thợ Săn』
-- **tên_chuẩn:** 『Thợ Săn』
-
-## [TERM-510] 『Thụy Miên (Siesta)』
+## [TERM-499] 『Thụy Miên (Siesta)』
 - **tên_chuẩn:** 『Thụy Miên (Siesta)』
 
-## [TERM-511] 『Thủ Cấp Của Gove Thủ Lĩnh』
+## [TERM-500] 『Thủ Cấp Của Gove Thủ Lĩnh』
 - **tên_chuẩn:** 『Thủ Cấp Của Gove Thủ Lĩnh』
 
-## [TERM-512] 『Thủ Hộ Thiên Sứ』
+## [TERM-501] 『Thủ Hộ Thiên Sứ』
 - **tên_chuẩn:** 『Thủ Hộ Thiên Sứ』
 
-## [TERM-513] 『Thủy Thuẫn』
+## [TERM-502] 『Thủy Thuẫn』
 - **tên_chuẩn:** 『Thủy Thuẫn』
 
-## [TERM-514] 『Thủy Tiên』
+## [TERM-503] 『Thủy Tiên』
 - **tên_chuẩn:** 『Thủy Tiên』
+- **bí_danh:** Thủy Tiên (Water Whip)
 
-## [TERM-515] 『Thủy Tiên (Water Whip)』
-- **tên_chuẩn:** 『Thủy Tiên (Water Whip)』
-
-## [TERM-516] 『Thủy Tiễn』
+## [TERM-505] 『Thủy Tiễn』
 - **tên_chuẩn:** 『Thủy Tiễn』
 
-## [TERM-517] 『Thủy Vụ』
+## [TERM-506] 『Thủy Vụ』
 - **tên_chuẩn:** 『Thủy Vụ』
 
-## [TERM-518] 『Thử nghiệm dược X』
+## [TERM-507] 『Thử nghiệm dược X』
 - **tên_chuẩn:** 『Thử nghiệm dược X』
 
-## [TERM-519] 『Tinh Linh Chiến Sĩ』
+## [TERM-508] 『Tinh Linh Chiến Sĩ』
 - **tên_chuẩn:** 『Tinh Linh Chiến Sĩ』
 
-## [TERM-520] 『Tinh Linh Dược Hiệu』
+## [TERM-509] 『Tinh Linh Dược Hiệu』
 - **tên_chuẩn:** 『Tinh Linh Dược Hiệu』
 
-## [TERM-521] 『Tinh Linh Khôi Lỗi』
+## [TERM-510] 『Tinh Linh Khôi Lỗi』
 - **tên_chuẩn:** 『Tinh Linh Khôi Lỗi』
 
-## [TERM-522] 『Tinh Linh Lửa』
+## [TERM-511] 『Tinh Linh Lửa』
 - **tên_chuẩn:** 『Tinh Linh Lửa』
 
-## [TERM-523] 『Tinh Linh Ánh Sáng Tí Hon』
+## [TERM-512] 『Tinh Linh Ánh Sáng Tí Hon』
 - **tên_chuẩn:** 『Tinh Linh Ánh Sáng Tí Hon』
 
-## [TERM-524] 『Tiểu Hình Phục Chế Trận』
+## [TERM-513] 『Tiểu Hình Phục Chế Trận』
 - **tên_chuẩn:** 『Tiểu Hình Phục Chế Trận』
 
-## [TERM-525] 『Tiểu thuẫn Ngân Thiết』
+## [TERM-514] 『Tiểu thuẫn Ngân Thiết』
 - **tên_chuẩn:** 『Tiểu thuẫn Ngân Thiết』
 
-## [TERM-526] 『Tiểu Điểu Tương』
+## [TERM-515] 『Tiểu Điểu Tương』
 - **tên_chuẩn:** 『Tiểu Điểu Tương』
 
-## [TERM-527] 『Tokkan Kouji-kun Mẫu 1』
+## [TERM-516] 『Tokkan Kouji-kun Mẫu 1』
 - **tên_chuẩn:** 『Tokkan Kouji-kun Mẫu 1』
 
-## [TERM-528] 『Toàn Phong』
+## [TERM-517] 『Toàn Phong』
 - **tên_chuẩn:** 『Toàn Phong』
 
-## [TERM-529] 『Trang phục Goma』
+## [TERM-518] 『Trang phục Goma』
 - **tên_chuẩn:** 『Trang phục Goma』
 
-## [TERM-530] 『Triệu Hoán』
+## [TERM-519] 『Triệu Hoán』
 - **tên_chuẩn:** 『Triệu Hoán』
 
-## [TERM-531] 『Triệu Hoán Băng Tinh Linh』
+## [TERM-520] 『Triệu Hoán Băng Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Băng Tinh Linh』
 
-## [TERM-532] 『Triệu Hoán Cao Cấp Băng Tinh Linh』
+## [TERM-521] 『Triệu Hoán Cao Cấp Băng Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Cao Cấp Băng Tinh Linh』
 
-## [TERM-533] 『Triệu Hoán Cao Cấp Thổ Tinh Linh』
+## [TERM-522] 『Triệu Hoán Cao Cấp Thổ Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Cao Cấp Thổ Tinh Linh』
 
-## [TERM-534] 『Triệu Hoán Cao Cấp Tinh Linh』
+## [TERM-523] 『Triệu Hoán Cao Cấp Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Cao Cấp Tinh Linh』
 
-## [TERM-535] 『Triệu Hoán Linh Thú』
+## [TERM-524] 『Triệu Hoán Linh Thú』
 - **tên_chuẩn:** 『Triệu Hoán Linh Thú』
 
-## [TERM-536] 『Triệu Hoán Quang Tinh Linh』
+## [TERM-525] 『Triệu Hoán Quang Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Quang Tinh Linh』
 
-## [TERM-537] 『Triệu Hoán Trung Cấp Băng Tinh Linh』
+## [TERM-526] 『Triệu Hoán Trung Cấp Băng Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Trung Cấp Băng Tinh Linh』
 
-## [TERM-538] 『Triệu Hoán Trung Cấp Thổ Tinh Linh』
+## [TERM-527] 『Triệu Hoán Trung Cấp Thổ Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Trung Cấp Thổ Tinh Linh』
 
-## [TERM-539] 『Triệu Hoán Trung Cấp Tinh Linh』
+## [TERM-528] 『Triệu Hoán Trung Cấp Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Trung Cấp Tinh Linh』
 
-## [TERM-540] 『Triệu Hồi』
+## [TERM-529] 『Triệu Hồi』
 - **tên_chuẩn:** 『Triệu Hồi』
 
-## [TERM-541] 『Triệu Hồi Skeleton』
+## [TERM-530] 『Triệu Hồi Skeleton』
 - **tên_chuẩn:** 『Triệu Hồi Skeleton』
 
-## [TERM-542] 『Triệu hoán Golem』
+## [TERM-531] 『Triệu hoán Golem』
 - **tên_chuẩn:** 『Triệu hoán Golem』
 
-## [TERM-543] 『Trói Mạng Nhện』
+## [TERM-532] 『Trói Mạng Nhện』
 - **tên_chuẩn:** 『Trói Mạng Nhện』
 
-## [TERM-544] 『Trói Tóc Đen』
+## [TERM-533] 『Trói Tóc Đen』
 - **tên_chuẩn:** 『Trói Tóc Đen』
 
-## [TERM-545] 『Trở Kháng』
+## [TERM-534] 『Trở Kháng』
 - **tên_chuẩn:** 『Trở Kháng』
 
-## [TERM-546] 『Trục Xuất Hình』
+## [TERM-535] 『Trục Xuất Hình』
 - **tên_chuẩn:** 『Trục Xuất Hình』
 
-## [TERM-547] 『Trứng Salamander』
+## [TERM-536] 『Trứng Salamander』
 - **tên_chuẩn:** 『Trứng Salamander』
 
-## [TERM-548] 『Trực Giác』
+## [TERM-537] 『Trực Giác』
 - **tên_chuẩn:** 『Trực Giác』
 
-## [TERM-549] 『Trực Giác Dược Học』
-- **tên_chuẩn:** 『Trực Giác Dược Học』
-
-## [TERM-550] 『Trực nhật Giặt giũ』
+## [TERM-539] 『Trực nhật Giặt giũ』
 - **tên_chuẩn:** 『Trực nhật Giặt giũ』
 
-## [TERM-551] 『Trực nhật Quét dọn』
+## [TERM-540] 『Trực nhật Quét dọn』
 - **tên_chuẩn:** 『Trực nhật Quét dọn』
 
-## [TERM-552] 『Tuyết Hôi Lang』
+## [TERM-541] 『Tuyết Hôi Lang』
 - **tên_chuẩn:** 『Tuyết Hôi Lang』
 
-## [TERM-553] 『Tái Băng Kết』
+## [TERM-542] 『Tái Băng Kết』
 - **tên_chuẩn:** 『Tái Băng Kết』
 
-## [TERM-554] 『Tóc Đen Trói Buộc』
+## [TERM-543] 『Tóc Đen Trói Buộc』
 - **tên_chuẩn:** 『Tóc Đen Trói Buộc』
+- **bí_danh:** Trói Buộc Tóc Đen
 
-## [TERM-555] 『Tóc Đỏ Trói Buộc』
+## [TERM-544] 『Tóc Đỏ Trói Buộc』
 - **tên_chuẩn:** 『Tóc Đỏ Trói Buộc』
 
-## [TERM-556] 『Tùy Tùng』
+## [TERM-545] 『Tùy Tùng』
 - **tên_chuẩn:** 『Tùy Tùng』
 
-## [TERM-557] 『Tùy Tùng - Hầu Gái』
+## [TERM-546] 『Tùy Tùng - Hầu Gái』
 - **tên_chuẩn:** 『Tùy Tùng - Hầu Gái』
 
-## [TERM-558] 『Tùy Tùng - Luyện Thành Sĩ』
-- **tên_chuẩn:** 『Tùy Tùng - Luyện Thành Sĩ』
-
-## [TERM-559] 『Tùy Tùng: Luyện Thành Sĩ』
+## [TERM-548] 『Tùy Tùng: Luyện Thành Sĩ』
 - **tên_chuẩn:** 『Tùy Tùng: Luyện Thành Sĩ』
+- **bí_danh:** Tùy Tùng - Luyện Thành Sĩ
 
-## [TERM-560] 『Túi sưởi tinh linh』
+## [TERM-549] 『Túi sưởi tinh linh』
 - **tên_chuẩn:** 『Túi sưởi tinh linh』
 
-## [TERM-561] 『Túi Độc Lớn Của Ếch Vàng』
+## [TERM-550] 『Túi Độc Lớn Của Ếch Vàng』
 - **tên_chuẩn:** 『Túi Độc Lớn Của Ếch Vàng』
 
-## [TERM-562] 『Túi Ấm Áp』
+## [TERM-551] 『Túi Ấm Áp』
 - **tên_chuẩn:** 『Túi Ấm Áp』
 
-## [TERM-563] 『Tăng Huyết』
+## [TERM-552] 『Tăng Huyết』
 - **tên_chuẩn:** 『Tăng Huyết』
 
-## [TERM-564] 『Tượng Nha Chi Tháp』
+## [TERM-553] 『Tượng Nha Chi Tháp』
 - **tên_chuẩn:** 『Tượng Nha Chi Tháp』
 
-## [TERM-565] 『Tượng Yêu Tinh』
+## [TERM-554] 『Tượng Yêu Tinh』
 - **tên_chuẩn:** 『Tượng Yêu Tinh』
 
-## [TERM-566] 『Tấn Lôi』
+## [TERM-555] 『Tấn Lôi』
 - **tên_chuẩn:** 『Tấn Lôi』
 
-## [TERM-567] 『Tấu Giả』
+## [TERM-556] 『Tấu Giả』
 - **tên_chuẩn:** 『Tấu Giả』
 
-## [TERM-568] 『Tập Kích Ẩn Mình』
+## [TERM-557] 『Tập Kích Ẩn Mình』
 - **tên_chuẩn:** 『Tập Kích Ẩn Mình』
 
-## [TERM-569] 『Tật Khu』
+## [TERM-558] 『Tật Khu』
 - **tên_chuẩn:** 『Tật Khu』
 
-## [TERM-570] 『Tật Phong』
+## [TERM-559] 『Tật Phong』
 - **tên_chuẩn:** 『Tật Phong』
 
-## [TERM-571] 『Tốc Hành』
+## [TERM-560] 『Tốc Hành』
 - **tên_chuẩn:** 『Tốc Hành』
 
-## [TERM-572] 『Tử Phong Bộc Kích』
+## [TERM-561] 『Tử Phong Bộc Kích』
 - **tên_chuẩn:** 『Tử Phong Bộc Kích』
 
-## [TERM-573] 『Vi Hồi Phục』
+## [TERM-562] 『Vi Hồi Phục』
 - **tên_chuẩn:** 『Vi Hồi Phục』
 
-## [TERM-574] 『Viêm Ngọc』
+## [TERM-563] 『Viêm Ngọc』
 - **tên_chuẩn:** 『Viêm Ngọc』
 
-## [TERM-575] 『Viên thuẫn Ngân Thiết』
+## [TERM-564] 『Viên thuẫn Ngân Thiết』
 - **tên_chuẩn:** 『Viên thuẫn Ngân Thiết』
 
-## [TERM-576] 『Voi Ma Mút Gai』
+## [TERM-565] 『Voi Ma Mút Gai』
 - **tên_chuẩn:** 『Voi Ma Mút Gai』
 
-## [TERM-577] 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』
+## [TERM-566] 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』
 - **tên_chuẩn:** 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』
+- **bí_danh:** Vong Vương Tích [Nghiệp Ma Phùng Ma] / Vong Vương Tích 「Nghiệp Ma Phùng Ma」
 
-## [TERM-578] 『VÒNG XOÁY U MINH』
+## [TERM-567] 『VÒNG XOÁY U MINH』
 - **tên_chuẩn:** 『VÒNG XOÁY U MINH』
 
-## [TERM-579] 『VÔ HẠN LUYỆN NGỤC』
+## [TERM-568] 『VÔ HẠN LUYỆN NGỤC』
 - **tên_chuẩn:** 『VÔ HẠN LUYỆN NGỤC』
 
-## [TERM-580] 『Vây Lớn Của Kelpie』
+## [TERM-569] 『Vây Lớn Của Kelpie』
 - **tên_chuẩn:** 『Vây Lớn Của Kelpie』
 
-## [TERM-581] 『Vòng Cổ Hồng Liên』
+## [TERM-570] 『Vòng Cổ Hồng Liên』
 - **tên_chuẩn:** 『Vòng Cổ Hồng Liên』
 
-## [TERM-582] 『Vòng Tay Sinh Lực』
+## [TERM-571] 『Vòng Tay Sinh Lực』
 - **tên_chuẩn:** 『Vòng Tay Sinh Lực』
 
-## [TERM-583] 『Vòng Tròn Xanh Lá』
+## [TERM-572] 『Vòng Tròn Xanh Lá』
 - **tên_chuẩn:** 『Vòng Tròn Xanh Lá』
 
-## [TERM-584] 『Vô Mệnh Thủ Đoạn』
+## [TERM-573] 『Vô Mệnh Thủ Đoạn』
 - **tên_chuẩn:** 『Vô Mệnh Thủ Đoạn』
 
-## [TERM-585] 『Võ』
-- **tên_chuẩn:** 『Võ』
-
-## [TERM-586] 『Vĩnh Cửu』
+## [TERM-575] 『Vĩnh Cửu』
 - **tên_chuẩn:** 『Vĩnh Cửu』
 
-## [TERM-587] 『Vĩnh Hằng』
+## [TERM-576] 『Vĩnh Hằng』
 - **tên_chuẩn:** 『Vĩnh Hằng』
 
-## [TERM-588] 『Vạc Của Phù Thủy』
+## [TERM-577] 『Vạc Của Phù Thủy』
 - **tên_chuẩn:** 『Vạc Của Phù Thủy』
 
-## [TERM-589] 『Vật Phẩm Phục Chế』
+## [TERM-578] 『Vật Phẩm Phục Chế』
 - **tên_chuẩn:** 『Vật Phẩm Phục Chế』
 
-## [TERM-590] 『VẾT CÀO KHẮC LÊN NHAM THẠCH』
+## [TERM-579] 『VẾT CÀO KHẮC LÊN NHAM THẠCH』
 - **tên_chuẩn:** 『VẾT CÀO KHẮC LÊN NHAM THẠCH』
 
-## [TERM-591] 『Vực Sâu Vô Tận』
+## [TERM-580] 『Vực Sâu Vô Tận』
 - **tên_chuẩn:** 『Vực Sâu Vô Tận』
 
-## [TERM-592] 『Wild 7』
+## [TERM-581] 『Wild 7』
 - **tên_chuẩn:** 『Wild 7』
 
-## [TERM-593] 『Worm Head』
+## [TERM-582] 『Worm Head』
 - **tên_chuẩn:** 『Worm Head』
 
-## [TERM-594] 『Xung Ba』
+## [TERM-583] 『Xung Ba』
 - **tên_chuẩn:** 『Xung Ba』
 
-## [TERM-595] 『Xung Phá』
+## [TERM-584] 『Xung Phá』
 - **tên_chuẩn:** 『Xung Phá』
 
-## [TERM-596] 『Xuyên Kích』
+## [TERM-585] 『Xuyên Kích』
 - **tên_chuẩn:** 『Xuyên Kích』
 
-## [TERM-597] 『Xuyên Quán Hoàn』
+## [TERM-586] 『Xuyên Quán Hoàn』
 - **tên_chuẩn:** 『Xuyên Quán Hoàn』
 
-## [TERM-598] 『XÍCH PHONG CHI NHẬN』
+## [TERM-587] 『XÍCH PHONG CHI NHẬN』
 - **tên_chuẩn:** 『XÍCH PHONG CHI NHẬN』
 
-## [TERM-599] 『Xác Rối』
+## [TERM-588] 『Xác Rối』
 - **tên_chuẩn:** 『Xác Rối』
 
-## [TERM-600] 『Xác Rối - Nhện』
+## [TERM-589] 『Xác Rối - Nhện』
 - **tên_chuẩn:** 『Xác Rối - Nhện』
 
-## [TERM-601] 『Xác Rối - Rắn』
+## [TERM-590] 『Xác Rối - Rắn』
 - **tên_chuẩn:** 『Xác Rối - Rắn』
 
-## [TERM-602] 『Xích Lang』
+## [TERM-591] 『Xích Lang』
 - **tên_chuẩn:** 『Xích Lang』
 
-## [TERM-603] 『Xích Long Ngạc』
+## [TERM-592] 『Xích Long Ngạc』
 - **tên_chuẩn:** 『Xích Long Ngạc』
 
-## [TERM-604] 『Xích Nhiệt Bệnh』
+## [TERM-593] 『Xích Nhiệt Bệnh』
 - **tên_chuẩn:** 『Xích Nhiệt Bệnh』
+- **bí_danh:** Xích Nhiệt Bệnh (Red Fever)
 
-## [TERM-605] 『Xích Nhiệt Bệnh (Red Fever)』
-- **tên_chuẩn:** 『Xích Nhiệt Bệnh (Red Fever)』
-
-## [TERM-606] 『Xích Nhiệt Nhất Thiểm』
+## [TERM-595] 『Xích Nhiệt Nhất Thiểm』
 - **tên_chuẩn:** 『Xích Nhiệt Nhất Thiểm』
 
-## [TERM-607] 『Xích Phát Phược』
+## [TERM-596] 『Xích Phát Phược』
 - **tên_chuẩn:** 『Xích Phát Phược』
 
-## [TERM-608] 『Yellow Paralyzer』
+## [TERM-597] 『Yellow Paralyzer』
 - **tên_chuẩn:** 『Yellow Paralyzer』
 
-## [TERM-609] 『Yên Ngọc』
+## [TERM-598] 『Yên Ngọc』
 - **tên_chuẩn:** 『Yên Ngọc』
 
-## [TERM-610] 『Yêu Tinh Điệp Báo Tử』
+## [TERM-599] 『Yêu Tinh Điệp Báo Tử』
 - **tên_chuẩn:** 『Yêu Tinh Điệp Báo Tử』
 
-## [TERM-611] 『Zagan's Pride』
+## [TERM-600] 『Zagan's Pride』
 - **tên_chuẩn:** 『Zagan's Pride』
 
-## [TERM-612] 『Zeal』
+## [TERM-601] 『Zeal』
 - **tên_chuẩn:** 『Zeal』
 
-## [TERM-613] 『khu phế thải』
-- **tên_chuẩn:** 『khu phế thải』
-
-## [TERM-614] 『phản phệ』
-- **tên_chuẩn:** 『phản phệ』
-
-## [TERM-615] 『ÁC LINH NHẬP』
+## [TERM-604] 『ÁC LINH NHẬP』
 - **tên_chuẩn:** 『ÁC LINH NHẬP』
 
-## [TERM-616] 『Áo Choàng Kháng Nhiệt Thử Nghiệm』
+## [TERM-605] 『Áo Choàng Kháng Nhiệt Thử Nghiệm』
 - **tên_chuẩn:** 『Áo Choàng Kháng Nhiệt Thử Nghiệm』
 
-## [TERM-617] 『Áo Choàng Tản Nhiệt』
+## [TERM-606] 『Áo Choàng Tản Nhiệt』
 - **tên_chuẩn:** 『Áo Choàng Tản Nhiệt』
 
-## [TERM-618] 『Áo Khoác Tản Nhiệt』
+## [TERM-607] 『Áo Khoác Tản Nhiệt』
 - **tên_chuẩn:** 『Áo Khoác Tản Nhiệt』
 
-## [TERM-619] 『Áo choàng Băng Mỏng』
+## [TERM-608] 『Áo choàng Băng Mỏng』
 - **tên_chuẩn:** 『Áo choàng Băng Mỏng』
 
-## [TERM-620] 『Áo khoác Da Bò』
+## [TERM-609] 『Áo khoác Da Bò』
 - **tên_chuẩn:** 『Áo khoác Da Bò』
 
-## [TERM-621] 『Áo khoác Sói』
+## [TERM-610] 『Áo khoác Sói』
 - **tên_chuẩn:** 『Áo khoác Sói』
 
-## [TERM-622] 『Áo khoác thỏ』
+## [TERM-611] 『Áo khoác thỏ』
 - **tên_chuẩn:** 『Áo khoác thỏ』
 
-## [TERM-623] 『Áo lót da mềm』
+## [TERM-612] 『Áo lót da mềm』
 - **tên_chuẩn:** 『Áo lót da mềm』
 
-## [TERM-624] 『Áo măng tô Grand Boar』
+## [TERM-613] 『Áo măng tô Grand Boar』
 - **tên_chuẩn:** 『Áo măng tô Grand Boar』
 
-## [TERM-625] 『Áo phao Banded』
+## [TERM-614] 『Áo phao Banded』
 - **tên_chuẩn:** 『Áo phao Banded』
 
-## [TERM-626] 『Áo thun Pha lê』
+## [TERM-615] 『Áo thun Pha lê』
 - **tên_chuẩn:** 『Áo thun Pha lê』
 
-## [TERM-627] 『Áo vest Sói』
+## [TERM-616] 『Áo vest Sói』
 - **tên_chuẩn:** 『Áo vest Sói』
 
-## [TERM-628] 『Ôn Phong Kết Giới - Diễm Nhật Hòa』
+## [TERM-617] 『Ôn Phong Kết Giới - Diễm Nhật Hòa』
 - **tên_chuẩn:** 『Ôn Phong Kết Giới - Diễm Nhật Hòa』
 
-## [TERM-629] 『Ý Niệm Luật Lệnh』
+## [TERM-618] 『Ý Niệm Luật Lệnh』
 - **tên_chuẩn:** 『Ý Niệm Luật Lệnh』
 
-## [TERM-630] 『Đa Trùng Liên Tỏa Triệu Hoán Trận』
+## [TERM-619] 『Đa Trùng Liên Tỏa Triệu Hoán Trận』
 - **tên_chuẩn:** 『Đa Trùng Liên Tỏa Triệu Hoán Trận』
 
-## [TERM-631] 『Đa Trọng Liên Tỏa Triệu Hoán Trận』
+## [TERM-620] 『Đa Trọng Liên Tỏa Triệu Hoán Trận』
 - **tên_chuẩn:** 『Đa Trọng Liên Tỏa Triệu Hoán Trận』
 
-## [TERM-632] 『Đai Lưng Terra』
+## [TERM-621] 『Đai Lưng Terra』
 - **tên_chuẩn:** 『Đai Lưng Terra』
 
-## [TERM-633] 『Đi săn』
-- **tên_chuẩn:** 『Đi săn』
-
-## [TERM-634] 『Điện Lưu Thủy Hoàn』
+## [TERM-623] 『Điện Lưu Thủy Hoàn』
 - **tên_chuẩn:** 『Điện Lưu Thủy Hoàn』
 
-## [TERM-635] 『Điệp Vũ Ngược』
+## [TERM-624] 『Điệp Vũ Ngược』
 - **tên_chuẩn:** 『Điệp Vũ Ngược』
 
-## [TERM-636] 『Điệu Nhảy Khâu Bóng』
+## [TERM-625] 『Điệu Nhảy Khâu Bóng』
 - **tên_chuẩn:** 『Điệu Nhảy Khâu Bóng』
 
-## [TERM-637] 『Đào Xoài (Đào xoài)』
+## [TERM-626] 『Đào Xoài (Đào xoài)』
 - **tên_chuẩn:** 『Đào Xoài (Đào xoài)』
 
-## [TERM-638] 『Đào Ảnh』
+## [TERM-627] 『Đào Ảnh』
 - **tên_chuẩn:** 『Đào Ảnh』
 
-## [TERM-639] 『Đã giải quyết xong』
-- **tên_chuẩn:** 『Đã giải quyết xong』
-
-## [TERM-640] 『Đơn Giản Luyện Thành Trận』
+## [TERM-629] 『Đơn Giản Luyện Thành Trận』
 - **tên_chuẩn:** 『Đơn Giản Luyện Thành Trận』
+- **bí_danh:** Luyện Thành Trận Giản Đơn
 
-## [TERM-641] 『Đơn Giản Triệu Hoán Trận』
+## [TERM-630] 『Đơn Giản Triệu Hoán Trận』
 - **tên_chuẩn:** 『Đơn Giản Triệu Hoán Trận』
 
-## [TERM-642] 『ĐẠI ĐOẠN KÍCH PHÁ』
+## [TERM-631] 『ĐẠI ĐOẠN KÍCH PHÁ』
 - **tên_chuẩn:** 『ĐẠI ĐOẠN KÍCH PHÁ』
 
-## [TERM-643] 『ĐẠN HỒI』
+## [TERM-632] 『ĐẠN HỒI』
 - **tên_chuẩn:** 『ĐẠN HỒI』
 
-## [TERM-644] 『Đại Chiến Sĩ Gira-Goma』
+## [TERM-633] 『Đại Chiến Sĩ Gira-Goma』
 - **tên_chuẩn:** 『Đại Chiến Sĩ Gira-Goma』
 
-## [TERM-645] 『Đại Chiến Sĩ Gira-Goma Gizaginzu』
+## [TERM-634] 『Đại Chiến Sĩ Gira-Goma Gizaginzu』
 - **tên_chuẩn:** 『Đại Chiến Sĩ Gira-Goma Gizaginzu』
 
-## [TERM-646] 『Đại Cự Thần』
+## [TERM-635] 『Đại Cự Thần』
 - **tên_chuẩn:** 『Đại Cự Thần』
 
-## [TERM-647] 『Đại Hắc Anh - Uy Thiên Xung Giác』
+## [TERM-636] 『Đại Hắc Anh - Uy Thiên Xung Giác』
 - **tên_chuẩn:** 『Đại Hắc Anh - Uy Thiên Xung Giác』
 
-## [TERM-648] 『Đại Hỏa Tinh Linh』
+## [TERM-637] 『Đại Hỏa Tinh Linh』
 - **tên_chuẩn:** 『Đại Hỏa Tinh Linh』
 
-## [TERM-649] 『Đại Khẩu』
+## [TERM-638] 『Đại Khẩu』
 - **tên_chuẩn:** 『Đại Khẩu』
 
-## [TERM-650] 『Đại Ma Đạo Sĩ』
+## [TERM-639] 『Đại Ma Đạo Sĩ』
 - **tên_chuẩn:** 『Đại Ma Đạo Sĩ』
 
-## [TERM-651] 『Đại Phong Tinh Linh』
+## [TERM-640] 『Đại Phong Tinh Linh』
 - **tên_chuẩn:** 『Đại Phong Tinh Linh』
 
-## [TERM-652] 『Đại Phá Đoạn』
+## [TERM-641] 『Đại Phá Đoạn』
 - **tên_chuẩn:** 『Đại Phá Đoạn』
 
-## [TERM-653] 『Đại Thổ Tinh Linh』
+## [TERM-642] 『Đại Thổ Tinh Linh』
 - **tên_chuẩn:** 『Đại Thổ Tinh Linh』
 
-## [TERM-654] 『Đại Thủ Hộ Thiên Sứ』
+## [TERM-643] 『Đại Thủ Hộ Thiên Sứ』
 - **tên_chuẩn:** 『Đại Thủ Hộ Thiên Sứ』
 
-## [TERM-655] 『Đại Tế』
+## [TERM-644] 『Đại Tế』
 - **tên_chuẩn:** 『Đại Tế』
 
-## [TERM-656] 『Đại thuẫn Ngân Thiết』
+## [TERM-645] 『Đại thuẫn Ngân Thiết』
 - **tên_chuẩn:** 『Đại thuẫn Ngân Thiết』
 
-## [TERM-657] 『Đại Đả』
+## [TERM-646] 『Đại Đả』
 - **tên_chuẩn:** 『Đại Đả』
 
-## [TERM-658] 『Đại Địa Ma Nhân』
+## [TERM-647] 『Đại Địa Ma Nhân』
 - **tên_chuẩn:** 『Đại Địa Ma Nhân』
 
-## [TERM-659] 『Đạn Cháy』
+## [TERM-648] 『Đạn Cháy』
 - **tên_chuẩn:** 『Đạn Cháy』
 
-## [TERM-660] 『Đầm Lầy Thối Rữa』
+## [TERM-649] 『Đầm Lầy Thối Rữa』
 - **tên_chuẩn:** 『Đầm Lầy Thối Rữa』
+- **bí_danh:** Đầm Lầy Thối Rữa (Swamp of Decay)
 
-## [TERM-661] 『Đầm Lầy Thối Rữa (Swamp of Decay)』
-- **tên_chuẩn:** 『Đầm Lầy Thối Rữa (Swamp of Decay)』
-
-## [TERM-662] 『Đầu Lâu Của Thực Nhân Quỷ』
+## [TERM-651] 『Đầu Lâu Của Thực Nhân Quỷ』
 - **tên_chuẩn:** 『Đầu Lâu Của Thực Nhân Quỷ』
 
-## [TERM-663] 『Đầu Lâu Của Triệu Hoán Sư』
+## [TERM-652] 『Đầu Lâu Của Triệu Hoán Sư』
 - **tên_chuẩn:** 『Đầu Lâu Của Triệu Hoán Sư』
 
-## [TERM-664] 『Đầu Lâu Của Xạ Thủ』
+## [TERM-653] 『Đầu Lâu Của Xạ Thủ』
 - **tên_chuẩn:** 『Đầu Lâu Của Xạ Thủ』
 
-## [TERM-665] 『Đầu hai ngả』
-- **tên_chuẩn:** 『Đầu hai ngả』
-
-## [TERM-666] 『Đậu Bùn』
+## [TERM-655] 『Đậu Bùn』
 - **tên_chuẩn:** 『Đậu Bùn』
 
-## [TERM-667] 『Đặt Cược Vào Thiếu Nữ Ước Hẹn』
+## [TERM-656] 『Đặt Cược Vào Thiếu Nữ Ước Hẹn』
 - **tên_chuẩn:** 『Đặt Cược Vào Thiếu Nữ Ước Hẹn』
 
-## [TERM-668] 『Đệm Khí』
+## [TERM-657] 『Đệm Khí』
 - **tên_chuẩn:** 『Đệm Khí』
 
-## [TERM-669] 『Đồ bảo hộ tơ nhện』
+## [TERM-658] 『Đồ bảo hộ tơ nhện』
 - **tên_chuẩn:** 『Đồ bảo hộ tơ nhện』
 
-## [TERM-670] 『Đồ ngụy trang Ghillie - Bản Sa mạc』
+## [TERM-659] 『Đồ ngụy trang Ghillie - Bản Sa mạc』
 - **tên_chuẩn:** 『Đồ ngụy trang Ghillie - Bản Sa mạc』
 
-## [TERM-671] 『Đồng phục thủy thủ giả』
+## [TERM-660] 『Đồng phục thủy thủ giả』
 - **tên_chuẩn:** 『Đồng phục thủy thủ giả』
 
-## [TERM-672] 『Đồng Điệu Ba Động』
+## [TERM-661] 『Đồng Điệu Ba Động』
 - **tên_chuẩn:** 『Đồng Điệu Ba Động』
 
-## [TERM-673] 『Độc (Poison)』
+## [TERM-662] 『Độc (Poison)』
 - **tên_chuẩn:** 『Độc (Poison)』
 
-## [TERM-674] 『Độc Tiễn』
+## [TERM-663] 『Độc Tiễn』
 - **tên_chuẩn:** 『Độc Tiễn』
 
-## [TERM-675] 『Độc Tê Liệt Nhện - Ếch』
+## [TERM-664] 『Độc Tê Liệt Nhện - Ếch』
 - **tên_chuẩn:** 『Độc Tê Liệt Nhện - Ếch』
 
-## [TERM-676] 『Độc Yên Ngọc』
+## [TERM-665] 『Độc Yên Ngọc』
 - **tên_chuẩn:** 『Độc Yên Ngọc』
 
-## [TERM-677] 『Độc tê liệt của Ếch Nhện』
+## [TERM-666] 『Độc tê liệt của Ếch Nhện』
 - **tên_chuẩn:** 『Độc tê liệt của Ếch Nhện』
 
-## [TERM-678] 『Đội trưởng Đội Trinh Sát Rem - Cú Tuyết』
+## [TERM-667] 『Đội trưởng Đội Trinh Sát Rem - Cú Tuyết』
 - **tên_chuẩn:** 『Đội trưởng Đội Trinh Sát Rem - Cú Tuyết』
 
-## [TERM-679] 『Đứa con của Nữ thần Elysion』
+## [TERM-668] 『Đứa con của Nữ thần Elysion』
 - **tên_chuẩn:** 『Đứa con của Nữ thần Elysion』
 
-## [TERM-680] 『Đứa con của thần』
+## [TERM-669] 『Đứa con của thần』
 - **tên_chuẩn:** 『Đứa con của thần』
 
-## [TERM-681] 『điều chỉnh』
-- **tên_chuẩn:** 『điều chỉnh』
-
-## [TERM-682] 『Ưng Hói Đỏ』
+## [TERM-671] 『Ưng Hói Đỏ』
 - **tên_chuẩn:** 『Ưng Hói Đỏ』
 
-## [TERM-683] 『Ưng Nhãn』
+## [TERM-672] 『Ưng Nhãn』
 - **tên_chuẩn:** 『Ưng Nhãn』
 
-## [TERM-684] 『Ảnh Nhân Hình』
+## [TERM-673] 『Ảnh Nhân Hình』
 - **tên_chuẩn:** 『Ảnh Nhân Hình』
 
-## [TERM-685] 『Ảnh Nhẫn』
+## [TERM-674] 『Ảnh Nhẫn』
 - **tên_chuẩn:** 『Ảnh Nhẫn』
 
-## [TERM-686] 『Ảnh Tiễn』
+## [TERM-675] 『Ảnh Tiễn』
 - **tên_chuẩn:** 『Ảnh Tiễn』
 
-## [TERM-687] 『Ếch Nhện』
+## [TERM-676] 『Ếch Nhện』
 - **tên_chuẩn:** 『Ếch Nhện』
 
-## [TERM-688] 『Ủng da và Găng tay da』
+## [TERM-677] 『Ủng da và Găng tay da』
 - **tên_chuẩn:** 『Ủng da và Găng tay da』
 
-## [TERM-689] 『Basilisk』
+## [TERM-678] 『Basilisk』
 - **tên_chuẩn:** 『Basilisk』
 
-## [TERM-690] 『Buffalo』
+## [TERM-679] 『Buffalo』
 - **tên_chuẩn:** 『Buffalo』
 
-## [TERM-691] 『Bạch Thái Lang』
+## [TERM-680] 『Bạch Thái Lang』
 - **tên_chuẩn:** 『Bạch Thái Lang』
 
-## [TERM-692] 『Chiến sĩ』
+## [TERM-681] 『Chiến sĩ』
 - **tên_chuẩn:** 『Chiến sĩ』
 
-## [TERM-693] 『Cà Phê Treant』
+## [TERM-682] 『Cà Phê Treant』
 - **tên_chuẩn:** 『Cà Phê Treant』
 
-## [TERM-694] 『Cổng Dịch Chuyển』
+## [TERM-683] 『Cổng Dịch Chuyển』
 - **tên_chuẩn:** 『Cổng Dịch Chuyển』
 
-## [TERM-695] 『Dark Rerite』
+## [TERM-684] 『Dark Rerite』
 - **tên_chuẩn:** 『Dark Rerite』
 
-## [TERM-696] 『Dực Long』
+## [TERM-685] 『Dực Long』
 - **tên_chuẩn:** 『Dực Long』
 
-## [TERM-697] 『Hắc phục』
+## [TERM-686] 『Hắc phục』
 - **tên_chuẩn:** 『Hắc phục』
 
-## [TERM-698] 『Học viện Hakurei』
+## [TERM-687] 『Học viện Hakurei』
 - **tên_chuẩn:** 『Học viện Hakurei』
 
-## [TERM-699] 『Hỏa Long Salamander』
+## [TERM-688] 『Hỏa Long Salamander』
 - **tên_chuẩn:** 『Hỏa Long Salamander』
 
-## [TERM-700] 『Hỏa Ngưu』
+## [TERM-689] 『Hỏa Ngưu』
 - **tên_chuẩn:** 『Hỏa Ngưu』
 
-## [TERM-701] 『Hỏa Sơn Golem』
+## [TERM-690] 『Hỏa Sơn Golem』
 - **tên_chuẩn:** 『Hỏa Sơn Golem』
 
-## [TERM-702] 『Jarja』
+## [TERM-691] 『Jarja』
 - **tên_chuẩn:** 『Jarja』
 
-## [TERM-703] 『Kính Cận Quỷ Súc』
+## [TERM-692] 『Kính Cận Quỷ Súc』
 - **tên_chuẩn:** 『Kính Cận Quỷ Súc』
 
-## [TERM-704] 『LUYỆN THÀNH TRẬN』
+## [TERM-693] 『LUYỆN THÀNH TRẬN』
 - **tên_chuẩn:** 『LUYỆN THÀNH TRẬN』
 
-## [TERM-705] 『Lava Lizardman』
+## [TERM-694] 『Lava Lizardman』
 - **tên_chuẩn:** 『Lava Lizardman』
 
-## [TERM-706] 『Maid Trưởng』
+## [TERM-695] 『Maid Trưởng』
 - **tên_chuẩn:** 『Maid Trưởng』
 
-## [TERM-707] 『Momoko』
+## [TERM-696] 『Momoko』
 - **tên_chuẩn:** 『Momoko』
 
-## [TERM-708] 『Monster Stampede』
+## [TERM-697] 『Monster Stampede』
 - **tên_chuẩn:** 『Monster Stampede』
 
-## [TERM-709] 『Nhiên Đồn』
+## [TERM-698] 『Nhiên Đồn』
 - **tên_chuẩn:** 『Nhiên Đồn』
 
-## [TERM-710] 『Nữ Thần Elshion』
+## [TERM-699] 『Nữ Thần Elshion』
 - **tên_chuẩn:** 『Nữ Thần Elshion』
 
-## [TERM-711] 『Orichalcum』
+## [TERM-700] 『Orichalcum』
 - **tên_chuẩn:** 『Orichalcum』
 
-## [TERM-712] 『Quang Thạch Thủy Băng』
+## [TERM-701] 『Quang Thạch Thủy Băng』
 - **tên_chuẩn:** 『Quang Thạch Thủy Băng』
 
-## [TERM-713] 『Sakurako』
+## [TERM-702] 『Sakurako』
 - **tên_chuẩn:** 『Sakurako』
 
-## [TERM-714] 『Souma Lưu』
+## [TERM-703] 『Souma Lưu』 (蒼真流)
 - **tên_chuẩn:** 『Souma Lưu』
+- **tên_gốc:** 蒼真流
+- **tránh_dịch_thành:** Phái Souma
+- **mô_tả:** Lưu phái võ thuật / kiếm thuật gia truyền của nhà Souma
 
-## [TERM-715] 『Súng Blaster』
+## [TERM-704] 『Súng Blaster』
 - **tên_chuẩn:** 『Súng Blaster』
 
-## [TERM-716] 『Súng lục ổ quay』
+## [TERM-705] 『Súng lục ổ quay』
 - **tên_chuẩn:** 『Súng lục ổ quay』
 
-## [TERM-717] 『Súng trường Blaster』
+## [TERM-706] 『Súng trường Blaster』
 - **tên_chuẩn:** 『Súng trường Blaster』
 
-## [TERM-718] 『Sứ ma』
+## [TERM-707] 『Sứ ma』
 - **tên_chuẩn:** 『Sứ ma』
 
-## [TERM-719] 『Tam đại loli』
+## [TERM-708] 『Tam đại loli』
 - **tên_chuẩn:** 『Tam đại loli』
 
-## [TERM-720] 『Thánh Hoàng Bệ Hạ』
+## [TERM-709] 『Thánh Hoàng Bệ Hạ』
 - **tên_chuẩn:** 『Thánh Hoàng Bệ Hạ』
 
-## [TERM-721] 『Thần Tử của Lời Nguyền』
+## [TERM-710] 『Thần Tử của Lời Nguyền』
 - **tên_chuẩn:** 『Thần Tử của Lời Nguyền』
 
-## [TERM-722] 『Trường Sĩ Quan』
+## [TERM-711] 『Trường Sĩ Quan』
 - **tên_chuẩn:** 『Trường Sĩ Quan』
 
-## [TERM-723] 『Tà Thần』
+## [TERM-712] 『Tà Thần』
 - **tên_chuẩn:** 『Tà Thần』
 
-## [TERM-724] 『Tà Thần Bóng Tối Chronos』
+## [TERM-713] 『Tà Thần Bóng Tối Chronos』
 - **tên_chuẩn:** 『Tà Thần Bóng Tối Chronos』
 
-## [TERM-725] 『Tà Thần Chronos』
+## [TERM-714] 『Tà Thần Chronos』
 - **tên_chuẩn:** 『Tà Thần Chronos』
 
-## [TERM-726] 『Tàu Ma Đạo』
+## [TERM-715] 『Tàu Ma Đạo』
 - **tên_chuẩn:** 『Tàu Ma Đạo』
 
-## [TERM-727] 『Tứ Đại Mê Cung』
-- **tên_chuẩn:** 『Tứ Đại Mê Cung』
+## [TERM-716] 『Tứ Đại Dungeon』
+- **tên_chuẩn:** 『Tứ Đại Dungeon』
+- **tránh_dịch_thành:** Tứ Đại Mê Cung
 
-## [TERM-728] 『Tứ Đại Thánh Khanh』
+## [TERM-717] 『Tứ Đại Thánh Khanh』
 - **tên_chuẩn:** 『Tứ Đại Thánh Khanh』
 
-## [TERM-729] 『Vong Khước Hình』
+## [TERM-718] 『Vong Khước Hình』
 - **tên_chuẩn:** 『Vong Khước Hình』
 
-## [TERM-730] 『Vạc Phù Thủy』
+## [TERM-719] 『Vạc Phù Thủy』
 - **tên_chuẩn:** 『Vạc Phù Thủy』
 
-## [TERM-731] 『Vạn Cân Trọng Cước』
+## [TERM-720] 『Vạn Cân Trọng Cước』
 - **tên_chuẩn:** 『Vạn Cân Trọng Cước』
 
-## [TERM-732] 『Xích Thái Lang』
+## [TERM-721] 『Xích Thái Lang』
 - **tên_chuẩn:** 『Xích Thái Lang』
 
-## [TERM-733] 『Đại Mê Cung Albion』
-- **tên_chuẩn:** 『Đại Mê Cung Albion』
+## [TERM-722] 『Đại Dungeon Albion』
+- **tên_chuẩn:** 『Đại Dungeon Albion』
+- **tránh_dịch_thành:** Đại Mê Cung Albion
 
-## [TERM-734] 『Đại Mê Cung Sigrun』
-- **tên_chuẩn:** 『Đại Mê Cung Sigrun』
+## [TERM-723] 『Đại Dungeon Sigrun』
+- **tên_chuẩn:** 『Đại Dungeon Sigrun』
+- **tránh_dịch_thành:** Đại Mê Cung Sigrun
 
-## [TERM-735] 『Đại Nham Oa』
+## [TERM-724] 『Đại Nham Oa』
 - **tên_chuẩn:** 『Đại Nham Oa』
 
-## [TERM-736] 『Air Cushion』
+## [TERM-725] 『Air Cushion』
 - **tên_chuẩn:** 『Air Cushion』
 
-## [TERM-737] 『Aqua Serpent』
+## [TERM-726] 『Aqua Serpent』
 - **tên_chuẩn:** 『Aqua Serpent』
 
-## [TERM-738] 『Armored Cry』
+## [TERM-727] 『Armored Cry』
 - **tên_chuẩn:** 『Armored Cry』
 
-## [TERM-739] 『Axit Thuẫn』
+## [TERM-728] 『Axit Thuẫn』
 - **tên_chuẩn:** 『Axit Thuẫn』
 
-## [TERM-740] 『Axit Tiễn』
+## [TERM-729] 『Axit Tiễn』
 - **tên_chuẩn:** 『Axit Tiễn』
 
-## [TERM-741] 『Beni Tachikaze』
+## [TERM-730] 『Beni Tachikaze』
 - **tên_chuẩn:** 『Beni Tachikaze』
 
-## [TERM-742] 『Bio-Metal』
+## [TERM-731] 『Bio-Metal』
 - **tên_chuẩn:** 『Bio-Metal』
 
-## [TERM-743] 『Biểu Tượng Thời Trang』
+## [TERM-732] 『Biểu Tượng Thời Trang』
 - **tên_chuẩn:** 『Biểu Tượng Thời Trang』
 
-## [TERM-744] 『Blast Sword』
+## [TERM-733] 『Blast Sword』
 - **tên_chuẩn:** 『Blast Sword』
 
-## [TERM-745] 『Brave Star Cross』
+## [TERM-734] 『Brave Star Cross』
 - **tên_chuẩn:** 『Brave Star Cross』
 
-## [TERM-746] 『Burst Lance』
+## [TERM-735] 『Burst Lance』
 - **tên_chuẩn:** 『Burst Lance』
 
-## [TERM-747] 『Bách Oản Trảo』
+## [TERM-736] 『Bách Oản Trảo』
 - **tên_chuẩn:** 『Bách Oản Trảo』
 
-## [TERM-748] 『Bé hư thì phải bị đánh đòn vào mông nha~』
-- **tên_chuẩn:** 『Bé hư thì phải bị đánh đòn vào mông nha~』
-
-## [TERM-749] 『Băng Sương』
+## [TERM-737] 『Băng Sương』
 - **tên_chuẩn:** 『Băng Sương』
 
-## [TERM-750] 『Băng đảng』
+## [TERM-738] 『Băng đảng』
 - **tên_chuẩn:** 『Băng đảng』
 
-## [TERM-751] 『Bạch Ngân Vương Thành』
+## [TERM-739] 『Bạch Ngân Vương Thành』
 - **tên_chuẩn:** 『Bạch Ngân Vương Thành』
 
-## [TERM-752] 『Bản Luyện Thành Trận Lập Thể Song Song』
+## [TERM-740] 『Bản Luyện Thành Trận Lập Thể Song Song』
 - **tên_chuẩn:** 『Bản Luyện Thành Trận Lập Thể Song Song』
 
-## [TERM-753] 『Bảo Ngọc Địa Long』
+## [TERM-741] 『Bảo Ngọc Địa Long』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long』
 
-## [TERM-754] 『Bảo Ngọc Địa Long - Raptor』
+## [TERM-742] 『Bảo Ngọc Địa Long - Raptor』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long - Raptor』
 
-## [TERM-755] 『Bảo Quản Thức』
+## [TERM-743] 『Bảo Quản Thức』
 - **tên_chuẩn:** 『Bảo Quản Thức』
 
-## [TERM-756] 『Bỏ trốn Cúc-cu』
+## [TERM-744] 『Bỏ trốn Cúc-cu』
 - **tên_chuẩn:** 『Bỏ trốn Cúc-cu』
 
-## [TERM-757] 『Bờ Hồ Nereis』
+## [TERM-745] 『Bờ Hồ Nereis』
 - **tên_chuẩn:** 『Bờ Hồ Nereis』
 
-## [TERM-758] 『Chaba-goma』
+## [TERM-746] 『Chaba-goma』
 - **tên_chuẩn:** 『Chaba-goma』
 
-## [TERM-759] 『Che Dấu Hiện Diện』
+## [TERM-747] 『Che Dấu Hiện Diện』
 - **tên_chuẩn:** 『Che Dấu Hiện Diện』
 
-## [TERM-760] 『Chiếc Hộp Kotori』
+## [TERM-748] 『Chiếc Hộp Kotori』
 - **tên_chuẩn:** 『Chiếc Hộp Kotori』
 
-## [TERM-761] 『Chân Huyết Đảng』
+## [TERM-749] 『Chân Huyết Đảng』
 - **tên_chuẩn:** 『Chân Huyết Đảng』
 
-## [TERM-762] 『Chân Ma-id Phục』
+## [TERM-750] 『Chân Ma-id Phục』
 - **tên_chuẩn:** 『Chân Ma-id Phục』
 
-## [TERM-763] 『Chân Ngụy Chi Đồng』
+## [TERM-751] 『Chân Ngụy Chi Đồng』
 - **tên_chuẩn:** 『Chân Ngụy Chi Đồng』
 
-## [TERM-764] 『Chân Tổ』
+## [TERM-752] 『Chân Tổ』
 - **tên_chuẩn:** 『Chân Tổ』
 
-## [TERM-765] 『Chân Tổ Chi Huyết』
+## [TERM-753] 『Chân Tổ Chi Huyết』
 - **tên_chuẩn:** 『Chân Tổ Chi Huyết』
 
-## [TERM-766] 『Cuồng Chiến Sĩ』
+## [TERM-754] 『Cuồng Chiến Sĩ』
 - **tên_chuẩn:** 『Cuồng Chiến Sĩ』
 
-## [TERM-767] 『Câm Lặng』
+## [TERM-755] 『Câm Lặng』
 - **tên_chuẩn:** 『Câm Lặng』
 
-## [TERM-768] 『Còn có đứa bé hư nào nữa hông ta~?』
-- **tên_chuẩn:** 『Còn có đứa bé hư nào nữa hông ta~?』
-
-## [TERM-769] 『Có em bé hư kìa~』
-- **tên_chuẩn:** 『Có em bé hư kìa~』
-
-## [TERM-770] 『Có em bé ngoan nào ở đây hông ta~?』
-- **tên_chuẩn:** 『Có em bé ngoan nào ở đây hông ta~?』
-
-## [TERM-771] 『Cơ Bản Luyện Thành Trận』
-- **tên_chuẩn:** 『Cơ Bản Luyện Thành Trận』
-
-## [TERM-772] 『CẢNH BÁO: PHÁT HIỆN TRUY CẬP TRÁI PHÉP』
-- **tên_chuẩn:** 『CẢNH BÁO: PHÁT HIỆN TRUY CẬP TRÁI PHÉP』
-
-## [TERM-773] 『Cảm tri khí tức』
+## [TERM-758] 『Cảm tri khí tức』
 - **tên_chuẩn:** 『Cảm tri khí tức』
 
-## [TERM-774] 『Cầu Nguyện Phì Nhiêu』
+## [TERM-759] 『Cầu Nguyện Phì Nhiêu』
 - **tên_chuẩn:** 『Cầu Nguyện Phì Nhiêu』
 
-## [TERM-775] 『Cộng Minh Âm Ba』
+## [TERM-760] 『Cộng Minh Âm Ba』
 - **tên_chuẩn:** 『Cộng Minh Âm Ba』
 
-## [TERM-776] 『Cục Quản Lý Mê Cung』
-- **tên_chuẩn:** 『Cục Quản Lý Mê Cung』
+## [TERM-862] 『Phái Cứu Tế』
+- **tên_chuẩn:** 『Phái Cứu Tế』
+- **bí_danh:** Cứu Tế Phái
 
-## [TERM-777] 『Cứu Tế Phái』
-- **tên_chuẩn:** 『Cứu Tế Phái』
-
-## [TERM-778] 『Cự Nhân Chi Khôi』
+## [TERM-763] 『Cự Nhân Chi Khôi』
 - **tên_chuẩn:** 『Cự Nhân Chi Khôi』
 
-## [TERM-779] 『Cự Nhân Chi Khải』
+## [TERM-764] 『Cự Nhân Chi Khải』
 - **tên_chuẩn:** 『Cự Nhân Chi Khải』
 
-## [TERM-780] 『Cự Thần Chiến Trang』
+## [TERM-765] 『Cự Thần Chiến Trang』
 - **tên_chuẩn:** 『Cự Thần Chiến Trang』
 
-## [TERM-781] 『Daidan Gekiha』
+## [TERM-766] 『Daidan Gekiha』
 - **tên_chuẩn:** 『Daidan Gekiha』
 
-## [TERM-782] 『Dao rác』
+## [TERM-767] 『Dao rác』
 - **tên_chuẩn:** 『Dao rác』
 
-## [TERM-783] 『Dread Chrome』
+## [TERM-768] 『Dread Chrome』
 - **tên_chuẩn:** 『Dread Chrome』
 
-## [TERM-784] 『Dread Dite』
+## [TERM-769] 『Dread Dite』
 - **tên_chuẩn:** 『Dread Dite』
 
-## [TERM-785] 『Dread Gasta』
+## [TERM-770] 『Dread Gasta』
 - **tên_chuẩn:** 『Dread Gasta』
 
-## [TERM-786] 『Dread Horn』
+## [TERM-771] 『Dread Horn』
 - **tên_chuẩn:** 『Dread Horn』
 
-## [TERM-787] 『Duyên』
+## [TERM-772] 『Duyên』
 - **tên_chuẩn:** 『Duyên』
 
-## [TERM-788] 『DŨNG KHÍ CHI QUANG』
+## [TERM-773] 『DŨNG KHÍ CHI QUANG』
 - **tên_chuẩn:** 『DŨNG KHÍ CHI QUANG』
 
-## [TERM-789] 『Dược Hiệu Thức』
+## [TERM-774] 『Dược Hiệu Thức』
 - **tên_chuẩn:** 『Dược Hiệu Thức』
 
-## [TERM-790] 『Dược Sĩ』
+## [TERM-775] 『Dược Sĩ』
 - **tên_chuẩn:** 『Dược Sĩ』
 
-## [TERM-791] 『Dấu Ấn Mèo Hoang』
+## [TERM-776] 『Dấu Ấn Mèo Hoang』
 - **tên_chuẩn:** 『Dấu Ấn Mèo Hoang』
 
-## [TERM-792] 『Eldreich』
+## [TERM-777] 『Eldreich』
 - **tên_chuẩn:** 『Eldreich』
 
-## [TERM-793] 『Esmeralda』
+## [TERM-778] 『Esmeralda』
 - **tên_chuẩn:** 『Esmeralda』
 
-## [TERM-794] 『Exo-Gogma』
+## [TERM-779] 『Exo-Gogma』
 - **tên_chuẩn:** 『Exo-Gogma』
 
-## [TERM-795] 『Force Edge』
+## [TERM-780] 『Force Edge』
 - **tên_chuẩn:** 『Force Edge』
 
-## [TERM-796] 『Full Armor Hell Guard』
+## [TERM-781] 『Full Armor Hell Guard』
 - **tên_chuẩn:** 『Full Armor Hell Guard』
 
-## [TERM-797] 『Fuma』
+## [TERM-782] 『Fuma』
 - **tên_chuẩn:** 『Fuma』
 
-## [TERM-798] 『GAIA POWER』
+## [TERM-783] 『GAIA POWER』
 - **tên_chuẩn:** 『GAIA POWER』
 
-## [TERM-799] 『Giác Quan Dược Học』
+## [TERM-784] 『Giác Quan Dược Học』
 - **tên_chuẩn:** 『Giác Quan Dược Học』
 
-## [TERM-800] 『Gà Biển Tẩu Thoát』
+## [TERM-785] 『Gà Biển Tẩu Thoát』
 - **tên_chuẩn:** 『Gà Biển Tẩu Thoát』
 
-## [TERM-801] 『Gà Vàng Đào Tẩu』
+## [TERM-786] 『Gà Vàng Đào Tẩu』
 - **tên_chuẩn:** 『Gà Vàng Đào Tẩu』
 
-## [TERM-802] 『Gậy Kẻ Khờ』
+## [TERM-787] 『Gậy Kẻ Khờ』
 - **tên_chuẩn:** 『Gậy Kẻ Khờ』
 
-## [TERM-803] 『Hellgate Guardian』
+## [TERM-788] 『Hellgate Guardian』
 - **tên_chuẩn:** 『Hellgate Guardian』
 
-## [TERM-804] 『Hiệp Sĩ』
+## [TERM-789] 『Hiệp Sĩ』
 - **tên_chuẩn:** 『Hiệp Sĩ』
 
-## [TERM-805] 『Hoàn Toàn Biến Thái Hệ』
-- **tên_chuẩn:** 『Hoàn Toàn Biến Thái Hệ』
-
-## [TERM-806] 『Huyết Thao』
+## [TERM-791] 『Huyết Thao』
 - **tên_chuẩn:** 『Huyết Thao』
 
-## [TERM-807] 『Huyết Toát』
+## [TERM-792] 『Huyết Toát』
 - **tên_chuẩn:** 『Huyết Toát』
 
-## [TERM-808] 『Hòm Thánh Đen』
+## [TERM-793] 『Hòm Thánh Đen』
 - **tên_chuẩn:** 『Hòm Thánh Đen』
 
-## [TERM-809] 『Hư Nguyệt』
+## [TERM-794] 『Hư Nguyệt』
 - **tên_chuẩn:** 『Hư Nguyệt』
 
-## [TERM-810] 『Hắc Diện Ông』
+## [TERM-795] 『Hắc Diện Ông』
 - **tên_chuẩn:** 『Hắc Diện Ông』
 
-## [TERM-811] 『Hắc Ma Nữ Luyện Ngục Lô』
+## [TERM-796] 『Hắc Ma Nữ Luyện Ngục Lô』
 - **tên_chuẩn:** 『Hắc Ma Nữ Luyện Ngục Lô』
+- **bí_danh:** Luyện Ngục Lô Hắc Ma Nữ
 
-## [TERM-812] 『Hắc Nạp』
+## [TERM-797] 『Hắc Nạp』
 - **tên_chuẩn:** 『Hắc Nạp』
 
-## [TERM-813] 『Hắc Phong』
+## [TERM-798] 『Hắc Phong』
 - **tên_chuẩn:** 『Hắc Phong』
 
-## [TERM-814] 『Hắc Sắc Độc Lâu』
+## [TERM-799] 『Hắc Sắc Độc Lâu』
 - **tên_chuẩn:** 『Hắc Sắc Độc Lâu』
 
-## [TERM-815] 『Hắc Đầu Lâu』
+## [TERM-800] 『Hắc Đầu Lâu』
 - **tên_chuẩn:** 『Hắc Đầu Lâu』
 
-## [TERM-816] 『Hệ Thống Phả Hệ』
+## [TERM-801] 『Hệ Thống Phả Hệ』
 - **tên_chuẩn:** 『Hệ Thống Phả Hệ』
 
-## [TERM-817] 『Hỏa Diễm Phụ Dữ』
+## [TERM-802] 『Hỏa Diễm Phụ Dữ』
 - **tên_chuẩn:** 『Hỏa Diễm Phụ Dữ』
 
-## [TERM-818] 『Hồng Tarou』
+## [TERM-803] 『Hồng Tarou』
 - **tên_chuẩn:** 『Hồng Tarou』
 
-## [TERM-819] 『Hổng được nữa rồi nhen~』
-- **tên_chuẩn:** 『Hổng được nữa rồi nhen~』
-
-## [TERM-820] 『Hổng được đâuuu~』
-- **tên_chuẩn:** 『Hổng được đâuuu~』
-
-## [TERM-821] 『Hộp Sọ Của Kẻ Truyền Đạo』
+## [TERM-804] 『Hộp Sọ Của Kẻ Truyền Đạo』
 - **tên_chuẩn:** 『Hộp Sọ Của Kẻ Truyền Đạo』
 
-## [TERM-822] 『Hủ Chi Chiểu』
+## [TERM-805] 『Hủ Chi Chiểu』
 - **tên_chuẩn:** 『Hủ Chi Chiểu』
 
-## [TERM-823] 『Hủ Trạch』
+## [TERM-806] 『Hủ Trạch』
 - **tên_chuẩn:** 『Hủ Trạch』
 
-## [TERM-824] 『Idea Code』
+## [TERM-807] 『Idea Code』
 - **tên_chuẩn:** 『Idea Code』
 
-## [TERM-825] 『Impact Hammer』
+## [TERM-808] 『Impact Hammer』
 - **tên_chuẩn:** 『Impact Hammer』
 
-## [TERM-826] 『Jobari Oblige』
+## [TERM-809] 『Jobari Oblige』
 - **tên_chuẩn:** 『Jobari Oblige』
 
-## [TERM-827] 『Jobless Oblige』
+## [TERM-810] 『Jobless Oblige』
 - **tên_chuẩn:** 『Jobless Oblige』
 
-## [TERM-828] 『Khu Phố Hắc Ám』
+## [TERM-811] 『Khu Phố Hắc Ám』
 - **tên_chuẩn:** 『Khu Phố Hắc Ám』
 
-## [TERM-829] 『Khuếch Thanh』
+## [TERM-812] 『Khuếch Thanh』
 - **tên_chuẩn:** 『Khuếch Thanh』
 
-## [TERM-830] 『Kiến Nhiệm』
+## [TERM-813] 『Kiến Nhiệm』
 - **tên_chuẩn:** 『Kiến Nhiệm』
 
-## [TERM-831] 『Klan』
+## [TERM-814] 『Klan』
 - **tên_chuẩn:** 『Klan』
 
-## [TERM-832] 『Kronos』
+## [TERM-815] 『Kronos』
 - **tên_chuẩn:** 『Kronos』
 
-## [TERM-833] 『Kusarinuma』
+## [TERM-816] 『Kusarinuma』
 - **tên_chuẩn:** 『Kusarinuma』
 
-## [TERM-834] 『Kyoshin Sensou』
+## [TERM-817] 『Kyoshin Sensou』
 - **tên_chuẩn:** 『Kyoshin Sensou』
 
-## [TERM-835] 『Kết Giới Làm Mát』
+## [TERM-818] 『Kết Giới Làm Mát』
 - **tên_chuẩn:** 『Kết Giới Làm Mát』
 
-## [TERM-836] 『Kỳ Đào Sư』
+## [TERM-819] 『Kỳ Đào Sư』
 - **tên_chuẩn:** 『Kỳ Đào Sư』
 
-## [TERM-837] 『Kỳ Đảo Sư』
+## [TERM-820] 『Kỳ Đảo Sư』
 - **tên_chuẩn:** 『Kỳ Đảo Sư』
 
-## [TERM-838] 『Luyện Khí』
+## [TERM-821] 『Luyện Khí』
 - **tên_chuẩn:** 『Luyện Khí』
 
-## [TERM-839] 『Luyện Ngục Lô Hắc Ma Nữ』
-- **tên_chuẩn:** 『Luyện Ngục Lô Hắc Ma Nữ』
-
-## [TERM-840] 『Luyện Ngục Ác Ma』
+## [TERM-823] 『Luyện Ngục Ác Ma』
 - **tên_chuẩn:** 『Luyện Ngục Ác Ma』
 
-## [TERM-841] 『Luyện Thành Trận Giản Đơn』
-- **tên_chuẩn:** 『Luyện Thành Trận Giản Đơn』
-
-## [TERM-842] 『Luyện ngục lô của Hắc Phù Thủy』
+## [TERM-825] 『Luyện ngục lô của Hắc Phù Thủy』
 - **tên_chuẩn:** 『Luyện ngục lô của Hắc Phù Thủy』
 
-## [TERM-843] 『Lõi Tự Bạo』
+## [TERM-826] 『Lõi Tự Bạo』
 - **tên_chuẩn:** 『Lõi Tự Bạo』
 
-## [TERM-844] 『Lời Cầu Nguyện Của Mẹ』
+## [TERM-827] 『Lời Cầu Nguyện Của Mẹ』
 - **tên_chuẩn:** 『Lời Cầu Nguyện Của Mẹ』
 
-## [TERM-845] 『Lời thề Bất thoái chuyển』
+## [TERM-828] 『Lời thề Bất thoái chuyển』
 - **tên_chuẩn:** 『Lời thề Bất thoái chuyển』
 
-## [TERM-846] 『Lực Chi Tạp Phiến』
+## [TERM-829] 『Lực Chi Tạp Phiến』
 - **tên_chuẩn:** 『Lực Chi Tạp Phiến』
 
-## [TERM-847] 『Ma Cà Rồng』
+## [TERM-830] 『Ma Cà Rồng』
 - **tên_chuẩn:** 『Ma Cà Rồng』
 
-## [TERM-848] 『Ma Nữ Chi Phủ』
+## [TERM-831] 『Ma Nữ Chi Phủ』
 - **tên_chuẩn:** 『Ma Nữ Chi Phủ』
 
-## [TERM-849] 『Medicanon』
+## [TERM-832] 『Medicanon』
 - **tên_chuẩn:** 『Medicanon』
 
-## [TERM-850] 『Minh Chứng Của Mèo Hoang』
+## [TERM-833] 『Minh Chứng Của Mèo Hoang』
 - **tên_chuẩn:** 『Minh Chứng Của Mèo Hoang』
 
-## [TERM-851] 『Minh Chứng Mèo Hoang』
+## [TERM-834] 『Minh Chứng Mèo Hoang』
 - **tên_chuẩn:** 『Minh Chứng Mèo Hoang』
 
-## [TERM-852] 『Muscle Suit』
+## [TERM-835] 『Muscle Suit』
 - **tên_chuẩn:** 『Muscle Suit』
 
-## [TERM-853] 『Mãn Mãn Mãn Nguyệt』
+## [TERM-836] 『Mãn Mãn Mãn Nguyệt』
 - **tên_chuẩn:** 『Mãn Mãn Mãn Nguyệt』
 
-## [TERM-854] 『Mảnh Vỡ Sức Mạnh』
+## [TERM-837] 『Mảnh Vỡ Sức Mạnh』
 - **tên_chuẩn:** 『Mảnh Vỡ Sức Mạnh』
 
-## [TERM-855] 『Mẫu Chi Khẩn Cầu』
+## [TERM-838] 『Mẫu Chi Khẩn Cầu』
 - **tên_chuẩn:** 『Mẫu Chi Khẩn Cầu』
 
-## [TERM-856] 『Mẫu Thân Chi Khẩn Nguyện』
+## [TERM-839] 『Mẫu Thân Chi Khẩn Nguyện』
 - **tên_chuẩn:** 『Mẫu Thân Chi Khẩn Nguyện』
 
-## [TERM-857] 『Mẫu Thân Chi Kỳ』
+## [TERM-840] 『Mẫu Thân Chi Kỳ』
 - **tên_chuẩn:** 『Mẫu Thân Chi Kỳ』
 
-## [TERM-858] 『NHẤT THIẾM』
+## [TERM-841] 『NHẤT THIẾM』
 - **tên_chuẩn:** 『NHẤT THIẾM』
 
-## [TERM-859] 『Necro Bloodline』
+## [TERM-842] 『Necro Bloodline』
 - **tên_chuẩn:** 『Necro Bloodline』
 
-## [TERM-860] 『Nghi Thức Lời Nguyện Thề』
+## [TERM-843] 『Nghi Thức Lời Nguyện Thề』
 - **tên_chuẩn:** 『Nghi Thức Lời Nguyện Thề』
 
-## [TERM-861] 『Ngoại Quách Đình Viên』
+## [TERM-844] 『Ngoại Quách Đình Viên』
 - **tên_chuẩn:** 『Ngoại Quách Đình Viên』
 
-## [TERM-862] 『Nguyền rủa』
+## [TERM-845] 『Nguyền rủa』
 - **tên_chuẩn:** 『Nguyền rủa』
 
-## [TERM-863] 『Nhiệt Chiến Sĩ』
+## [TERM-846] 『Nhiệt Chiến Sĩ』
 - **tên_chuẩn:** 『Nhiệt Chiến Sĩ』
 
-## [TERM-864] 『Nhiệt Huyết Chỉ Đạo』
+## [TERM-847] 『Nhiệt Huyết Chỉ Đạo』
 - **tên_chuẩn:** 『Nhiệt Huyết Chỉ Đạo』
 
-## [TERM-865] 『Niềm Kiêu Hãnh Của Zagan』
+## [TERM-848] 『Niềm Kiêu Hãnh Của Zagan』
 - **tên_chuẩn:** 『Niềm Kiêu Hãnh Của Zagan』
 
-## [TERM-866] 『Nông Trang New Hope』
+## [TERM-849] 『Nông Trang New Hope』
 - **tên_chuẩn:** 『Nông Trang New Hope』
 
-## [TERM-867] 『Nồi Phù Thủy』
+## [TERM-850] 『Nồi Phù Thủy』
 - **tên_chuẩn:** 『Nồi Phù Thủy』
 
-## [TERM-868] 『Nữ Thần Tóc Đen』
+## [TERM-851] 『Nữ Thần Tóc Đen』
 - **tên_chuẩn:** 『Nữ Thần Tóc Đen』
 
-## [TERM-869] 『Nữ Trang Phân Thân』
+## [TERM-852] 『Nữ Trang Phân Thân』
 - **tên_chuẩn:** 『Nữ Trang Phân Thân』
 
-## [TERM-870] 『Ouma』
+## [TERM-853] 『Ouma』
 - **tên_chuẩn:** 『Ouma』
 
-## [TERM-871] 『Oán Tha Chi Thi Nhân Hình』
+## [TERM-854] 『Oán Tha Chi Thi Nhân Hình』
 - **tên_chuẩn:** 『Oán Tha Chi Thi Nhân Hình』
 
-## [TERM-872] 『Phe Cứu Tế』
+## [TERM-855] 『Phe Cứu Tế』
 - **tên_chuẩn:** 『Phe Cứu Tế』
 
-## [TERM-873] 『Phe Nữ Thần』
+## [TERM-856] 『Phe Nữ Thần』
 - **tên_chuẩn:** 『Phe Nữ Thần』
 
-## [TERM-874] 『Phi Thiểm』
+## [TERM-857] 『Phi Thiểm』
 - **tên_chuẩn:** 『Phi Thiểm』
 
-## [TERM-875] 『Phong Nhiêu Kỳ Nguyện』
+## [TERM-858] 『Phong Nhiêu Kỳ Nguyện』
 - **tên_chuẩn:** 『Phong Nhiêu Kỳ Nguyện』
 
-## [TERM-876] 『Phá Niệm』
+## [TERM-859] 『Phá Niệm』
 - **tên_chuẩn:** 『Phá Niệm』
 
-## [TERM-877] 『Phá Niệm Phù』
+## [TERM-860] 『Phá Niệm Phù』
 - **tên_chuẩn:** 『Phá Niệm Phù』
 
-## [TERM-878] 『Phái Chiến Thần』
+## [TERM-861] 『Phái Chiến Thần』
 - **tên_chuẩn:** 『Phái Chiến Thần』
 
-## [TERM-879] 『Phái Cứu Tế』
-- **tên_chuẩn:** 『Phái Cứu Tế』
-
-## [TERM-880] 『Phái Giải Phóng』
+## [TERM-863] 『Phái Giải Phóng』
 - **tên_chuẩn:** 『Phái Giải Phóng』
 
-## [TERM-881] 『Phái Ma Đạo』
+## [TERM-864] 『Phái Ma Đạo』
 - **tên_chuẩn:** 『Phái Ma Đạo』
 
-## [TERM-882] 『Phái Nữ Thần』
+## [TERM-865] 『Phái Nữ Thần』
 - **tên_chuẩn:** 『Phái Nữ Thần』
 
-## [TERM-883] 『Phát hiện truy cập không rõ nguồn gốc.』
-- **tên_chuẩn:** 『Phát hiện truy cập không rõ nguồn gốc.』
-
-## [TERM-884] 『Phản Hồi Đau Đớn』
+## [TERM-867] 『Phản Hồi Đau Đớn』
 - **tên_chuẩn:** 『Phản Hồi Đau Đớn』
+- **bí_danh:** Đau Đớn Phản Hồi
 
-## [TERM-885] 『Phản Kích』
+## [TERM-868] 『Phản Kích』
 - **tên_chuẩn:** 『Phản Kích』
 
-## [TERM-886] 『Phản Phục Đau Đớn』
+## [TERM-869] 『Phản Phục Đau Đớn』
 - **tên_chuẩn:** 『Phản Phục Đau Đớn』
 
-## [TERM-887] 『Pixie Mart』
+## [TERM-870] 『Pixie Mart』
 - **tên_chuẩn:** 『Pixie Mart』
 
-## [TERM-888] 『Quán Cà Phê Maid & Quản Gia Đảo Ngược』
+## [TERM-871] 『Quán Cà Phê Maid & Quản Gia Đảo Ngược』
 - **tên_chuẩn:** 『Quán Cà Phê Maid & Quản Gia Đảo Ngược』
 
-## [TERM-889] 『Quý Tộc Viện』
+## [TERM-872] 『Quý Tộc Viện』
 - **tên_chuẩn:** 『Quý Tộc Viện』
 
-## [TERM-890] 『Repotion』
-- **tên_chuẩn:** 『Repotion』
-
-## [TERM-891] 『Repotion D』
+## [TERM-874] 『Repotion D』
 - **tên_chuẩn:** 『Repotion D』
 
-## [TERM-892] 『Requiem Heart - New Hope』
+## [TERM-875] 『Requiem Heart - New Hope』
 - **tên_chuẩn:** 『Requiem Heart - New Hope』
 
-## [TERM-893] 『Scaleless』
+## [TERM-876] 『Scaleless』
 - **tên_chuẩn:** 『Scaleless』
 
-## [TERM-894] 『Scout Rifle - Helgar Barrel』
+## [TERM-877] 『Scout Rifle - Helgar Barrel』
 - **tên_chuẩn:** 『Scout Rifle - Helgar Barrel』
 
-## [TERM-895] 『Sculted』
+## [TERM-878] 『Sculted』
 - **tên_chuẩn:** 『Sculted』
 
-## [TERM-896] 『Sculted Gale Eagle』
+## [TERM-879] 『Sculted Gale Eagle』
 - **tên_chuẩn:** 『Sculted Gale Eagle』
 
-## [TERM-897] 『Sculted Sheldite』
+## [TERM-880] 『Sculted Sheldite』
 - **tên_chuẩn:** 『Sculted Sheldite』
 
-## [TERM-898] 『Sleipnir』
+## [TERM-881] 『Sleipnir』
 - **tên_chuẩn:** 『Sleipnir』
 
-## [TERM-899] 『Sửu Ác Độc Phụ』
+## [TERM-882] 『Sửu Ác Độc Phụ』
 - **tên_chuẩn:** 『Sửu Ác Độc Phụ』
 
-## [TERM-900] 『Thanh Thiên Khoái Khí』
+## [TERM-883] 『Thanh Thiên Khoái Khí』
 - **tên_chuẩn:** 『Thanh Thiên Khoái Khí』
 
-## [TERM-901] 『Thanh Tịnh Điện』
+## [TERM-884] 『Thanh Tịnh Điện』
 - **tên_chuẩn:** 『Thanh Tịnh Điện』
 
-## [TERM-902] 『Thi Khôi』
+## [TERM-885] 『Thi Khôi』
 - **tên_chuẩn:** 『Thi Khôi』
 
-## [TERM-903] 『Thi Khôi "Nghiệp Ma Hồng Ma"』
-- **tên_chuẩn:** 『Thi Khôi "Nghiệp Ma Hồng Ma"』
-
-## [TERM-904] 『Thi Khải』
+## [TERM-886] 『Thi Khải』
 - **tên_chuẩn:** 『Thi Khải』
 
-## [TERM-905] 『Thiên Niên Hổ Phách』
+## [TERM-887] 『Thiên Niên Hổ Phách』
 - **tên_chuẩn:** 『Thiên Niên Hổ Phách』
 
-## [TERM-906] 『Thánh Quỹ Đen』
+## [TERM-888] 『Thánh Quỹ Đen』
 - **tên_chuẩn:** 『Thánh Quỹ Đen』
 
-## [TERM-907] 『Thánh Thể』
+## [TERM-889] 『Thánh Thể』
 - **tên_chuẩn:** 『Thánh Thể』
 
-## [TERM-908] 『Thánh Ấn - Thanh Phong Chi Huệ』
+## [TERM-890] 『Thánh Ấn - Thanh Phong Chi Huệ』
 - **tên_chuẩn:** 『Thánh Ấn - Thanh Phong Chi Huệ』
 
-## [TERM-909] 『Tháp Ngà』
+## [TERM-891] 『Tháp Ngà』
 - **tên_chuẩn:** 『Tháp Ngà』
 
-## [TERM-910] 『Thâm Uyên Thâm Hải』
+## [TERM-892] 『Thâm Uyên Thâm Hải』
 - **tên_chuẩn:** 『Thâm Uyên Thâm Hải』
 
-## [TERM-911] 『Thượng Cấp Thổ Tinh Linh』
+## [TERM-893] 『Thượng Cấp Thổ Tinh Linh』
 - **tên_chuẩn:** 『Thượng Cấp Thổ Tinh Linh』
 
-## [TERM-912] 『Thượng Cấp Thổ Tinh Linh Triệu Hoán』
+## [TERM-894] 『Thượng Cấp Thổ Tinh Linh Triệu Hoán』
 - **tên_chuẩn:** 『Thượng Cấp Thổ Tinh Linh Triệu Hoán』
 
-## [TERM-913] 『Thạch Chi Ất Nữ』
+## [TERM-895] 『Thạch Chi Ất Nữ』
 - **tên_chuẩn:** 『Thạch Chi Ất Nữ』
 
-## [TERM-914] 『Thần Thánh Ngôn Ngữ "Thệ Ước Chi Ngôn"』
-- **tên_chuẩn:** 『Thần Thánh Ngôn Ngữ "Thệ Ước Chi Ngôn"』
-
-## [TERM-915] 『Thần Tử của Nữ Thần Đất Mẹ』
+## [TERM-896] 『Thần Tử của Nữ Thần Đất Mẹ』
 - **tên_chuẩn:** 『Thần Tử của Nữ Thần Đất Mẹ』
 
-## [TERM-916] 『Thống Khổ Hoàn Trả』
+## [TERM-897] 『Thống Khổ Hoàn Trả』
 - **tên_chuẩn:** 『Thống Khổ Hoàn Trả』
 
-## [TERM-917] 『Thủy Phân Luyện Thành Trận』
+## [TERM-898] 『Thủy Phân Luyện Thành Trận』
 - **tên_chuẩn:** 『Thủy Phân Luyện Thành Trận』
 
-## [TERM-918] 『Thủy Sương』
+## [TERM-899] 『Thủy Sương』
 - **tên_chuẩn:** 『Thủy Sương』
 
-## [TERM-919] 『Tiểu Điểu Hạp』
+## [TERM-900] 『Tiểu Điểu Hạp』
 - **tên_chuẩn:** 『Tiểu Điểu Hạp』
 
-## [TERM-920] 『Trang trại Yamada』
+## [TERM-901] 『Trang trại Yamada』
 - **tên_chuẩn:** 『Trang trại Yamada』
 
-## [TERM-921] 『Truyền Đạo Sư』
+## [TERM-902] 『Truyền Đạo Sư』
 - **tên_chuẩn:** 『Truyền Đạo Sư』
 
-## [TERM-922] 『Trói Buộc Tóc Đen』
-- **tên_chuẩn:** 『Trói Buộc Tóc Đen』
-
-## [TERM-923] 『Trượng Kẻ Khờ』
+## [TERM-904] 『Trượng Kẻ Khờ』
 - **tên_chuẩn:** 『Trượng Kẻ Khờ』
 
-## [TERM-924] 『Trượng Kẻ Ngốc』
+## [TERM-905] 『Trượng Kẻ Ngốc』
 - **tên_chuẩn:** 『Trượng Kẻ Ngốc』
 
-## [TERM-925] 『Trầm Mặc Dương』
+## [TERM-906] 『Trầm Mặc Dương』
 - **tên_chuẩn:** 『Trầm Mặc Dương』
 
-## [TERM-926] 『Trọng Chiến Sĩ』
+## [TERM-907] 『Trọng Chiến Sĩ』
 - **tên_chuẩn:** 『Trọng Chiến Sĩ』
 
-## [TERM-927] 『Trọng Kỵ Sĩ』
+## [TERM-908] 『Trọng Kỵ Sĩ』
 - **tên_chuẩn:** 『Trọng Kỵ Sĩ』
+- **bí_danh:** Trọng Kị Sĩ
 
-## [TERM-928] 『Trực Cảm Dược Học』
+## [TERM-909] 『Trực Cảm Dược Học』
 - **tên_chuẩn:** 『Trực Cảm Dược Học』
 
-## [TERM-929] 『Tuyền Không Liên Kích』
+## [TERM-910] 『Tuyền Không Liên Kích』
 - **tên_chuẩn:** 『Tuyền Không Liên Kích』
 
-## [TERM-930] 『Tuổi thọ bị bào mòn với tốc độ gấp đôi』
-- **tên_chuẩn:** 『Tuổi thọ bị bào mòn với tốc độ gấp đôi』
-
-## [TERM-931] 『Tín Đồ Thời Trang』
+## [TERM-912] 『Tín Đồ Thời Trang』
 - **tên_chuẩn:** 『Tín Đồ Thời Trang』
 
-## [TERM-932] 『Tùng Giả』
+## [TERM-913] 『Tùng Giả』
 - **tên_chuẩn:** 『Tùng Giả』
 
-## [TERM-933] 『Tăng Ma Khí Quan』
+## [TERM-914] 『Tăng Ma Khí Quan』
 - **tên_chuẩn:** 『Tăng Ma Khí Quan』
 
-## [TERM-934] 『Tượng Đại Kỵ Sĩ』
+## [TERM-915] 『Tượng Đại Kỵ Sĩ』
 - **tên_chuẩn:** 『Tượng Đại Kỵ Sĩ』
 
-## [TERM-935] 『Tịnh Khiết Điện』
+## [TERM-916] 『Tịnh Khiết Điện』
 - **tên_chuẩn:** 『Tịnh Khiết Điện』
 
-## [TERM-936] 『Tứ Thánh Khanh』
+## [TERM-917] 『Tứ Thánh Khanh』
 - **tên_chuẩn:** 『Tứ Thánh Khanh』
 
-## [TERM-937] 『Uy Áp』
+## [TERM-918] 『Uy Áp』
 - **tên_chuẩn:** 『Uy Áp』
 
-## [TERM-938] 『Velvet Servant Service』
+## [TERM-919] 『Velvet Servant Service』
 - **tên_chuẩn:** 『Velvet Servant Service』
 
-## [TERM-939] 『Ven Hồ Nereis』
+## [TERM-920] 『Ven Hồ Nereis』
 - **tên_chuẩn:** 『Ven Hồ Nereis』
 
-## [TERM-940] 『Vong Vương Tích "Nghiệp Ma Phùng Ma"』
-- **tên_chuẩn:** 『Vong Vương Tích "Nghiệp Ma Phùng Ma"』
-
-## [TERM-941] 『Vong Vương Tích [Nghiệp Ma Phùng Ma]』
-- **tên_chuẩn:** 『Vong Vương Tích [Nghiệp Ma Phùng Ma]』
-
-## [TERM-942] 『Vong Vương Tích 「Nghiệp Ma Phùng Ma」』
-- **tên_chuẩn:** 『Vong Vương Tích 「Nghiệp Ma Phùng Ma」』
-
-## [TERM-943] 『Vulcania』
+## [TERM-923] 『Vulcania』
 - **tên_chuẩn:** 『Vulcania』
 
-## [TERM-944] 『XÍCH NHIỆT PHÁ ĐOẠN』
+## [TERM-924] 『XÍCH NHIỆT PHÁ ĐOẠN』
 - **tên_chuẩn:** 『XÍCH NHIỆT PHÁ ĐOẠN』
 
-## [TERM-945] 『Xích Kỵ Sĩ』
+## [TERM-925] 『Xích Kỵ Sĩ』
 - **tên_chuẩn:** 『Xích Kỵ Sĩ』
 
-## [TERM-946] 『Xích Phát Quát』
+## [TERM-926] 『Xích Phát Quát』
 - **tên_chuẩn:** 『Xích Phát Quát』
 
-## [TERM-947] 『Xích Tarou』
+## [TERM-927] 『Xích Tarou』
 - **tên_chuẩn:** 『Xích Tarou』
 
-## [TERM-948] 『ngực』
-- **tên_chuẩn:** 『ngực』
-
-## [TERM-949] 『phản ngược』
-- **tên_chuẩn:** 『phản ngược』
-
-## [TERM-950] 『Ác Linh Phụ Thân』
+## [TERM-930] 『Ác Linh Phụ Thân』
 - **tên_chuẩn:** 『Ác Linh Phụ Thân』
 
-## [TERM-951] 『Ác Ma』
+## [TERM-931] 『Ác Ma』
 - **tên_chuẩn:** 『Ác Ma』
 
-## [TERM-952] 『Đau Đớn Phản Hồi』
-- **tên_chuẩn:** 『Đau Đớn Phản Hồi』
-
-## [TERM-953] 『Đôi mắt』
-- **tên_chuẩn:** 『Đôi mắt』
-
-## [TERM-954] 『Đông Thánh Khanh』
+## [TERM-934] 『Đông Thánh Khanh』
 - **tên_chuẩn:** 『Đông Thánh Khanh』
 
-## [TERM-955] 『Đông chi Thánh Nữ』
+## [TERM-935] 『Đông chi Thánh Nữ』
 - **tên_chuẩn:** 『Đông chi Thánh Nữ』
 
-## [TERM-956] 『Đăng Hỏa』
+## [TERM-936] 『Đăng Hỏa』
 - **tên_chuẩn:** 『Đăng Hỏa』
 
-## [TERM-957] 『Đại Bảo Nham Quy』
+## [TERM-937] 『Đại Bảo Nham Quy』
 - **tên_chuẩn:** 『Đại Bảo Nham Quy』
 
-## [TERM-958] 『Đại Nham Quy』
+## [TERM-938] 『Đại Nham Quy』
 - **tên_chuẩn:** 『Đại Nham Quy』
 
-## [TERM-959] 『Đại Địa Tán Ca』
+## [TERM-939] 『Đại Địa Tán Ca』
 - **tên_chuẩn:** 『Đại Địa Tán Ca』
 
-## [TERM-960] 『Đảng Tự Do Giải Phóng』
+## [TERM-940] 『Đảng Tự Do Giải Phóng』
 - **tên_chuẩn:** 『Đảng Tự Do Giải Phóng』
+- **bí_danh:** Tự Do Giải Phóng Đảng
 
-## [TERM-961] 『Đầm Thối』
+## [TERM-941] 『Đầm Thối』
 - **tên_chuẩn:** 『Đầm Thối』
 
-## [TERM-962] 『Đầu Lâu Triệu Hồi Sư』
+## [TERM-942] 『Đầu Lâu Triệu Hồi Sư』
 - **tên_chuẩn:** 『Đầu Lâu Triệu Hồi Sư』
 
-## [TERM-963] 『Ẩn Chi Kỵ Sĩ』
+## [TERM-943] 『Ẩn Chi Kỵ Sĩ』
 - **tên_chuẩn:** 『Ẩn Chi Kỵ Sĩ』
 
-## [TERM-964] 『Bạch Miêu Musashi Hỏa Tốc』
+## [TERM-944] 『Bạch Miêu Musashi Hỏa Tốc』
 - **tên_chuẩn:** 『Bạch Miêu Musashi Hỏa Tốc』
 
-## [TERM-965] 『Hộ Vệ Chiến Sĩ』
+## [TERM-945] 『Hộ Vệ Chiến Sĩ』
 - **tên_chuẩn:** 『Hộ Vệ Chiến Sĩ』
 
-## [TERM-966] 『Medicannon』
+## [TERM-946] 『Medicannon』
 - **tên_chuẩn:** 『Medicannon』
 
-## [TERM-967] 『Cây Gậy Của Kẻ Ngốc』
+## [TERM-947] 『Cây Gậy Của Kẻ Ngốc』
 - **tên_chuẩn:** 『Cây Gậy Của Kẻ Ngốc』
 
-## [TERM-968] 『Gargoyle』
+## [TERM-948] 『Gargoyle』
 - **tên_chuẩn:** 『Gargoyle』
 
-## [TERM-969] 『Jazeera』
+## [TERM-949] 『Jazeera』
 - **tên_chuẩn:** 『Jazeera』
 
-## [TERM-970] 『Kị Sĩ Người Sói』
+## [TERM-950] 『Kị Sĩ Người Sói』
 - **tên_chuẩn:** 『Kị Sĩ Người Sói』
 
-## [TERM-971] 『Living Armor』
+## [TERM-951] 『Living Armor』
 - **tên_chuẩn:** 『Living Armor』
 
-## [TERM-972] 『Minotaur』
+## [TERM-952] 『Minotaur』
 - **tên_chuẩn:** 『Minotaur』
 
-## [SKILL-131] 『Potion Thoái Hóa』
-- **tên_chuẩn:** 『Potion Thoái Hóa』
-
-## [TERM-973] 『Quang Thạch Chủng』
+## [TERM-953] 『Quang Thạch Chủng』
 - **tên_chuẩn:** 『Quang Thạch Chủng』
 
-## [TERM-974] 『Rương Kho Báu』
+## [TERM-954] 『Rương Kho Báu』
 - **tên_chuẩn:** 『Rương Kho Báu』
 
-## [TERM-975] 『Tokkan Kouji Mẫu 2』
+## [TERM-955] 『Tokkan Kouji Mẫu 2』
 - **tên_chuẩn:** 『Tokkan Kouji Mẫu 2』
 
-## [SKILL-132] 『Trường Kiếm Hoen Rỉ』
-- **tên_chuẩn:** 『Trường Kiếm Hoen Rỉ』
-
-## [TERM-976] 『Vòng Tay Sức Mạnh』
+## [TERM-956] 『Vòng Tay Sức Mạnh』
 - **tên_chuẩn:** 『Vòng Tay Sức Mạnh』
 
-## [TERM-977] 『Vô Đạo Nhất Thức』
+## [TERM-957] 『Vô Đạo Nhất Thức』
 - **tên_chuẩn:** 『Vô Đạo Nhất Thức』
 
-## [TERM-978] 『Đại Chiến Sĩ Goma』
+## [TERM-958] 『Đại Chiến Sĩ Goma』
 - **tên_chuẩn:** 『Đại Chiến Sĩ Goma』
 
-## [TERM-979] 『Đại Rìu Đẫm Máu』
+## [TERM-959] 『Đại Rìu Đẫm Máu』
 - **tên_chuẩn:** 『Đại Rìu Đẫm Máu』
 
-## [TERM-980] 『Ếch Lợn』
+## [TERM-960] 『Ếch Lợn』
 - **tên_chuẩn:** 『Ếch Lợn』
 
-## [TERM-981] 『Bạch Quang Cự Thuẫn』
+## [TERM-961] 『Bạch Quang Cự Thuẫn』
 - **tên_chuẩn:** 『Bạch Quang Cự Thuẫn』
 
-## [TERM-982] 『Bảo Ngọc Địa Long - Lord Raptor』
+## [TERM-962] 『Bảo Ngọc Địa Long - Lord Raptor』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long - Lord Raptor』
 
-## [TERM-983] 『Bảo Ngọc Địa Long · Tricelander』
+## [TERM-963] 『Bảo Ngọc Địa Long · Tricelander』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long · Tricelander』
 
-## [TERM-984] 『Central』
+## [TERM-964] 『Central』
 - **tên_chuẩn:** 『Central』
 
-## [TERM-985] 『Crescent Scythe』
+## [TERM-965] 『Crescent Scythe』
 - **tên_chuẩn:** 『Crescent Scythe』
 
-## [TERM-986] 『Cứu Thế』
+## [TERM-966] 『Cứu Thế』
 - **tên_chuẩn:** 『Cứu Thế』
 
-## [ITEM-064] 『Cự Nhân Chi Giáp』
-- **tên_chuẩn:** 『Cự Nhân Chi Giáp』
-
-## [TERM-987] 『Cự Nhân Đầu Khôi』
+## [TERM-967] 『Cự Nhân Đầu Khôi』
 - **tên_chuẩn:** 『Cự Nhân Đầu Khôi』
 
-## [TERM-988] 『Eastside』
+## [TERM-968] 『Eastside』
 - **tên_chuẩn:** 『Eastside』
 
-## [TERM-989] 『Guardian Wing』
+## [TERM-969] 『Guardian Wing』
 - **tên_chuẩn:** 『Guardian Wing』
 
-## [TERM-990] 『Hư Ảnh Phản Chiếu』
+## [TERM-970] 『Hư Ảnh Phản Chiếu』
 - **tên_chuẩn:** 『Hư Ảnh Phản Chiếu』
 
-## [TERM-991] 『Hắc Lôi Đọa Thiên Sứ』
+## [TERM-971] 『Hắc Lôi Đọa Thiên Sứ』
 - **tên_chuẩn:** 『Hắc Lôi Đọa Thiên Sứ』
 
-## [TERM-992] 『Hắc Ám Giới』
+## [TERM-972] 『Hắc Ám Giới』
 - **tên_chuẩn:** 『Hắc Ám Giới』
 
-## [TERM-993] 『Kháng Chém』
+## [TERM-973] 『Kháng Chém』
 - **tên_chuẩn:** 『Kháng Chém』
 
-## [TERM-994] 『Kháng Đâm』
+## [TERM-974] 『Kháng Đâm』
 - **tên_chuẩn:** 『Kháng Đâm』
 
-## [TERM-995] 『Kháng Đập』
+## [TERM-975] 『Kháng Đập』
 - **tên_chuẩn:** 『Kháng Đập』
 
-## [TERM-996] 『Kẻ Cầu Nguyện』
+## [TERM-976] 『Kẻ Cầu Nguyện』
 - **tên_chuẩn:** 『Kẻ Cầu Nguyện』
 
-## [TERM-997] 『Lightning Arrester』
+## [TERM-977] 『Lightning Arrester』
 - **tên_chuẩn:** 『Lightning Arrester』
+- **bí_danh:** Lightning Arrester (Bộ Chống Sét)
 
-## [TERM-998] 『Lightning Arrester (Bộ Chống Sét)』
-- **tên_chuẩn:** 『Lightning Arrester (Bộ Chống Sét)』
-
-## [TERM-999] 『Loptosius』
+## [TERM-979] 『Loptosius』
 - **tên_chuẩn:** 『Loptosius』
 
-## [TERM-1000] 『Lôi Bích』
+## [TERM-980] 『Lôi Bích』
 - **tên_chuẩn:** 『Lôi Bích』
 
-## [TERM-1001] 『Lời Cầu Nguyện Của Mẹ Đất』
+## [TERM-981] 『Lời Cầu Nguyện Của Mẹ Đất』
 - **tên_chuẩn:** 『Lời Cầu Nguyện Của Mẹ Đất』
 
-## [TERM-1002] 『Mang Độc』
+## [TERM-982] 『Mang Độc』
 - **tên_chuẩn:** 『Mang Độc』
 
-## [TERM-1003] 『Mega Meteora』
+## [TERM-983] 『Mega Meteora』
 - **tên_chuẩn:** 『Mega Meteora』
 
-## [TERM-1004] 『Nguyện Cầu Của Mẹ』
+## [TERM-984] 『Nguyện Cầu Của Mẹ』
 - **tên_chuẩn:** 『Nguyện Cầu Của Mẹ』
 
-## [SKILL-133] 『Nguyệt Quang Ngự Kiếm』
-- **tên_chuẩn:** 『Nguyệt Quang Ngự Kiếm』
-
-## [TERM-1005] 『Phong Thu Kì Nguyện』
+## [TERM-985] 『Phong Thu Kì Nguyện』
 - **tên_chuẩn:** 『Phong Thu Kì Nguyện』
 
-## [TERM-1006] 『Pure Sea Glass』
+## [TERM-986] 『Pure Sea Glass』
 - **tên_chuẩn:** 『Pure Sea Glass』
 
-## [TERM-1007] 『Queensberry』
+## [TERM-987] 『Queensberry』
 - **tên_chuẩn:** 『Queensberry』
 
-## [TERM-1008] 『Quyền Đấu Vương』
+## [TERM-988] 『Quyền Đấu Vương』
 - **tên_chuẩn:** 『Quyền Đấu Vương』
 
-## [TERM-1009] 『Siêu Trọng Kị Sĩ』
+## [TERM-989] 『Siêu Trọng Kị Sĩ』
 - **tên_chuẩn:** 『Siêu Trọng Kị Sĩ』
+- **bí_danh:** Siêu Trọng Kỵ Sĩ
 
-## [TERM-1010] 『Siêu Trọng Kỵ Sĩ』
-- **tên_chuẩn:** 『Siêu Trọng Kỵ Sĩ』
-
-## [TERM-1011] 『South Baron』
+## [TERM-991] 『South Baron』
 - **tên_chuẩn:** 『South Baron』
 
-## [TERM-1012] 『Surge Shield』
+## [TERM-992] 『Surge Shield』
 - **tên_chuẩn:** 『Surge Shield』
 
-## [TERM-1013] 『Thiên Chi Tinh Thuẫn』
+## [TERM-993] 『Thiên Chi Tinh Thuẫn』
 - **tên_chuẩn:** 『Thiên Chi Tinh Thuẫn』
 
-## [TERM-1014] 『Thuần Hải Thành Lũy』
+## [TERM-994] 『Thuần Hải Thành Lũy』
 - **tên_chuẩn:** 『Thuần Hải Thành Lũy』
 
-## [TERM-1015] 『Thuần Hải Thành Trì』
+## [TERM-995] 『Thuần Hải Thành Trì』
 - **tên_chuẩn:** 『Thuần Hải Thành Trì』
 
-## [TERM-1016] 『Thánh Hiệp Sĩ』
+## [TERM-996] 『Thánh Hiệp Sĩ』
 - **tên_chuẩn:** 『Thánh Hiệp Sĩ』
 
-## [SKILL-134] 『Thánh Kiếm Kỹ』
-- **tên_chuẩn:** 『Thánh Kiếm Kỹ』
-
-## [TERM-1017] 『Triệu Hoán Thạch』
+## [TERM-997] 『Triệu Hoán Thạch』
 - **tên_chuẩn:** 『Triệu Hoán Thạch』
 
-## [TERM-1018] 『Ty Lôi Nhẫn』
+## [TERM-998] 『Ty Lôi Nhẫn』
 - **tên_chuẩn:** 『Ty Lôi Nhẫn』
 
-## [TERM-1019] 『Tị Lôi Nhẫn』
+## [TERM-999] 『Tị Lôi Nhẫn』
 - **tên_chuẩn:** 『Tị Lôi Nhẫn』
 
-## [TERM-1020] 『Vương Quyền』
+## [TERM-1000] 『Vương Quyền』
 - **tên_chuẩn:** 『Vương Quyền』
 
-## [TERM-1021] 『Vương Quyền - Kim Sư Tử』
+## [TERM-1001] 『Vương Quyền - Kim Sư Tử』
 - **tên_chuẩn:** 『Vương Quyền - Kim Sư Tử』
 
-## [TERM-1022] 『Vương Y』
+## [TERM-1002] 『Vương Y』
 - **tên_chuẩn:** 『Vương Y』
 
-## [TERM-1023] 『White Hills』
+## [TERM-1003] 『White Hills』
 - **tên_chuẩn:** 『White Hills』
 
-## [TERM-1024] 『Ác Ma Long Wendisark』
+## [TERM-1004] 『Ác Ma Long Wendisark』
 - **tên_chuẩn:** 『Ác Ma Long Wendisark』
 
-## [SKILL-135] 『Ánh Nguyệt Ngự Kiếm』
-- **tên_chuẩn:** 『Ánh Nguyệt Ngự Kiếm』
-
-## [ITEM-065] 『Đông Kết Trường Thương』
-- **tên_chuẩn:** 『Đông Kết Trường Thương』
-
-## [TERM-1025] 『Đại Tư Tế』
+## [TERM-1005] 『Đại Tư Tế』
 - **tên_chuẩn:** 『Đại Tư Tế』
 
-## [TERM-1026] 『Đồ Sát Thủ Cải Tiến Bản Cách Điện』
+## [TERM-1006] 『Đồ Sát Thủ Cải Tiến Bản Cách Điện』
 - **tên_chuẩn:** 『Đồ Sát Thủ Cải Tiến Bản Cách Điện』
 
-## [ITEM-066] 『Bát Tuyệt Ngưu Ma Đao』
-- **tên_chuẩn:** 『Bát Tuyệt Ngưu Ma Đao』
-
-## [TERM-1027] 『Hoang Hồn Toái』
+## [TERM-1007] 『Hoang Hồn Toái』
 - **tên_chuẩn:** 『Hoang Hồn Toái』
 
-## [TERM-1028] 『Đồng phục nữ sinh Học viện Hakurei』
+## [TERM-1008] 『Đồng phục nữ sinh Học viện Hakurei』
 - **tên_chuẩn:** 『Đồng phục nữ sinh Học viện Hakurei』
 
-## [TERM-1029] 『Magma Titan』
+## [TERM-1009] 『Magma Titan』
 - **tên_chuẩn:** 『Magma Titan』
 
-## [TERM-1030] 『Mũ Sắt Khổng Lồ』
+## [TERM-1010] 『Mũ Sắt Khổng Lồ』
 - **tên_chuẩn:** 『Mũ Sắt Khổng Lồ』
 
-## [TERM-1031] 『PSP』
+## [TERM-1011] 『PSP』
 - **tên_chuẩn:** 『PSP』
 
-## [TERM-1032] 『Thượng Cấp Băng Tinh Linh Ice Titan』
+## [TERM-1012] 『Thượng Cấp Băng Tinh Linh Ice Titan』
 - **tên_chuẩn:** 『Thượng Cấp Băng Tinh Linh Ice Titan』
 
-## [ITEM-067] 『Áo Giáp Khổng Lồ』
-- **tên_chuẩn:** 『Áo Giáp Khổng Lồ』
-
-## [TERM-1033] 『Fatal Cloak』
+## [TERM-1013] 『Fatal Cloak』
 - **tên_chuẩn:** 『Fatal Cloak』
 
-## [TERM-1034] 『Honest Devotion』
+## [TERM-1014] 『Honest Devotion』
 - **tên_chuẩn:** 『Honest Devotion』
 
-## [ITEM-068] 『Hồng Đao Phong』
-- **tên_chuẩn:** 『Hồng Đao Phong』
-
-## [TERM-1035] 『Nghịch Vũ Hồ Điệp』
+## [TERM-1015] 『Nghịch Vũ Hồ Điệp』
 - **tên_chuẩn:** 『Nghịch Vũ Hồ Điệp』
 
-## [TERM-1036] 『Nhất Thiểm - Đòn Bật (Parry)』
+## [TERM-1016] 『Nhất Thiểm - Đòn Bật (Parry)』
 - **tên_chuẩn:** 『Nhất Thiểm - Đòn Bật (Parry)』
 
-## [TERM-1037] 『Oanh Kích Chấn』
+## [TERM-1017] 『Oanh Kích Chấn』
 - **tên_chuẩn:** 『Oanh Kích Chấn』
 
-## [TERM-1038] 『Thánh Kị Sĩ』
-- **tên_chuẩn:** 『Thánh Kị Sĩ』
-
-## [TERM-1039] 『Vương Y - Đại Chủ Thú Y』
+## [TERM-1019] 『Vương Y - Đại Chủ Thú Y』
 - **tên_chuẩn:** 『Vương Y - Đại Chủ Thú Y』
 
-## [SKILL-136] 『Trảm Cự Nhân』
-- **tên_chuẩn:** 『Trảm Cự Nhân』
-
-## [TERM-1040] 『Chiến Binh Tinh Linh』
+## [TERM-1020] 『Chiến Binh Tinh Linh』
 - **tên_chuẩn:** 『Chiến Binh Tinh Linh』
 
-## [TERM-1041] 『Tự Do Giải Phóng Đảng』
-- **tên_chuẩn:** 『Tự Do Giải Phóng Đảng』
-
-## [TERM-1042] 『Angel Rosa』
+## [TERM-1022] 『Angel Rosa』
 - **tên_chuẩn:** 『Angel Rosa』
 
-## [TERM-1043] 『Hỏa Tức』
+## [TERM-1023] 『Hỏa Tức』
 - **tên_chuẩn:** 『Hỏa Tức』
 
-## [TERM-1044] 『Thiên Sứ Chi Cung』
+## [TERM-1024] 『Thiên Sứ Chi Cung』
 - **tên_chuẩn:** 『Thiên Sứ Chi Cung』
 
-## [TERM-1045] 『Thánh Ngân』
+## [TERM-1025] 『Thánh Ngân』
 - **tên_chuẩn:** 『Thánh Ngân』
 
-## [TERM-1046] 『Khu Phố Đen』
+## [TERM-1026] 『Khu Phố Đen』
 - **tên_chuẩn:** 『Khu Phố Đen』
 
-## [TERM-1047] 『Khu Vực 501』
+## [TERM-1027] 『Khu Vực 501』
 - **tên_chuẩn:** 『Khu Vực 501』
 
-## [TERM-1048] 『Thợ Thủ Công Toàn Năng』
+## [TERM-1028] 『Thợ Thủ Công Toàn Năng』
 - **tên_chuẩn:** 『Thợ Thủ Công Toàn Năng』
 
-## [TERM-1049] 『Tổ Rồng』
+## [TERM-1029] 『Tổ Rồng』
 - **tên_chuẩn:** 『Tổ Rồng』
 
-## [TERM-1050] 『Primtact Love & Double Peace』
+## [TERM-1030] 『Primtact Love & Double Peace』
 - **tên_chuẩn:** 『Primtact Love & Double Peace』
 
-## [TERM-1051] 『Song Song Lập Thể Luyện Thành Trận』
+## [TERM-1031] 『Song Song Lập Thể Luyện Thành Trận』
 - **tên_chuẩn:** 『Song Song Lập Thể Luyện Thành Trận』
 
-## [TERM-1052] 『Thiểm Quang Tuyến』
+## [TERM-1032] 『Thiểm Quang Tuyến』
 - **tên_chuẩn:** 『Thiểm Quang Tuyến』
 
-## [TERM-1053] 『Tổ Dâm Ma』
+## [TERM-1033] 『Tổ Dâm Ma』
 - **tên_chuẩn:** 『Tổ Dâm Ma』
 
-## [TERM-1054] 『Ảnh Thỉ Liên Đạn』
+## [TERM-1034] 『Ảnh Thỉ Liên Đạn』
 - **tên_chuẩn:** 『Ảnh Thỉ Liên Đạn』
 
-## [TERM-1055] 『Albion』
+## [TERM-1035] 『Albion』
 - **tên_chuẩn:** 『Albion』
 
-## [TERM-1056] 『Berserk』
+## [TERM-1036] 『Berserk』
 - **tên_chuẩn:** 『Berserk』
 
-## [TERM-1057] 『Berserk X』
+## [TERM-1037] 『Berserk X』
 - **tên_chuẩn:** 『Berserk X』
 
-## [TERM-1058] 『Blaster』
+## [TERM-1038] 『Blaster』
 - **tên_chuẩn:** 『Blaster』
 
-## [ITEM-069] 『Bát Táp Ngưu Ma Đao』
-- **tên_chuẩn:** 『Bát Táp Ngưu Ma Đao』
-
-## [SKILL-137] 『Băng Ma Thuật Sư』
-- **tên_chuẩn:** 『Băng Ma Thuật Sư』
-
-## [TERM-1059] 『Chiến Binh』
-- **tên_chuẩn:** 『Chiến Binh』
-
-## [TERM-1060] 『Christaur』
+## [TERM-1039] 『Christaur』
 - **tên_chuẩn:** 『Christaur』
 
-## [SKILL-138] 『Chú Thuật Sư』
-- **tên_chuẩn:** 『Chú Thuật Sư』
-
-## [SKILL-139] 『Chú thuật』
-- **tên_chuẩn:** 『Chú thuật』
-
-## [TERM-1061] 『Cool Cutlass』
+## [TERM-1040] 『Cool Cutlass』
 - **tên_chuẩn:** 『Cool Cutlass』
 
-## [TERM-1062] 『Corpse Doll』
+## [TERM-1041] 『Corpse Doll』
 - **tên_chuẩn:** 『Corpse Doll』
 
-## [TERM-1063] 『Cuồng』
-- **tên_chuẩn:** 『Cuồng』
-
-## [TERM-1064] 『Cuồng Chiến Binh』
-- **tên_chuẩn:** 『Cuồng Chiến Binh』
-
-## [TERM-1065] 『Dung Hợp』
+## [TERM-1043] 『Dung Hợp』
 - **tên_chuẩn:** 『Dung Hợp』
 
-## [TERM-1066] 『Gate』
+## [TERM-1044] 『Gate』
 - **tên_chuẩn:** 『Gate』
 
-## [TERM-1067] 『Genki』
-- **tên_chuẩn:** 『Genki』
-
-## [TERM-1068] 『Goma』
+## [TERM-1046] 『Goma』
 - **tên_chuẩn:** 『Goma』
 
-## [TERM-1069] 『Gậy Của Kẻ Ngốc』
+## [TERM-1047] 『Gậy Của Kẻ Ngốc』
 - **tên_chuẩn:** 『Gậy Của Kẻ Ngốc』
 
-## [TERM-1070] 『Helgar』
+## [TERM-1048] 『Helgar』
 - **tên_chuẩn:** 『Helgar』
 
-## [TERM-1071] 『Hoang Thiên Lạc Lôi』
+## [TERM-1049] 『Hoang Thiên Lạc Lôi』
 - **tên_chuẩn:** 『Hoang Thiên Lạc Lôi』
 
-## [TERM-1072] 『Hắc Kị Sĩ』
+## [TERM-1050] 『Hắc Kị Sĩ』
 - **tên_chuẩn:** 『Hắc Kị Sĩ』
 
-## [TERM-1073] 『Hắc Thiết Đại Phủ』
+## [TERM-1051] 『Hắc Thiết Đại Phủ』
 - **tên_chuẩn:** 『Hắc Thiết Đại Phủ』
 
-## [TERM-1074] 『Hắc Thánh Hòm』
-- **tên_chuẩn:** 『Hắc Thánh Hòm』
-
-## [SKILL-140] 『Hỏa Ma Thuật Sư』
-- **tên_chuẩn:** 『Hỏa Ma Thuật Sư』
-
-## [TERM-1075] 『Kho Báu』
+## [TERM-1052] 『Kho Báu』
 - **tên_chuẩn:** 『Kho Báu』
 
-## [TERM-1076] 『Kho Báu Hoàng Kim』
+## [TERM-1053] 『Kho Báu Hoàng Kim』
 - **tên_chuẩn:** 『Kho Báu Hoàng Kim』
 
-## [SKILL-141] 『Kiếm Sĩ』
-- **tên_chuẩn:** 『Kiếm Sĩ』
-
-## [SKILL-142] 『Kiềm Khóa』
-- **tên_chuẩn:** 『Kiềm Khóa』
-
-## [TERM-1077] 『Kotaro』
-- **tên_chuẩn:** 『Kotaro』
-
-## [TERM-1078] 『Kotarou』
-- **tên_chuẩn:** 『Kotarou』
-
-## [TERM-1079] 『Kị Sĩ』
-- **tên_chuẩn:** 『Kị Sĩ』
-
-## [TERM-1080] 『Kỵ Sĩ』
-- **tên_chuẩn:** 『Kỵ Sĩ』
-
-## [TERM-1081] 『Linh thú』
-- **tên_chuẩn:** 『Linh thú』
-
-## [TERM-1082] 『Liệt Phong Bọ Ngựa Hoàn』
+## [TERM-1056] 『Liệt Phong Bọ Ngựa Hoàn』
 - **tên_chuẩn:** 『Liệt Phong Bọ Ngựa Hoàn』
 
-## [TERM-1083] 『Lõi Ma Vật』
+## [TERM-1057] 『Lõi Ma Vật』
 - **tên_chuẩn:** 『Lõi Ma Vật』
 
-## [TERM-1084] 『Ma Nữ』
+## [TERM-1058] 『Ma Nữ』
 - **tên_chuẩn:** 『Ma Nữ』
 
-## [SKILL-143] 『Ma Pháp Kiếm Sĩ』
-- **tên_chuẩn:** 『Ma Pháp Kiếm Sĩ』
-
-## [TERM-1085] 『Mandragora』
+## [TERM-1059] 『Mandragora』
 - **tên_chuẩn:** 『Mandragora』
 
-## [TERM-1086] 『Medic』
+## [TERM-1060] 『Medic』
 - **tên_chuẩn:** 『Medic』
 
-## [TERM-1087] 『Momokage』
+## [TERM-1061] 『Momokage』
 - **tên_chuẩn:** 『Momokage』
 
-## [TERM-1088] 『Nghiệp Ma Phùng Ma』
+## [TERM-1062] 『Nghiệp Ma Phùng Ma』
 - **tên_chuẩn:** 『Nghiệp Ma Phùng Ma』
 
-## [TERM-1089] 『Ngân Thiết』
+## [TERM-1063] 『Ngân Thiết』
 - **tên_chuẩn:** 『Ngân Thiết』
 
-## [SKILL-144] 『Ngân Thiết Kiếm』
-- **tên_chuẩn:** 『Ngân Thiết Kiếm』
-
-## [TERM-1090] 『Người Hầu』
-- **tên_chuẩn:** 『Người Hầu』
-
-## [TERM-1091] 『Nhục Thể Tái Sinh』
+## [TERM-1065] 『Nhục Thể Tái Sinh』
 - **tên_chuẩn:** 『Nhục Thể Tái Sinh』
 
-## [ITEM-070] 『Phi Đao』
-- **tên_chuẩn:** 『Phi Đao』
-
-## [TERM-1092] 『Phong Ma』
+## [TERM-1066] 『Phong Ma』
 - **tên_chuẩn:** 『Phong Ma』
 
-## [SKILL-145] 『Phong Ma Thuật Sư』
-- **tên_chuẩn:** 『Phong Ma Thuật Sư』
-
-## [TERM-1093] 『Phù Thủy』
+## [TERM-1067] 『Phù Thủy』
 - **tên_chuẩn:** 『Phù Thủy』
 
-## [TERM-1094] 『Phản Xạ』
+## [TERM-1068] 『Phản Xạ』
 - **tên_chuẩn:** 『Phản Xạ』
 
-## [TERM-1095] 『Potion』
+## [TERM-1069] 『Potion』
 - **tên_chuẩn:** 『Potion』
 
-## [TERM-1096] 『Quang Thạch』
+## [TERM-1070] 『Quang Thạch』
 - **tên_chuẩn:** 『Quang Thạch』
 
-## [ITEM-071] 『Red Axe』
-- **tên_chuẩn:** 『Red Axe』
-
-## [TERM-1097] 『Red Lance』
+## [TERM-1071] 『Red Lance』
 - **tên_chuẩn:** 『Red Lance』
 
-## [TERM-1098] 『Rem』
+## [TERM-1072] 『Rem』
 - **tên_chuẩn:** 『Rem』
 
-## [TERM-1099] 『Ruinhilde』
+## [TERM-1073] 『Ruinhilde』
 - **tên_chuẩn:** 『Ruinhilde』
 
-## [TERM-1100] 『Salamander』
+## [TERM-1074] 『Salamander』
 - **tên_chuẩn:** 『Salamander』
 
-## [TERM-1101] 『Shadow Edge』
+## [TERM-1075] 『Shadow Edge』
 - **tên_chuẩn:** 『Shadow Edge』
 
-## [SKILL-146] 『Song Kiếm Sĩ』
-- **tên_chuẩn:** 『Song Kiếm Sĩ』
-
-## [TERM-1102] 『Sức mạnh』
-- **tên_chuẩn:** 『Sức mạnh』
-
-## [TERM-1103] 『Tay Cơ Bắp』
+## [TERM-1076] 『Tay Cơ Bắp』
 - **tên_chuẩn:** 『Tay Cơ Bắp』
 
-## [TERM-1104] 『Thiên Tống Môn』
+## [TERM-1077] 『Thiên Tống Môn』
 - **tên_chuẩn:** 『Thiên Tống Môn』
 
-## [TERM-1105] 『Thánh Hoàng』
+## [TERM-1078] 『Thánh Hoàng』
 - **tên_chuẩn:** 『Thánh Hoàng』
 
-## [SKILL-147] 『Thánh Kiếm Ánh Sáng』
-- **tên_chuẩn:** 『Thánh Kiếm Ánh Sáng』
-
-## [TERM-1106] 『Thánh Điểu Vũ Kích』
+## [TERM-1079] 『Thánh Điểu Vũ Kích』
 - **tên_chuẩn:** 『Thánh Điểu Vũ Kích』
 
-## [TERM-1107] 『Tháp Trung Tâm』
+## [TERM-1080] 『Tháp Trung Tâm』
 - **tên_chuẩn:** 『Tháp Trung Tâm』
 
-## [SKILL-148] 『Thổ Ma Thuật Sư』
-- **tên_chuẩn:** 『Thổ Ma Thuật Sư』
-
-## [TERM-1108] 『Thổ Tinh Linh』
+## [TERM-1081] 『Thổ Tinh Linh』
 - **tên_chuẩn:** 『Thổ Tinh Linh』
 
-## [TERM-1109] 『Thợ Thủ Công Bậc Thầy』
+## [TERM-1082] 『Thợ Thủ Công Bậc Thầy』
 - **tên_chuẩn:** 『Thợ Thủ Công Bậc Thầy』
 
-## [SKILL-149] 『Thủy Ma Thuật Sư』
-- **tên_chuẩn:** 『Thủy Ma Thuật Sư』
-
-## [TERM-1110] 『Thực Nhân Quỷ』
-- **tên_chuẩn:** 『Thực Nhân Quỷ』
-
-## [SKILL-150] 『Tinh Linh Thuật Sư』
-- **tên_chuẩn:** 『Tinh Linh Thuật Sư』
-
-## [SKILL-151] 『Tinh Linh Thuật Sư Quang và Ám』
-- **tên_chuẩn:** 『Tinh Linh Thuật Sư Quang và Ám』
-
-## [TERM-1111] 『Triệu Hoán Sư』
+## [TERM-1083] 『Triệu Hoán Sư』
 - **tên_chuẩn:** 『Triệu Hoán Sư』
 
-## [SKILL-152] 『Triệu Hoán Thuật』
-- **tên_chuẩn:** 『Triệu Hoán Thuật』
-
-## [SKILL-153] 『Triệu Hoán Thuật Sư』
-- **tên_chuẩn:** 『Triệu Hoán Thuật Sư』
-
-## [TERM-1112] 『Triệu Hồi Linh Thú』
+## [TERM-1084] 『Triệu Hồi Linh Thú』
 - **tên_chuẩn:** 『Triệu Hồi Linh Thú』
 
-## [SKILL-154] 『Trị Liệu Thuật Sư』
-- **tên_chuẩn:** 『Trị Liệu Thuật Sư』
-
-## [TERM-1113] 『Trọng Chiến Binh』
-- **tên_chuẩn:** 『Trọng Chiến Binh』
-
-## [TERM-1114] 『Trọng Kị Sĩ』
-- **tên_chuẩn:** 『Trọng Kị Sĩ』
-
-## [TERM-1115] 『Tòng Giả』
+## [TERM-1086] 『Tòng Giả』
 - **tên_chuẩn:** 『Tòng Giả』
 
-## [ITEM-072] 『Vuốt Đao』
-- **tên_chuẩn:** 『Vuốt Đao』
-
-## [TERM-1116] 『Vương』
-- **tên_chuẩn:** 『Vương』
-
-## [SKILL-155] 『Vương Kiếm』
-- **tên_chuẩn:** 『Vương Kiếm』
-
-## [SKILL-156] 『Vương Kiếm Zamd』
-- **tên_chuẩn:** 『Vương Kiếm Zamd』
-
-## [TERM-1117] 『Xạ Thủ』
-- **tên_chuẩn:** 『Xạ Thủ』
-
-## [TERM-1118] 『Yamata no Orochi』
+## [TERM-1087] 『Yamata no Orochi』
 - **tên_chuẩn:** 『Yamata no Orochi』
 
-## [TERM-1119] 『Zagan』
+## [TERM-1088] 『Zagan』
 - **tên_chuẩn:** 『Zagan』
 
-## [TERM-1120] 『Đạo Tặc』
-- **tên_chuẩn:** 『Đạo Tặc』
-
-## [TERM-1121] 『Địa Thành Lũy』
+## [TERM-1089] 『Địa Thành Lũy』
 - **tên_chuẩn:** 『Địa Thành Lũy』
 
-## [SKILL-157] 『Độc Chú』
-- **tên_chuẩn:** 『Độc Chú』
-
-## [TERM-1122] 『Ảnh Dực Liên Đạn』
+## [TERM-1090] 『Ảnh Dực Liên Đạn』
 - **tên_chuẩn:** 『Ảnh Dực Liên Đạn』
+
+## [TERM-1091] 『Cuồng Chiến Binh』
+- **tên_chuẩn:** 『Cuồng Chiến Binh』
+
+## [TERM-1092] 『Dũng Giả』
+- **tên_chuẩn:** 『Dũng Giả』
+
+## [TERM-1095] 『Thực Nhân Quỷ』
+- **tên_chuẩn:** 『Thực Nhân Quỷ』
+
+## [TERM-1096] 『Trọng Chiến Binh』
+- **tên_chuẩn:** 『Trọng Chiến Binh』
+
+---
+
+## [TERM-1097] 『Vương Quốc Sụp Đổ』
+- **tên_chuẩn:** 『Vương Quốc Sụp Đổ』
+- **tên_gốc:** 王国崩壊
+- **mô_tả:** Tên quả bom lõi ma lực / sự kiện thảm họa sau sự sụp đổ của vương quốc.
