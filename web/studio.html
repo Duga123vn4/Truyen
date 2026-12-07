@@ -16,6 +16,10 @@
   <style>
     body { font-family: 'Inter', sans-serif; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
     textarea::selection { background-color: #4f46e5; color: #ffffff; }
     html.dark textarea::selection { background-color: #6366f1; color: #ffffff; }
     /* Editor Persistent Highlight Backdrop */
@@ -153,9 +157,9 @@
 <body class="bg-[#f8fafc] text-slate-800 h-screen flex flex-col overflow-hidden select-none">
 
   <!-- TOPBAR WINDOW HEADER -->
-  <header class="h-11 bg-white border-b border-slate-200 flex items-center justify-between gap-3 px-4 z-20 flex-shrink-0">
+  <header class="min-h-11 bg-white border-b border-slate-200 flex items-center justify-between flex-wrap gap-2 px-4 py-1.5 z-20 flex-shrink-0">
     <div class="flex items-center space-x-2 min-w-0">
-      <div class="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white text-xs font-bold shadow-sm shrink-0">
+      <div class="w-5 h-5 rounded-md bg-indigo-600 flex items-center justify-center text-white text-xs font-bold shadow-sm shrink-0">
         N
       </div>
       <span class="font-semibold text-xs text-slate-700 tracking-tight whitespace-nowrap shrink-0">NovelStudio</span>
@@ -168,7 +172,7 @@
     </div>
 
     <!-- Window Quick Actions -->
-    <div class="flex items-center space-x-1.5 text-xs shrink-0">
+    <div class="flex items-center flex-wrap gap-1.5 text-xs">
       <button onclick="toggleStudioTheme()" id="btn-theme-toggle" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap" title="Chuyển chế độ Sáng / Tối">
         <span id="theme-toggle-icon">🌙</span>
         <span id="theme-toggle-label">Tối</span>
@@ -197,15 +201,15 @@
   </header>
 
   <!-- MAIN APP WRAPPER -->
-  <div class="flex flex-1 overflow-hidden">
+  <div class="flex flex-col md:flex-row flex-1 overflow-hidden">
 
     <!-- LEFT SIDEBAR (LINGUAGACHA STYLE) -->
-    <aside class="w-56 bg-[#f8fafc] border-r border-slate-200 flex flex-col justify-between p-2.5 flex-shrink-0">
-      <div class="space-y-4">
+    <aside class="w-full md:w-56 bg-[#f8fafc] border-b md:border-b-0 md:border-r border-slate-200 flex md:flex-col justify-between p-2.5 flex-shrink-0 overflow-x-auto md:overflow-x-visible">
+      <div class="flex md:block items-center gap-2 md:space-y-4">
         <!-- Group 1: Core Agent & Hub -->
-        <div class="space-y-0.5">
-          <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Tác Vụ Chính</div>
-          <button onclick="switchTab('agent')" id="nav-agent" class="nav-btn active flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-200/60 transition relative">
+        <div class="flex md:block items-center gap-1 md:space-y-0.5">
+          <div class="hidden md:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Tác Vụ Chính</div>
+          <button onclick="switchTab('agent')" id="nav-agent" class="nav-btn active flex items-center space-x-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-200/60 transition relative whitespace-nowrap shrink-0">
             <span class="text-sm">🤖</span>
             <span>Agent / Bàn Làm Việc</span>
           </button>
@@ -304,7 +308,7 @@
                 <h2 id="active-novel-heading" class="text-lg font-bold text-slate-800">Đang tải thông tin...</h2>
                 <p class="text-xs text-slate-500 mt-0.5" id="active-novel-folder">d:/Novel/projects/...</p>
               </div>
-              <div class="flex items-center space-x-2 shrink-0">
+              <div class="flex items-center flex-wrap gap-2">
                 <button onclick="openRenameNovelModal()" class="text-xs bg-white hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition font-medium flex items-center space-x-1" title="Đổi tên thư mục bộ truyện đang chọn">
                   <span>✏️</span>
                   <span>Đổi Tên</span>
@@ -702,11 +706,13 @@
           <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-3 space-y-2.5">
             <!-- Top Chapter Selector & Save Actions -->
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center space-x-2">
+              <div class="flex items-center flex-wrap gap-2 min-w-0 w-full sm:w-auto">
                 <span class="text-sm font-bold text-slate-800 whitespace-nowrap">✏️ Biên Tập Đối Chiếu 2 Cột</span>
-                <button onclick="stepEditorChapter(1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200" title="Tập trước">◀</button>
-                <select id="editor-ep-select" onchange="onEditorChapterChange()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-[210px]"></select>
-                <button onclick="stepEditorChapter(-1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200" title="Tập sau">▶</button>
+                <div class="flex items-center gap-1.5 min-w-0 flex-1 sm:flex-initial">
+                  <button onclick="stepEditorChapter(1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200 shrink-0" title="Tập trước">◀</button>
+                  <select id="editor-ep-select" onchange="onEditorChapterChange()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-0 flex-1 sm:min-w-[210px] max-w-full"></select>
+                  <button onclick="stepEditorChapter(-1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200 shrink-0" title="Tập sau">▶</button>
+                </div>
               </div>
               <div class="flex items-center flex-wrap gap-1.5">
                 <button id="btn-editor-undo" onclick="editorFileUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Hoàn tác lần lưu file gần nhất">↩️ Hoàn Tác</button>
@@ -718,7 +724,7 @@
 
             <!-- Find Text / Character (Both / Left / Right) & Replace Bar -->
             <div class="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-100">
-              <div class="flex items-center flex-wrap gap-1.5 flex-1 min-w-[320px]">
+              <div class="flex items-center flex-wrap gap-1.5 flex-1 min-w-0 w-full sm:w-auto sm:min-w-[260px]">
                 <select id="editor-find-target" onchange="editorUpdateFind(true)" class="px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                   <option value="both">Tìm: Cả 2 khung</option>
                   <option value="right">Tìm: Khung Phải</option>
@@ -1282,7 +1288,7 @@
                       <th class="p-2.5 text-right">Output Token</th>
                       <th class="p-2.5 text-right">Cache</th>
                       <th class="p-2.5 text-right">Chi Phí</th>
-                      <th class="p-2.5 text-right">Thời Gian</th>
+                      <th class="p-2.5 text-right">Thời Lượng</th>
                       <th class="p-2.5">Thuật Ngữ Mới Phát Hiện</th>
                     </tr>
                   </thead>
@@ -1309,7 +1315,7 @@
                   </div>
                   <div id="prompt-log-meta" class="text-[11px] font-mono text-slate-500">Chưa có log dịch</div>
                 </div>
-                <div class="flex items-center space-x-2 shrink-0">
+                <div class="flex items-center flex-wrap gap-2">
                   <span id="prompt-log-stats" class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg whitespace-nowrap">0 ký tự</span>
                   <button onclick="copyPromptLogView()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition whitespace-nowrap">📋 Copy Đang Xem</button>
                 </div>
@@ -1338,8 +1344,41 @@
             </div>
           </div>
 
-          <!-- SUB-PANEL 4: GLOSSARY CHANGELOG -->
-          <div id="log-subpanel-changelog" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <!-- SUB-PANEL 4: GLOSSARY CHANGELOG & SNAPSHOTS -->
+          <div id="log-subpanel-changelog" class="hidden space-y-4">
+            <!-- BẢNG MỐC SNAPSHOT GLOSSARY -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-800">📸 Bảng Mốc Snapshot Glossary</h3>
+                  <p class="text-[11px] text-slate-500">Tổng hợp các mốc sao lưu trong <code>glossary/.history</code> kèm số lượng thẻ, biến động và nút hoàn tác nhanh</p>
+                </div>
+                <button onclick="loadGlossarySnapshots()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium rounded-lg transition">🔄 Làm mới</button>
+              </div>
+              <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-[340px] overflow-y-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-slate-50 text-slate-600 font-semibold sticky top-0 z-10 border-b border-slate-200">
+                    <tr>
+                      <th class="p-2.5 whitespace-nowrap">Thời Điểm</th>
+                      <th class="p-2.5">Tác Vụ / Mốc</th>
+                      <th class="p-2.5 text-right whitespace-nowrap">Char</th>
+                      <th class="p-2.5 text-right whitespace-nowrap">Faction</th>
+                      <th class="p-2.5 text-right whitespace-nowrap">Term</th>
+                      <th class="p-2.5 text-right whitespace-nowrap">Event</th>
+                      <th class="p-2.5 text-right whitespace-nowrap">Tên Gốc JP</th>
+                      <th class="p-2.5 whitespace-nowrap">Biến Động</th>
+                      <th class="p-2.5 text-right whitespace-nowrap">Thao Tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="glossary-snapshots-tbody" class="divide-y divide-slate-100 text-slate-700">
+                    <tr><td colspan="9" class="p-4 text-center text-slate-400">Đang tải danh sách mốc Snapshot...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- LỊCH SỬ THAY ĐỔI GLOSSARY -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h3 class="text-sm font-bold text-slate-800">📜 Lịch Sử Thay Đổi Glossary</h3>
@@ -1347,7 +1386,7 @@
               </div>
               <input type="text" id="glossary-changelog-search" oninput="filterGlossaryChangelog()" placeholder="🔍 Tìm tên, tập, thao tác..." class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-400 w-56">
             </div>
-            <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-[500px] overflow-y-auto">
+            <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-[420px] overflow-y-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead class="bg-slate-50 text-slate-600 font-semibold sticky top-0 z-10 border-b border-slate-200">
                   <tr>
@@ -1361,6 +1400,7 @@
                   <tr><td colspan="4" class="p-4 text-center text-slate-400">Chưa có lịch sử thay đổi Glossary nào.</td></tr>
                 </tbody>
               </table>
+            </div>
             </div>
           </div>
         </div>
@@ -1797,7 +1837,77 @@
       switchLogSubTab('changelog');
     }
 
+    async function loadGlossarySnapshots() {
+      const tbody = document.getElementById('glossary-snapshots-tbody');
+      if (!tbody) return;
+      try {
+        const res = await fetch('/api/glossary/snapshots');
+        const data = await res.json();
+        const rows = data.snapshots || [];
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-slate-400">Chưa có mốc Snapshot nào.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = rows.map(r => {
+          const rowCls = r.is_current ? 'bg-indigo-50/60 font-medium' : 'hover:bg-slate-50 transition';
+          const deltaCls = (r.delta || '').includes('+')
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : ((r.delta || '').includes('-')
+                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                : 'bg-slate-100 text-slate-600 border-slate-200');
+          const actionHtml = r.is_current
+            ? `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-semibold">Đang dùng</span>`
+            : `<button class="btn-restore-snap px-2 py-0.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 rounded text-[11px] font-medium transition" data-snap-id="${escapeHtml(r.id)}" data-snap-label="${escapeHtml(r.label)}">↩️ Hoàn tác về mốc này</button>`;
+          return `
+            <tr class="${rowCls}">
+              <td class="p-2.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(r.time || '--')}</td>
+              <td class="p-2.5 text-slate-800">${escapeHtml(r.label || r.id)}</td>
+              <td class="p-2.5 text-right font-mono">${r.characters ?? 0}</td>
+              <td class="p-2.5 text-right font-mono">${r.factions ?? 0}</td>
+              <td class="p-2.5 text-right font-mono">${r.terms ?? 0}</td>
+              <td class="p-2.5 text-right font-mono">${r.events ?? 0}</td>
+              <td class="p-2.5 text-right font-mono text-indigo-700 font-semibold">${r.with_jp ?? 0}</td>
+              <td class="p-2.5 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded border text-[10px] font-mono ${deltaCls}">${escapeHtml(r.delta || '')}</span></td>
+              <td class="p-2.5 text-right whitespace-nowrap">${actionHtml}</td>
+            </tr>
+          `;
+        }).join('');
+        tbody.querySelectorAll('.btn-restore-snap').forEach(btn => {
+          btn.addEventListener('click', () => restoreGlossarySnapshot(btn.dataset.snapId, btn.dataset.snapLabel));
+        });
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-rose-500">Lỗi tải bảng Snapshot.</td></tr>`;
+      }
+    }
+
+    async function restoreGlossarySnapshot(snapId, label) {
+      if (!snapId) return;
+      if (!confirm(`Khôi phục Glossary về mốc "${label || snapId}"?\nCác thay đổi sau mốc này sẽ được đưa vào ngăn xếp Redo.`)) return;
+      try {
+        const res = await fetch('/api/glossary/restore_snapshot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ snap_id: snapId }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          appendLog(`↩️ Đã khôi phục Glossary về mốc [${snapId}] (${data.steps || 1} bước)`, 'info');
+          await Promise.all([
+            loadGlossarySnapshots(),
+            loadGlossaryChangelog(),
+            refreshGlossaryHistory(),
+            typeof loadGlossary === 'function' ? loadGlossary() : Promise.resolve(),
+          ]);
+        } else {
+          alert(data.error || 'Không thể khôi phục mốc snapshot');
+        }
+      } catch (e) {
+        alert(`Lỗi kết nối: ${e}`);
+      }
+    }
+
     async function loadGlossaryChangelog() {
+      loadGlossarySnapshots();
       const tbody = document.getElementById('glossary-changelog-tbody');
       if (!tbody) return;
       try {
