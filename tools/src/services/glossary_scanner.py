@@ -155,6 +155,55 @@ def _load_chapters_cache(novel: NovelContext) -> Tuple[Dict[int, str], List[Tupl
     return raw_map, trans_list
 
 
+def _group_duplicate_and_noise_cards(
+    all_cards: List[Dict[str, Any]],
+) -> Tuple[List[List[int]], set]:
+    """Nhóm các thẻ trùng theo cả chữ ký tiếng Việt (_token_sig) lẫn NFKC tên_gốc trên terms/factions, và lọc thẻ nhiễu."""
+    parent = list(range(len(all_cards)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    is_noise_idx = {
+        i for i, c in enumerate(all_cards)
+        if c["file"] == "terms.md" and is_noise_term(c["canonical"])
+    }
+    vi_first: Dict[str, int] = {}
+    jp_first: Dict[str, int] = {}
+    for i, c in enumerate(all_cards):
+        if i in is_noise_idx:
+            continue
+        sig = _token_sig(c["canonical"])
+        if sig:
+            if sig in vi_first:
+                union(vi_first[sig], i)
+            else:
+                vi_first[sig] = i
+        if c["file"] in ("terms.md", "factions_orgs.md") and c["jp_key"]:
+            jk = c["jp_key"]
+            if jk not in _COMMON_JP_BLACKLIST and len(jk) >= 2:
+                if jk in jp_first:
+                    union(jp_first[jk], i)
+                else:
+                    jp_first[jk] = i
+
+    groups: Dict[int, List[int]] = {}
+    for i in range(len(all_cards)):
+        if i not in is_noise_idx:
+            groups.setdefault(find(i), []).append(i)
+
+    dup_groups = [grp for grp in groups.values() if len(grp) > 1]
+    return dup_groups, is_noise_idx
+
+
 def scan_glossary_health(novel: NovelContext) -> Dict[str, Any]:
     """Quét toàn bộ Glossary để thống kê thẻ thiếu tên_gốc, trùng lặp, nhiễu và khả năng bù từ raw."""
     gdir = novel.glossary_dir
@@ -179,15 +228,9 @@ def scan_glossary_health(novel: NovelContext) -> Dict[str, Any]:
             "missing_jp": sum(1 for c in cards if not c["has_jp"]),
         }
 
-    # Phát hiện trùng theo chữ chuẩn hóa và chữ ký từ (>=3 từ)
-    sig_groups: Dict[str, List[Dict[str, Any]]] = {}
-    for c in all_cards:
-        sig = _token_sig(c["canonical"])
-        if sig:
-            sig_groups.setdefault(sig, []).append(c)
-
-    dup_groups = [grp for grp in sig_groups.values() if len(grp) > 1]
-    noise_cards = [c for c in all_cards if c["file"] == "terms.md" and is_noise_term(c["canonical"])]
+    dup_idx_groups, is_noise_idx = _group_duplicate_and_noise_cards(all_cards)
+    dup_groups = [[all_cards[i] for i in grp] for grp in dup_idx_groups]
+    noise_cards = [all_cards[i] for i in sorted(is_noise_idx)]
 
     missing_cards = [c for c in all_cards if not c["has_jp"]]
     backfillable: List[str] = []
@@ -269,47 +312,8 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
                 parsed_chunks.append((raw_chunk, None))
         file_chunks[fname] = parsed_chunks
 
-    # Union-Find gộp nhóm theo cả chữ ký tiếng Việt (_token_sig) lẫn NFKC tên_gốc trên terms/factions
-    parent = list(range(len(all_cards)))
-
-    def find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    def union(a: int, b: int) -> None:
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[rb] = ra
-
-    is_noise_idx = {
-        i for i, c in enumerate(all_cards)
-        if c["file"] == "terms.md" and is_noise_term(c["canonical"])
-    }
-    vi_first: Dict[str, int] = {}
-    jp_first: Dict[str, int] = {}
-    for i, c in enumerate(all_cards):
-        if i in is_noise_idx:
-            continue
-        sig = _token_sig(c["canonical"])
-        if sig:
-            if sig in vi_first:
-                union(vi_first[sig], i)
-            else:
-                vi_first[sig] = i
-        if c["file"] in ("terms.md", "factions_orgs.md") and c["jp_key"]:
-            jk = c["jp_key"]
-            if jk not in _COMMON_JP_BLACKLIST and len(jk) >= 2:
-                if jk in jp_first:
-                    union(jp_first[jk], i)
-                else:
-                    jp_first[jk] = i
-
-    groups: Dict[int, List[int]] = {}
-    for i in range(len(all_cards)):
-        if i not in is_noise_idx:
-            groups.setdefault(find(i), []).append(i)
+    # Dùng chung logic Union-Find (_token_sig + NFKC tên_gốc) với scan_glossary_health
+    dup_idx_groups, is_noise_idx = _group_duplicate_and_noise_cards(all_cards)
 
     merged_count = 0
     removed_noise = len(is_noise_idx)
@@ -319,9 +323,7 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
         details.append(f"Xóa nhiễu [{all_cards[i]['id']}] {all_cards[i]['canonical']}")
 
     winner_blocks: Dict[int, str] = {}
-    for grp_idxs in groups.values():
-        if len(grp_idxs) == 1:
-            continue
+    for grp_idxs in dup_idx_groups:
         w_idx = max(grp_idxs, key=lambda idx: _usage_score(all_cards[idx]))
         winner = all_cards[w_idx]
         w_block = winner["block"]
@@ -392,14 +394,25 @@ def _skipped_file(novel: NovelContext) -> Path:
     return novel.glossary_dir / ".history" / "backfill_skipped.json"
 
 
-def _load_backfill_skipped(novel: NovelContext) -> Dict[str, List[int]]:
+def _load_backfill_skipped(novel: NovelContext) -> Dict[str, List[Any]]:
     p = _skipped_file(novel)
     if not p.exists():
         return {}
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
         if isinstance(data, dict):
-            return {str(k): [int(x) for x in v] for k, v in data.items() if isinstance(v, list)}
+            out: Dict[str, List[Any]] = {}
+            for k, v in data.items():
+                if not isinstance(v, list):
+                    continue
+                cleaned: List[Any] = []
+                for x in v:
+                    if isinstance(x, dict) and "ep" in x:
+                        cleaned.append({"ep": int(x["ep"]), "mode": str(x.get("mode", "ratio"))})
+                    else:
+                        cleaned.append(int(x))
+                out[str(k)] = cleaned
+            return out
     except Exception:
         pass
     return {}
@@ -668,7 +681,9 @@ def extract_bilingual_snippets(
                 continue
             if retry_skipped and eid not in skipped_map:
                 continue
-            tried_eps = set(skipped_map.get(eid, [])) if retry_skipped else set()
+            raw_entries = skipped_map.get(eid, []) if retry_skipped else []
+            tried_eps = {e["ep"] if isinstance(e, dict) else int(e) for e in raw_entries}
+            prev_anchor_failed = any(isinstance(e, dict) and e.get("mode") == "anchor" for e in raw_entries)
 
             needle = card["canonical"].lower()
             bracket_needle = f"『{needle}』"
@@ -692,23 +707,24 @@ def extract_bilingual_snippets(
                 vi_end = min(len(vi_txt), pos + match_len + 180)
                 vi_win = vi_txt[vi_start:vi_end].strip()
 
-                # Định vị bằng Neo nhân vật gần kề trong ±400 ký tự Việt (chọn vị trí gần tỷ lệ % nhất); fallback sang tỷ lệ %
+                # Định vị bằng Neo nhân vật gần kề trong ±400 ký tự Việt; khi retry_skipped ưu tiên dùng ratio để tránh lặp lại điểm trượt ở anchor
                 vi_anchor_zone = vi_txt[max(0, pos - 400):min(len(vi_txt), pos + 400)].lower()
                 ratio = pos / max(1, len(vi_txt))
                 jp_nfkc = _nfkc(jp_txt)
                 expected_center = ratio * len(jp_nfkc)
                 jp_center = None
-                for a_vi, a_jps in anchors:
-                    a_tokens = [a_vi.lower()] + [w.lower() for w in a_vi.split() if len(w) >= 4]
-                    if any(tok in vi_anchor_zone for tok in a_tokens):
-                        for jp_k in a_jps:
-                            jp_k_norm = _nfkc(jp_k)
-                            positions = [m.start() for m in re.finditer(re.escape(jp_k_norm), jp_nfkc)]
-                            if positions:
-                                jp_center = min(positions, key=lambda idx: abs(idx - expected_center))
-                                break
-                    if jp_center is not None:
-                        break
+                if not (retry_skipped and prev_anchor_failed):
+                    for a_vi, a_jps in anchors:
+                        a_tokens = [a_vi.lower()] + [w.lower() for w in a_vi.split() if len(w) >= 4]
+                        if any(tok in vi_anchor_zone for tok in a_tokens):
+                            for jp_k in a_jps:
+                                jp_k_norm = _nfkc(jp_k)
+                                positions = [m.start() for m in re.finditer(re.escape(jp_k_norm), jp_nfkc)]
+                                if positions:
+                                    jp_center = min(positions, key=lambda idx: abs(idx - expected_center))
+                                    break
+                        if jp_center is not None:
+                            break
                 if jp_center is None:
                     align_mode = "ratio"
                     jp_center = int(expected_center)
@@ -946,13 +962,14 @@ async def backfill_missing_japanese_names(
                 rejected += 1
                 details.append(f"Loại [{eid}] {info['canonical']}: '{jp_clean}' không hợp lệ hoặc không có trong raw Tập {info['ep']}")
 
-        # Ghi nhận mọi thẻ trong batch chưa tìm thấy chữ Nhật vào sổ nhớ (kèm tập vừa thử)
+        # Ghi nhận mọi thẻ trong batch chưa tìm thấy chữ Nhật vào sổ nhớ (kèm tập & align_mode vừa thử)
         for it in batch:
             eid = it["id"]
             if eid not in batch_verified_ids:
                 ep_list = skipped_map.setdefault(eid, [])
-                if it["ep"] not in ep_list:
-                    ep_list.append(it["ep"])
+                existing_eps = {e["ep"] if isinstance(e, dict) else int(e) for e in ep_list}
+                if it["ep"] not in existing_eps:
+                    ep_list.append({"ep": it["ep"], "mode": it.get("align_mode", "ratio")})
 
     _save_backfill_skipped(novel, skipped_map)
 

@@ -1082,6 +1082,30 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             # Ưu tiên Tập 353 (có bọc 『Băng Kiếm』) thay vì Tập 354 mới hơn (không bọc ngoặc)
             self.assertEqual(snips[0]["ep"], 353)
             self.assertIn("氷剣", snips[0]["jp_snippet"])
+            self.assertEqual(snips[0]["align_mode"], "anchor")
+
+            # Test scan_glossary_health phát hiện trùng NFKC tên_gốc dù tên Việt khác nhau
+            from tools.src.services.glossary_scanner import scan_glossary_health, _save_backfill_skipped
+            (gdir / "terms.md").write_text(
+                "# Terms\n"
+                "## [SKILL-001] 『Băng Kiếm』\n- **tên_chuẩn:** 『Băng Kiếm』\n- **tên_gốc:** 氷剣\n\n"
+                "## [TERM-002] 『Kiếm Băng Giá』\n- **tên_chuẩn:** 『Kiếm Băng Giá』\n- **tên_gốc:** 氷剣\n\n"
+                "## [TERM-003] 『Hỏa Cầu』\n- **tên_chuẩn:** 『Hỏa Cầu』\n",
+                encoding="utf-8",
+            )
+            health = scan_glossary_health(novel)
+            self.assertEqual(health["duplicate_groups"], 1)
+
+            # Test retry_skipped=True ưu tiên dùng ratio thay vì lặp lại anchor
+            (trn_dir / "chuong_353_bang_kiem_1.md").write_text(
+                "# Chương 353: Băng Kiếm (1)\nKotarou và Meiko dùng 『Hỏa Cầu』.\n",
+                encoding="utf-8",
+            )
+            _save_backfill_skipped(novel, {"TERM-003": [{"ep": 354, "mode": "anchor"}]})
+            retry_snips = extract_bilingual_snippets(novel, max_cards=10, jp_window=300, retry_skipped=True)
+            self.assertEqual(len(retry_snips), 1)
+            self.assertEqual(retry_snips[0]["id"], "TERM-003")
+            self.assertEqual(retry_snips[0]["align_mode"], "ratio")
 
 
 if __name__ == "__main__":
