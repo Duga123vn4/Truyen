@@ -633,6 +633,58 @@ def _extract_bracket_candidates(jp_win: str, limit: int = 15) -> List[str]:
     return uniq
 
 
+def _find_plain_term_pos(vi_txt: str, needle: str) -> int:
+    """Tìm vị trí từ khóa thường theo ranh giới từ, bỏ qua nếu nằm lọt bên trong cụm 『...』/【...】/《...》 dài hơn."""
+    if not needle:
+        return -1
+    pat = re.compile(rf'(?<!\w){re.escape(needle)}(?!\w)', flags=re.IGNORECASE)
+    bracket_pairs = (("『", "』"), ("【", "】"), ("《", "》"))
+    for m in pat.finditer(vi_txt):
+        s, e = m.start(), m.end()
+        inside_longer_bracket = False
+        for o_br, c_br in bracket_pairs:
+            left_o = vi_txt.rfind(o_br, max(0, s - 80), s)
+            if left_o == -1:
+                continue
+            left_c = vi_txt.rfind(c_br, left_o, s)
+            if left_c != -1:
+                continue
+            right_c = vi_txt.find(c_br, e, min(len(vi_txt), e + 80))
+            if right_c == -1:
+                continue
+            right_o = vi_txt.find(o_br, e, right_c)
+            if right_o != -1:
+                continue
+            inner = vi_txt[left_o + 1:right_c].strip()
+            if len(inner) > len(needle.strip()):
+                inside_longer_bracket = True
+                break
+        if not inside_longer_bracket:
+            return s
+    return -1
+
+
+def _normalize_vi_tokens(name: str) -> str:
+    """Chuẩn hóa tên tiếng Việt để so sánh phạm vi cụm từ."""
+    cleaned = re.sub(r'\(.*?\)', '', name or '')
+    cleaned = re.sub(r'[『』【】「」《》]', '', cleaned)
+    return re.sub(r'\s+', ' ', cleaned).strip().lower()
+
+
+def _is_scope_conflict(canon_a: str, canon_b: str) -> bool:
+    """Trả về True nếu một tên là chuỗi con ranh giới từ của tên kia và khác số từ (lệch phạm vi)."""
+    na = _normalize_vi_tokens(canon_a)
+    nb = _normalize_vi_tokens(canon_b)
+    if not na or not nb or na == nb:
+        return False
+    wa = na.split()
+    wb = nb.split()
+    if abs(len(wa) - len(wb)) < 1:
+        return False
+    shorter, longer = (na, nb) if len(wa) < len(wb) else (nb, na)
+    return bool(re.search(rf'(?<!\w){re.escape(shorter)}(?!\w)', longer))
+
+
 def extract_bilingual_snippets(
     novel: NovelContext,
     max_cards: int = 120,
@@ -689,11 +741,11 @@ def extract_bilingual_snippets(
             bracket_needle = f"『{needle}』"
             # Ưu tiên tìm bản bọc 『tên_chuẩn』 trước; chỉ fallback sang chuỗi thường khi không có tập nào bọc ngoặc
             matched_ep = None
-            for search_pat in (bracket_needle, needle):
+            for is_bracket, search_pat in ((True, bracket_needle), (False, needle)):
                 for ep, vi_txt, jp_txt in paired:
                     if ep in tried_eps:
                         continue
-                    pos = vi_txt.lower().find(search_pat)
+                    pos = vi_txt.lower().find(search_pat) if is_bracket else _find_plain_term_pos(vi_txt, search_pat)
                     if pos != -1:
                         matched_ep = (ep, vi_txt, jp_txt, pos, len(search_pat))
                         break
@@ -857,7 +909,7 @@ def _is_valid_jp_match(jp_clean: str, raw_nfkc: str) -> Tuple[bool, str]:
 async def backfill_missing_japanese_names(
     novel: NovelContext,
     ai,
-    batch_size: int = 60,
+    batch_size: int = 25,
     max_cards: int = 120,
     jp_window: int = 300,
     retry_skipped: bool = False,
@@ -871,14 +923,26 @@ async def backfill_missing_japanese_names(
     if not items:
         return {"success": True, "checked": 0, "updated": 0, "rejected": 0, "details": []}
 
+    existing_jp_to_canons: Dict[str, List[str]] = {}
+    for fname in _GLOSSARY_FILES:
+        fpath = novel.glossary_dir / fname
+        if not fpath.exists():
+            continue
+        _, blocks = _split_blocks(fpath.read_text(encoding="utf-8", errors="ignore"))
+        for b in blocks:
+            c = _parse_card(b, fname)
+            if c.get("has_jp") and c.get("jp_key"):
+                existing_jp_to_canons.setdefault(_nfkc(c["jp_key"]), []).append(c["canonical"])
+
     sys_prompt = (
         "Bạn là chuyên gia đối chiếu thuật ngữ Light Novel Nhật ↔ Việt.\n"
         "Với mỗi mục gồm [ID], [Tên Việt], [Cần mô tả], [Đoạn Việt] và [Đoạn Raw Nhật]:\n"
-        "1. Trích CHÍNH XÁC cụm từ gốc tiếng Nhật (Kanji/Katakana/Hiragana) xuất hiện nguyên văn trong Đoạn Raw Nhật tương ứng với [Tên Việt].\n"
+        "1. Trích CHÍNH XÁC cụm từ gốc tiếng Nhật (Kanji/Katakana/Hiragana) xuất hiện nguyên văn trong Đoạn Raw Nhật tương ứng đúng với phạm vi/nghĩa của [Tên Việt].\n"
         "2. Nếu [Cần mô tả: Có], viết thêm 1 câu mô tả ngắn tiếng Việt (tối đa ~25 từ) dựa đúng trên Đoạn Việt/Raw; nếu [Cần mô tả: Không], để chuỗi rỗng \"\".\n"
         "QUY TẮC CỨNG:\n"
         "- TUYỆT ĐỐI KHÔNG tự bịa tên tiếng Nhật hoặc tự dịch ngược.\n"
-        "- Nếu không thấy tên gốc hoặc không chắc chắn 100%, trả tên_gốc là \"NONE\".\n"
+        "- Phải khớp đúng phạm vi [Tên Việt]: KHÔNG lấy cụm ghép dài hơn (vd: KHÔNG lấy '天使の宮' cho 'Thiên Sứ') và KHÔNG cắt cụt phần mở rộng (vd: KHÔNG lấy '王拳' cho 'Vương Quyền - Kim Sư Tử').\n"
+        "- Dòng 'Ứng viên ngoặc trong Raw' chỉ là gợi ý tham khảo; nếu không chắc chắn 100%, trả tên_gốc là \"NONE\".\n"
         "- Chỉ trả về JSON object dạng {\"ID\": {\"tên_gốc\": \"...\", \"mô_tả\": \"...\"}, ...}, không giải thích thêm."
     )
 
@@ -942,8 +1006,21 @@ async def backfill_missing_japanese_names(
             info = by_id.get(eid)
             if not info:
                 continue
-            ok_jp, final_jp = _is_valid_jp_match(jp_clean, info["raw_full"])
+            ok_jp, final_jp = _is_valid_jp_match(jp_clean, info["jp_snippet"])
             if ok_jp:
+                jp_norm_key = _nfkc(final_jp)
+                conflict_canon = next(
+                    (other for other in existing_jp_to_canons.get(jp_norm_key, [])
+                     if _is_scope_conflict(info["canonical"], other)),
+                    None,
+                )
+                if conflict_canon is not None:
+                    rejected += 1
+                    details.append(
+                        f"Loại [{eid}] {info['canonical']}: '{final_jp}' xung đột phạm vi với '{conflict_canon}'"
+                    )
+                    continue
+                existing_jp_to_canons.setdefault(jp_norm_key, []).append(info["canonical"])
                 clean_desc = ""
                 if not info.get("has_desc") and desc_val and desc_val.upper() != "NONE":
                     candidate_desc = re.sub(r'[\r\n;]+', ' ', desc_val).strip()
@@ -960,7 +1037,7 @@ async def backfill_missing_japanese_names(
                 skipped_map.pop(eid, None)
             else:
                 rejected += 1
-                details.append(f"Loại [{eid}] {info['canonical']}: '{jp_clean}' không hợp lệ hoặc không có trong raw Tập {info['ep']}")
+                details.append(f"Loại [{eid}] {info['canonical']}: '{jp_clean}' không hợp lệ hoặc không có trong đoạn raw Tập {info['ep']}")
 
         # Ghi nhận mọi thẻ trong batch chưa tìm thấy chữ Nhật vào sổ nhớ (kèm tập & align_mode vừa thử)
         for it in batch:

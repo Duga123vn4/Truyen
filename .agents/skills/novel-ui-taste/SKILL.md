@@ -1,33 +1,47 @@
 ---
 name: novel-ui-taste
 description: >-
-  Anti-slop UI design and visual polish skill tailored for Novel Studio (editorial dashboard, glossary tables, side-by-side chapter editor) and the Light Novel Web Reader. Use whenever designing, restyling, polishing, or reviewing HTML/CSS/JS interfaces in web/ or when the user asks to improve layout, readability, spacing, or visual quality.
+  Anti-slop UI design and visual polish skill tailored for Novel Studio
+  (editorial dashboard, glossary tables, side-by-side chapter editor) and the
+  Light Novel Web Reader. Use whenever designing, restyling, polishing, or
+  reviewing HTML/CSS/JS interfaces in web/ or when the user asks to improve
+  layout, readability, spacing, or visual quality. Do NOT use for backend
+  Python pipeline logic, prompt engineering, or glossary data cleanup.
 ---
 
 # Novel UI Taste (Anti-Slop Frontend Standard)
 
-Apply Taste Skill discipline tailored specifically to editorial tools (`web/studio.html`) and long-form reading interfaces (`web/`), avoiding generic "AI-made" template clutter.
+Apply disciplined editorial UI craft to `web/studio.html` (high-signal workspace) and the Web Reader (calm long-form reading), avoiding generic "AI template" bloat.
 
-## Core Principles
+## 1. Functional Preservation Gate (Hard Guardrail)
+- **Never break existing hooks:** Preserve all existing DOM `id` attributes, `data-*` hooks, form field names, JS event bindings, SSE handlers, and request locks (e.g., busy/disabled states during async API calls).
+- **Separate style from logic:** If a redesign requires restructuring markup, verify every JS selector (`getElementById`, `querySelector`) still resolves before finishing.
 
-1. **Clarity & Hierarchy First:**
-   - Every toolbar, card, and table must have one clear primary action; secondary actions stay visually quiet (subtle border/surface, never competing bright gradients).
-   - Never repeat the same data across adjacent columns or labels (every column must earn its horizontal width).
+## 2. Dual-Surface Design System (Studio vs. Reader)
+Define CSS custom properties (`:root`) for surfaces, borders, text hierarchy, and semantic accents before styling components:
+- **Studio Dashboard (`web/studio.html`):** Crisp neutral canvas (`#F8FAFC` / `#FFFFFF` or balanced dark mode), subtle `1px` borders, high information density without crowding. Use a single primary accent color; reserve semantic colors strictly for state:
+  - **Sandbox / Dry-run mode:** Clear amber indicator so users never confuse sandbox output with production writes.
+  - **Destructive / Mutating actions:** Muted red only on hover/confirm (never screaming neon buttons).
+  - **Live SSE / Running jobs:** Quiet inline progress/spinner + locked trigger button to prevent double-submit.
+- **Web Reader (`web/`):** Distraction-free chrome (collapsible top/bottom bar), constrained reading measure (`65–75ch`), optional surface themes (Light, Warm Paper/Sepia, Dark) with comfortable contrast (`#1E293B` on `#FFFFFF` or `#FAF7F0` — never pure `#000` on harsh `#FFF`).
 
-2. **Equal Margins & Breathing Room:**
-   - Maintain consistent padding inside cards, modals, and toolbars (`12px–20px`), with even left/right content edges across desktop (`1280px–1440px`) and mobile (`390px`).
-   - Prevent wrapped button groups from colliding vertically (`gap-2`, aligned baselines, no cramped multi-line pill labels unless intentional).
+## 3. Clarity, Hierarchy & Anti-Slop Rules
+- **One primary action per zone:** Every toolbar, card, and modal has at most one filled primary button; secondary controls stay quiet (subtle border/ghost surface, zero competing gradients).
+- **Replace noisy emojis with crisp SVG icons:** Use uniform `16px` monochrome inline SVG icons in buttons, tabs, and headers instead of mixed emojis.
+- **Earn every pixel in tables:** Sticky table headers for long lists (1,000+ glossary entries), no duplicated data across adjacent columns, clean text truncation with full detail on row expand/drawer.
+- **Compact grouped toolbars:** Group related parameters (e.g., batch size, window selector + run trigger) cleanly using `gap-2`, aligned baselines, and zero vertical collisions on wrap.
 
-3. **Typography & Reading Ergonomics:**
-   - Long-form reading & side-by-side editing panes require comfortable line height (`1.6–1.75`), clear contrast (`slate-800` on `white` or soft warm paper, never harsh pure black on blinding white or unreadable faint grey), and monospace strictly reserved for IDs, Japanese raw strings, and logs.
-   - Keep prose line length constrained in reader mode (`65–75ch`) while letting split-pane editors expand cleanly.
+## 4. Mixed-Script Typography (Vietnamese ↔ Japanese)
+- **Vietnamese UI & Prose:** Clean sans-serif with full diacritic support (`Be Vietnam Pro` / `Inter` / system UI) for dashboard; optional serif (`Lora` / `Newsreader`) for Reader mode. Line height `1.65–1.8` for long-form prose.
+- **Japanese Raw Panes:** Use readable Japanese sans-serif (`Noto Sans JP` / `Hiragino Sans` / `Yu Gothic`) for multi-line raw chapters — **never monospace for long JP prose**.
+- **Monospace (`JetBrains Mono` / `ui-monospace`):** Strictly reserved for entity IDs (`[CHAR-001]`), short JP canonical terms in glossary cells, prompt tags, and technical logs.
 
-4. **Quiet Micro-Interactions (No Flashy Bloat):**
-   - Subtle hover states (`border`, `bg` shift, crisp `150ms` transition) and clear active/focus rings on inputs, dropdowns, and buttons.
-   - Avoid decorative carousels, heavy animations, or scroll-jacking shaders that slow down or distract from reading and editing.
+## 5. Equal Margins, Spacing & Quiet Motion
+- Consistent container padding (`12px–20px`) and aligned outer edges across desktop (`1280px–1440px`) and mobile (`390px`).
+- Micro-interactions stay subtle (`150ms` border/background transitions, visible keyboard focus rings). No decorative carousels, glassmorphism abuse, or heavy animations.
 
-5. **Real Browser Verification Gate:**
-   - Before claiming any UI change is complete, inspect the rendered page in a real browser (using the `browser` subagent at desktop and narrow viewports) and verify:
-     - Zero horizontal overflow, clipped buttons, or overlapping labels.
-     - All interactive controls (filters, modals, tabs, split panes) open, close, and update cleanly.
-     - Zero console errors or broken static asset paths.
+## 6. Real Browser Verification Gate
+Before marking any UI task complete, inspect the live rendered page in a real browser at both desktop (`1440px`) and narrow (`390px`) viewports:
+1. Zero horizontal overflow, clipped buttons, or colliding wrapped controls.
+2. All tabs, filters, modals, split panes, snapshot/undo controls, and async states function cleanly.
+3. Zero console errors, uncaught JS exceptions, or broken static asset paths.

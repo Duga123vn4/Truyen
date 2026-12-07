@@ -4,6 +4,7 @@ Quản lý lịch sử Snapshot Undo / Redo dùng chung cho Glossary và Biên T
 Lưu các bản sao cục bộ theo từng bộ truyện trong .history/ hoặc .editor_history/.
 """
 import json
+import re
 import shutil
 import threading
 from datetime import datetime
@@ -181,6 +182,29 @@ class SnapshotHistory:
         """Áp dụng lại thao tác vừa hoàn tác."""
         return self._step("redo", base_dir)
 
+    def restore_to(self, snap_id: str, base_dir: Path) -> Dict[str, Any]:
+        """Hoàn tác nhiều bước liên tiếp để khôi phục đúng trạng thái tại mốc snap_id."""
+        with _HISTORY_LOCK:
+            meta = self._load_meta()
+            undo_list = meta["undo"]
+            idx = next((i for i, e in enumerate(undo_list) if e.get("id") == snap_id), -1)
+            if idx == -1:
+                return {"success": False, "error": "Không tìm thấy mốc snapshot", **self._format_status(meta)}
+            steps = len(undo_list) - idx
+
+        last_res: Dict[str, Any] = {"success": False, "error": "Không thể khôi phục"}
+        for _ in range(steps):
+            last_res = self.undo(base_dir)
+            if not last_res.get("success"):
+                return last_res
+        return {
+            "success": True,
+            "steps": steps,
+            "label": last_res.get("label", ""),
+            "ts": last_res.get("ts", ""),
+            **self.status(),
+        }
+
     def _format_status(self, meta: Dict[str, List[Dict[str, Any]]]) -> Dict[str, Any]:
         u = meta["undo"]
         r = meta["redo"]
@@ -243,3 +267,101 @@ def read_glossary_changelog(glossary_dir: Path, limit: int = 200) -> List[Dict[s
         except Exception:
             pass
     return []
+
+
+_CARD_HDR_RE = re.compile(r'^##\s*\[', re.MULTILINE)
+_EVENT_HDR_RE = re.compile(r'^###\s+', re.MULTILINE)
+_JP_FIELD_RE = re.compile(
+    r'^-\s*\*\*tên_gốc(?:_jp)?:\*\*\s*.*[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]',
+    re.MULTILINE | re.IGNORECASE,
+)
+
+
+def _count_glossary_dir_stats(
+    base_dir: Path,
+    files_map: Optional[Dict[str, Path]] = None,
+) -> Dict[str, int]:
+    """Đếm số thẻ Characters, Factions, Terms, Events và số thẻ đã có tên_gốc JP."""
+    stats = {"characters": 0, "factions": 0, "terms": 0, "events": 0, "with_jp": 0}
+    targets = {
+        "characters": (files_map["characters.md"] if files_map and "characters.md" in files_map else base_dir / "characters.md"),
+        "factions": (files_map["factions_orgs.md"] if files_map and "factions_orgs.md" in files_map else base_dir / "factions_orgs.md"),
+        "terms": (files_map["terms.md"] if files_map and "terms.md" in files_map else base_dir / "terms.md"),
+        "events": (files_map["events.md"] if files_map and "events.md" in files_map else base_dir / "events.md"),
+    }
+    for key in ("characters", "factions", "terms"):
+        p = targets[key]
+        if p.exists() and p.is_file():
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            stats[key] = len(_CARD_HDR_RE.findall(txt))
+            stats["with_jp"] += len(_JP_FIELD_RE.findall(txt))
+    ev_p = targets["events"]
+    if ev_p.exists() and ev_p.is_file():
+        ev_txt = ev_p.read_text(encoding="utf-8", errors="ignore")
+        stats["events"] = len(_EVENT_HDR_RE.findall(ev_txt))
+    return stats
+
+
+def _format_snap_time(snap_id: str, fallback_ts: str) -> str:
+    m = re.match(r'^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})', snap_id or "")
+    if m:
+        return f"{m.group(3)}/{m.group(2)} {m.group(4)}:{m.group(5)}:{m.group(6)}"
+    return fallback_ts or "--"
+
+
+def _format_stats_delta(cur: Dict[str, int], prev: Optional[Dict[str, int]]) -> str:
+    if prev is None:
+        return "Mốc gốc"
+    labels = [
+        ("characters", "Char"),
+        ("factions", "Faction"),
+        ("terms", "Term"),
+        ("events", "Event"),
+        ("with_jp", "JP"),
+    ]
+    parts: List[str] = []
+    for k, lbl in labels:
+        diff = cur.get(k, 0) - prev.get(k, 0)
+        if diff != 0:
+            parts.append(f"{lbl} {'+' if diff > 0 else ''}{diff}")
+    return ", ".join(parts) if parts else "Không đổi số thẻ"
+
+
+def summarize_glossary_snapshots(
+    hist: SnapshotHistory,
+    current_files: Dict[str, Path],
+) -> List[Dict[str, Any]]:
+    """Tổng hợp các mốc snapshot + trạng thái hiện tại thành danh sách bảng kèm diff."""
+    with _HISTORY_LOCK:
+        meta = hist._load_meta()
+        undo_entries = list(meta.get("undo") or [])
+
+    chronological: List[Dict[str, Any]] = []
+    prev_stats: Optional[Dict[str, int]] = None
+
+    for entry in undo_entries:
+        sid = str(entry.get("id") or "")
+        snap_dir = hist.history_root / sid
+        st = _count_glossary_dir_stats(snap_dir)
+        chronological.append({
+            "id": sid,
+            "is_current": False,
+            "time": _format_snap_time(sid, str(entry.get("ts") or "")),
+            "label": f"Trước: {entry.get('label') or sid}",
+            **st,
+            "delta": _format_stats_delta(st, prev_stats),
+        })
+        prev_stats = st
+
+    cur_stats = _count_glossary_dir_stats(hist.history_root, files_map=current_files)
+    chronological.append({
+        "id": "CURRENT",
+        "is_current": True,
+        "time": "Hiện tại",
+        "label": "Trạng thái Glossary đang dùng",
+        **cur_stats,
+        "delta": _format_stats_delta(cur_stats, prev_stats) if undo_entries else "Hiện tại",
+    })
+
+    chronological.reverse()
+    return chronological

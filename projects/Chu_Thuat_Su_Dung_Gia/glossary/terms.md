@@ -292,6 +292,8 @@
 
 ## [SKILL-071] 『Trận Pháp Luyện Kim Sơ Cấp』
 - **tên_chuẩn:** 『Trận Pháp Luyện Kim Sơ Cấp』
+- **tên_gốc:** 簡易錬成陣
+- **mô_tả:** Là trận pháp luyện kim đơn giản nhất, được vẽ lên bảng đen để hướng dẫn mọi người luyện kim.
 
 ## [SKILL-072] 『Trận Pháp Luyện Thành Giản Đơn』
 - **tên_chuẩn:** 『Trận Pháp Luyện Thành Giản Đơn』
@@ -301,6 +303,8 @@
 
 ## [SKILL-073] 『Trận Pháp Triệu Hoán Tinh Linh』
 - **tên_chuẩn:** 『Trận Pháp Triệu Hoán Tinh Linh』
+- **tên_gốc:** 精霊召喚陣
+- **mô_tả:** Trận pháp cho phép triệu hồi tinh linh đến khi người sử dụng cất tiếng gọi, dù chúng ở cách xa.
 
 ## [SKILL-074] 『Trận pháp Luyện thành Băng kết』
 - **tên_chuẩn:** 『Trận pháp Luyện thành Băng kết』
@@ -670,6 +674,8 @@
 
 ## [ITEM-009] 『Bạch Hùng Giáp Sắt』
 - **tên_chuẩn:** 『Bạch Hùng Giáp Sắt』
+- **tên_gốc:** 鎧白熊
+- **mô_tả:** Ma vật có bộ lông trắng như gấu Bắc Cực và lớp giáp màu xanh nhạt gợi nhớ đến băng, rất khó đối phó khi chạm trán.
 
 ## [ITEM-010] 『Chiến Thú Giáp Tro Bạch』
 - **tên_chuẩn:** 『Chiến Thú Giáp Tro Bạch』
@@ -787,6 +793,8 @@
 
 ## [ITEM-041] 『Thương Lam Cương Cầu』
 - **tên_chuẩn:** 『Thương Lam Cương Cầu』
+- **tên_gốc:** 蒼炎剛球
+- **mô_tả:** Tuyệt kỹ hệ Hỏa có sức mạnh tương đương ma pháp tấn công cấp cao, phóng ra ngọn lửa xanh biếc uy lực.
 
 ## [ITEM-042] 『Thương Lôi』
 - **tên_chuẩn:** 『Thương Lôi』
@@ -891,7 +899,7 @@
 
 ## [ITEM-069] 『Phi Đao』
 - **tên_chuẩn:** 『Phi Đao』
-- **tên_gốc:** スロウダガー
+- **tên_gốc:** 投げナイフ
 - **mô_tả:** Kỹ năng ném tiêu biểu của Thiên Chức Đạo Tặc.
 
 ## [ITEM-070] 『Red Axe』
@@ -950,6 +958,8 @@
 
 ## [TERM-008] 『Balo Goma』
 - **tên_chuẩn:** 『Balo Goma』
+- **tên_gốc:** ゴーマのリュック
+- **mô_tả:** Chiếc ba lô làm từ da thú cũ, được may ghép cẩu thả thành một chiếc túi lớn có thể đeo sau lưng.
 
 ## [TERM-009] 『Ban Kỷ Luật』
 - **tên_chuẩn:** 『Ban Kỷ Luật』
@@ -985,6 +995,8 @@
 
 ## [TERM-016] 『Bách Liệt Tán Hoa』
 - **tên_chuẩn:** 『Bách Liệt Tán Hoa』
+- **tên_gốc:** 百烈散華
+- **mô_tả:** Tuyệt kỹ của Kenzaki, tung ra liên tiếp những nhát chém khi xoay người với tốc độ cao.
 
 ## [TERM-017] 『Bão Tuyết Cuồng Phong』
 - **tên_chuẩn:** 『Bão Tuyết Cuồng Phong』
@@ -999,6 +1011,8 @@
 
 ## [TERM-021] 『Băng Hộ Phù』
 - **tên_chuẩn:** 『Băng Hộ Phù』
+- **tên_gốc:** アイズ・アミュレット
+- **mô_tả:** Hộ phù chế tác từ một khối Băng Tinh Thể, được treo ở Đai Lưng Terra vì có kích thước khá lớn.
 
 ## [TERM-022] 『Băng Kết Phong Tinh』
 - **tên_chuẩn:** 『Băng Kết Phong Tinh』
@@ -1073,6 +1087,8 @@
 
 ## [TERM-039] 『Bạch Quang Tiễn』
 - **tên_chuẩn:** 『Bạch Quang Tiễn』
+- **tên_gốc:** 白光矢
+- **mô_tả:** Ma pháp tấn công trung cấp của Sakura, hóa thành luồng sáng trắng xuyên thủng mục tiêu.
 
 ## [TERM-040] 『Bạch Tật Phong』
 - **tên_chuẩn:** 『Bạch Tật Phong』
@@ -1080,6 +1096,8 @@
 
 ## [TERM-041] 『Bạo Long Đỏ』
 - **tên_chuẩn:** 『Bạo Long Đỏ』
+- **tên_gốc:** クリムゾンレックス
+- **mô_tả:** Khủng long bạo chúa đỏ rực, có kích thước tương đương Bạo Long Lôi Điện và đủ sức giao chiến với Salamander.
 
 ## [TERM-042] 『BẤT THOÁI CHUYỂN CHI THỆ ƯỚC』
 - **tên_chuẩn:** 『BẤT THOÁI CHUYỂN CHI THỆ ƯỚC』
@@ -1099,6 +1117,8 @@
 
 ## [TERM-046] 『Bộc Nhiệt Cân Nhục』
 - **tên_chuẩn:** 『Bộc Nhiệt Cân Nhục』
+- **tên_gốc:** 爆熱筋肉
+- **mô_tả:** Một trong ba kỹ năng cường hóa của Yokomichi, khiến thân hình và sức mạnh của hắn tăng vọt.
 
 ## [TERM-047] 『Bộc Phá』
 - **tên_chuẩn:** 『Bộc Phá』
@@ -1397,6 +1417,8 @@
 
 ## [TERM-122] 『Dịch Vụ Nô Lệ Velvet』
 - **tên_chuẩn:** 『Dịch Vụ Nô Lệ Velvet』
+- **tên_gốc:** ベルベット・サーヴァントサービス
+- **mô_tả:** Thương hội nô lệ gần như độc quyền thị trường buôn bán nô lệ tại Easthope.
 
 ## [TERM-124] 『Elemental Mountain』
 - **tên_chuẩn:** 『Elemental Mountain』
@@ -1474,6 +1496,8 @@
 
 ## [TERM-143] 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
 - **tên_chuẩn:** 『Giải Mã Ngôn Ngữ Tinh Linh - Sơ Cấp』
+- **tên_gốc:** 精霊言語解読・序
+- **mô_tả:** Kỹ năng giúp người dùng trò chuyện đôi chút với tinh linh và truyền đạt cảm xúc qua lời nói.
 
 ## [TERM-145] 『Giản Dị Triệu Hoán Trận』
 - **tên_chuẩn:** 『Giản Dị Triệu Hoán Trận』
@@ -1487,6 +1511,8 @@
 
 ## [TERM-148] 『Giọt Nước Tinh Khiết』
 - **tên_chuẩn:** 『Giọt Nước Tinh Khiết』
+- **tên_gốc:** 清い雫
+- **mô_tả:** Kỹ năng nhận được khi người dùng và các linh thú thường uống nước do tinh linh nước tạo ra.
 
 ## [TERM-149] 『Goarex』
 - **tên_chuẩn:** 『Goarex』
@@ -1501,6 +1527,8 @@
 
 ## [TERM-152] 『Gậy Kelpie』
 - **tên_chuẩn:** 『Gậy Kelpie』
+- **tên_gốc:** ケルピーロッド
+- **mô_tả:** Trượng dài làm từ Kelpie, dùng sừng làm lõi để dẫn truyền ma lực hệ Thủy.
 
 ## [TERM-153] 『Gậy Kẻ Ngốc』
 - **tên_chuẩn:** 『Gậy Kẻ Ngốc』
@@ -1521,6 +1549,8 @@
 
 ## [TERM-158] 『High Slash』
 - **tên_chuẩn:** 『High Slash』
+- **tên_gốc:** ハイ・スラッシュ
+- **mô_tả:** Đòn võ kỹ chém Goliath vào cổ và các khe hở trên giáp, kết liễu nó.
 
 ## [TERM-159] 『High Zombie』
 - **tên_chuẩn:** 『High Zombie』
@@ -1605,6 +1635,8 @@
 
 ## [TERM-184] 『Hơi Thở Đỏ』
 - **tên_chuẩn:** 『Hơi Thở Đỏ』
+- **tên_gốc:** レッドブレス
+- **mô_tả:** Ma pháp lửa và phát nổ của Tendou, mạnh và linh hoạt, có thể phát huy tối đa khi dùng thanh kiếm đỏ.
 
 ## [TERM-185] 『Hư Ảnh』
 - **tên_chuẩn:** 『Hư Ảnh』
@@ -1704,6 +1736,8 @@
 
 ## [TERM-213] 『Hỏa Phong Luân』
 - **tên_chuẩn:** 『Hỏa Phong Luân』
+- **tên_gốc:** 火風輪
+- **mô_tả:** Chiếc vòng giúp tăng uy lực cho luồng gió xoáy và ngọn lửa trên lưỡi kiếm của Hayama.
 
 ## [TERM-214] 『Hỏa Phủ』
 - **tên_chuẩn:** 『Hỏa Phủ』
@@ -1738,6 +1772,7 @@
 
 ## [TERM-223] 『Hộ Vệ Ánh Sáng』
 - **tên_chuẩn:** 『Hộ Vệ Ánh Sáng』
+- **tên_gốc:** 光の守り手
 
 ## [TERM-224] 『Hộp Kotori』
 - **tên_chuẩn:** 『Hộp Kotori』
@@ -1824,6 +1859,7 @@
 
 ## [TERM-249] 『Kích Lưu Pháo』
 - **tên_chuẩn:** 『Kích Lưu Pháo』
+- **tên_gốc:** 激流砲
 
 ## [TERM-250] 『Kích Lưu Tiên (Torrent Whip)』
 - **tên_chuẩn:** 『Kích Lưu Tiên (Torrent Whip)』
@@ -2023,9 +2059,11 @@
 
 ## [TERM-309] 『Mặt nạ Goma』
 - **tên_chuẩn:** 『Mặt nạ Goma』
+- **tên_gốc:** ゴーママスク
 
 ## [TERM-310] 『Mối Gắn Kết Của Lửa』
 - **tên_chuẩn:** 『Mối Gắn Kết Của Lửa』
+- **tên_gốc:** 火の絆
 
 ## [TERM-311] 『NGỰ TỬ』
 - **tên_chuẩn:** 『NGỰ TỬ』
@@ -2049,6 +2087,7 @@
 
 ## [TERM-316] 『Ngòi Độc Death Stalker』
 - **tên_chuẩn:** 『Ngòi Độc Death Stalker』
+- **tên_gốc:** デスストーカーの毒針
 
 ## [TERM-318] 『Ngự Ảnh Loạn Vũ』
 - **tên_chuẩn:** 『Ngự Ảnh Loạn Vũ』
@@ -2085,6 +2124,7 @@
 
 ## [TERM-327] 『Nhiệt Huyết Viêm Khí』
 - **tên_chuẩn:** 『Nhiệt Huyết Viêm Khí』
+- **tên_gốc:** 熱血炎気
 
 ## [TERM-328] 『Nhân Tự Sát』
 - **tên_chuẩn:** 『Nhân Tự Sát』
@@ -2144,6 +2184,7 @@
 
 ## [TERM-344] 『Orfrost』
 - **tên_chuẩn:** 『Orfrost』
+- **tên_gốc:** オルフロスト
 
 ## [TERM-345] 『Orthros』
 - **tên_chuẩn:** 『Orthros』
@@ -2171,7 +2212,7 @@
 
 ## [TERM-352] 『Phantom Mail』
 - **tên_chuẩn:** 『Phantom Mail』
-- **tên_gốc:** 王鎧・「ファントムメイル・フルアーマード」
+- **tên_gốc:** ファントムメイル
 
 ## [TERM-353] 『Phe Giải Phóng』
 - **tên_chuẩn:** 『Phe Giải Phóng』
@@ -2200,6 +2241,7 @@
 
 ## [TERM-361] 『Phá Tà Hiển Chính』
 - **tên_chuẩn:** 『Phá Tà Hiển Chính』
+- **tên_gốc:** 破邪顕正
 
 ## [TERM-362] 『Pháo đài ẩn』
 - **tên_chuẩn:** 『Pháo đài ẩn』
@@ -2356,6 +2398,7 @@
 
 ## [TERM-408] 『Rock Blaster E3』
 - **tên_chuẩn:** 『Rock Blaster E3』
+- **tên_gốc:** ロックブラスターE3
 
 ## [TERM-409] 『Rock Blaster Sawed-off』
 - **tên_chuẩn:** 『Rock Blaster Sawed-off』
@@ -2384,6 +2427,7 @@
 
 ## [TERM-416] 『Seilam』
 - **tên_chuẩn:** 『Seilam』
+- **tên_gốc:** セイラム
 
 ## [TERM-417] 『Shield Protector』
 - **tên_chuẩn:** 『Shield Protector』
@@ -2407,6 +2451,7 @@
 
 ## [TERM-423] 『Song Kích Liệt』
 - **tên_chuẩn:** 『Song Kích Liệt』
+- **tên_gốc:** 双激烈
 
 ## [TERM-424] 『Song Liệt』
 - **tên_chuẩn:** 『Song Liệt』
@@ -2449,6 +2494,7 @@
 
 ## [TERM-436] 『Sợi dây liên kết vượt qua chủng tộc』
 - **tên_chuẩn:** 『Sợi dây liên kết vượt qua chủng tộc』
+- **tên_gốc:** 種族を越えた絆
 
 ## [TERM-437] 『Sứ giả của Nữ thần Elysion』
 - **tên_chuẩn:** 『Sứ giả của Nữ thần Elysion』
@@ -2514,7 +2560,7 @@
 
 ## [TERM-455] 『Thiên Sứ』
 - **tên_chuẩn:** 『Thiên Sứ』
-- **tên_gốc:** 天使の宮
+- **tên_gốc:** 天使
 
 ## [TERM-456] 『Thiên Tinh Thuẫn』
 - **tên_chuẩn:** 『Thiên Tinh Thuẫn』
@@ -2535,6 +2581,7 @@
 
 ## [TERM-462] 『Thành viên Đội Trinh Sát Rem - Quạ』
 - **tên_chuẩn:** 『Thành viên Đội Trinh Sát Rem - Quạ』
+- **tên_gốc:** レム鳥偵察隊・カラス
 
 ## [TERM-463] 『Thánh Chiến Sĩ』
 - **tên_chuẩn:** 『Thánh Chiến Sĩ』
@@ -2694,6 +2741,7 @@
 
 ## [TERM-509] 『Tinh Linh Dược Hiệu』
 - **tên_chuẩn:** 『Tinh Linh Dược Hiệu』
+- **tên_gốc:** 精霊薬効
 
 ## [TERM-510] 『Tinh Linh Khôi Lỗi』
 - **tên_chuẩn:** 『Tinh Linh Khôi Lỗi』
@@ -2737,6 +2785,7 @@
 
 ## [TERM-521] 『Triệu Hoán Cao Cấp Băng Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Cao Cấp Băng Tinh Linh』
+- **tên_gốc:** 上級氷精霊召喚
 
 ## [TERM-522] 『Triệu Hoán Cao Cấp Thổ Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Cao Cấp Thổ Tinh Linh』
@@ -2750,6 +2799,7 @@
 
 ## [TERM-525] 『Triệu Hoán Quang Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Quang Tinh Linh』
+- **tên_gốc:** 光精霊召喚召喚
 
 ## [TERM-526] 『Triệu Hoán Trung Cấp Băng Tinh Linh』
 - **tên_chuẩn:** 『Triệu Hoán Trung Cấp Băng Tinh Linh』
@@ -2837,6 +2887,8 @@
 
 ## [TERM-549] 『Túi sưởi tinh linh』
 - **tên_chuẩn:** 『Túi sưởi tinh linh』
+- **tên_gốc:** 精霊式カイロ
+- **mô_tả:** Hơi ấm từ tinh linh lửa giúp món trang bị sưởi cầm tay dùng thoải mái và ít hao ma lực.
 
 ## [TERM-550] 『Túi Độc Lớn Của Ếch Vàng』
 - **tên_chuẩn:** 『Túi Độc Lớn Của Ếch Vàng』
@@ -2844,6 +2896,8 @@
 
 ## [TERM-551] 『Túi Ấm Áp』
 - **tên_chuẩn:** 『Túi Ấm Áp』
+- **tên_gốc:** ぽかぽか袋
+- **mô_tả:** Túi lông được truyền ma lực, kết hợp với hỏa quang thạch để dẫn sức mạnh tinh linh.
 
 ## [TERM-552] 『Tăng Huyết』
 - **tên_chuẩn:** 『Tăng Huyết』
@@ -2885,40 +2939,60 @@
 
 ## [TERM-562] 『Vi Hồi Phục』
 - **tên_chuẩn:** 『Vi Hồi Phục』
+- **tên_gốc:** 微回復
+- **mô_tả:** Phép trị liệu sơ cấp mà Hapina đã kiên trì luyện tập nhưng vẫn chưa thể học được.
 
 ## [TERM-563] 『Viêm Ngọc』
 - **tên_chuẩn:** 『Viêm Ngọc』
 
 ## [TERM-564] 『Viên thuẫn Ngân Thiết』
 - **tên_chuẩn:** 『Viên thuẫn Ngân Thiết』
+- **tên_gốc:** 銀鉄の円盾
+- **mô_tả:** Khiên tròn cỡ trung làm từ Ngân Thiết, được Nakai trang bị.
 
 ## [TERM-565] 『Voi Ma Mút Gai』
 - **tên_chuẩn:** 『Voi Ma Mút Gai』
+- **tên_gốc:** スパイクマンモス
+- **mô_tả:** Quái vật ăn cỏ khổng lồ có lớp lông nâu dày và giáp phủ đầy gai.
 
 ## [TERM-566] 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』
 - **tên_chuẩn:** 『Vong Vương Tích「Nghiệp Ma Phùng Ma」』
+- **tên_gốc:** 亡王錫「業魔逢魔」
 - **bí_danh:** Vong Vương Tích [Nghiệp Ma Phùng Ma] / Vong Vương Tích 「Nghiệp Ma Phùng Ma」
+- **mô_tả:** Cây trượng ma thuật mà Kotaro cầm trong trận chiến.
 
 ## [TERM-567] 『VÒNG XOÁY U MINH』
 - **tên_chuẩn:** 『VÒNG XOÁY U MINH』
 
 ## [TERM-568] 『VÔ HẠN LUYỆN NGỤC』
 - **tên_chuẩn:** 『VÔ HẠN LUYỆN NGỤC』
+- **tên_gốc:** 無限煉獄
+- **mô_tả:** Dungeon mà Hắc Phát Giáo Hội vừa vượt qua tầng thứ ba.
 
 ## [TERM-569] 『Vây Lớn Của Kelpie』
 - **tên_chuẩn:** 『Vây Lớn Của Kelpie』
+- **tên_gốc:** ケルピーの大ヒレ
+- **mô_tả:** Vây lớn lấy từ Kelpie, được dùng làm vật hiến tế cho thuật chú.
 
 ## [TERM-570] 『Vòng Cổ Hồng Liên』
 - **tên_chuẩn:** 『Vòng Cổ Hồng Liên』
+- **tên_gốc:** 紅蓮の首輪
+- **mô_tả:** Trang bị riêng của Beniwo, dùng Hỏa Quang Thiết để tăng sức mạnh lửa.
 
 ## [TERM-571] 『Vòng Tay Sinh Lực』
 - **tên_chuẩn:** 『Vòng Tay Sinh Lực』
+- **tên_gốc:** バイタル・ブレスレット
+- **mô_tả:** Vòng tay giúp tăng cường thể lực và sức bền.
 
 ## [TERM-572] 『Vòng Tròn Xanh Lá』
 - **tên_chuẩn:** 『Vòng Tròn Xanh Lá』
+- **tên_gốc:** 緑の輪
+- **mô_tả:** Kỹ năng gọi sức mạnh từ các tinh linh hoa cỏ.
 
 ## [TERM-573] 『Vô Mệnh Thủ Đoạn』
 - **tên_chuẩn:** 『Vô Mệnh Thủ Đoạn』
+- **tên_gốc:** 無命首断
+- **mô_tả:** Thanh kiếm của Ma Vương được mô tả là có thể tiêu diệt thần ma.
 
 ## [TERM-575] 『Vĩnh Cửu』
 - **tên_chuẩn:** 『Vĩnh Cửu』
@@ -2928,6 +3002,7 @@
 
 ## [TERM-577] 『Vạc Của Phù Thủy』
 - **tên_chuẩn:** 『Vạc Của Phù Thủy』
+- **tên_gốc:** 魔女の釜
 
 ## [TERM-578] 『Vật Phẩm Phục Chế』
 - **tên_chuẩn:** 『Vật Phẩm Phục Chế』
@@ -2937,42 +3012,58 @@
 
 ## [TERM-580] 『Vực Sâu Vô Tận』
 - **tên_chuẩn:** 『Vực Sâu Vô Tận』
+- **tên_gốc:** 果てる底無き
+- **mô_tả:** Ma pháp trận chuyên dụng giúp 『Đầm lầy thối rữa』 ăn mòn sâu hơn.
 
 ## [TERM-581] 『Wild 7』
 - **tên_chuẩn:** 『Wild 7』
 
 ## [TERM-582] 『Worm Head』
 - **tên_chuẩn:** 『Worm Head』
+- **tên_gốc:** ワームヘッド
+- **mô_tả:** Kỹ năng phóng xúc tu giun đất từ dưới da để ngăn đối thủ tấn công.
 
 ## [TERM-583] 『Xung Ba』
 - **tên_chuẩn:** 『Xung Ba』
 
 ## [TERM-584] 『Xung Phá』
 - **tên_chuẩn:** 『Xung Phá』
+- **tên_gốc:** 衝破
+- **mô_tả:** Kỹ năng Yuuto sử dụng cùng các kỹ năng khác để chống đỡ đợt tấn công của hai đối thủ.
 
 ## [TERM-585] 『Xuyên Kích』
 - **tên_chuẩn:** 『Xuyên Kích』
 
 ## [TERM-586] 『Xuyên Quán Hoàn』
 - **tên_chuẩn:** 『Xuyên Quán Hoàn』
+- **tên_gốc:** 穿て貫き丸
+- **mô_tả:** Mũi tên ma pháp có đầu xoắn ốc, chuyên về khả năng đâm xuyên  khi được Sakura bắn, nó phát nổ thành ma pháp ánh sáng.
 
 ## [TERM-587] 『XÍCH PHONG CHI NHẬN』
 - **tên_chuẩn:** 『XÍCH PHONG CHI NHẬN』
 
 ## [TERM-588] 『Xác Rối』
 - **tên_chuẩn:** 『Xác Rối』
+- **tên_gốc:** 屍人形
+- **mô_tả:** Raptor được chuyển sang chế độ tự lập để hộ tống đội săn bắn.
 
 ## [TERM-589] 『Xác Rối - Nhện』
 - **tên_chuẩn:** 『Xác Rối - Nhện』
+- **tên_gốc:** 屍人形・蜘蛛
+- **mô_tả:** Một con nhện bình thường được dùng để thám thính trong nhà và cất trong balo.
 
 ## [TERM-590] 『Xác Rối - Rắn』
 - **tên_chuẩn:** 『Xác Rối - Rắn』
+- **tên_gốc:** 屍人形・蛇
+- **mô_tả:** Một con rắn bình thường được thu phục bằng Đồng Điệu Ba Động, dùng để thám thính trong nhà.
 
 ## [TERM-591] 『Xích Lang』
 - **tên_chuẩn:** 『Xích Lang』
 
 ## [TERM-592] 『Xích Long Ngạc』
 - **tên_chuẩn:** 『Xích Long Ngạc』
+- **tên_gốc:** 赤竜顎
+- **mô_tả:** Đầu rồng phun lửa được chế tạo bằng cách tận dụng nguyên chiếc đầu của Salamander.
 
 ## [TERM-593] 『Xích Nhiệt Bệnh』
 - **tên_chuẩn:** 『Xích Nhiệt Bệnh』
@@ -2980,69 +3071,96 @@
 
 ## [TERM-595] 『Xích Nhiệt Nhất Thiểm』
 - **tên_chuẩn:** 『Xích Nhiệt Nhất Thiểm』
+- **tên_gốc:** 赤熱一閃
+- **mô_tả:** Chiêu kiếm của Latifa khiến lưỡi kiếm đỏ rực, phun lửa và giúp cô lao đi với tốc độ cao.
 
 ## [TERM-596] 『Xích Phát Phược』
 - **tên_chuẩn:** 『Xích Phát Phược』
+- **tên_gốc:** 赤髪括り
+- **mô_tả:** Chú thuật khiến tóc đỏ thẫm phủ độc axit vươn dài như xúc tua.
 
 ## [TERM-597] 『Yellow Paralyzer』
 - **tên_chuẩn:** 『Yellow Paralyzer』
+- **tên_gốc:** イエローパラライザー
 
 ## [TERM-598] 『Yên Ngọc』
 - **tên_chuẩn:** 『Yên Ngọc』
 
 ## [TERM-599] 『Yêu Tinh Điệp Báo Tử』
 - **tên_chuẩn:** 『Yêu Tinh Điệp Báo Tử』
+- **tên_gốc:** 告死の妖精蝶
 
 ## [TERM-600] 『Zagan's Pride』
 - **tên_chuẩn:** 『Zagan's Pride』
+- **tên_gốc:** ザガンズプライド
 
 ## [TERM-601] 『Zeal』
 - **tên_chuẩn:** 『Zeal』
+- **tên_gốc:** ゼアル
 
 ## [TERM-604] 『ÁC LINH NHẬP』
 - **tên_chuẩn:** 『ÁC LINH NHẬP』
+- **tên_gốc:** 悪霊憑き
 
 ## [TERM-605] 『Áo Choàng Kháng Nhiệt Thử Nghiệm』
 - **tên_chuẩn:** 『Áo Choàng Kháng Nhiệt Thử Nghiệm』
+- **tên_gốc:** 試作型耐熱マント
 
 ## [TERM-606] 『Áo Choàng Tản Nhiệt』
 - **tên_chuẩn:** 『Áo Choàng Tản Nhiệt』
+- **tên_gốc:** ラジエーターマント
 
 ## [TERM-607] 『Áo Khoác Tản Nhiệt』
 - **tên_chuẩn:** 『Áo Khoác Tản Nhiệt』
+- **tên_gốc:** ラジエータージャケット
 
 ## [TERM-608] 『Áo choàng Băng Mỏng』
 - **tên_chuẩn:** 『Áo choàng Băng Mỏng』
+- **tên_gốc:** 薄氷のローブ
 
 ## [TERM-609] 『Áo khoác Da Bò』
 - **tên_chuẩn:** 『Áo khoác Da Bò』
+- **tên_gốc:** 牛革ジャケット
 
 ## [TERM-610] 『Áo khoác Sói』
 - **tên_chuẩn:** 『Áo khoác Sói』
+- **tên_gốc:** ウルフベスト
 
 ## [TERM-611] 『Áo khoác thỏ』
 - **tên_chuẩn:** 『Áo khoác thỏ』
+- **tên_gốc:** ウサギコート
+- **mô_tả:** Áo khoác làm từ da thỏ, có mũ trùm gắn tai thỏ thật.
 
 ## [TERM-612] 『Áo lót da mềm』
 - **tên_chuẩn:** 『Áo lót da mềm』
+- **tên_gốc:** タフネスシャツ
+- **mô_tả:** Áo lót làm từ chất liệu da mềm mại nhưng bền chắc, giúp tăng khả năng phòng ngự.
 
 ## [TERM-613] 『Áo măng tô Grand Boar』
 - **tên_chuẩn:** 『Áo măng tô Grand Boar』
+- **tên_gốc:** グランドボアコート
+- **mô_tả:** Áo khoác làm từ da Thổ Trư, có màu nâu đơn sắc vì thiếu nguyên liệu trang trí.
 
 ## [TERM-614] 『Áo phao Banded』
 - **tên_chuẩn:** 『Áo phao Banded』
+- **tên_gốc:** バンデッドダウン
+- **mô_tả:** Áo khoác lông vũ nhẹ, có khả năng kháng nguyên tố cao, được làm từ lông Decakokko.
 
 ## [TERM-615] 『Áo thun Pha lê』
 - **tên_chuẩn:** 『Áo thun Pha lê』
+- **tên_gốc:** クリスタルシャツ
 
 ## [TERM-616] 『Áo vest Sói』
 - **tên_chuẩn:** 『Áo vest Sói』
+- **tên_gốc:** ウルフベスト
 
 ## [TERM-617] 『Ôn Phong Kết Giới - Diễm Nhật Hòa』
 - **tên_chuẩn:** 『Ôn Phong Kết Giới - Diễm Nhật Hòa』
+- **tên_gốc:** 温風結界・焔日和
 
 ## [TERM-618] 『Ý Niệm Luật Lệnh』
 - **tên_chuẩn:** 『Ý Niệm Luật Lệnh』
+- **tên_gốc:** イデアコード
 
 ## [TERM-619] 『Đa Trùng Liên Tỏa Triệu Hoán Trận』
 - **tên_chuẩn:** 『Đa Trùng Liên Tỏa Triệu Hoán Trận』
@@ -3052,24 +3170,30 @@
 
 ## [TERM-621] 『Đai Lưng Terra』
 - **tên_chuẩn:** 『Đai Lưng Terra』
+- **tên_gốc:** テラ・ベルト
 
 ## [TERM-623] 『Điện Lưu Thủy Hoàn』
 - **tên_chuẩn:** 『Điện Lưu Thủy Hoàn』
+- **tên_gốc:** 水流電環
 
 ## [TERM-624] 『Điệp Vũ Ngược』
 - **tên_chuẩn:** 『Điệp Vũ Ngược』
+- **tên_gốc:** 逆舞い胡蝶
 
 ## [TERM-625] 『Điệu Nhảy Khâu Bóng』
 - **tên_chuẩn:** 『Điệu Nhảy Khâu Bóng』
+- **tên_gốc:** 影縫いの舞い
 
 ## [TERM-626] 『Đào Xoài (Đào xoài)』
 - **tên_chuẩn:** 『Đào Xoài (Đào xoài)』
+- **tên_gốc:** モモマンゴー
 
 ## [TERM-627] 『Đào Ảnh』
 - **tên_chuẩn:** 『Đào Ảnh』
 
 ## [TERM-629] 『Đơn Giản Luyện Thành Trận』
 - **tên_chuẩn:** 『Đơn Giản Luyện Thành Trận』
+- **tên_gốc:** 簡易錬成陣
 - **bí_danh:** Luyện Thành Trận Giản Đơn
 
 ## [TERM-630] 『Đơn Giản Triệu Hoán Trận』
@@ -3077,57 +3201,80 @@
 
 ## [TERM-631] 『ĐẠI ĐOẠN KÍCH PHÁ』
 - **tên_chuẩn:** 『ĐẠI ĐOẠN KÍCH PHÁ』
+- **tên_gốc:** 大断撃破
 
 ## [TERM-632] 『ĐẠN HỒI』
 - **tên_chuẩn:** 『ĐẠN HỒI』
 
 ## [TERM-633] 『Đại Chiến Sĩ Gira-Goma』
 - **tên_chuẩn:** 『Đại Chiến Sĩ Gira-Goma』
+- **tên_gốc:** ギラ・ゴグマ
 
 ## [TERM-634] 『Đại Chiến Sĩ Gira-Goma Gizaginzu』
 - **tên_chuẩn:** 『Đại Chiến Sĩ Gira-Goma Gizaginzu』
+- **tên_gốc:** ギザギンズ
 
 ## [TERM-635] 『Đại Cự Thần』
 - **tên_chuẩn:** 『Đại Cự Thần』
+- **tên_gốc:** 大いなる巨神
 
 ## [TERM-636] 『Đại Hắc Anh - Uy Thiên Xung Giác』
 - **tên_chuẩn:** 『Đại Hắc Anh - Uy Thiên Xung Giác』
+- **tên_gốc:** 大黒桜・威天衝角
+- **mô_tả:** Sakura mang theo cây đại cung này khi ngồi lên sau Ryuuichi.
 
 ## [TERM-637] 『Đại Hỏa Tinh Linh』
 - **tên_chuẩn:** 『Đại Hỏa Tinh Linh』
 
 ## [TERM-638] 『Đại Khẩu』
 - **tên_chuẩn:** 『Đại Khẩu』
+- **tên_gốc:** オオアギト
 
 ## [TERM-639] 『Đại Ma Đạo Sĩ』
 - **tên_chuẩn:** 『Đại Ma Đạo Sĩ』
+- **tên_gốc:** 大魔導士
+- **mô_tả:** Ivrice là thành viên tổ đội Dũng Giả đời đầu và một huyền thoại sống.
 
 ## [TERM-640] 『Đại Phong Tinh Linh』
 - **tên_chuẩn:** 『Đại Phong Tinh Linh』
 
 ## [TERM-641] 『Đại Phá Đoạn』
 - **tên_chuẩn:** 『Đại Phá Đoạn』
+- **tên_gốc:** 大破断
+- **mô_tả:** Đây vốn là võ kỹ tấn công diện rộng với đòn đánh mạnh và sóng xung kích.
 
 ## [TERM-642] 『Đại Thổ Tinh Linh』
 - **tên_chuẩn:** 『Đại Thổ Tinh Linh』
+- **tên_gốc:** 大土聖霊
+- **mô_tả:** Tạo nhà tù pha lê để giam giữ và hạn chế chuyển động của Kotarou.
 
 ## [TERM-643] 『Đại Thủ Hộ Thiên Sứ』
 - **tên_chuẩn:** 『Đại Thủ Hộ Thiên Sứ』
+- **tên_gốc:** 大守護天使
+- **mô_tả:** Lá bài tẩy mà Takanashi buộc phải sử dụng sau khi bị người khổng lồ nghiền ép.
 
 ## [TERM-644] 『Đại Tế』
 - **tên_chuẩn:** 『Đại Tế』
+- **tên_gốc:** 大贄
+- **mô_tả:** Nghi lễ mang tên Đại Tế được mô tả là đặc biệt và có hiệu lực mạnh nhất.
 
 ## [TERM-645] 『Đại thuẫn Ngân Thiết』
 - **tên_chuẩn:** 『Đại thuẫn Ngân Thiết』
+- **tên_gốc:** 銀鉄の大盾
+- **mô_tả:** Khiên tháp lớn bằng Ngân Thiết, được trang bị cho Yamada.
 
 ## [TERM-646] 『Đại Đả』
 - **tên_chuẩn:** 『Đại Đả』
+- **tên_gốc:** 大打
+- **mô_tả:** Võ kỹ cơ bản của Ueta, phối hợp với Nhất Thiểm để hạ gục Goma Master.
 
 ## [TERM-647] 『Đại Địa Ma Nhân』
 - **tên_chuẩn:** 『Đại Địa Ma Nhân』
 
 ## [TERM-648] 『Đạn Cháy』
 - **tên_chuẩn:** 『Đạn Cháy』
+- **tên_gốc:** 焼夷弾
+- **mô_tả:** Đạn chuyên dụng được bố trí cạnh yên cưỡi để Kyouko sử dụng.
 
 ## [TERM-649] 『Đầm Lầy Thối Rữa』
 - **tên_chuẩn:** 『Đầm Lầy Thối Rữa』
@@ -3135,6 +3282,8 @@
 
 ## [TERM-651] 『Đầu Lâu Của Thực Nhân Quỷ』
 - **tên_chuẩn:** 『Đầu Lâu Của Thực Nhân Quỷ』
+- **tên_gốc:** 食人鬼の髑髏
+- **mô_tả:** Đầu lâu còn lại sau khi Yokomichi bị ném vào lò luyện thành.
 
 ## [TERM-652] 『Đầu Lâu Của Triệu Hoán Sư』
 - **tên_chuẩn:** 『Đầu Lâu Của Triệu Hoán Sư』
@@ -3144,12 +3293,18 @@
 
 ## [TERM-655] 『Đậu Bùn』
 - **tên_chuẩn:** 『Đậu Bùn』
+- **tên_gốc:** 泥豆
+- **mô_tả:** Loại đậu sinh trưởng khỏe trong ruộng bùn, được gọi là Đậu Bùn.
 
 ## [TERM-656] 『Đặt Cược Vào Thiếu Nữ Ước Hẹn』
 - **tên_chuẩn:** 『Đặt Cược Vào Thiếu Nữ Ước Hẹn』
+- **tên_gốc:** 約束の乙女に賭けて
+- **mô_tả:** Chú ấn khế ước biểu thị tình yêu một lòng, chỉ phát huy hiệu lực khi giữ trọn lời thề.
 
 ## [TERM-657] 『Đệm Khí』
 - **tên_chuẩn:** 『Đệm Khí』
+- **tên_gốc:** エアクッション
+- **mô_tả:** Thiết bị được dùng làm mốc so sánh với Guardian Wing về độ an toàn khi rơi.
 
 ## [TERM-658] 『Đồ bảo hộ tơ nhện』
 - **tên_chuẩn:** 『Đồ bảo hộ tơ nhện』
@@ -3159,9 +3314,13 @@
 
 ## [TERM-660] 『Đồng phục thủy thủ giả』
 - **tên_chuẩn:** 『Đồng phục thủy thủ giả』
+- **tên_gốc:** ニセセーラー服
+- **mô_tả:** Trang phục thường ngày của Rem, được may từ nguyên liệu sẵn có để giống đồng phục nữ sinh Học viện Hakurei.
 
 ## [TERM-661] 『Đồng Điệu Ba Động』
 - **tên_chuẩn:** 『Đồng Điệu Ba Động』
+- **tên_gốc:** 同調波動
+- **mô_tả:** Năng lực được dùng để thu phục một con rắn bình thường, phục vụ việc thám thính bên trong công trình.
 
 ## [TERM-662] 『Độc (Poison)』
 - **tên_chuẩn:** 『Độc (Poison)』
@@ -3177,9 +3336,13 @@
 
 ## [TERM-666] 『Độc tê liệt của Ếch Nhện』
 - **tên_chuẩn:** 『Độc tê liệt của Ếch Nhện』
+- **tên_gốc:** クモカエルの麻痺毒
+- **mô_tả:** Độc tê liệt được kết hợp từ độc của Arachne và ếch vàng, chứa trong lưỡi dao.
 
 ## [TERM-667] 『Đội trưởng Đội Trinh Sát Rem - Cú Tuyết』
 - **tên_chuẩn:** 『Đội trưởng Đội Trinh Sát Rem - Cú Tuyết』
+- **tên_gốc:** レム鳥偵察隊隊長機・白フクロウ
+- **mô_tả:** Cú trắng lớn thu được ở vùng băng tuyết, được giao nhiệm vụ chờ trên cao để thu hồi trang bị nếu người sử dụng bị hạ.
 
 ## [TERM-668] 『Đứa con của Nữ thần Elysion』
 - **tên_chuẩn:** 『Đứa con của Nữ thần Elysion』
@@ -3189,24 +3352,32 @@
 
 ## [TERM-671] 『Ưng Hói Đỏ』
 - **tên_chuẩn:** 『Ưng Hói Đỏ』
+- **tên_gốc:** アカハゲタカ
+- **mô_tả:** Ma vật dạng chim ưng có lông màu nâu đỏ, mỏ lớn răng cưa và chủ động tấn công con người.
 
 ## [TERM-672] 『Ưng Nhãn』
 - **tên_chuẩn:** 『Ưng Nhãn』
+- **tên_gốc:** 鷹目
+- **mô_tả:** Năng lực giúp nhìn chính xác các vật ở xa như mắt chim ưng.
 
 ## [TERM-673] 『Ảnh Nhân Hình』
 - **tên_chuẩn:** 『Ảnh Nhân Hình』
 
 ## [TERM-674] 『Ảnh Nhẫn』
 - **tên_chuẩn:** 『Ảnh Nhẫn』
+- **tên_gốc:** 影刃
 
 ## [TERM-675] 『Ảnh Tiễn』
 - **tên_chuẩn:** 『Ảnh Tiễn』
 
 ## [TERM-676] 『Ếch Nhện』
 - **tên_chuẩn:** 『Ếch Nhện』
+- **tên_gốc:** クモカエル
+- **mô_tả:** Loài được nhắc đến trong tên độc tê liệt kết hợp từ tơ nhện Arachne và độc của ếch vàng.
 
 ## [TERM-677] 『Ủng da và Găng tay da』
 - **tên_chuẩn:** 『Ủng da và Găng tay da』
+- **tên_gốc:** レザーブーツ
 
 ## [TERM-678] 『Basilisk』
 - **tên_chuẩn:** 『Basilisk』
@@ -3219,6 +3390,7 @@
 
 ## [TERM-681] 『Chiến sĩ』
 - **tên_chuẩn:** 『Chiến sĩ』
+- **tên_gốc:** 戦士
 
 ## [TERM-682] 『Cà Phê Treant』
 - **tên_chuẩn:** 『Cà Phê Treant』
@@ -3231,21 +3403,31 @@
 
 ## [TERM-685] 『Dực Long』
 - **tên_chuẩn:** 『Dực Long』
+- **tên_gốc:** 翼竜
+- **mô_tả:** Một con long điểu khổng lồ sải cánh, xuất hiện trong đội quân quái vật quy mô lớn.
 
 ## [TERM-686] 『Hắc phục』
 - **tên_chuẩn:** 『Hắc phục』
 
 ## [TERM-687] 『Học viện Hakurei』
 - **tên_chuẩn:** 『Học viện Hakurei』
+- **tên_gốc:** 白嶺学園
+- **mô_tả:** Ngôi trường ghi trên sổ học sinh của Hayama Ritsuki, thuộc lớp 2-7.
 
 ## [TERM-688] 『Hỏa Long Salamander』
 - **tên_chuẩn:** 『Hỏa Long Salamander』
+- **tên_gốc:** 火竜サラマンダー
+- **mô_tả:** Bá chủ tầng ba, mang long lân đỏ thẫm và là đại thảm họa Astoria khiếp sợ.
 
 ## [TERM-689] 『Hỏa Ngưu』
 - **tên_chuẩn:** 『Hỏa Ngưu』
+- **tên_gốc:** 火牛
+- **mô_tả:** Những con bò lửa được luyện thành Thi Nhân Hình, dùng để kéo các xe bọc thép.
 
 ## [TERM-690] 『Hỏa Sơn Golem』
 - **tên_chuẩn:** 『Hỏa Sơn Golem』
+- **tên_gốc:** 火山ゴーレム
+- **mô_tả:** Golem núi lửa khổng lồ chứa dung nham nóng bỏng, bị Yamada đánh gục sau trận chiến dài.
 
 ## [TERM-691] 『Jarja』
 - **tên_chuẩn:** 『Jarja』
@@ -3255,15 +3437,23 @@
 
 ## [TERM-693] 『LUYỆN THÀNH TRẬN』
 - **tên_chuẩn:** 『LUYỆN THÀNH TRẬN』
+- **tên_gốc:** 錬成陣
+- **mô_tả:** Trận pháp dùng để tạo ra vật chất hoặc trang bị theo ý muốn.
 
 ## [TERM-694] 『Lava Lizardman』
 - **tên_chuẩn:** 『Lava Lizardman』
+- **tên_gốc:** ラヴァリザードマン
+- **mô_tả:** Quái vật dạng người thằn lằn, phủ vảy cam và giáp cứng màu nâu xám.
 
 ## [TERM-695] 『Maid Trưởng』
 - **tên_chuẩn:** 『Maid Trưởng』
+- **tên_gốc:** メイド長
+- **mô_tả:** Chức danh của người đứng đầu các hầu gái, xuất hiện trong hình dạng mỹ thiếu nữ.
 
 ## [TERM-696] 『Momoko』
 - **tên_chuẩn:** 『Momoko』
+- **tên_gốc:** 桃子
+- **mô_tả:** Tên được viết lớn trên bảng tên gắn trước ngực bộ đồ bơi học sinh.
 
 ## [TERM-697] 『Monster Stampede』
 - **tên_chuẩn:** 『Monster Stampede』
@@ -3292,15 +3482,21 @@
 
 ## [TERM-704] 『Súng Blaster』
 - **tên_chuẩn:** 『Súng Blaster』
+- **tên_gốc:** ブラスター
+- **mô_tả:** Loại súng được binh lính sử dụng, trở thành biểu tượng quyền lực trong mắt trẻ em.
 
 ## [TERM-705] 『Súng lục ổ quay』
 - **tên_chuẩn:** 『Súng lục ổ quay』
+- **tên_gốc:** リボルバー
+- **mô_tả:** Khẩu súng lục ổ quay Winston đeo trong bao súng để phòng thân.
 
 ## [TERM-706] 『Súng trường Blaster』
 - **tên_chuẩn:** 『Súng trường Blaster』
 
 ## [TERM-707] 『Sứ ma』
 - **tên_chuẩn:** 『Sứ ma』
+- **tên_gốc:** 使い魔
+- **mô_tả:** Đàn dơi triệu hồi bay quanh Allen, tự động chắn đòn và có thể được bổ sung ngay khi bị tiêu diệt.
 
 ## [TERM-708] 『Tam đại loli』
 - **tên_chuẩn:** 『Tam đại loli』
@@ -3310,9 +3506,13 @@
 
 ## [TERM-710] 『Thần Tử của Lời Nguyền』
 - **tên_chuẩn:** 『Thần Tử của Lời Nguyền』
+- **tên_gốc:** 呪いの御子
+- **mô_tả:** Người được Nữ Thần Ruinhilde chọn làm Ngự Tử, có liên hệ trực tiếp với Thần Chú thuật.
 
 ## [TERM-711] 『Trường Sĩ Quan』
 - **tên_chuẩn:** 『Trường Sĩ Quan』
+- **tên_gốc:** 士官学校
+- **mô_tả:** Junior sẽ nhập học trường sĩ quan trong năm nay, rồi gia nhập quân đội Astoria với tư cách sĩ quan dự bị.
 
 ## [TERM-712] 『Tà Thần』
 - **tên_chuẩn:** 『Tà Thần』
@@ -3325,6 +3525,8 @@
 
 ## [TERM-715] 『Tàu Ma Đạo』
 - **tên_chuẩn:** 『Tàu Ma Đạo』
+- **tên_gốc:** 魔導列車
+- **mô_tả:** Tàu chạy bằng ma lực, dùng ma lực lấy từ quang thạch làm động lực.
 
 ## [TERM-716] 『Tứ Đại Dungeon』
 - **tên_chuẩn:** 『Tứ Đại Dungeon』
@@ -3335,19 +3537,27 @@
 
 ## [TERM-718] 『Vong Khước Hình』
 - **tên_chuẩn:** 『Vong Khước Hình』
+- **tên_gốc:** 忘却刑
+- **mô_tả:** Hình phạt xóa ký ức, sau đó đưa người bị phạt về làm tùy cận của Dũng Giả Souma.
 
 ## [TERM-719] 『Vạc Phù Thủy』
 - **tên_chuẩn:** 『Vạc Phù Thủy』
 
 ## [TERM-720] 『Vạn Cân Trọng Cước』
 - **tên_chuẩn:** 『Vạn Cân Trọng Cước』
+- **tên_gốc:** メガトンキィーック
+- **mô_tả:** Đòn đá rơi thẳng đứng, dồn toàn bộ trọng lượng của Người Khổng Lồ vào một gót chân.
 
 ## [TERM-721] 『Xích Thái Lang』
 - **tên_chuẩn:** 『Xích Thái Lang』
+- **tên_gốc:** 赤太郎
+- **mô_tả:** Sinh vật được xem là bản cấp thấp hơn của Thi Hài Giáp “Nghiệp Ma Hồng Ma”.
 
 ## [TERM-722] 『Đại Dungeon Albion』
 - **tên_chuẩn:** 『Đại Dungeon Albion』
+- **tên_gốc:** アルビオン大迷宮
 - **tránh_dịch_thành:** Đại Mê Cung Albion
+- **mô_tả:** Đại mê cung có ghi chép về một con rồng tám đầu cùng hệ với Cửu Long.
 
 ## [TERM-723] 『Đại Dungeon Sigrun』
 - **tên_chuẩn:** 『Đại Dungeon Sigrun』
@@ -3358,175 +3568,247 @@
 
 ## [TERM-725] 『Air Cushion』
 - **tên_chuẩn:** 『Air Cushion』
+- **tên_gốc:** エアクッション
+- **mô_tả:** Ma cụ hệ Phong tạo đệm gió và lá chắn để giảm chấn khi rơi từ trên cao.
 
 ## [TERM-726] 『Aqua Serpent』
 - **tên_chuẩn:** 『Aqua Serpent』
+- **tên_gốc:** アクアサーペント
+- **mô_tả:** Trượng ma thuật nước được dùng để thi triển ma pháp hợp thể Axit Thuẫn.
 
 ## [TERM-727] 『Armored Cry』
 - **tên_chuẩn:** 『Armored Cry』
+- **tên_gốc:** アーマードクライ
+- **mô_tả:** Kỹ năng chuyên dụng để tập trung sự chú ý của kẻ địch vào người sử dụng.
 
 ## [TERM-728] 『Axit Thuẫn』
 - **tên_chuẩn:** 『Axit Thuẫn』
+- **tên_gốc:** 酸盾
+- **mô_tả:** Bẫy kết hợp chú thuật và ma thuật nước, tạo các khối đầm lầy độc có tính axit.
 
 ## [TERM-729] 『Axit Tiễn』
 - **tên_chuẩn:** 『Axit Tiễn』
+- **tên_gốc:** 酸矢
+- **mô_tả:** Đòn tấn công bắn các viên đạn ăn mòn từ khối đầm lầy độc theo mọi hướng.
 
 ## [TERM-730] 『Beni Tachikaze』
 - **tên_chuẩn:** 『Beni Tachikaze』
+- **tên_gốc:** 紅太刀風
+- **mô_tả:** Vũ kỹ mạnh nhất được tung ra bằng song kiếm đỏ rực để kết liễu Fullhelgar.
 
 ## [TERM-731] 『Bio-Metal』
 - **tên_chuẩn:** 『Bio-Metal』
+- **tên_gốc:** バイオメタル
+- **mô_tả:** Sinh kim loại làm vật liệu chính cho khung giáp, nhận người mặc làm vật chủ và hỗ trợ chiến đấu.
 
 ## [TERM-732] 『Biểu Tượng Thời Trang』
 - **tên_chuẩn:** 『Biểu Tượng Thời Trang』
 
 ## [TERM-733] 『Blast Sword』
 - **tên_chuẩn:** 『Blast Sword』
+- **tên_gốc:** ブラストソード
+- **mô_tả:** Thanh kiếm gia tăng uy lực ma lực của đòn trảm kích.
 
 ## [TERM-734] 『Brave Star Cross』
 - **tên_chuẩn:** 『Brave Star Cross』
+- **tên_gốc:** 勇星十字団
+- **mô_tả:** Clan mạnh nhất Vương quốc Astoria, do Nữ Dũng Giả Lilith lãnh đạo.
 
 ## [TERM-735] 『Burst Lance』
 - **tên_chuẩn:** 『Burst Lance』
+- **tên_gốc:** バーストランス
+- **mô_tả:** Ngọn giáo dùng một lần, được nạp ma lực và phóng bằng võ kỹ để tạo sức nổ xuyên giáp.
 
 ## [TERM-736] 『Bách Oản Trảo』
 - **tên_chuẩn:** 『Bách Oản Trảo』
 
 ## [TERM-737] 『Băng Sương』
 - **tên_chuẩn:** 『Băng Sương』
+- **tên_gốc:** 氷霧
+- **mô_tả:** Lớp sương mù được dùng để che khuất tầm nhìn.
 
 ## [TERM-738] 『Băng đảng』
 - **tên_chuẩn:** 『Băng đảng』
+- **tên_gốc:** ギャング
 
 ## [TERM-739] 『Bạch Ngân Vương Thành』
 - **tên_chuẩn:** 『Bạch Ngân Vương Thành』
+- **tên_gốc:** 白銀王城
 
 ## [TERM-740] 『Bản Luyện Thành Trận Lập Thể Song Song』
 - **tên_chuẩn:** 『Bản Luyện Thành Trận Lập Thể Song Song』
+- **tên_gốc:** 並列立体錬成陣
 
 ## [TERM-741] 『Bảo Ngọc Địa Long』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long』
+- **tên_gốc:** 宝玉地竜
 
 ## [TERM-742] 『Bảo Ngọc Địa Long - Raptor』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long - Raptor』
 
 ## [TERM-743] 『Bảo Quản Thức』
 - **tên_chuẩn:** 『Bảo Quản Thức』
+- **tên_gốc:** 保管式
 
 ## [TERM-744] 『Bỏ trốn Cúc-cu』
 - **tên_chuẩn:** 『Bỏ trốn Cúc-cu』
 
 ## [TERM-745] 『Bờ Hồ Nereis』
 - **tên_chuẩn:** 『Bờ Hồ Nereis』
+- **tên_gốc:** ネレイス湖畔
 
 ## [TERM-746] 『Chaba-goma』
 - **tên_chuẩn:** 『Chaba-goma』
+- **tên_gốc:** チャバゴーマ
 
 ## [TERM-747] 『Che Dấu Hiện Diện』
 - **tên_chuẩn:** 『Che Dấu Hiện Diện』
+- **tên_gốc:** 気配遮断
 
 ## [TERM-748] 『Chiếc Hộp Kotori』
 - **tên_chuẩn:** 『Chiếc Hộp Kotori』
 
 ## [TERM-749] 『Chân Huyết Đảng』
 - **tên_chuẩn:** 『Chân Huyết Đảng』
+- **tên_gốc:** 真血党
 
 ## [TERM-750] 『Chân Ma-id Phục』
 - **tên_chuẩn:** 『Chân Ma-id Phục』
+- **tên_gốc:** 真メイド服
 
 ## [TERM-751] 『Chân Ngụy Chi Đồng』
 - **tên_chuẩn:** 『Chân Ngụy Chi Đồng』
+- **tên_gốc:** 真贋の瞳
 
 ## [TERM-752] 『Chân Tổ』
 - **tên_chuẩn:** 『Chân Tổ』
+- **tên_gốc:** 真祖
 
 ## [TERM-753] 『Chân Tổ Chi Huyết』
 - **tên_chuẩn:** 『Chân Tổ Chi Huyết』
+- **tên_gốc:** 真祖の血
+- **mô_tả:** Được ban phát từ Thạch Chi Ất Nữ, đây là nguồn sức mạnh của Ma Cà Rồng chân chính.
 
 ## [TERM-754] 『Cuồng Chiến Sĩ』
 - **tên_chuẩn:** 『Cuồng Chiến Sĩ』
+- **tên_gốc:** 狂戦士
+- **mô_tả:** Meiko từng thề dùng sức mạnh Cuồng Chiến Sĩ để bảo vệ Kotarou.
 
 ## [TERM-755] 『Câm Lặng』
 - **tên_chuẩn:** 『Câm Lặng』
+- **tên_gốc:** 沈黙
+- **mô_tả:** Trạng thái bất thường do tiếng kêu của Cừu Câm Lặng gây ra, ngăn đối phương thi triển ma pháp.
 
 ## [TERM-758] 『Cảm tri khí tức』
 - **tên_chuẩn:** 『Cảm tri khí tức』
+- **tên_gốc:** 気配察知
 
 ## [TERM-759] 『Cầu Nguyện Phì Nhiêu』
 - **tên_chuẩn:** 『Cầu Nguyện Phì Nhiêu』
+- **tên_gốc:** 豊穣祈願
 
 ## [TERM-760] 『Cộng Minh Âm Ba』
 - **tên_chuẩn:** 『Cộng Minh Âm Ba』
+- **tên_gốc:** 共鳴音波
 
 ## [TERM-862] 『Phái Cứu Tế』
 - **tên_chuẩn:** 『Phái Cứu Tế』
+- **tên_gốc:** 救済派
 - **bí_danh:** Cứu Tế Phái
 
 ## [TERM-763] 『Cự Nhân Chi Khôi』
 - **tên_chuẩn:** 『Cự Nhân Chi Khôi』
+- **tên_gốc:** 巨人の兜
 
 ## [TERM-764] 『Cự Nhân Chi Khải』
 - **tên_chuẩn:** 『Cự Nhân Chi Khải』
+- **tên_gốc:** 巨人の鎧
 
 ## [TERM-765] 『Cự Thần Chiến Trang』
 - **tên_chuẩn:** 『Cự Thần Chiến Trang』
+- **tên_gốc:** 巨神戦装
 
 ## [TERM-766] 『Daidan Gekiha』
 - **tên_chuẩn:** 『Daidan Gekiha』
+- **tên_gốc:** 大断撃破
 
 ## [TERM-767] 『Dao rác』
 - **tên_chuẩn:** 『Dao rác』
+- **tên_gốc:** ジャンクナイフ
 
 ## [TERM-768] 『Dread Chrome』
 - **tên_chuẩn:** 『Dread Chrome』
+- **tên_gốc:** ドレッドクロム
 
 ## [TERM-769] 『Dread Dite』
 - **tên_chuẩn:** 『Dread Dite』
+- **tên_gốc:** ドレッドダイト
 
 ## [TERM-770] 『Dread Gasta』
 - **tên_chuẩn:** 『Dread Gasta』
+- **tên_gốc:** ドレッドガスタ
 
 ## [TERM-771] 『Dread Horn』
 - **tên_chuẩn:** 『Dread Horn』
+- **tên_gốc:** ドレッドホーン
 
 ## [TERM-772] 『Duyên』
 - **tên_chuẩn:** 『Duyên』
 
 ## [TERM-773] 『DŨNG KHÍ CHI QUANG』
 - **tên_chuẩn:** 『DŨNG KHÍ CHI QUANG』
+- **tên_gốc:** 勇気の輝き
 
 ## [TERM-774] 『Dược Hiệu Thức』
 - **tên_chuẩn:** 『Dược Hiệu Thức』
+- **tên_gốc:** 薬効式
 
 ## [TERM-775] 『Dược Sĩ』
 - **tên_chuẩn:** 『Dược Sĩ』
+- **tên_gốc:** 薬師
 
 ## [TERM-776] 『Dấu Ấn Mèo Hoang』
 - **tên_chuẩn:** 『Dấu Ấn Mèo Hoang』
+- **tên_gốc:** 野良の証
+- **mô_tả:** Chú ấn mang ý nghĩa dã thú tự do, không bị trói buộc và sống phóng khoáng, cô độc.
 
 ## [TERM-777] 『Eldreich』
 - **tên_chuẩn:** 『Eldreich』
+- **tên_gốc:** エルドライヒ
+- **mô_tả:** Quốc gia có dòng chính thống thờ phụng thần Vampire  Allen là hoàng tử của nơi này.
 
 ## [TERM-778] 『Esmeralda』
 - **tên_chuẩn:** 『Esmeralda』
+- **tên_gốc:** エスメラルダ
+- **mô_tả:** Kỹ viện cao cấp nơi Reynare từng là cô gái nổi tiếng nhất.
 
 ## [TERM-779] 『Exo-Gogma』
 - **tên_chuẩn:** 『Exo-Gogma』
 
 ## [TERM-780] 『Force Edge』
 - **tên_chuẩn:** 『Force Edge』
+- **tên_gốc:** フォースエッジ
+- **mô_tả:** Thanh kiếm cổ đại từng chém đứt những ngọn roi trong đòn tấn công của phân thân.
 
 ## [TERM-781] 『Full Armor Hell Guard』
 - **tên_chuẩn:** 『Full Armor Hell Guard』
+- **tên_gốc:** フルアーマーヘルガード
+- **mô_tả:** Tên chính thức của Tầng Chủ Tầng 3, một ma thú khổng lồ hình sói khoác giáp bạc.
 
 ## [TERM-782] 『Fuma』
 - **tên_chuẩn:** 『Fuma』
+- **tên_gốc:** 風魔
+- **mô_tả:** Tên mà Momokawa dùng để giới thiệu mình với Silva.
 
 ## [TERM-783] 『GAIA POWER』
 - **tên_chuẩn:** 『GAIA POWER』
+- **tên_gốc:** ガイアパワー
+- **mô_tả:** Năng lực cường hóa mà Hapina tự chồng lên người để lao vào hàng ngũ địch.
 
 ## [TERM-784] 『Giác Quan Dược Học』
 - **tên_chuẩn:** 『Giác Quan Dược Học』
+- **tên_gốc:** 直感薬学
+- **mô_tả:** Kỹ năng được nhắc đến như một năng lực giám định có độ ứng dụng thấp hơn Chân Ngụy Chi Đồng.
 
 ## [TERM-785] 『Gà Biển Tẩu Thoát』
 - **tên_chuẩn:** 『Gà Biển Tẩu Thoát』
@@ -3536,12 +3818,15 @@
 
 ## [TERM-787] 『Gậy Kẻ Khờ』
 - **tên_chuẩn:** 『Gậy Kẻ Khờ』
+- **tên_gốc:** 愚者の杖
 
 ## [TERM-788] 『Hellgate Guardian』
 - **tên_chuẩn:** 『Hellgate Guardian』
+- **tên_gốc:** ヘルゲートガーディアン
 
 ## [TERM-789] 『Hiệp Sĩ』
 - **tên_chuẩn:** 『Hiệp Sĩ』
+- **tên_gốc:** 騎士
 
 ## [TERM-791] 『Huyết Thao』
 - **tên_chuẩn:** 『Huyết Thao』
@@ -3551,15 +3836,19 @@
 
 ## [TERM-793] 『Hòm Thánh Đen』
 - **tên_chuẩn:** 『Hòm Thánh Đen』
+- **tên_gốc:** 黒の聖櫃
 
 ## [TERM-794] 『Hư Nguyệt』
 - **tên_chuẩn:** 『Hư Nguyệt』
+- **tên_gốc:** 虚月
 
 ## [TERM-795] 『Hắc Diện Ông』
 - **tên_chuẩn:** 『Hắc Diện Ông』
+- **tên_gốc:** 黒面翁
 
 ## [TERM-796] 『Hắc Ma Nữ Luyện Ngục Lô』
 - **tên_chuẩn:** 『Hắc Ma Nữ Luyện Ngục Lô』
+- **tên_gốc:** 黒魔女の煉獄炉
 - **bí_danh:** Luyện Ngục Lô Hắc Ma Nữ
 
 ## [TERM-797] 『Hắc Nạp』
@@ -3570,99 +3859,135 @@
 
 ## [TERM-799] 『Hắc Sắc Độc Lâu』
 - **tên_chuẩn:** 『Hắc Sắc Độc Lâu』
+- **tên_gốc:** 黒い髑髏
 
 ## [TERM-800] 『Hắc Đầu Lâu』
 - **tên_chuẩn:** 『Hắc Đầu Lâu』
+- **tên_gốc:** 黒い髑髏
 
 ## [TERM-801] 『Hệ Thống Phả Hệ』
 - **tên_chuẩn:** 『Hệ Thống Phả Hệ』
+- **tên_gốc:** 系統樹
 
 ## [TERM-802] 『Hỏa Diễm Phụ Dữ』
 - **tên_chuẩn:** 『Hỏa Diễm Phụ Dữ』
+- **tên_gốc:** 火炎付与
 
 ## [TERM-803] 『Hồng Tarou』
 - **tên_chuẩn:** 『Hồng Tarou』
 
 ## [TERM-804] 『Hộp Sọ Của Kẻ Truyền Đạo』
 - **tên_chuẩn:** 『Hộp Sọ Của Kẻ Truyền Đạo』
+- **tên_gốc:** 伝道師の髑髏
 
 ## [TERM-805] 『Hủ Chi Chiểu』
 - **tên_chuẩn:** 『Hủ Chi Chiểu』
+- **tên_gốc:** 腐り沼
 
 ## [TERM-806] 『Hủ Trạch』
 - **tên_chuẩn:** 『Hủ Trạch』
+- **tên_gốc:** 腐り沼
 
 ## [TERM-807] 『Idea Code』
 - **tên_chuẩn:** 『Idea Code』
+- **tên_gốc:** イデアコード
 
 ## [TERM-808] 『Impact Hammer』
 - **tên_chuẩn:** 『Impact Hammer』
+- **tên_gốc:** インパクトハンマー
 
 ## [TERM-809] 『Jobari Oblige』
 - **tên_chuẩn:** 『Jobari Oblige』
+- **tên_gốc:** ジョブアリ・オブリージュ
 
 ## [TERM-810] 『Jobless Oblige』
 - **tên_chuẩn:** 『Jobless Oblige』
+- **tên_gốc:** ジョブレス・オブリージュ
 
 ## [TERM-811] 『Khu Phố Hắc Ám』
 - **tên_chuẩn:** 『Khu Phố Hắc Ám』
+- **tên_gốc:** 暗黒街
 
 ## [TERM-812] 『Khuếch Thanh』
 - **tên_chuẩn:** 『Khuếch Thanh』
+- **tên_gốc:** 拡声
 
 ## [TERM-813] 『Kiến Nhiệm』
 - **tên_chuẩn:** 『Kiến Nhiệm』
 
 ## [TERM-814] 『Klan』
 - **tên_chuẩn:** 『Klan』
+- **tên_gốc:** クラン
 
 ## [TERM-815] 『Kronos』
 - **tên_chuẩn:** 『Kronos』
+- **tên_gốc:** クロノス
 
 ## [TERM-816] 『Kusarinuma』
 - **tên_chuẩn:** 『Kusarinuma』
+- **tên_gốc:** 腐り沼
 
 ## [TERM-817] 『Kyoshin Sensou』
 - **tên_chuẩn:** 『Kyoshin Sensou』
+- **tên_gốc:** 巨神戦装
 
 ## [TERM-818] 『Kết Giới Làm Mát』
 - **tên_chuẩn:** 『Kết Giới Làm Mát』
+- **tên_gốc:** 冷却結界
 
 ## [TERM-819] 『Kỳ Đào Sư』
 - **tên_chuẩn:** 『Kỳ Đào Sư』
+- **tên_gốc:** 祈祷師
 
 ## [TERM-820] 『Kỳ Đảo Sư』
 - **tên_chuẩn:** 『Kỳ Đảo Sư』
 
 ## [TERM-821] 『Luyện Khí』
 - **tên_chuẩn:** 『Luyện Khí』
+- **tên_gốc:** 練気
+- **mô_tả:** Thủ pháp nâng cao chất lượng ma lực, giúp Silva vận dụng lượng ma lực ít ỏi với hiệu suất cao.
 
 ## [TERM-823] 『Luyện Ngục Ác Ma』
 - **tên_chuẩn:** 『Luyện Ngục Ác Ma』
+- **tên_gốc:** 煉獄の悪魔
+- **mô_tả:** Ma vật hình người tầng thứ tư, có sức mạnh lớn, tàn bạo và sử dụng ma pháp thuộc tính lửa.
 
 ## [TERM-825] 『Luyện ngục lô của Hắc Phù Thủy』
 - **tên_chuẩn:** 『Luyện ngục lô của Hắc Phù Thủy』
+- **tên_gốc:** 黒魔女の煉獄炉
+- **mô_tả:** Lò luyện ngục vẫn hoạt động đến khoảnh khắc Kotaro gục ngã, cung cấp nhiều thông tin để phân tích.
 
 ## [TERM-826] 『Lõi Tự Bạo』
 - **tên_chuẩn:** 『Lõi Tự Bạo』
+- **tên_gốc:** 自爆核
+- **mô_tả:** Khí quan tăng ma biến ma thạch vụn thành lõi bom để người mang có thể tự phát nổ.
 
 ## [TERM-827] 『Lời Cầu Nguyện Của Mẹ』
 - **tên_chuẩn:** 『Lời Cầu Nguyện Của Mẹ』
+- **tên_gốc:** 母なる祈り
+- **mô_tả:** Lời cầu nguyện của Hapina tăng cường toàn bộ năng lực của người được ban phép.
 
 ## [TERM-828] 『Lời thề Bất thoái chuyển』
 - **tên_chuẩn:** 『Lời thề Bất thoái chuyển』
 
 ## [TERM-829] 『Lực Chi Tạp Phiến』
 - **tên_chuẩn:** 『Lực Chi Tạp Phiến』
+- **tên_gốc:** 力の欠片
+- **mô_tả:** Chú ấn giúp chuyển ma thạch vụn thành ma lực để bổ sung nguồn năng lượng.
 
 ## [TERM-830] 『Ma Cà Rồng』
 - **tên_chuẩn:** 『Ma Cà Rồng』
+- **tên_gốc:** 吸血鬼
+- **mô_tả:** Những kẻ mang đặc điểm ma cà rồng trà trộn vào quảng trường trong trang phục mạo hiểm giả.
 
 ## [TERM-831] 『Ma Nữ Chi Phủ』
 - **tên_chuẩn:** 『Ma Nữ Chi Phủ』
+- **tên_gốc:** 魔女の釜
+- **mô_tả:** Vật chứa nguyên liệu còn sót lại, trong đó có mảnh tinh thể băng do lớp trưởng tạo ra.
 
 ## [TERM-832] 『Medicanon』
 - **tên_chuẩn:** 『Medicanon』
+- **tên_gốc:** メディカノン
 
 ## [TERM-833] 『Minh Chứng Của Mèo Hoang』
 - **tên_chuẩn:** 『Minh Chứng Của Mèo Hoang』
@@ -3672,54 +3997,77 @@
 
 ## [TERM-835] 『Muscle Suit』
 - **tên_chuẩn:** 『Muscle Suit』
+- **tên_gốc:** マッスルスーツ
 
 ## [TERM-836] 『Mãn Mãn Mãn Nguyệt』
 - **tên_chuẩn:** 『Mãn Mãn Mãn Nguyệt』
+- **tên_gốc:** まんまん満月
 
 ## [TERM-837] 『Mảnh Vỡ Sức Mạnh』
 - **tên_chuẩn:** 『Mảnh Vỡ Sức Mạnh』
+- **tên_gốc:** 力の欠片
 
 ## [TERM-838] 『Mẫu Chi Khẩn Cầu』
 - **tên_chuẩn:** 『Mẫu Chi Khẩn Cầu』
 
 ## [TERM-839] 『Mẫu Thân Chi Khẩn Nguyện』
 - **tên_chuẩn:** 『Mẫu Thân Chi Khẩn Nguyện』
+- **tên_gốc:** 母なる祈り
 
 ## [TERM-840] 『Mẫu Thân Chi Kỳ』
 - **tên_chuẩn:** 『Mẫu Thân Chi Kỳ』
+- **tên_gốc:** 母なる祈り
 
 ## [TERM-841] 『NHẤT THIẾM』
 - **tên_chuẩn:** 『NHẤT THIẾM』
+- **tên_gốc:** 一閃
 
 ## [TERM-842] 『Necro Bloodline』
 - **tên_chuẩn:** 『Necro Bloodline』
+- **tên_gốc:** ネクロ・ブラッドライン
 
 ## [TERM-843] 『Nghi Thức Lời Nguyện Thề』
 - **tên_chuẩn:** 『Nghi Thức Lời Nguyện Thề』
+- **tên_gốc:** 誓願の儀
+- **mô_tả:** Buổi lễ để Dũng Giả Lilith trực tiếp lắng nghe nguyện vọng của người dân.
 
 ## [TERM-844] 『Ngoại Quách Đình Viên』
 - **tên_chuẩn:** 『Ngoại Quách Đình Viên』
+- **tên_gốc:** 外郭庭園
+- **mô_tả:** Một khu vực ít nổi tiếng trong số các mê cung ở thủ đô Sigrun.
 
 ## [TERM-845] 『Nguyền rủa』
 - **tên_chuẩn:** 『Nguyền rủa』
+- **tên_gốc:** 呪い
+- **mô_tả:** Sát thương từ đòn roi hóa thành lời nguyền rồi dội ngược lại người ra đòn.
 
 ## [TERM-846] 『Nhiệt Chiến Sĩ』
 - **tên_chuẩn:** 『Nhiệt Chiến Sĩ』
+- **tên_gốc:** 熱戦士
+- **mô_tả:** Một Thiên chức hiếm thuộc nhóm chiến binh mang sức mạnh thuộc tính lửa.
 
 ## [TERM-847] 『Nhiệt Huyết Chỉ Đạo』
 - **tên_chuẩn:** 『Nhiệt Huyết Chỉ Đạo』
+- **tên_gốc:** 熱血指導
+- **mô_tả:** Lời chỉ dạy nhiệt huyết giúp người nghe không trốn tránh, không bỏ cuộc và đứng dậy tiến lên.
 
 ## [TERM-848] 『Niềm Kiêu Hãnh Của Zagan』
 - **tên_chuẩn:** 『Niềm Kiêu Hãnh Của Zagan』
+- **tên_gốc:** ザガンズ・プライド
+- **mô_tả:** Tuyệt kỹ tích tụ sức mạnh trong mười giây, có thể chém giết cả người khổng lồ.
 
 ## [TERM-849] 『Nông Trang New Hope』
 - **tên_chuẩn:** 『Nông Trang New Hope』
 
 ## [TERM-850] 『Nồi Phù Thủy』
 - **tên_chuẩn:** 『Nồi Phù Thủy』
+- **tên_gốc:** 魔女の釜
+- **mô_tả:** Chiếc nồi được cung cấp kèm Giản Dị Luyện Thành Trận để Ricardo chế thuốc.
 
 ## [TERM-851] 『Nữ Thần Tóc Đen』
 - **tên_chuẩn:** 『Nữ Thần Tóc Đen』
+- **tên_gốc:** 黒髪の女神
+- **mô_tả:** Vị thần được giáo hội quy công cho mọi ân huệ mà người ta nhận được.
 
 ## [TERM-852] 『Nữ Trang Phân Thân』
 - **tên_chuẩn:** 『Nữ Trang Phân Thân』
@@ -3729,85 +4077,120 @@
 
 ## [TERM-854] 『Oán Tha Chi Thi Nhân Hình』
 - **tên_chuẩn:** 『Oán Tha Chi Thi Nhân Hình』
+- **tên_gốc:** 怨嗟の屍人形
 
 ## [TERM-855] 『Phe Cứu Tế』
 - **tên_chuẩn:** 『Phe Cứu Tế』
+- **tên_gốc:** 救済派
 
 ## [TERM-856] 『Phe Nữ Thần』
 - **tên_chuẩn:** 『Phe Nữ Thần』
+- **tên_gốc:** 女神派
 
 ## [TERM-857] 『Phi Thiểm』
 - **tên_chuẩn:** 『Phi Thiểm』
+- **tên_gốc:** 飛閃
 
 ## [TERM-858] 『Phong Nhiêu Kỳ Nguyện』
 - **tên_chuẩn:** 『Phong Nhiêu Kỳ Nguyện』
+- **tên_gốc:** 豊穣祈願
 
 ## [TERM-859] 『Phá Niệm』
 - **tên_chuẩn:** 『Phá Niệm』
+- **tên_gốc:** 詠唱潰し
 
 ## [TERM-860] 『Phá Niệm Phù』
 - **tên_chuẩn:** 『Phá Niệm Phù』
 
 ## [TERM-861] 『Phái Chiến Thần』
 - **tên_chuẩn:** 『Phái Chiến Thần』
+- **tên_gốc:** 戦神派
 
 ## [TERM-863] 『Phái Giải Phóng』
 - **tên_chuẩn:** 『Phái Giải Phóng』
+- **tên_gốc:** 解放派
 
 ## [TERM-864] 『Phái Ma Đạo』
 - **tên_chuẩn:** 『Phái Ma Đạo』
+- **tên_gốc:** 魔道派
 
 ## [TERM-865] 『Phái Nữ Thần』
 - **tên_chuẩn:** 『Phái Nữ Thần』
+- **tên_gốc:** 女神派
+- **mô_tả:** Phái lớn nhất của Thánh Giáo Pandora, thờ Nữ thần Ánh sáng Elcyone.
 
 ## [TERM-867] 『Phản Hồi Đau Đớn』
 - **tên_chuẩn:** 『Phản Hồi Đau Đớn』
+- **tên_gốc:** 痛み返し
 - **bí_danh:** Đau Đớn Phản Hồi
+- **mô_tả:** Kỹ năng phản đòn, có thể phản hồi cả các đòn tấn công tinh thần.
 
 ## [TERM-868] 『Phản Kích』
 - **tên_chuẩn:** 『Phản Kích』
 
 ## [TERM-869] 『Phản Phục Đau Đớn』
 - **tên_chuẩn:** 『Phản Phục Đau Đớn』
+- **tên_gốc:** 痛み返し
+- **mô_tả:** Kotarou định dùng kỹ năng này để tự bạo cảm tử khi đối đầu với Lilith.
 
 ## [TERM-870] 『Pixie Mart』
 - **tên_chuẩn:** 『Pixie Mart』
+- **tên_gốc:** ピクシーマート
+- **mô_tả:** Cửa hàng bán lẻ do Clan Hắc Phát Giáo Hội vận hành.
 
 ## [TERM-871] 『Quán Cà Phê Maid & Quản Gia Đảo Ngược』
 - **tên_chuẩn:** 『Quán Cà Phê Maid & Quản Gia Đảo Ngược』
+- **tên_gốc:** 逆転メイド&執事喫茶
+- **mô_tả:** Quán của lớp 2-7, nơi Momoko xuất hiện với vai trò Maid Trưởng.
 
 ## [TERM-872] 『Quý Tộc Viện』
 - **tên_chuẩn:** 『Quý Tộc Viện』
+- **tên_gốc:** 貴族院
+- **mô_tả:** Viện gồm các thành viên thuộc giới quý tộc của Astoria.
 
 ## [TERM-874] 『Repotion D』
 - **tên_chuẩn:** 『Repotion D』
+- **tên_gốc:** リポーションD
+- **mô_tả:** Loại Repotion dành cho đại chúng, có tác dụng hồi phục mệt mỏi.
 
 ## [TERM-875] 『Requiem Heart - New Hope』
 - **tên_chuẩn:** 『Requiem Heart - New Hope』
+- **tên_gốc:** レクイエムハート・ニューホープ
+- **mô_tả:** Bom lõi ma thú do mọi người ở nông trang góp nguyên liệu chế tạo, dùng để mở đường về quê hương cho người Diana.
 
 ## [TERM-876] 『Scaleless』
 - **tên_chuẩn:** 『Scaleless』
+- **tên_gốc:** スケイルレス
 
 ## [TERM-877] 『Scout Rifle - Helgar Barrel』
 - **tên_chuẩn:** 『Scout Rifle - Helgar Barrel』
+- **tên_gốc:** スカウトライフル・ヘルガバレル
+- **mô_tả:** Súng trường bán tự động thử nghiệm được cải tạo bằng nguyên liệu Full Helgar.
 
 ## [TERM-878] 『Sculted』
 - **tên_chuẩn:** 『Sculted』
+- **tên_gốc:** スカルテッド
+- **mô_tả:** Tên gọi những triệu hoán thú biến thể từ Chú ấn Hắc Sắc Độc Lâu.
 
 ## [TERM-879] 『Sculted Gale Eagle』
 - **tên_chuẩn:** 『Sculted Gale Eagle』
+- **tên_gốc:** スカルテッド・ゲイルイーグル
 
 ## [TERM-880] 『Sculted Sheldite』
 - **tên_chuẩn:** 『Sculted Sheldite』
+- **tên_gốc:** スカルテッド・シェルダイト
 
 ## [TERM-881] 『Sleipnir』
 - **tên_chuẩn:** 『Sleipnir』
+- **tên_gốc:** スレイプニール
 
 ## [TERM-882] 『Sửu Ác Độc Phụ』
 - **tên_chuẩn:** 『Sửu Ác Độc Phụ』
+- **tên_gốc:** 醜悪毒婦
 
 ## [TERM-883] 『Thanh Thiên Khoái Khí』
 - **tên_chuẩn:** 『Thanh Thiên Khoái Khí』
+- **tên_gốc:** 青天快気
 
 ## [TERM-884] 『Thanh Tịnh Điện』
 - **tên_chuẩn:** 『Thanh Tịnh Điện』
@@ -3817,176 +4200,248 @@
 
 ## [TERM-886] 『Thi Khải』
 - **tên_chuẩn:** 『Thi Khải』
+- **tên_gốc:** 屍鎧
 
 ## [TERM-887] 『Thiên Niên Hổ Phách』
 - **tên_chuẩn:** 『Thiên Niên Hổ Phách』
+- **tên_gốc:** 千年琥珀
+- **mô_tả:** Hổ phách phong ấn Kotarou, khiến thời gian bên trong ngừng lại và bảo tồn cơ thể cậu qua nghìn năm.
 
 ## [TERM-888] 『Thánh Quỹ Đen』
 - **tên_chuẩn:** 『Thánh Quỹ Đen』
 
 ## [TERM-889] 『Thánh Thể』
 - **tên_chuẩn:** 『Thánh Thể』
+- **tên_gốc:** 聖体
+- **mô_tả:** Thể xác được thần linh gia hộ và thanh tẩy, không ai có thể xâm phạm.
 
 ## [TERM-890] 『Thánh Ấn - Thanh Phong Chi Huệ』
 - **tên_chuẩn:** 『Thánh Ấn - Thanh Phong Chi Huệ』
+- **tên_gốc:** 聖印・青き風の恵み
+- **mô_tả:** Kỹ năng hỗ trợ kết hợp tăng cường sức mạnh và hồi phục.
 
 ## [TERM-891] 『Tháp Ngà』
 - **tên_chuẩn:** 『Tháp Ngà』
+- **tên_gốc:** 象牙の塔
+- **mô_tả:** Một tổ chức được ưu tiên quyền thám hiểm tầng thứ tư theo thỏa thuận.
 
 ## [TERM-892] 『Thâm Uyên Thâm Hải』
 - **tên_chuẩn:** 『Thâm Uyên Thâm Hải』
+- **tên_gốc:** 深淵深海
+- **mô_tả:** Đại mê cung phương Nam có các tầng đầu là đảo, còn từ tầng ba là vùng biển cần chiến đấu trên mặt nước.
 
 ## [TERM-893] 『Thượng Cấp Thổ Tinh Linh』
 - **tên_chuẩn:** 『Thượng Cấp Thổ Tinh Linh』
+- **tên_gốc:** 上級土精霊
 
 ## [TERM-894] 『Thượng Cấp Thổ Tinh Linh Triệu Hoán』
 - **tên_chuẩn:** 『Thượng Cấp Thổ Tinh Linh Triệu Hoán』
+- **tên_gốc:** 上級土精霊召喚
 
 ## [TERM-895] 『Thạch Chi Ất Nữ』
 - **tên_chuẩn:** 『Thạch Chi Ất Nữ』
+- **tên_gốc:** 石の乙女
 
 ## [TERM-896] 『Thần Tử của Nữ Thần Đất Mẹ』
 - **tên_chuẩn:** 『Thần Tử của Nữ Thần Đất Mẹ』
 
 ## [TERM-897] 『Thống Khổ Hoàn Trả』
 - **tên_chuẩn:** 『Thống Khổ Hoàn Trả』
+- **tên_gốc:** 痛み返し
 
 ## [TERM-898] 『Thủy Phân Luyện Thành Trận』
 - **tên_chuẩn:** 『Thủy Phân Luyện Thành Trận』
+- **tên_gốc:** 水分錬成陣
 
 ## [TERM-899] 『Thủy Sương』
 - **tên_chuẩn:** 『Thủy Sương』
+- **tên_gốc:** 水霧
 
 ## [TERM-900] 『Tiểu Điểu Hạp』
 - **tên_chuẩn:** 『Tiểu Điểu Hạp』
+- **tên_gốc:** 小鳥箱
 
 ## [TERM-901] 『Trang trại Yamada』
 - **tên_chuẩn:** 『Trang trại Yamada』
 
 ## [TERM-902] 『Truyền Đạo Sư』
 - **tên_chuẩn:** 『Truyền Đạo Sư』
+- **tên_gốc:** 伝道師
 
 ## [TERM-904] 『Trượng Kẻ Khờ』
 - **tên_chuẩn:** 『Trượng Kẻ Khờ』
+- **tên_gốc:** 愚者の杖
 
 ## [TERM-905] 『Trượng Kẻ Ngốc』
 - **tên_chuẩn:** 『Trượng Kẻ Ngốc』
+- **tên_gốc:** 愚者の杖
 
 ## [TERM-906] 『Trầm Mặc Dương』
 - **tên_chuẩn:** 『Trầm Mặc Dương』
+- **tên_gốc:** 沈黙羊
 
 ## [TERM-907] 『Trọng Chiến Sĩ』
 - **tên_chuẩn:** 『Trọng Chiến Sĩ』
+- **tên_gốc:** 重戦士
 
 ## [TERM-908] 『Trọng Kỵ Sĩ』
 - **tên_chuẩn:** 『Trọng Kỵ Sĩ』
+- **tên_gốc:** 重騎士
 - **bí_danh:** Trọng Kị Sĩ
+- **mô_tả:** Thiên Chức của Dalton, một mãnh tướng vạm vỡ chuyên bảo vệ vùng biên giới phía Bắc Astoria.
 
 ## [TERM-909] 『Trực Cảm Dược Học』
 - **tên_chuẩn:** 『Trực Cảm Dược Học』
+- **tên_gốc:** 直感薬学
+- **mô_tả:** Chú thuật giúp người sử dụng tự nhiên hiểu công dụng và đặc tính của các vật chất được phân tích.
 
 ## [TERM-910] 『Tuyền Không Liên Kích』
 - **tên_chuẩn:** 『Tuyền Không Liên Kích』
+- **tên_gốc:** 旋空連撃
+- **mô_tả:** Vũ kỹ xoay tròn chém liên hoàn tốc độ cao, là tuyệt kỹ sở trường của Jerald.
 
 ## [TERM-912] 『Tín Đồ Thời Trang』
 - **tên_chuẩn:** 『Tín Đồ Thời Trang』
+- **tên_gốc:** ファッションリーダー
+- **mô_tả:** Nhiệm vụ phụ yêu cầu cung cấp trọn bộ trang phục, túi xách, giày dép và phụ kiện mới.
 
 ## [TERM-913] 『Tùng Giả』
 - **tên_chuẩn:** 『Tùng Giả』
+- **tên_gốc:** 従者
+- **mô_tả:** Kỹ năng của Vương, cho phép người sở hữu có thuộc hạ đi theo phục vụ.
 
 ## [TERM-914] 『Tăng Ma Khí Quan』
 - **tên_chuẩn:** 『Tăng Ma Khí Quan』
+- **tên_gốc:** 増魔器官
+- **mô_tả:** Tên gọi chung của vũ trang cường hóa dành cho triệu hồi thú, sử dụng nguyên liệu quái vật.
 
 ## [TERM-915] 『Tượng Đại Kỵ Sĩ』
 - **tên_chuẩn:** 『Tượng Đại Kỵ Sĩ』
+- **tên_gốc:** 大騎士像
+- **mô_tả:** Boss cai quản tầng thứ ba Nereis Lake thuộc mê cung Ngoại Quách Đình Viên.
 
 ## [TERM-916] 『Tịnh Khiết Điện』
 - **tên_chuẩn:** 『Tịnh Khiết Điện』
+- **tên_gốc:** 清浄殿
+- **mô_tả:** Cơ sở ngầm dưới Đại Thánh Đường, dùng để phong ấn những chú vật nguy hiểm.
 
 ## [TERM-917] 『Tứ Thánh Khanh』
 - **tên_chuẩn:** 『Tứ Thánh Khanh』
+- **tên_gốc:** 四聖卿
+- **mô_tả:** Bốn nhân vật quyền lực đứng sau Thánh Hoàng, chia nhau cai quản các khu vực Đông, Tây, Nam, Bắc.
 
 ## [TERM-918] 『Uy Áp』
 - **tên_chuẩn:** 『Uy Áp』
+- **tên_gốc:** 威圧
+- **mô_tả:** Kỹ năng dùng uy quang và phong thái để gieo rắc sự kính sợ trong lòng đối phương.
 
 ## [TERM-919] 『Velvet Servant Service』
 - **tên_chuẩn:** 『Velvet Servant Service』
+- **tên_gốc:** ベルベット・サーヴァントサービス
+- **mô_tả:** Công ty thu mua nô lệ người Diana, kể cả người thương tật, đau ốm, già yếu và trẻ nhỏ.
 
 ## [TERM-920] 『Ven Hồ Nereis』
 - **tên_chuẩn:** 『Ven Hồ Nereis』
 
 ## [TERM-923] 『Vulcania』
 - **tên_chuẩn:** 『Vulcania』
+- **tên_gốc:** ヴァルカニア
+- **mô_tả:** Công quốc có lãnh thổ rộng nhất trong Tam Đại Công Quốc  Ryback là hoàng tử thứ nhất của xứ này.
 
 ## [TERM-924] 『XÍCH NHIỆT PHÁ ĐOẠN』
 - **tên_chuẩn:** 『XÍCH NHIỆT PHÁ ĐOẠN』
+- **tên_gốc:** 赤熱破断
 
 ## [TERM-925] 『Xích Kỵ Sĩ』
 - **tên_chuẩn:** 『Xích Kỵ Sĩ』
+- **tên_gốc:** 赤騎士
+- **mô_tả:** Một thiên chức hiếm  người sở hữu cùng đồng đội thách đấu nhân vật chính.
 
 ## [TERM-926] 『Xích Phát Quát』
 - **tên_chuẩn:** 『Xích Phát Quát』
+- **tên_gốc:** 赤髪括り
 
 ## [TERM-927] 『Xích Tarou』
 - **tên_chuẩn:** 『Xích Tarou』
 
 ## [TERM-930] 『Ác Linh Phụ Thân』
 - **tên_chuẩn:** 『Ác Linh Phụ Thân』
+- **tên_gốc:** 悪霊憑き
 
 ## [TERM-931] 『Ác Ma』
 - **tên_chuẩn:** 『Ác Ma』
+- **tên_gốc:** 悪魔
 
 ## [TERM-934] 『Đông Thánh Khanh』
 - **tên_chuẩn:** 『Đông Thánh Khanh』
+- **tên_gốc:** 東聖卿
 
 ## [TERM-935] 『Đông chi Thánh Nữ』
 - **tên_chuẩn:** 『Đông chi Thánh Nữ』
+- **tên_gốc:** 東の聖女
 
 ## [TERM-936] 『Đăng Hỏa』
 - **tên_chuẩn:** 『Đăng Hỏa』
+- **tên_gốc:** 灯火
 
 ## [TERM-937] 『Đại Bảo Nham Quy』
 - **tên_chuẩn:** 『Đại Bảo Nham Quy』
+- **tên_gốc:** 大宝岩亀
 
 ## [TERM-938] 『Đại Nham Quy』
 - **tên_chuẩn:** 『Đại Nham Quy』
+- **tên_gốc:** 大岩亀
 
 ## [TERM-939] 『Đại Địa Tán Ca』
 - **tên_chuẩn:** 『Đại Địa Tán Ca』
+- **tên_gốc:** 大地賛歌
 
 ## [TERM-940] 『Đảng Tự Do Giải Phóng』
 - **tên_chuẩn:** 『Đảng Tự Do Giải Phóng』
+- **tên_gốc:** 自由解放党
 - **bí_danh:** Tự Do Giải Phóng Đảng
 
 ## [TERM-941] 『Đầm Thối』
 - **tên_chuẩn:** 『Đầm Thối』
+- **tên_gốc:** 腐り沼
 
 ## [TERM-942] 『Đầu Lâu Triệu Hồi Sư』
 - **tên_chuẩn:** 『Đầu Lâu Triệu Hồi Sư』
+- **tên_gốc:** 召喚士の髑髏
 
 ## [TERM-943] 『Ẩn Chi Kỵ Sĩ』
 - **tên_chuẩn:** 『Ẩn Chi Kỵ Sĩ』
+- **tên_gốc:** 隠の騎士
 
 ## [TERM-944] 『Bạch Miêu Musashi Hỏa Tốc』
 - **tên_chuẩn:** 『Bạch Miêu Musashi Hỏa Tốc』
+- **tên_gốc:** 白猫ムサシの特急便
 
 ## [TERM-945] 『Hộ Vệ Chiến Sĩ』
 - **tên_chuẩn:** 『Hộ Vệ Chiến Sĩ』
+- **tên_gốc:** 守護戦士
+- **mô_tả:** Yamudagain được biết đến rộng rãi với danh hiệu Hộ Vệ Chiến Sĩ.
 
 ## [TERM-946] 『Medicannon』
 - **tên_chuẩn:** 『Medicannon』
 
 ## [TERM-947] 『Cây Gậy Của Kẻ Ngốc』
 - **tên_chuẩn:** 『Cây Gậy Của Kẻ Ngốc』
+- **tên_gốc:** 愚者の杖
+- **mô_tả:** Cây trượng dùng để triệu hồi Skeleton, High Zombie và các sinh vật khác.
 
 ## [TERM-948] 『Gargoyle』
 - **tên_chuẩn:** 『Gargoyle』
 
 ## [TERM-949] 『Jazeera』
 - **tên_chuẩn:** 『Jazeera』
+- **tên_gốc:** ジャージャ
+- **mô_tả:** Loài ma vật được dùng làm thực phẩm  người kể chuyện nói mình chưa nắm rõ cấu tạo cơ thể chúng.
 
 ## [TERM-950] 『Kị Sĩ Người Sói』
 - **tên_chuẩn:** 『Kị Sĩ Người Sói』
+- **tên_gốc:** 狼男の騎士
+- **mô_tả:** Người sói mặc giáp sắt chất lượng tốt, ban đầu có lẽ là một kị sĩ địa vị cao.
 
 ## [TERM-951] 『Living Armor』
 - **tên_chuẩn:** 『Living Armor』
@@ -3996,15 +4451,19 @@
 
 ## [TERM-953] 『Quang Thạch Chủng』
 - **tên_chuẩn:** 『Quang Thạch Chủng』
+- **tên_gốc:** 光石種
 
 ## [TERM-954] 『Rương Kho Báu』
 - **tên_chuẩn:** 『Rương Kho Báu』
 
 ## [TERM-955] 『Tokkan Kouji Mẫu 2』
 - **tên_chuẩn:** 『Tokkan Kouji Mẫu 2』
+- **tên_gốc:** 土魔法造成用鉄杭・突貫工事くん2型
 
 ## [TERM-956] 『Vòng Tay Sức Mạnh』
 - **tên_chuẩn:** 『Vòng Tay Sức Mạnh』
+- **tên_gốc:** 力の腕輪
+- **mô_tả:** Chiếc vòng tay chứa ma pháp cường hóa sức mạnh.
 
 ## [TERM-957] 『Vô Đạo Nhất Thức』
 - **tên_chuẩn:** 『Vô Đạo Nhất Thức』
@@ -4014,248 +4473,330 @@
 
 ## [TERM-959] 『Đại Rìu Đẫm Máu』
 - **tên_chuẩn:** 『Đại Rìu Đẫm Máu』
+- **tên_gốc:** 血塗れた大斧
+- **mô_tả:** Đại rìu của Kị Sĩ Người Sói, lưỡi rìu nhuốm máu và đang hoen rỉ.
 
 ## [TERM-960] 『Ếch Lợn』
 - **tên_chuẩn:** 『Ếch Lợn』
+- **tên_gốc:** ブタガエル
+- **mô_tả:** Loài ếch mặt lợn được Goma nuôi làm nguồn thực phẩm.
 
 ## [TERM-961] 『Bạch Quang Cự Thuẫn』
 - **tên_chuẩn:** 『Bạch Quang Cự Thuẫn』
 
 ## [TERM-962] 『Bảo Ngọc Địa Long - Lord Raptor』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long - Lord Raptor』
+- **tên_gốc:** 宝玉地竜・ロードラプター
+- **mô_tả:** Địa long dựa trên Raptor, được cường hóa bằng bảo ngọc về sức mạnh và giáp.
 
 ## [TERM-963] 『Bảo Ngọc Địa Long · Tricelander』
 - **tên_chuẩn:** 『Bảo Ngọc Địa Long · Tricelander』
+- **tên_gốc:** 宝玉地竜・トリケランダー
+- **mô_tả:** Địa long giống Triceratops, chuyên vận chuyển nhưng cũng được thiết kế để chiến đấu.
 
 ## [TERM-964] 『Central』
 - **tên_chuẩn:** 『Central』
+- **tên_gốc:** セントラル
+- **mô_tả:** Khu trung tâm thủ đô, nơi có Vương thành Astoria và nhiều công trình cổ đại cao tầng.
 
 ## [TERM-965] 『Crescent Scythe』
 - **tên_chuẩn:** 『Crescent Scythe』
+- **tên_gốc:** クレセントサイス
 
 ## [TERM-966] 『Cứu Thế』
 - **tên_chuẩn:** 『Cứu Thế』
+- **tên_gốc:** キュウセイ
 
 ## [TERM-967] 『Cự Nhân Đầu Khôi』
 - **tên_chuẩn:** 『Cự Nhân Đầu Khôi』
+- **tên_gốc:** 巨人の兜
 
 ## [TERM-968] 『Eastside』
 - **tên_chuẩn:** 『Eastside』
+- **tên_gốc:** イーストサイド
 
 ## [TERM-969] 『Guardian Wing』
 - **tên_chuẩn:** 『Guardian Wing』
+- **tên_gốc:** ガーディアンウイング
 
 ## [TERM-970] 『Hư Ảnh Phản Chiếu』
 - **tên_chuẩn:** 『Hư Ảnh Phản Chiếu』
+- **tên_gốc:** 虚ろ写し
 
 ## [TERM-971] 『Hắc Lôi Đọa Thiên Sứ』
 - **tên_chuẩn:** 『Hắc Lôi Đọa Thiên Sứ』
+- **tên_gốc:** 黒雷の堕天使
 
 ## [TERM-972] 『Hắc Ám Giới』
 - **tên_chuẩn:** 『Hắc Ám Giới』
 
 ## [TERM-973] 『Kháng Chém』
 - **tên_chuẩn:** 『Kháng Chém』
+- **tên_gốc:** 斬撃耐性
 
 ## [TERM-974] 『Kháng Đâm』
 - **tên_chuẩn:** 『Kháng Đâm』
+- **tên_gốc:** 刺突耐性
 
 ## [TERM-975] 『Kháng Đập』
 - **tên_chuẩn:** 『Kháng Đập』
+- **tên_gốc:** 打撃耐性
 
 ## [TERM-976] 『Kẻ Cầu Nguyện』
 - **tên_chuẩn:** 『Kẻ Cầu Nguyện』
 
 ## [TERM-977] 『Lightning Arrester』
 - **tên_chuẩn:** 『Lightning Arrester』
+- **tên_gốc:** ライトニング・アレスター
 - **bí_danh:** Lightning Arrester (Bộ Chống Sét)
 
 ## [TERM-979] 『Loptosius』
 - **tên_chuẩn:** 『Loptosius』
+- **tên_gốc:** ロプトシウス
 
 ## [TERM-980] 『Lôi Bích』
 - **tên_chuẩn:** 『Lôi Bích』
+- **tên_gốc:** 雷壁
 
 ## [TERM-981] 『Lời Cầu Nguyện Của Mẹ Đất』
 - **tên_chuẩn:** 『Lời Cầu Nguyện Của Mẹ Đất』
+- **tên_gốc:** 母なる祈り
 
 ## [TERM-982] 『Mang Độc』
 - **tên_chuẩn:** 『Mang Độc』
+- **tên_gốc:** 毒持ち
 
 ## [TERM-983] 『Mega Meteora』
 - **tên_chuẩn:** 『Mega Meteora』
+- **tên_gốc:** メガメテオーラ
 
 ## [TERM-984] 『Nguyện Cầu Của Mẹ』
 - **tên_chuẩn:** 『Nguyện Cầu Của Mẹ』
+- **tên_gốc:** 母なる祈り
 
 ## [TERM-985] 『Phong Thu Kì Nguyện』
 - **tên_chuẩn:** 『Phong Thu Kì Nguyện』
 
 ## [TERM-986] 『Pure Sea Glass』
 - **tên_chuẩn:** 『Pure Sea Glass』
+- **tên_gốc:** ピュアシーグラス
+- **mô_tả:** Lớp trưởng dùng băng nước tinh khiết của Pure Sea Glass để tạo nên cơ thể cho Thượng Cấp Băng Tinh Linh Ice Titan.
 
 ## [TERM-987] 『Queensberry』
 - **tên_chuẩn:** 『Queensberry』
+- **tên_gốc:** クイーンズベリー
+- **mô_tả:** Một trong năm khu vực của thủ đô Sigrun, nằm ở phía đông nam.
 
 ## [TERM-988] 『Quyền Đấu Vương』
 - **tên_chuẩn:** 『Quyền Đấu Vương』
+- **tên_gốc:** ケントウオウ
+- **mô_tả:** Danh hiệu của một người đồng hành cùng Dũng Giả.
 
 ## [TERM-989] 『Siêu Trọng Kị Sĩ』
 - **tên_chuẩn:** 『Siêu Trọng Kị Sĩ』
+- **tên_gốc:** 超重騎士
 - **bí_danh:** Siêu Trọng Kỵ Sĩ
+- **mô_tả:** Victoria dùng thân mình chặn đòn sét, kiên cường bảo vệ đồng đội.
 
 ## [TERM-991] 『South Baron』
 - **tên_chuẩn:** 『South Baron』
+- **tên_gốc:** サウスバロン
 
 ## [TERM-992] 『Surge Shield』
 - **tên_chuẩn:** 『Surge Shield』
+- **tên_gốc:** サージシールド
 
 ## [TERM-993] 『Thiên Chi Tinh Thuẫn』
 - **tên_chuẩn:** 『Thiên Chi Tinh Thuẫn』
+- **tên_gốc:** 天の星盾
 
 ## [TERM-994] 『Thuần Hải Thành Lũy』
 - **tên_chuẩn:** 『Thuần Hải Thành Lũy』
+- **tên_gốc:** 純海城塞
 
 ## [TERM-995] 『Thuần Hải Thành Trì』
 - **tên_chuẩn:** 『Thuần Hải Thành Trì』
+- **tên_gốc:** 純海城塞
 
 ## [TERM-996] 『Thánh Hiệp Sĩ』
 - **tên_chuẩn:** 『Thánh Hiệp Sĩ』
+- **tên_gốc:** 聖騎士
 
 ## [TERM-997] 『Triệu Hoán Thạch』
 - **tên_chuẩn:** 『Triệu Hoán Thạch』
+- **tên_gốc:** 召喚石
 
 ## [TERM-998] 『Ty Lôi Nhẫn』
 - **tên_chuẩn:** 『Ty Lôi Nhẫn』
+- **tên_gốc:** 避雷刃
 
 ## [TERM-999] 『Tị Lôi Nhẫn』
 - **tên_chuẩn:** 『Tị Lôi Nhẫn』
+- **tên_gốc:** 避雷刃
 
 ## [TERM-1000] 『Vương Quyền』
 - **tên_chuẩn:** 『Vương Quyền』
+- **tên_gốc:** 王拳
 
 ## [TERM-1001] 『Vương Quyền - Kim Sư Tử』
 - **tên_chuẩn:** 『Vương Quyền - Kim Sư Tử』
+- **tên_gốc:** 王拳・金獅子
 
 ## [TERM-1002] 『Vương Y』
 - **tên_chuẩn:** 『Vương Y』
+- **tên_gốc:** 王衣
 
 ## [TERM-1003] 『White Hills』
 - **tên_chuẩn:** 『White Hills』
+- **tên_gốc:** ホワイトヒルズ
 
 ## [TERM-1004] 『Ác Ma Long Wendisark』
 - **tên_chuẩn:** 『Ác Ma Long Wendisark』
 
 ## [TERM-1005] 『Đại Tư Tế』
 - **tên_chuẩn:** 『Đại Tư Tế』
+- **tên_gốc:** ダイシサイ
 
 ## [TERM-1006] 『Đồ Sát Thủ Cải Tiến Bản Cách Điện』
 - **tên_chuẩn:** 『Đồ Sát Thủ Cải Tiến Bản Cách Điện』
+- **tên_gốc:** アサシンスーツ改・絶縁仕様
 
 ## [TERM-1007] 『Hoang Hồn Toái』
 - **tên_chuẩn:** 『Hoang Hồn Toái』
+- **tên_gốc:** 荒魂砕き
 
 ## [TERM-1008] 『Đồng phục nữ sinh Học viện Hakurei』
 - **tên_chuẩn:** 『Đồng phục nữ sinh Học viện Hakurei』
+- **tên_gốc:** 白嶺学園の
 
 ## [TERM-1009] 『Magma Titan』
 - **tên_chuẩn:** 『Magma Titan』
+- **tên_gốc:** マグマタイタン
 
 ## [TERM-1010] 『Mũ Sắt Khổng Lồ』
 - **tên_chuẩn:** 『Mũ Sắt Khổng Lồ』
+- **tên_gốc:** 巨人の兜
 
 ## [TERM-1011] 『PSP』
 - **tên_chuẩn:** 『PSP』
 
 ## [TERM-1012] 『Thượng Cấp Băng Tinh Linh Ice Titan』
 - **tên_chuẩn:** 『Thượng Cấp Băng Tinh Linh Ice Titan』
+- **tên_gốc:** 上級氷精霊アイスタイタン
 
 ## [TERM-1013] 『Fatal Cloak』
 - **tên_chuẩn:** 『Fatal Cloak』
+- **tên_gốc:** フェイタル・クローク
 
 ## [TERM-1014] 『Honest Devotion』
 - **tên_chuẩn:** 『Honest Devotion』
+- **tên_gốc:** オネスト・デボーション
 
 ## [TERM-1015] 『Nghịch Vũ Hồ Điệp』
 - **tên_chuẩn:** 『Nghịch Vũ Hồ Điệp』
+- **tên_gốc:** 逆舞い胡蝶
 
 ## [TERM-1016] 『Nhất Thiểm - Đòn Bật (Parry)』
 - **tên_chuẩn:** 『Nhất Thiểm - Đòn Bật (Parry)』
+- **tên_gốc:** 一閃・弾き(パリィ)
 
 ## [TERM-1017] 『Oanh Kích Chấn』
 - **tên_chuẩn:** 『Oanh Kích Chấn』
+- **tên_gốc:** 轟撃震
 
 ## [TERM-1019] 『Vương Y - Đại Chủ Thú Y』
 - **tên_chuẩn:** 『Vương Y - Đại Chủ Thú Y』
+- **tên_gốc:** 王衣・大主狩衣
 
 ## [TERM-1020] 『Chiến Binh Tinh Linh』
 - **tên_chuẩn:** 『Chiến Binh Tinh Linh』
 
 ## [TERM-1022] 『Angel Rosa』
 - **tên_chuẩn:** 『Angel Rosa』
+- **tên_gốc:** アンヘルローザ
 
 ## [TERM-1023] 『Hỏa Tức』
 - **tên_chuẩn:** 『Hỏa Tức』
+- **tên_gốc:** ファイアブレス
 
 ## [TERM-1024] 『Thiên Sứ Chi Cung』
 - **tên_chuẩn:** 『Thiên Sứ Chi Cung』
+- **tên_gốc:** 天使の宮
 
 ## [TERM-1025] 『Thánh Ngân』
 - **tên_chuẩn:** 『Thánh Ngân』
+- **tên_gốc:** 聖銀
 
 ## [TERM-1026] 『Khu Phố Đen』
 - **tên_chuẩn:** 『Khu Phố Đen』
+- **tên_gốc:** 暗黒街
 
 ## [TERM-1027] 『Khu Vực 501』
 - **tên_chuẩn:** 『Khu Vực 501』
+- **tên_gốc:** 第501エリア
 
 ## [TERM-1028] 『Thợ Thủ Công Toàn Năng』
 - **tên_chuẩn:** 『Thợ Thủ Công Toàn Năng』
+- **tên_gốc:** クラフトマスター
 
 ## [TERM-1029] 『Tổ Rồng』
 - **tên_chuẩn:** 『Tổ Rồng』
+- **tên_gốc:** 竜の巣
 
 ## [TERM-1030] 『Primtact Love & Double Peace』
 - **tên_chuẩn:** 『Primtact Love & Double Peace』
+- **tên_gốc:** プリムタクト・ラブ&ダブルピース
 
 ## [TERM-1031] 『Song Song Lập Thể Luyện Thành Trận』
 - **tên_chuẩn:** 『Song Song Lập Thể Luyện Thành Trận』
+- **tên_gốc:** 並列立体錬成陣
 
 ## [TERM-1032] 『Thiểm Quang Tuyến』
 - **tên_chuẩn:** 『Thiểm Quang Tuyến』
+- **tên_gốc:** 閃光線
 
 ## [TERM-1033] 『Tổ Dâm Ma』
 - **tên_chuẩn:** 『Tổ Dâm Ma』
 
 ## [TERM-1034] 『Ảnh Thỉ Liên Đạn』
 - **tên_chuẩn:** 『Ảnh Thỉ Liên Đạn』
+- **tên_gốc:** 影矢連弾
 
 ## [TERM-1035] 『Albion』
 - **tên_chuẩn:** 『Albion』
+- **tên_gốc:** アルビオン
 
 ## [TERM-1036] 『Berserk』
 - **tên_chuẩn:** 『Berserk』
+- **tên_gốc:** ベルセルク
 
 ## [TERM-1037] 『Berserk X』
 - **tên_chuẩn:** 『Berserk X』
+- **tên_gốc:** ベルセルク✕
 
 ## [TERM-1038] 『Blaster』
 - **tên_chuẩn:** 『Blaster』
+- **tên_gốc:** ブラスター
 
 ## [TERM-1039] 『Christaur』
 - **tên_chuẩn:** 『Christaur』
+- **tên_gốc:** クリスタウルス
 
 ## [TERM-1040] 『Cool Cutlass』
 - **tên_chuẩn:** 『Cool Cutlass』
+- **tên_gốc:** クールカトラス
 
 ## [TERM-1041] 『Corpse Doll』
 - **tên_chuẩn:** 『Corpse Doll』
+- **tên_gốc:** 屍人形
 
 ## [TERM-1043] 『Dung Hợp』
 - **tên_chuẩn:** 『Dung Hợp』
+- **tên_gốc:** 融合
 
 ## [TERM-1044] 『Gate』
 - **tên_chuẩn:** 『Gate』
+- **tên_gốc:** ゲート
 
 ## [TERM-1046] 『Goma』
 - **tên_chuẩn:** 『Goma』
@@ -4265,66 +4806,88 @@
 
 ## [TERM-1048] 『Helgar』
 - **tên_chuẩn:** 『Helgar』
+- **tên_gốc:** ヘルガー
 
 ## [TERM-1049] 『Hoang Thiên Lạc Lôi』
 - **tên_chuẩn:** 『Hoang Thiên Lạc Lôi』
 
 ## [TERM-1050] 『Hắc Kị Sĩ』
 - **tên_chuẩn:** 『Hắc Kị Sĩ』
+- **tên_gốc:** 黒騎士
 
 ## [TERM-1051] 『Hắc Thiết Đại Phủ』
 - **tên_chuẩn:** 『Hắc Thiết Đại Phủ』
+- **tên_gốc:** 黒鉄の大斧
+- **mô_tả:** Cây đại rìu bằng kim loại nặng và cứng như halberd của Mei, không có hiệu ứng ma pháp nhưng có sức phá hủy và độ bền cao.
 
 ## [TERM-1052] 『Kho Báu』
 - **tên_chuẩn:** 『Kho Báu』
+- **tên_gốc:** 宝物庫
+- **mô_tả:** Kho chứa mà ma pháp trận vàng kim dùng để cất viên lõi ma vật.
 
 ## [TERM-1053] 『Kho Báu Hoàng Kim』
 - **tên_chuẩn:** 『Kho Báu Hoàng Kim』
 
 ## [TERM-1056] 『Liệt Phong Bọ Ngựa Hoàn』
 - **tên_chuẩn:** 『Liệt Phong Bọ Ngựa Hoàn』
+- **tên_gốc:** 烈風カマキリ丸
+- **mô_tả:** Một trong những vũ khí ruột của nhân vật, đã mất cùng toàn bộ trang bị sau trận chiến với Souma.
 
 ## [TERM-1057] 『Lõi Ma Vật』
 - **tên_chuẩn:** 『Lõi Ma Vật』
+- **tên_gốc:** コア
+- **mô_tả:** Nguyên liệu dùng trong luyện thành, giúp tăng độ bền vật liệu và dễ tạo hiệu ứng mong muốn.
 
 ## [TERM-1058] 『Ma Nữ』
 - **tên_chuẩn:** 『Ma Nữ』
+- **tên_gốc:** 魔女
+- **mô_tả:** Thiên chức phái sinh từ hệ ma thuật sư, chỉ dành cho nữ và thuộc về những người có thực lực cao.
 
 ## [TERM-1059] 『Mandragora』
 - **tên_chuẩn:** 『Mandragora』
+- **tên_gốc:** マンドラゴラ
 
 ## [TERM-1060] 『Medic』
 - **tên_chuẩn:** 『Medic』
 
 ## [TERM-1061] 『Momokage』
 - **tên_chuẩn:** 『Momokage』
+- **tên_gốc:** 桃影
+- **mô_tả:** Tinh linh bóng tối trú ngụ trong cánh tay phải của nhân vật, có hình dáng giống Momokawa nhưng là một cá thể riêng.
 
 ## [TERM-1062] 『Nghiệp Ma Phùng Ma』
 - **tên_chuẩn:** 『Nghiệp Ma Phùng Ma』
 
 ## [TERM-1063] 『Ngân Thiết』
 - **tên_chuẩn:** 『Ngân Thiết』
+- **tên_gốc:** 銀鉄
 
 ## [TERM-1065] 『Nhục Thể Tái Sinh』
 - **tên_chuẩn:** 『Nhục Thể Tái Sinh』
+- **tên_gốc:** 肉体再生
 
 ## [TERM-1066] 『Phong Ma』
 - **tên_chuẩn:** 『Phong Ma』
+- **tên_gốc:** 風魔
 
 ## [TERM-1067] 『Phù Thủy』
 - **tên_chuẩn:** 『Phù Thủy』
+- **tên_gốc:** 魔女
 
 ## [TERM-1068] 『Phản Xạ』
 - **tên_chuẩn:** 『Phản Xạ』
+- **tên_gốc:** 反射
 
 ## [TERM-1069] 『Potion』
 - **tên_chuẩn:** 『Potion』
 
 ## [TERM-1070] 『Quang Thạch』
 - **tên_chuẩn:** 『Quang Thạch』
+- **tên_gốc:** 光石
 
 ## [TERM-1071] 『Red Lance』
 - **tên_chuẩn:** 『Red Lance』
+- **tên_gốc:** レッドランス
 
 ## [TERM-1072] 『Rem』
 - **tên_chuẩn:** 『Rem』
@@ -4337,48 +4900,68 @@
 
 ## [TERM-1075] 『Shadow Edge』
 - **tên_chuẩn:** 『Shadow Edge』
+- **tên_gốc:** シャドウエッジ
+- **mô_tả:** Ma pháp tấn công tạo ra lưỡi kiếm bóng tối, có thể chặt cành cây.
 
 ## [TERM-1076] 『Tay Cơ Bắp』
 - **tên_chuẩn:** 『Tay Cơ Bắp』
+- **tên_gốc:** マッスルアーム
+- **mô_tả:** Bộ phận của Giáp Cơ Bắp, có thể dùng riêng để tăng sức mạnh cho cánh tay.
 
 ## [TERM-1077] 『Thiên Tống Môn』
 - **tên_chuẩn:** 『Thiên Tống Môn』
 
 ## [TERM-1078] 『Thánh Hoàng』
 - **tên_chuẩn:** 『Thánh Hoàng』
+- **tên_gốc:** 聖皇
+- **mô_tả:** Người đứng đầu tối cao của Pandora Thánh Giáo, bên dưới là Tứ Thánh Khanh cai quản các phương.
 
 ## [TERM-1079] 『Thánh Điểu Vũ Kích』
 - **tên_chuẩn:** 『Thánh Điểu Vũ Kích』
+- **tên_gốc:** 聖鳥羽撃
+- **mô_tả:** Thanh kiếm được dùng làm hình mẫu tham khảo khi chế tạo Hư Nguyệt.
 
 ## [TERM-1080] 『Tháp Trung Tâm』
 - **tên_chuẩn:** 『Tháp Trung Tâm』
 
 ## [TERM-1081] 『Thổ Tinh Linh』
 - **tên_chuẩn:** 『Thổ Tinh Linh』
+- **tên_gốc:** 土精霊
+- **mô_tả:** Những tinh linh do Kyoko triệu hồi trực tiếp điều khiển các thể xác địa long.
 
 ## [TERM-1082] 『Thợ Thủ Công Bậc Thầy』
 - **tên_chuẩn:** 『Thợ Thủ Công Bậc Thầy』
+- **tên_gốc:** クラフトマスター
+- **mô_tả:** Danh xưng dành cho Himeno Airi, người đã nỗ lực gây dựng và phục hồi ẩn làng.
 
 ## [TERM-1083] 『Triệu Hoán Sư』
 - **tên_chuẩn:** 『Triệu Hoán Sư』
+- **tên_gốc:** 召喚術士
 
 ## [TERM-1084] 『Triệu Hồi Linh Thú』
 - **tên_chuẩn:** 『Triệu Hồi Linh Thú』
+- **tên_gốc:** 霊獣召喚
+- **mô_tả:** Kinako đã được triệu hồi thành linh thú và mang sức mạnh thuộc tính ánh sáng.
 
 ## [TERM-1086] 『Tòng Giả』
 - **tên_chuẩn:** 『Tòng Giả』
+- **tên_gốc:** 従者
 
 ## [TERM-1087] 『Yamata no Orochi』
 - **tên_chuẩn:** 『Yamata no Orochi』
+- **tên_gốc:** ヤマタノオロチ
 
 ## [TERM-1088] 『Zagan』
 - **tên_chuẩn:** 『Zagan』
+- **tên_gốc:** ザガン
 
 ## [TERM-1089] 『Địa Thành Lũy』
 - **tên_chuẩn:** 『Địa Thành Lũy』
+- **tên_gốc:** 大山城壁
 
 ## [TERM-1090] 『Ảnh Dực Liên Đạn』
 - **tên_chuẩn:** 『Ảnh Dực Liên Đạn』
+- **tên_gốc:** 影矢連弾
 
 ## [TERM-1091] 『Cuồng Chiến Binh』
 - **tên_chuẩn:** 『Cuồng Chiến Binh』
@@ -4388,9 +4971,11 @@
 
 ## [TERM-1095] 『Thực Nhân Quỷ』
 - **tên_chuẩn:** 『Thực Nhân Quỷ』
+- **tên_gốc:** 食人鬼
 
 ## [TERM-1096] 『Trọng Chiến Binh』
 - **tên_chuẩn:** 『Trọng Chiến Binh』
+- **tên_gốc:** 重戦士
 
 ---
 

@@ -55,7 +55,12 @@ from tools.src.services.syosetu_scraper import SyosetuNovel, extract_novel_code,
 from tools.src.services.unified_scraper import get_novel_scraper
 from tools.src.services.translator import translate_chapter
 from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
-from tools.src.services.snapshot_history import SnapshotHistory, append_glossary_changelog, read_glossary_changelog
+from tools.src.services.snapshot_history import (
+    SnapshotHistory,
+    append_glossary_changelog,
+    read_glossary_changelog,
+    summarize_glossary_snapshots,
+)
 from tools.src.services.web_builder import build_web_chapters
 from tools.src.services.canon_audit import audit_novel_chapters
 
@@ -1030,6 +1035,42 @@ async def get_glossary_changelog(request: web.Request) -> web.Response:
     return web.json_response({"success": True, "entries": entries})
 
 
+async def get_glossary_snapshots(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": True, "snapshots": [], "undo_count": 0, "redo_count": 0})
+    hist, files = _glossary_history(state.active_novel)
+    return web.json_response({
+        "success": True,
+        "snapshots": summarize_glossary_snapshots(hist, files),
+        **hist.status(),
+    })
+
+
+async def restore_glossary_snapshot(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        data = await request.json()
+    except Exception:
+        data = {}
+    snap_id = str(data.get("snap_id") or "").strip()
+    if not snap_id:
+        return web.json_response({"success": False, "error": "Thiếu snap_id"}, status=400)
+    novel = state.active_novel
+    hist, _ = _glossary_history(novel)
+    res = hist.restore_to(snap_id, novel.glossary_dir)
+    if res.get("success"):
+        steps = res.get("steps", 1)
+        append_glossary_changelog(
+            novel.glossary_dir,
+            "Studio (Khôi phục mốc)",
+            "undo",
+            f"↩️ Khôi phục Glossary về mốc [{snap_id}] ({steps} bước): {res.get('label', '')}",
+        )
+        await state.log(f"↩️ Khôi phục Glossary về mốc [{snap_id}] ({steps} bước)", "info")
+    return web.json_response(res, status=200 if res.get("success") else 400)
+
+
 async def _editor_history_status(request: web.Request) -> web.Response:
     if not state.active_novel:
         return web.json_response({"undo_count": 0, "redo_count": 0, "next_undo": None, "next_redo": None})
@@ -1138,7 +1179,7 @@ async def repair_glossary_handler(request: web.Request) -> web.Response:
             if state.current_task and not state.current_task.done():
                 return web.json_response({"success": False, "error": "Đang có tiến trình khác chạy ngầm"}, status=409)
             retry_mode = (mode == "retry_skipped")
-            batch_size = max(5, min(150, int(data.get("batch_size", 60))))
+            batch_size = max(5, min(150, int(data.get("batch_size", 25))))
             max_cards = max(10, min(500, int(data.get("max_cards", 120))))
             jp_window = max(150, min(1000, int(data.get("jp_window", 300))))
 
@@ -2008,6 +2049,8 @@ def make_app() -> web.Application:
 
     app.router.add_get("/api/glossary", get_glossary)
     app.router.add_get("/api/glossary/history", _glossary_history_status)
+    app.router.add_get("/api/glossary/snapshots", get_glossary_snapshots)
+    app.router.add_post("/api/glossary/restore_snapshot", restore_glossary_snapshot)
     app.router.add_get("/api/glossary/changelog", get_glossary_changelog)
     app.router.add_post("/api/glossary/undo", lambda req: _glossary_undo_redo(req, "undo"))
     app.router.add_post("/api/glossary/redo", lambda req: _glossary_undo_redo(req, "redo"))

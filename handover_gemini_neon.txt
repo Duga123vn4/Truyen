@@ -1,0 +1,242 @@
+================================================================================
+BÁO CÁO TỔNG HỢP KẾT QUẢ NÂNG CẤP & BÙ DỮ LIỆU NOVEL STUDIO (CHO GEMINI NEON)
+Dự án: D:\Novel | Bộ truyện: projects/Chu_Thuat_Su_Dung_Gia
+Ngày tổng hợp: 2026-12-08
+================================================================================
+
+1. TỔNG QUAN CÁC GIAI ĐOẠN & COMMIT ĐÃ HOÀN THÀNH
+--------------------------------------------------------------------------------
+- Phase 1 (commit e360955):
+  * Cứng hóa glossary_scanner.py: giữ nguyên section khi ghi file, chuẩn hóa NFKC,
+    đồng nhất i/y giữ đúng thanh điệu (_IY_TONE_MAP), dùng _COMMON_JP_BLACKLIST +
+    _is_valid_jp_match (nhận kỹ năng 2 Kanji chuẩn như 聖剣, tự vá/loại ngoặc lệch),
+    đối chiếu Anchor theo tỉ lệ gần nhất, dedupe_glossary gộp theo NFKC tên_gốc
+    trên cả terms.md và factions_orgs.md, backfill bỏ mô_tả dính tiếng Nhật
+    nhưng giữ tên_gốc hợp lệ, thêm scan_suspicious_cards().
+  * glossary_miner.py: đẩy cụm 『...』 chưa xác minh vào .history/miner_staging.json.
+  * smart_filter.py & canon_audit.py: khớp NFKC, hỗ trợ tên_gốc_jp, ranh giới _kw_in_text.
+  * translator.py, studio_server.py, web/studio.html: thêm events.md vào SnapshotHistory,
+    bỏ log changelog rỗng, khóa chống bấm trùng _dedupeBusy.
+
+- Phase 2 (commit dd132fc):
+  * reorganize_glossary.py: thêm normalize_events_md() bảo toàn bảng Markdown đầu file
+    (Tập 196-205), loại entry ### Tập N: trùng bảng, giữ bản đầy đủ hơn khi trùng
+    heading, sắp xếp tăng dần.
+  * smart_filter.py: build_smart_canon_context() nạp thêm glossary/arc_summary.md.
+
+- Phase 3 — One-time Data Cleanup (commit 6e9da27):
+  * Chụp SnapshotHistory (ID: 20261207_015648_161511) trước khi sửa dữ liệu.
+  * Xóa 30 thẻ nhiễu/câu thoại/nhân vật trùng ở terms.md; chuyển FACTION-012 sang TERM-1097.
+  * Xóa tên_gốc sai trên 9 thẻ, vá ngoặc ITEM-032, ghép lại mô_tả ITEM-071, chuyển
+    SKILL-143..154 về đúng mục SKILLS, dịch/dọn toàn bộ 32 thẻ có mô_tả tiếng Nhật.
+  * Đổi TERM-716, 722, 723, 761 sang Dungeon kèm tránh_dịch_thành (Mê Cung cũ).
+  * Cập nhật ĐÃ CHẾT cho CHAR-006, 008, 026, 032 và chuẩn hóa xưng_hô_chi_tiết
+    (CHAR-006, 008, 010, 015, 016, 029, 033).
+  * Chạy dedupe_glossary (gộp 38 thẻ trùng, xóa 3 nhiễu) & normalize_events_md
+    (232 -> 230 mục).
+
+- Nghiệm thu & Vá lỗi thực chiến (commits f28f412, bb45538, 28e951d, 26b01d8, 03e3e6c):
+  * f28f412 (translator.py, glossary_scanner.py):
+    - _split_entity_items() giữ nguyên dấu `;` bên trong dòng cấu trúc `|` của
+      [NEW_ENTITIES]/[ENTITY_UPDATE] trong khi giữ tương thích ngược cú pháp cũ.
+    - _insert_ten_goc() nối thêm `(<jp_name>)` khi dòng tên_gốc cũ chỉ là Romaji
+      (vd: CHAR-012: Yamakawa Jun'ichirou -> Yamakawa Jun'ichirou (ヤマジュン)).
+    - Chỉ tăng updated += 1 khi nội dung thẻ thực sự thay đổi; thêm align_mode
+      ("anchor" / "ratio") và align_stats vào kết quả backfill_raw.
+  * bb45538 (glossary_scanner.py):
+    - Thêm build_chapter_alignment_map(novel) (0 token AI): xử lý lệch index
+      raw ↔ translated ở vùng chương cũ (第X話 ↔ Chương/Hồi X) lẫn vùng mới
+      dựa trên story_no, hậu tố phần (1)/(2)/(3), Jaccard đồng xuất hiện toàn bộ
+      thực thể có tên_gốc, và tỷ lệ độ dài vi/jp.
+    - Kết quả đo trên Chu_Thuat_Su_Dung_Gia: 414 tập translated -> 305 tập ghép chuẩn
+      (243 theo story_no, 62 theo file_ep), 109 tập lệch/không đủ tin cậy bị loại.
+    - extract_bilingual_snippets() ưu tiên khớp 『tên_chuẩn』 trước khi fallback
+      sang chuỗi thường.
+  * 28e951d (glossary_scanner.py):
+    - Ghi full log từng batch (user_prompt, raw_reply, parsed, card_ids, align_stats)
+      vào projects/<tên_truyện>/logs/history/backfill_latest.json.
+  * 26b01d8 (glossary data):
+    - Sửa TERM-144 (簡易錬成陣) và gộp vào SKILL-072; chuẩn hóa Elysion (TERM-125,
+      TERM-699, SKILL-032, characters.md) và chặn Elshion/Elcion/Elcyone.
+  * 03e3e6c (glossary_scanner.py):
+    - Tách helper chung _group_duplicate_and_noise_cards() để scan_glossary_health()
+      đồng bộ 100% logic Union-Find (_token_sig + NFKC tên_gốc) với dedupe_glossary().
+    - Khi retry_skipped=True cho thẻ từng trượt ở chế độ anchor, tự chuyển sang dùng
+      ratio (lưu lịch sử dạng {"ep": ep, "mode": align_mode} trong backfill_skipped.json).
+
+- Kiểm thử tự động (Unit Tests):
+  * Lệnh: python -m unittest tools.tests.test_core -v
+  * Kết quả mới nhất (tại commit 03e3e6c): Ran 39 tests in 6.718s - OK (39/39 pass).
+
+--------------------------------------------------------------------------------
+2. KẾT QUẢ NGHIỆM THU SANDBOX & CHẠY BÙ TÊN GỐC (BACKFILL_RAW)
+--------------------------------------------------------------------------------
+- Sandbox Tập 576 (is_sandbox=True, llmgate / gpt-6.1-terra):
+  * system_instruction hoàn toàn tĩnh (4.912 ký tự, không dính số tập/biến động).
+  * user_prompt động (19.942 ký tự) chứa CANON_DATABASE + Raw.
+  * Xuất ra retranslated/chuong_576_hon_dao_phia_nam_2.md (25.202 ký tự):
+    0 meta-preface leak, 0 lỗi Mê Cung, canon_audit.py trả 0 cảnh báo.
+
+- Tiến trình Backfill Raw trên Chu_Thuat_Su_Dung_Gia (llmgate / gpt-6.1-terra, jp_window=500):
+  * Pilot TERM-120+ (20 thẻ, sau khi có alignment map): 12 / 20 (60,0%)
+    - anchor: 7/13 | ratio: 5/7 | rejected: 1
+  * Lô 500 thẻ (chạy sau bản vá logging): 359 / 500 (71,8%)
+    - anchor: 177/290 (61,0%) | ratio: 182/210 (86,7%) | rejected: 5
+  * Lô 1 (350 thẻ còn lại): 280 / 350 (80,0%)
+    - anchor: 99/151 (65,6%) | ratio: 181/199 (91,0%) | rejected: 0
+  * Lô 2 (160 thẻ còn lại): 130 / 160 (81,3%)
+    - anchor: 36/56 (64,3%) | ratio: 94/104 (90,4%) | rejected: 2
+
+--------------------------------------------------------------------------------
+3. SỨC KHỎE GLOSSARY HIỆN TẠI (TRƯỚC KHI GỘP TRÙNG ĐỢT CUỐI)
+--------------------------------------------------------------------------------
+- total_cards: 1.290
+  * characters.md:    42 thẻ | missing_jp: 0   (Đạt 100%)
+  * factions_orgs.md: 15 thẻ | missing_jp: 0   (Đạt 100%)
+  * terms.md:      1.233 thẻ | missing_jp: 353 (từ 1.183 ban đầu -> giảm 830 thẻ)
+- Phân loại 353 thẻ còn thiếu tên_gốc ở terms.md:
+  * backfillable_count: 260 (trong đó 249 thẻ đã nằm trong backfill_skipped.json)
+  * legacy_no_raw_count: 93 (chỉ xuất hiện ở vùng tập chưa ghép được/thiếu raw chuẩn)
+- duplicate_groups: 110 nhóm (phát hiện theo NFKC tên_gốc + _token_sig)
+- noise_count: 0
+- scan_suspicious_cards: 0 thẻ nghi vấn (0 mô_tả JP, 0 cụt ngoặc, 0 blacklist)
+
+--------------------------------------------------------------------------------
+4. CÁC CA DỄ GÁN NHẦM & 110 NHÓM TRÙNG ĐANG CHỜ DUYỆT TRƯỚC KHI CHẠY DEDUPE
+--------------------------------------------------------------------------------
+* Các ca cần lưu ý trước khi gộp:
+  1. スロウダガー (Nhóm 30): [SKILL-091] Đoản Kiếm Trì Hoãn | [ITEM-069] Phi Đao
+     -> スロウダガー là Throw Dagger (Phi Đao), bản cũ dịch nhầm Throw -> Slow.
+  2. 炎魔術士 (Nhóm 79): [SKILL-087] Viêm Ma Thuật Sư | [SKILL-145] Hỏa Ma Thuật Sư
+     -> Cần chốt 1 tên chuẩn thống nhất.
+  3. 天使の宮 (Nhóm 54): [TERM-455] Thiên Sứ | [TERM-1024] Thiên Sứ Chi Cung
+     -> TERM-455 bị gắn nhầm 天使の宮 thay vì 天使; cần xóa tên_gốc ở TERM-455 trước khi gộp.
+  4. 王拳 (Nhóm 82): [TERM-1000] Vương Quyền | [TERM-1001] Vương Quyền - Kim Sư Tử
+     -> TERM-1001 là biến thể riêng, cân nhắc tách nếu muốn giữ nguyên tên đầy đủ.
+  5. 聖火蒼雷 (Nhóm 90): [ITEM-038] Thánh Hỏa Thương Lôi | [ITEM-040] Thương Lam Ba
+     -> Kiểm tra lại ITEM-040 xem có bị gán nhầm tên_gốc không.
+  6. 自爆核 (Nhóm 94): [TERM-328] Nhân Tự Sát | [TERM-826] Lõi Tự Bạo
+     -> Nên chốt giữ Lõi Tự Bạo.
+
+* Danh sách đầy đủ 110 nhóm trùng tên_gốc (0 nhóm trùng thêm theo tên Việt):
+  1. 愚者の杖 (6): [TERM-153] Gậy Kẻ Ngốc | [TERM-314] Ngu Giả Chi Trượng | [TERM-787] Gậy Kẻ Khờ | [TERM-904] Trượng Kẻ Khờ | [TERM-905] Trượng Kẻ Ngốc | [TERM-947] Cây Gậy Của Kẻ Ngốc
+  2. 母なる祈り (5): [TERM-827] Lời Cầu Nguyện Của Mẹ | [TERM-839] Mẫu Thân Chi Khẩn Nguyện | [TERM-840] Mẫu Thân Chi Kỳ | [TERM-981] Lời Cầu Nguyện Của Mẹ Đất | [TERM-984] Nguyện Cầu Của Mẹ
+  3. 痛み返し (5): [ITEM-023] PHẢN HỒI SÁT THƯƠNG | [TERM-369] Phản Phục Thống Khổ | [TERM-867] Phản Hồi Đau Đớn | [TERM-869] Phản Phục Đau Đớn | [TERM-897] Thống Khổ Hoàn Trả
+  4. 巨人の兜 (4): [ITEM-021] Mũ Giáp Khổng Lồ | [TERM-763] Cự Nhân Chi Khôi | [TERM-967] Cự Nhân Đầu Khôi | [TERM-1010] Mũ Sắt Khổng Lồ
+  5. 腐り沼 (4): [TERM-805] Hủ Chi Chiểu | [TERM-806] Hủ Trạch | [TERM-816] Kusarinuma | [TERM-941] Đầm Thối
+  6. イデアコード (3): [SKILL-129] Ý Niệm Khóa | [TERM-618] Ý Niệm Luật Lệnh | [TERM-807] Idea Code
+  7. 双影 (3): [SKILL-081] Tương Ảnh Thuật | [TERM-364] Phân Thân | [TERM-426] Song Ảnh
+  8. 呪いの御子 (3): [SKILL-021] Chú Thuật Ngự Tử | [TERM-315] Nguyền Chi Tử | [TERM-710] Thần Tử của Lời Nguyền
+  9. 屍人形 (3): [TERM-451] Thi Nhân Hình | [TERM-588] Xác Rối | [TERM-1041] Corpse Doll
+ 10. 従者 (3): [TERM-545] Tùy Tùng | [TERM-913] Tùng Giả | [TERM-1086] Tòng Giả
+ 11. 怨嗟の屍人形 (3): [TERM-179] Hình Nhân Tử Thi Oán Hận | [TERM-346] Oán Sa Thi Nhân Hình | [TERM-854] Oán Tha Chi Thi Nhân Hình
+ 12. 暗黒街 (3): [TERM-371] Phố Hắc Ám | [TERM-811] Khu Phố Hắc Ám | [TERM-1026] Khu Phố Đen
+ 13. 気配察知 (3): [TERM-083] Cảm Nhận Khí Biến | [TERM-084] Cảm Nhận Khí Tức | [TERM-758] Cảm tri khí tức
+ 14. 直感薬学 (3): [TERM-538] Trực Giác Dược Học | [TERM-784] Giác Quan Dược Học | [TERM-909] Trực Cảm Dược Học
+ 15. 簡易錬成陣 (3): [SKILL-071] Trận Pháp Luyện Kim Sơ Cấp | [SKILL-072] Trận Pháp Luyện Thành Giản Đơn | [TERM-629] Đơn Giản Luyện Thành Trận
+ 16. 逆舞い胡蝶 (3): [TERM-313] Nghịch Điệp Vũ | [TERM-624] Điệp Vũ Ngược | [TERM-1015] Nghịch Vũ Hồ Điệp
+ 17. 逆転メイド&執事喫茶 (3): [TERM-068] Cà Phê Maid & Quản Gia Đảo Ngược | [TERM-397] Quán Cà Phê Hầu Gái & Quản Gia Đảo Ngược | [TERM-871] Quán Cà Phê Maid & Quản Gia Đảo Ngược
+ 18. 風刃 (3): [SKILL-057] Phong Kiếm | [TERM-354] Phong Nhẫn | [TERM-356] Phong Nhận
+ 19. 魔女の釜 (3): [TERM-577] Vạc Của Phù Thủy | [TERM-831] Ma Nữ Chi Phủ | [TERM-850] Nồi Phù Thủy
+ 20. 黒髪縛り (3): [TERM-190] HẮC PHÁT PHƯỢC | [TERM-533] Trói Tóc Đen | [TERM-543] Tóc Đen Trói Buộc
+ 21. 黒魔女の煉獄炉 (3): [TERM-189] HẮC MA NỮ CHI LUYỆN NGỤC LÔ | [TERM-796] Hắc Ma Nữ Luyện Ngục Lô | [TERM-825] Luyện ngục lô của Hắc Phù Thủy
+ 22. ウルフベスト (2): [TERM-610] Áo khoác Sói | [TERM-616] Áo vest Sói
+ 23. エアクッション (2): [TERM-657] Đệm Khí | [TERM-725] Air Cushion
+ 24. ガーディアンウイング (2): [TERM-070] Cánh Vệ Thần | [TERM-969] Guardian Wing
+ 25. クラフトマスター (2): [TERM-1028] Thợ Thủ Công Toàn Năng | [TERM-1082] Thợ Thủ Công Bậc Thầy
+ 26. クリムゾンレックス (2): [TERM-041] Bạo Long Đỏ | [TERM-065] Crimson Rex
+ 27. クローブレイド (2): [ITEM-020] Móng Vuốt Đao | [ITEM-071] Vuốt Đao
+ 28. ゲート (2): [TERM-090] CỔNG KHÔNG GIAN | [TERM-1044] Gate
+ 29. シャドウエッジ (2): [TERM-209] Hắc Ảnh Nhẫn | [TERM-1075] Shadow Edge
+ 30. スロウダガー (2): [SKILL-091] Đoản Kiếm Trì Hoãn | [ITEM-069] Phi Đao
+ 31. フォースエッジ (2): [SKILL-042] Kiếm Lực Lượng | [TERM-780] Force Edge
+ 32. ブラスター (2): [TERM-704] Súng Blaster | [TERM-1038] Blaster
+ 33. ベルセルク (2): [SKILL-008] Cuồng Hóa | [TERM-1036] Berserk
+ 34. ベルベット・サーヴァントサービス (2): [TERM-122] Dịch Vụ Nô Lệ Velvet | [TERM-919] Velvet Servant Service
+ 35. マッスルアーム (2): [TERM-069] Cánh Tay Cơ Bắp | [TERM-1076] Tay Cơ Bắp
+ 36. マッスルスーツ (2): [ITEM-012] Giáp Cơ Bắp | [TERM-835] Muscle Suit
+ 37. レッドランス (2): [ITEM-017] Hồng Thương | [TERM-1071] Red Lance
+ 38. 一閃 (2): [TERM-334] Nhất Thiểm | [TERM-841] NHẤT THIẾM
+ 39. 不退転の誓約 (2): [TERM-042] BẤT THOÁI CHUYỂN CHI THỆ ƯỚC | [TERM-043] Bất Thối Chuyển Thệ Ước
+ 40. 並列立体錬成陣 (2): [TERM-740] Bản Luyện Thành Trận Lập Thể Song Song | [TERM-1031] Song Song Lập Thể Luyện Thành Trận
+ 41. 光の聖剣 (2): [SKILL-121] Quang Chi Thánh Kiếm | [SKILL-149] Thánh Kiếm Ánh Sáng
+ 42. 八つ裂き牛魔刀 (2): [ITEM-062] Ngưu Ma Đao Phanh Thây | [ITEM-068] Bát Táp Ngưu Ma Đao
+ 43. 冥剣・ザムド (2): [SKILL-083] U Minh Vương Kiếm Zamd | [SKILL-141] Vương Kiếm Zamd
+ 44. 力の欠片 (2): [TERM-829] Lực Chi Tạp Phiến | [TERM-837] Mảnh Vỡ Sức Mạnh
+ 45. 勇星十字団 (2): [FACTION-002] DŨNG TINH THẬP TỰ ĐOÀN | [TERM-734] Brave Star Cross
+ 46. 勇気の輝き (2): [TERM-173] Hào Quang Dũng Cảm | [TERM-773] DŨNG KHÍ CHI QUANG
+ 47. 召喚 (2): [TERM-519] Triệu Hoán | [TERM-529] Triệu Hồi
+ 48. 吹き荒ぶ白雪 (2): [TERM-017] Bão Tuyết Cuồng Phong | [TERM-444] THỔI TUNG BẠCH TUYẾT
+ 49. 呪術師の髑髏 (2): [SKILL-093] Đầu Lâu Của Chú Thuật Sư | [SKILL-095] Đầu lâu Chú thuật sư
+ 50. 増魔器官 (2): [TERM-073] Cơ Quan Tăng Ma Lực | [TERM-914] Tăng Ma Khí Quan
+ 51. 大いなる巨神 (2): [TERM-099] Cự Thần Vĩ Đại | [TERM-635] Đại Cự Thần
+ 52. 大山城壁 (2): [SKILL-015] Đại Sơn Thành Lũy | [TERM-1089] Địa Thành Lũy
+ 53. 大断撃破 (2): [TERM-631] ĐẠI ĐOẠN KÍCH PHÁ | [TERM-766] Daidan Gekiha
+ 54. 天使の宮 (2): [TERM-455] Thiên Sứ | [TERM-1024] Thiên Sứ Chi Cung
+ 55. 天命剣・聖鳥羽撃 (2): [SKILL-063] Thiên Mệnh Kiếm - Thánh Điểu Phách Vũ | [TERM-1079] Thánh Điểu Vũ Kích
+ 56. 女神派 (2): [TERM-856] Phe Nữ Thần | [TERM-865] Phái Nữ Thần
+ 57. 守護戦士 (2): [TERM-445] THỦ HỘ CHIẾN SĨ | [TERM-945] Hộ Vệ Chiến Sĩ
+ 58. 小鳥箱 (2): [TERM-224] Hộp Kotori | [TERM-900] Tiểu Điểu Hạp
+ 59. 屍鎧 (2): [SKILL-016] Thi Hài Giáp | [TERM-886] Thi Khải
+ 60. 屍鎧バズズ (2): [ITEM-031] Thi Hài Giáp Bazuzu | [TERM-172] Hài Trang Bazuzu
+ 61. 岩石大盾 (2): [TERM-325] Nham Thạch Đại Khiên | [TERM-326] Nham Thạch Đại Thuẫn
+ 62. 巨人の鎧 (2): [ITEM-066] Áo Giáp Khổng Lồ | [TERM-764] Cự Nhân Chi Khải
+ 63. 巨人殺し (2): [TERM-098] Cự Nhân Sát | [TERM-253] Kẻ Diệt Khổng Lồ
+ 64. 巨神戦装 (2): [TERM-765] Cự Thần Chiến Trang | [TERM-817] Kyoshin Sensou
+ 65. 影矢連弾 (2): [TERM-1034] Ảnh Thỉ Liên Đạn | [TERM-1090] Ảnh Dực Liên Đạn
+ 66. 彷徨う狂戦士 (2): [TERM-052] Chiến Binh Cuồng Loạn Lang Thang | [TERM-252] Kẻ Cuồng Chiến Lang Thang
+ 67. 御子 (2): [TERM-311] NGỰ TỬ | [TERM-488] Thần Tử
+ 68. 悪霊憑き (2): [TERM-604] ÁC LINH NHẬP | [TERM-930] Ác Linh Phụ Thân
+ 69. 拒絶の言葉 (2): [TERM-280] Lời Cự Tuyệt | [TERM-484] Thần Thánh Ngôn Ngữ: Lời Cự Tuyệt
+ 70. 救済派 (2): [TERM-862] Phái Cứu Tế | [TERM-855] Phe Cứu Tế
+ 71. 次元魔法 (2): [SKILL-025] Dịch chuyển ma pháp | [SKILL-125] Thứ Nguyên Ma Pháp
+ 72. 気配遮断 (2): [TERM-050] Che Giấu Khí Tức | [TERM-747] Che Dấu Hiện Diện
+ 73. 水分錬成陣 (2): [SKILL-077] Trận pháp Luyện thành Nước | [TERM-898] Thủy Phân Luyện Thành Trận
+ 74. 水霧 (2): [TERM-506] Thủy Vụ | [TERM-899] Thủy Sương
+ 75. 氷霧 (2): [TERM-031] Băng Vụ | [TERM-737] Băng Sương
+ 76. 汚濁の泥人形 (2): [TERM-062] Con Rối Bùn Ô Uế | [TERM-177] Hình Nhân Bùn Dơ Bẩn
+ 77. 治癒術士 (2): [SKILL-127] Trị Liệu Thuật Sĩ | [SKILL-154] Trị Liệu Thuật Sư
+ 78. 淫魔 (2): [TERM-112] Dâm Ma | [TERM-428] Succubus
+ 79. 炎魔術士 (2): [SKILL-087] Viêm Ma Thuật Sư | [SKILL-145] Hỏa Ma Thuật Sư
+ 80. 烈風カマキリ丸 (2): [TERM-266] Liệt Phong Đường Lang Hoàn | [TERM-1056] Liệt Phong Bọ Ngựa Hoàn
+ 81. 煌の霊装 (2): [TERM-167] Huy Quang Linh Trang | [TERM-264] Linh Trang Hào Quang
+ 82. 王拳 (2): [TERM-1000] Vương Quyền | [TERM-1001] Vương Quyền - Kim Sư Tử
+ 83. 王鎧・「ファントムメイル・フルアーマード」 (2): [ITEM-049] Vương Giáp - Phantom Mail Full Armored | [TERM-352] Phantom Mail
+ 84. 生命の雫 (2): [TERM-147] Giọt Nước Sinh Mệnh | [TERM-419] Sinh Mệnh Chi Đích
+ 85. 疾駆 (2): [TERM-558] Tật Khu | [TERM-560] Tốc Hành
+ 86. 精霊術士 (2): [SKILL-126] Tinh Linh Thuật Sĩ | [SKILL-152] Tinh Linh Thuật Sư
+ 87. 紅太刀風 (2): [ITEM-067] Hồng Đao Phong | [TERM-730] Beni Tachikaze
+ 88. 純海城塞 (2): [TERM-994] Thuần Hải Thành Lũy | [TERM-995] Thuần Hải Thành Trì
+ 89. 聖印・青き風の恵み (2): [TERM-473] Thánh Ấn - Thanh Phong Ban Tặng | [TERM-890] Thánh Ấn - Thanh Phong Chi Huệ
+ 90. 聖火蒼雷 (2): [ITEM-038] Thánh Hỏa Thương Lôi | [ITEM-040] Thương Lam Ba
+ 91. 聖騎士 (2): [TERM-465] Thánh Kỵ Sĩ | [TERM-996] Thánh Hiệp Sĩ
+ 92. 肉体活性 (2): [TERM-251] Kích hoạt cơ thể | [TERM-336] Nhục Thể Hoạt Tính
+ 93. 腕力強化 (2): [SKILL-084] Uyển Lực Cường Hóa | [SKILL-109] Cường Hóa Uy Lực
+ 94. 自爆核 (2): [TERM-328] Nhân Tự Sát | [TERM-826] Lõi Tự Bạo
+ 95. 薬師 (2): [TERM-117] Dược Sư | [TERM-775] Dược Sĩ
+ 96. 虚ろ写し (2): [TERM-185] Hư Ảnh | [TERM-970] Hư Ảnh Phản Chiếu
+ 97. 解放派 (2): [TERM-353] Phe Giải Phóng | [TERM-863] Phái Giải Phóng
+ 98. 詠唱潰し (2): [SKILL-120] Phá Niệm Chú | [TERM-859] Phá Niệm
+ 99. 豊穣祈願 (2): [TERM-759] Cầu Nguyện Phì Nhiêu | [TERM-858] Phong Nhiêu Kỳ Nguyện
+100. 象牙の塔 (2): [TERM-553] Tượng Nha Chi Tháp | [TERM-891] Tháp Ngà
+101. 赤髪括り (2): [TERM-596] Xích Phát Phược | [TERM-926] Xích Phát Quát
+102. 轟撃震 (2): [TERM-221] HỐI KÍCH CHẤN | [TERM-1017] Oanh Kích Chấn
+103. 避雷刃 (2): [TERM-998] Ty Lôi Nhẫn | [TERM-999] Tị Lôi Nhẫn
+104. 酸盾 (2): [TERM-001] A-xít Thuẫn | [TERM-728] Axit Thuẫn
+105. 重戦士 (2): [TERM-907] Trọng Chiến Sĩ | [TERM-1096] Trọng Chiến Binh
+106. 風魔 (2): [TERM-782] Fuma | [TERM-1066] Phong Ma
+107. 魔女 (2): [TERM-1058] Ma Nữ | [TERM-1067] Phù Thủy
+108. 黒い髑髏 (2): [TERM-799] Hắc Sắc Độc Lâu | [TERM-800] Hắc Đầu Lâu
+109. 黒の聖櫃 (2): [TERM-188] HẮC CHI THÁNH QUỸ | [TERM-793] Hòm Thánh Đen
+110. 黒凪 (2): [TERM-199] Hắc Nại | [TERM-203] Hắc Tĩnh
+
+--------------------------------------------------------------------------------
+5. ĐỀ XUẤT BƯỚC TIẾP THEO CHO GEMINI NEON
+--------------------------------------------------------------------------------
+1. Xử lý 6 ca dễ gán nhầm ở Mục 4 (chốt tên chuẩn hoặc tách thẻ) rồi chạy
+   dedupe_glossary(novel) một lần duy nhất để thu gọn 110 nhóm trùng.
+2. Sau khi gộp xong, có thể chạy 1 lượt backfill_missing_japanese_names(...,
+   retry_skipped=True) (lúc này sẽ tự ưu tiên dùng chế độ ratio) để vét nốt
+   phần còn lại trong 249 thẻ ở backfill_skipped.json.
+3. Commit kết quả dữ liệu Glossary cuối cùng sau khi dedupe + retry_skipped.
+================================================================================

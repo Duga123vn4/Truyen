@@ -745,6 +745,58 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertIn("undo_count", data)
             self.assertIn("redo_count", data)
 
+    async def test_glossary_snapshots_summary_and_restore(self):
+        from tools.src.services.snapshot_history import SnapshotHistory, summarize_glossary_snapshots
+
+        # 1. Unit test summarize_glossary_snapshots & restore_to
+        with tempfile.TemporaryDirectory() as tmp:
+            gdir = Path(tmp) / "glossary"
+            gdir.mkdir()
+            terms_f = gdir / "terms.md"
+            chars_f = gdir / "characters.md"
+            events_f = gdir / "events.md"
+            files = {"terms.md": terms_f, "characters.md": chars_f, "events.md": events_f}
+
+            terms_f.write_text("## [TERM-001] A\n- **tên_chuẩn:** A\n", encoding="utf-8")
+            chars_f.write_text("## [CHAR-001] Hero\n- **tên_gốc:** 勇者\n", encoding="utf-8")
+            events_f.write_text("### Tập 1:\nMở đầu.\n", encoding="utf-8")
+
+            hist = SnapshotHistory(gdir / ".history")
+            snap1 = hist.capture("Bước 1", files)
+            terms_f.write_text(
+                "## [TERM-001] A\n- **tên_chuẩn:** A\n- **tên_gốc:** エー\n\n"
+                "## [TERM-002] B\n- **tên_chuẩn:** B\n",
+                encoding="utf-8",
+            )
+            snap2 = hist.capture("Bước 2", files)
+            events_f.write_text("### Tập 1:\nMở đầu.\n\n### Tập 2:\nTiếp.\n", encoding="utf-8")
+
+            rows = summarize_glossary_snapshots(hist, files)
+            self.assertEqual(len(rows), 3)
+            self.assertTrue(rows[0]["is_current"])
+            self.assertEqual(rows[0]["terms"], 2)
+            self.assertEqual(rows[0]["events"], 2)
+            self.assertEqual(rows[0]["with_jp"], 2)
+            self.assertIn("Event +1", rows[0]["delta"])
+            self.assertEqual(rows[2]["id"], snap1)
+            self.assertEqual(rows[2]["delta"], "Mốc gốc")
+
+            res = hist.restore_to(snap1, gdir)
+            self.assertTrue(res["success"])
+            self.assertEqual(res["steps"], 2)
+            self.assertNotIn("TERM-002", terms_f.read_text(encoding="utf-8"))
+            self.assertEqual(res["redo_count"], 2)
+
+        # 2. Endpoint test GET /api/glossary/snapshots & POST /api/glossary/restore_snapshot
+        resp = await self.client.request("GET", "/api/glossary/snapshots")
+        self.assertEqual(resp.status, 200)
+        data = await resp.json()
+        self.assertTrue(data["success"])
+        self.assertIn("snapshots", data)
+
+        bad = await self.client.request("POST", "/api/glossary/restore_snapshot", json={"snap_id": "nonexistent"})
+        self.assertEqual(bad.status, 400)
+
     def test_apply_entity_updates_in_place_and_dynamic_fields(self):
         from tools.src.services.translator import apply_entity_updates_from_summary
         from tools.src.core.novel_context import NovelContext
@@ -1106,6 +1158,83 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertEqual(len(retry_snips), 1)
             self.assertEqual(retry_snips[0]["id"], "TERM-003")
             self.assertEqual(retry_snips[0]["align_mode"], "ratio")
+
+    def test_backfill_prevents_substring_outside_window_and_scope_collision(self):
+        import asyncio
+        import json
+        import tempfile
+        from tools.src.core.novel_context import NovelContext
+        from tools.src.services.glossary_scanner import (
+            backfill_missing_japanese_names,
+            extract_bilingual_snippets,
+            _find_plain_term_pos,
+            _is_scope_conflict,
+        )
+
+        # 1. Plain fallback cho 『Thiên Sứ』 không được khớp bên trong 『Thiên Sứ Chi Cung』
+        vi_only_compound = "Thánh đường tráng lệ được gọi là 『Thiên Sứ Chi Cung』 rất uy nghiêm."
+        self.assertEqual(_find_plain_term_pos(vi_only_compound, "thiên sứ"), -1)
+        vi_with_standalone = "Thánh đường 『Thiên Sứ Chi Cung』 và một thiên sứ giáng trần."
+        self.assertGreater(_find_plain_term_pos(vi_with_standalone, "thiên sứ"), vi_with_standalone.find("』"))
+
+        # 4. Từ đồng nghĩa thực sự không bị chặn bởi scope conflict
+        self.assertFalse(_is_scope_conflict("『Gậy Kẻ Ngốc』", "『Trượng Kẻ Ngốc』"))
+        self.assertTrue(_is_scope_conflict("『Thiên Sứ』", "『Thiên Sứ Chi Cung』"))
+        self.assertTrue(_is_scope_conflict("『Vương Quyền』", "『Vương Quyền - Kim Sư Tử』"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            raw_dir = root / "raw"
+            trn_dir = root / "translated"
+            gdir.mkdir()
+            raw_dir.mkdir()
+            trn_dir.mkdir()
+            novel = NovelContext(root)
+
+            (gdir / "terms.md").write_text(
+                "# Terms\n"
+                "## [TERM-1024] 『Thiên Sứ Chi Cung』\n- **tên_chuẩn:** 『Thiên Sứ Chi Cung』\n- **tên_gốc:** 天使の宮\n\n"
+                "## [TERM-455] 『Thiên Sứ』\n- **tên_chuẩn:** 『Thiên Sứ』\n\n"
+                "## [TERM-500] 『Hư Không Chi Nhãn』\n- **tên_chuẩn:** 『Hư Không Chi Nhãn』\n\n"
+                "## [TERM-600] 『Gậy Kẻ Ngốc』\n- **tên_chuẩn:** 『Gậy Kẻ Ngốc』\n- **tên_gốc:** 愚者の杖\n\n"
+                "## [TERM-601] 『Trượng Kẻ Ngốc』\n- **tên_chuẩn:** 『Trượng Kẻ Ngốc』\n",
+                encoding="utf-8",
+            )
+            # Tạo 1 chương đủ dài để 『遠方魔眼』 nằm hẳn ngoài jp_window (±150) của vị trí tỷ lệ
+            padding_jp = "あ" * 1200
+            padding_vi = "Đây là đoạn văn mô tả bối cảnh dài để tách biệt vị trí các cụm từ. " * 25
+            (raw_dir / "chuong_100_test.txt").write_text(
+                f"『天使の宮』は美しい。{padding_jp}『遠方魔眼』が光る。最後は『愚者の杖』だ。\n",
+                encoding="utf-8",
+            )
+            (trn_dir / "chuong_100_test.md").write_text(
+                f"# Chương 100\nThiên sứ tại 『Thiên Sứ Chi Cung』. 『Hư Không Chi Nhãn』 mở ra. {padding_vi} Cuối cùng là 『Trượng Kẻ Ngốc』.\n",
+                encoding="utf-8",
+            )
+
+            snips = extract_bilingual_snippets(novel, max_cards=10, jp_window=150)
+            by_id = {s["id"]: s for s in snips}
+            self.assertIn("TERM-455", by_id)
+
+            class FakeAI:
+                async def generate(self, sys_prompt, user_prompt):
+                    return json.dumps({
+                        # 3. Gán 天使の宮 cho TERM-455 phải bị từ chối vì xung đột phạm vi với TERM-1024
+                        "TERM-455": {"tên_gốc": "天使の宮", "mô_tả": ""},
+                        # 2. 『遠方魔眼』 nằm ngoài jp_snippet (chỉ có ở raw_full) phải bị từ chối
+                        "TERM-500": {"tên_gốc": "遠方魔眼", "mô_tả": ""},
+                        # 4. Từ đồng nghĩa 『Trượng Kẻ Ngốc』 dùng chung 愚者の杖 vẫn được chấp nhận
+                        "TERM-601": {"tên_gốc": "愚者の杖", "mô_tả": ""},
+                    }, ensure_ascii=False)
+
+            res = asyncio.run(backfill_missing_japanese_names(novel, FakeAI(), jp_window=150, log_changelog=False))
+            self.assertEqual(res["updated"], 1)
+            self.assertEqual(res["rejected"], 2)
+            terms_after = (gdir / "terms.md").read_text(encoding="utf-8")
+            self.assertIn("## [TERM-601] 『Trượng Kẻ Ngốc』\n- **tên_chuẩn:** 『Trượng Kẻ Ngốc』\n- **tên_gốc:** 愚者の杖", terms_after)
+            self.assertNotIn("## [TERM-455] 『Thiên Sứ』\n- **tên_chuẩn:** 『Thiên Sứ』\n- **tên_gốc:** 天使の宮", terms_after)
+            self.assertNotIn("遠方魔眼", terms_after)
 
 
 if __name__ == "__main__":
