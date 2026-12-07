@@ -106,42 +106,42 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Dark Mode Theme (Novel UI Taste) */
+    /* Dark Mode Theme (Neutral Charcoal-Obsidian matching Editorial Mock-up) */
     html.dark { color-scheme: dark; }
-    html.dark body { background-color: #0b1120 !important; color: #e2e8f0 !important; }
-    html.dark ::-webkit-scrollbar-track { background: #0f172a; }
-    html.dark ::-webkit-scrollbar-thumb { background: #334155; }
-    html.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    html.dark body { background-color: #090a0d !important; color: #f4f4f5 !important; }
+    html.dark ::-webkit-scrollbar-track { background: #090a0d; }
+    html.dark ::-webkit-scrollbar-thumb { background: #272b34; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #3f4554; }
     html.dark header,
-    html.dark aside { background-color: #111827 !important; border-color: #1f2937 !important; }
-    html.dark main { background-color: #0b1120 !important; }
+    html.dark aside { background-color: #121418 !important; border-color: #272b34 !important; }
+    html.dark main { background-color: #090a0d !important; }
     html.dark .bg-white,
-    html.dark .bg-white\/70 { background-color: #161f30 !important; }
-    html.dark .bg-\[\#f8fafc\] { background-color: #0f172a !important; }
+    html.dark .bg-white\/70 { background-color: #121418 !important; }
+    html.dark .bg-\[\#f8fafc\] { background-color: #090a0d !important; }
     html.dark .bg-slate-50,
     html.dark .bg-slate-50\/80,
-    html.dark .bg-slate-50\/40 { background-color: #1c273b !important; }
-    html.dark .bg-slate-100 { background-color: #243047 !important; }
+    html.dark .bg-slate-50\/40 { background-color: #181b21 !important; }
+    html.dark .bg-slate-100 { background-color: #1e222a !important; }
     html.dark .bg-slate-200,
-    html.dark .bg-slate-200\/60 { background-color: #2d3b55 !important; }
+    html.dark .bg-slate-200\/60 { background-color: #262a34 !important; }
     html.dark .hover\:bg-slate-50:hover,
     html.dark .hover\:bg-slate-100:hover,
     html.dark .hover\:bg-slate-200:hover,
-    html.dark .hover\:bg-slate-200\/60:hover { background-color: #26344d !important; }
+    html.dark .hover\:bg-slate-200\/60:hover { background-color: #232730 !important; }
     html.dark .border-slate-100,
     html.dark .border-slate-200,
-    html.dark .border-slate-300 { border-color: #2b384e !important; }
-    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #232f44 !important; }
+    html.dark .border-slate-300 { border-color: #272b34 !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #22262e !important; }
     html.dark .text-slate-900,
-    html.dark .text-slate-800 { color: #f1f5f9 !important; }
-    html.dark .text-slate-700 { color: #cbd5e1 !important; }
-    html.dark .text-slate-600 { color: #94a3b8 !important; }
+    html.dark .text-slate-800 { color: #f4f4f5 !important; }
+    html.dark .text-slate-700 { color: #d4d4d8 !important; }
+    html.dark .text-slate-600 { color: #a1a1aa !important; }
     html.dark .text-slate-500,
-    html.dark .text-slate-400 { color: #8494aa !important; }
-    html.dark .nav-btn.active { background-color: #1e293b !important; color: #818cf8 !important; }
+    html.dark .text-slate-400 { color: #8c92a0 !important; }
+    html.dark .nav-btn.active { background-color: #1c2028 !important; color: #f4f4f5 !important; }
     html.dark input,
     html.dark select,
-    html.dark textarea { background-color: #0f172a !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+    html.dark textarea { background-color: #090a0d !important; color: #f4f4f5 !important; border-color: #272b34 !important; }
     html.dark input::placeholder,
     html.dark textarea::placeholder { color: #64748b !important; }
     html.dark .bg-indigo-50,
@@ -4360,14 +4360,14 @@
       const tag = suffix ? ` ${suffix}` : '';
       if (uBtn) {
         uBtn.disabled = uCount <= 0;
-        uBtn.innerText = uCount > 0 ? `↩️ Hoàn Tác${tag} (${uCount})` : `↩️ Hoàn Tác${tag}`;
+        uBtn.innerHTML = `<svg class="icon-16" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg><span>Hoàn Tác${tag}${uCount > 0 ? ` (${uCount})` : ''}</span>`;
         uBtn.title = data?.next_undo
           ? `Hoàn tác: ${data.next_undo.label} (${data.next_undo.ts})`
           : `Chưa có bước để hoàn tác`;
       }
       if (rBtn) {
         rBtn.disabled = rCount <= 0;
-        rBtn.innerText = rCount > 0 ? `↪️ Làm Lại${tag} (${rCount})` : `↪️ Làm Lại${tag}`;
+        rBtn.innerHTML = `<svg class="icon-16" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg><span>Làm Lại${tag}${rCount > 0 ? ` (${rCount})` : ''}</span>`;
         rBtn.title = data?.next_redo
           ? `Làm lại: ${data.next_redo.label} (${data.next_redo.ts})`
           : `Chưa có bước để làm lại`;
@@ -4457,19 +4457,21 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition text-slate-700';
         const jpHtml = t.jp_raw
-          ? `<span class="font-mono text-[11px] text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${escapeHtml(t.jp_raw)}</span>`
-          : `<span class="text-[11px] text-slate-400 italic">— Chưa có —</span>`;
+          ? `<span class="font-mono text-xs text-slate-800">${escapeHtml(t.jp_raw)}</span>`
+          : `<span class="text-xs text-amber-600 font-medium">Thiếu JP</span>`;
         const forbHtml = t.forbidden ? `<div class="text-[11px] text-rose-600 font-medium">Tránh: ${escapeHtml(t.forbidden)}</div>` : '';
-        const noteHtml = t.note ? `<div class="text-[11px] text-slate-500 truncate max-w-xs" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : '';
+        const noteHtml = t.note ? `<div class="text-xs text-slate-500 truncate max-w-xs" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : '';
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400">${escapeHtml(t.tag || 'TERM')}</td>
+          <td class="py-2.5 px-3 font-mono text-xs text-slate-400 whitespace-nowrap">${escapeHtml(t.tag || 'TERM')}</td>
           <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(t.name)}</td>
-          <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${escapeHtml(t.category)}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-slate-200 text-slate-600 text-[11px]">${escapeHtml(t.category)}</span></td>
           <td class="py-2.5 px-3">${jpHtml}</td>
-          <td class="py-2.5 px-3">${forbHtml}${noteHtml || (!forbHtml ? '<span class="text-slate-300">—</span>' : '')}</td>
-          <td class="py-2.5 px-3 text-center whitespace-nowrap space-x-1">
-            <button onclick="openEditTermModal('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition" title="Chỉnh sửa thẻ">✏️</button>
-            <button onclick="deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2 py-0.5 rounded text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition" title="Xóa thẻ">🗑️</button>
+          <td class="py-2.5 px-3">${forbHtml}${noteHtml || (!forbHtml ? '<span class="text-slate-400">—</span>' : '')}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1">
+              <button onclick="openEditTermModal('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs transition duration-150" title="Chỉnh sửa thẻ">Sửa</button>
+              <button onclick="deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:border-rose-300 hover:text-rose-600 text-slate-500 text-xs transition duration-150" title="Xóa thẻ">Xóa</button>
+            </div>
           </td>
         `;
         tbody.appendChild(tr);
