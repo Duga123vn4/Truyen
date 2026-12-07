@@ -17,12 +17,36 @@
             --bg-color: #161618;
             --header-bg: #1c1c1f;
             --card-bg: #222226;
+            --para-bg: #1c1c20;
+            --para-hover: #25252b;
             --text-color: #e0e0e6;
+            --muted-color: #94a3b8;
             --accent-color: #00897b;
             --accent-hover: #00796b;
             --highlight-bg: rgba(0, 137, 123, 0.35);
             --active-blue: #1e88e5;
             --border-color: #333338;
+            --reader-font-size: 1.125rem;
+        }
+        body.theme-light {
+            --bg-color: #ffffff;
+            --header-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --para-bg: #ffffff;
+            --para-hover: #f8fafc;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+        }
+        body.theme-paper {
+            --bg-color: #faf7f0;
+            --header-bg: #f3ede0;
+            --card-bg: #faf7f0;
+            --para-bg: #faf7f0;
+            --para-hover: #f4eee1;
+            --text-color: #292524;
+            --muted-color: #78716c;
+            --border-color: #e7dec8;
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -192,14 +216,14 @@
         }
         .chapter-title {
             font-size: 1.75rem;
-            color: #f1f5f9;
+            color: var(--text-color);
             text-align: center;
             margin-bottom: 30px;
         }
         
         /* Sentence Paragraph Block */
         .content p {
-            font-size: 1.15rem;
+            font-size: var(--reader-font-size);
             line-height: 1.72;
             margin-bottom: 0.8rem;
             padding: 10px 14px;
@@ -209,16 +233,16 @@
             align-items: flex-start;
             gap: 12px;
             cursor: pointer;
-            background: #1c1c20;
+            background: var(--para-bg);
             border: 1px solid transparent;
         }
         .content p:hover {
-            background: #25252b;
-            border-color: #3d3d46;
+            background: var(--para-hover);
+            border-color: var(--border-color);
         }
         .num-badge {
-            background: #33333a;
-            color: #bbb;
+            background: var(--border-color);
+            color: var(--muted-color);
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.8rem;
             font-weight: bold;
@@ -1292,7 +1316,7 @@
                 font-size: 0.85rem;
             }
             .content p {
-                font-size: 1.05rem;
+                font-size: calc(var(--reader-font-size) * 0.94);
                 line-height: 1.75;
                 padding: 8px 10px;
                 gap: 8px;
@@ -1613,9 +1637,16 @@
     </div>
 
     <!-- Sentence Navigation Bar -->
-    <div class="sentence-nav-bar">
+    <div class="sentence-nav-bar" style="flex-wrap: wrap; gap: 8px;">
         <div class="sentence-count">
             ≡ Câu (<span id="totalSentenceCount">0</span>)
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.78rem;" onclick="setWebReaderTheme('light')">Sáng</button>
+            <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.78rem; background: #faf7f0; color: #292524; border: 1px solid #d6cbb5;" onclick="setWebReaderTheme('paper')">Giấy ấm</button>
+            <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.78rem;" onclick="setWebReaderTheme('dark')">Tối</button>
+            <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.78rem;" onclick="adjustReaderFont(-0.08)" title="Giảm cỡ chữ">A-</button>
+            <button type="button" class="btn" style="padding: 4px 8px; font-size: 0.78rem;" onclick="adjustReaderFont(0.08)" title="Tăng cỡ chữ">A+</button>
         </div>
         <div class="jump-box">
             <label>Đi đến:</label>
@@ -4978,6 +5009,31 @@ Nhiệm vụ: Hãy trả lời câu hỏi của độc giả một cách sắc s
                 alert(`Không thể kết nối trực tiếp với Novel Studio (${e.message}).\nNếu bạn đang đọc offline hoặc trên GitHub, hãy chạy tools/1_Cap_Nhat_Web.bat trên máy tính.`);
             }
         }
+
+        function setWebReaderTheme(mode) {
+            document.body.classList.remove('theme-light', 'theme-paper');
+            if (mode === 'light') document.body.classList.add('theme-light');
+            else if (mode === 'paper') document.body.classList.add('theme-paper');
+            try { localStorage.setItem('novelReaderTheme', mode); } catch (e) {}
+        }
+
+        function adjustReaderFont(delta) {
+            const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reader-font-size')) || 1.125;
+            const next = Math.min(1.5, Math.max(0.92, +(cur + delta).toFixed(3)));
+            document.documentElement.style.setProperty('--reader-font-size', next + 'rem');
+            try { localStorage.setItem('novelReaderFontSize', String(next)); } catch (e) {}
+        }
+
+        (function initReaderPrefs() {
+            try {
+                const savedTheme = localStorage.getItem('novelReaderTheme');
+                if (savedTheme) setWebReaderTheme(savedTheme);
+                const savedSize = parseFloat(localStorage.getItem('novelReaderFontSize'));
+                if (savedSize && savedSize >= 0.9 && savedSize <= 1.6) {
+                    document.documentElement.style.setProperty('--reader-font-size', savedSize + 'rem');
+                }
+            } catch (e) {}
+        })();
     
     </script>
 </body>

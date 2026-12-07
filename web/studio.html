@@ -12,12 +12,38 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    :root {
+      --studio-canvas: #f8fafc;
+      --studio-surface: #ffffff;
+      --studio-border: #e2e8f0;
+      --studio-primary: #4f46e5;
+      --studio-amber-bg: #fef3c7;
+      --studio-amber-text: #b45309;
+      --studio-danger: #e11d48;
+    }
+    html.dark {
+      --studio-canvas: #0f172a;
+      --studio-surface: #1e293b;
+      --studio-border: #334155;
+      --studio-primary: #6366f1;
+    }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
+    .font-jp { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif !important; }
+    .icon-16 {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid #6366f1;
+      outline: 2px solid var(--studio-primary);
       outline-offset: 2px;
     }
     textarea::selection { background-color: #4f46e5; color: #ffffff; }
@@ -173,28 +199,29 @@
 
     <!-- Window Quick Actions -->
     <div class="flex items-center flex-wrap gap-1.5 text-xs">
-      <button onclick="toggleStudioTheme()" id="btn-theme-toggle" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap" title="Chuyển chế độ Sáng / Tối">
-        <span id="theme-toggle-icon">🌙</span>
+      <button onclick="toggleStudioTheme()" id="btn-theme-toggle" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap" title="Chuyển chế độ Sáng / Tối">
+        <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="theme-toggle-icon" class="hidden"></span>
         <span id="theme-toggle-label">Tối</span>
       </button>
-      <button onclick="openNovelFolder()" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap" title="Mở thư mục bộ truyện trong Explorer">
-        <span>📂</span>
+      <button onclick="openNovelFolder()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap" title="Mở thư mục bộ truyện trong Explorer">
+        <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
         <span>Thư Mục</span>
       </button>
-      <button onclick="openUploadModal()" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded border border-emerald-200 flex items-center space-x-1 transition font-medium text-xs cursor-pointer whitespace-nowrap" title="Tải các file bản dịch (.md, .txt, .docx, .zip) từ máy tính lên Web Studio">
-        <span>📤</span>
+      <button onclick="openUploadModal()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 font-medium text-xs cursor-pointer whitespace-nowrap" title="Tải các file bản dịch (.md, .txt, .docx, .zip) từ máy tính lên Web Studio">
+        <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <span>Upload Bản Dịch</span>
       </button>
-      <button onclick="syncWebReader()" id="btn-sync-web" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded border border-indigo-200 flex items-center space-x-1 transition font-medium text-xs cursor-pointer shadow-2xs whitespace-nowrap" title="Quét toàn bộ chương đã dịch và đóng gói nạp vào Web Đọc Truyện">
-        <span>⚡</span>
+      <button onclick="syncWebReader()" id="btn-sync-web" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md flex items-center gap-1.5 transition duration-150 font-medium text-xs cursor-pointer shadow-2xs whitespace-nowrap" title="Quét toàn bộ chương đã dịch và đóng gói nạp vào Web Đọc Truyện">
+        <svg class="icon-16" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span id="btn-sync-web-text">Cập Nhật Web</span>
       </button>
-      <button onclick="openWebReader()" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap">
-        <span>📖</span>
+      <button onclick="openWebReader()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+        <svg class="icon-16" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Web Đọc Truyện</span>
       </button>
-      <button onclick="triggerGitSync()" class="px-2 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded border border-slate-200 flex items-center space-x-1 transition whitespace-nowrap">
-        <span>☁️</span>
+      <button onclick="triggerGitSync()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+        <svg class="icon-16" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
         <span>Sync Git</span>
       </button>
     </div>
@@ -209,51 +236,51 @@
         <!-- Group 1: Core Agent & Hub -->
         <div class="flex md:block items-center gap-1 md:space-y-0.5">
           <div class="hidden md:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Tác Vụ Chính</div>
-          <button onclick="switchTab('agent')" id="nav-agent" class="nav-btn active flex items-center space-x-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-200/60 transition relative whitespace-nowrap shrink-0">
-            <span class="text-sm">🤖</span>
+          <button onclick="switchTab('agent')" id="nav-agent" class="nav-btn active flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-200/60 transition duration-150 relative whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span>Agent / Bàn Làm Việc</span>
           </button>
-          <button onclick="switchTab('novels')" id="nav-novels" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">📚</span>
+          <button onclick="switchTab('novels')" id="nav-novels" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
             <span>Kho Truyện</span>
           </button>
         </div>
 
         <!-- Group 2: AI Pipelines -->
-        <div class="space-y-0.5">
-          <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Quy Trình Dịch</div>
-          <button onclick="switchTab('scraper')" id="nav-scraper" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">📥</span>
+        <div class="flex md:block items-center gap-1 md:space-y-0.5">
+          <div class="hidden md:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Quy Trình Dịch</div>
+          <button onclick="switchTab('scraper')" id="nav-scraper" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Cào Raw Syosetu</span>
           </button>
-          <button onclick="switchTab('translate')" id="nav-translate" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">🌐</span>
+          <button onclick="switchTab('translate')" id="nav-translate" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
             <span>Dịch Thuật AI</span>
           </button>
-          <button onclick="switchTab('editor')" id="nav-editor" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">✏️</span>
+          <button onclick="switchTab('editor')" id="nav-editor" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
             <span>Biên Tập Chương</span>
           </button>
         </div>
 
         <!-- Group 3: Lore & Glossary -->
-        <div class="space-y-0.5">
-          <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Glossary & Canon</div>
-          <button onclick="switchTab('glossary')" id="nav-glossary" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">📋</span>
+        <div class="flex md:block items-center gap-1 md:space-y-0.5">
+          <div class="hidden md:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Glossary &amp; Canon</div>
+          <button onclick="switchTab('glossary')" id="nav-glossary" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
             <span>Bảng Thuật Ngữ</span>
           </button>
         </div>
 
         <!-- Group 4: Settings -->
-        <div class="space-y-0.5">
-          <div class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Hệ Thống</div>
-          <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">⚙️</span>
-            <span>Cài Đặt & Model</span>
+        <div class="flex md:block items-center gap-1 md:space-y-0.5">
+          <div class="hidden md:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Hệ Thống</div>
+          <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>Cài Đặt &amp; Model</span>
           </button>
-          <button onclick="switchTab('logs')" id="nav-logs" class="nav-btn flex items-center space-x-2.5 w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition">
-            <span class="text-sm">📝</span>
+          <button onclick="switchTab('logs')" id="nav-logs" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>Nhật Ký (Logs)</span>
           </button>
         </div>
@@ -280,12 +307,13 @@
           <!-- Active Task Alert Banner -->
           <div id="task-banner" class="hidden bg-white border border-indigo-200 rounded-xl p-4 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center space-x-2">
-                <span class="animate-spin text-indigo-600 text-sm">⏳</span>
+              <div class="flex items-center gap-2">
+                <svg class="icon-16 animate-spin text-indigo-600" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
                 <span id="task-name" class="font-semibold text-xs text-indigo-900">Đang thực thi tác vụ...</span>
               </div>
-              <button onclick="stopCurrentTask()" class="text-xs text-rose-600 hover:text-rose-700 font-medium px-2 py-0.5 border border-rose-200 rounded bg-rose-50 transition">
-                ⏹️ Dừng Tác Vụ
+              <button onclick="stopCurrentTask()" class="text-xs text-rose-600 hover:text-rose-700 font-medium px-2.5 py-1 border border-rose-200 rounded-md bg-rose-50 flex items-center gap-1 transition duration-150">
+                <svg class="icon-16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                <span>Dừng Tác Vụ</span>
               </button>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-1.5">
@@ -707,7 +735,10 @@
             <!-- Top Chapter Selector & Save Actions -->
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="flex items-center flex-wrap gap-2 min-w-0 w-full sm:w-auto">
-                <span class="text-sm font-bold text-slate-800 whitespace-nowrap">✏️ Biên Tập Đối Chiếu 2 Cột</span>
+                <span class="text-sm font-bold text-slate-800 whitespace-nowrap flex items-center gap-1.5">
+                  <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  <span>Biên Tập Đối Chiếu 2 Cột</span>
+                </span>
                 <div class="flex items-center gap-1.5 min-w-0 flex-1 sm:flex-initial">
                   <button onclick="stepEditorChapter(1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200 shrink-0" title="Tập trước">◀</button>
                   <select id="editor-ep-select" onchange="onEditorChapterChange()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-0 flex-1 sm:min-w-[210px] max-w-full"></select>
@@ -715,10 +746,22 @@
                 </div>
               </div>
               <div class="flex items-center flex-wrap gap-1.5">
-                <button id="btn-editor-undo" onclick="editorFileUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Hoàn tác lần lưu file gần nhất">↩️ Hoàn Tác</button>
-                <button id="btn-editor-redo" onclick="editorFileUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Làm lại lần lưu file vừa hoàn tác">↪️ Làm Lại</button>
-                <button onclick="editorPromoteToTranslated()" id="btn-editor-promote" class="hidden px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium rounded-lg border border-amber-300 transition whitespace-nowrap">📤 Chép sang Dịch chính</button>
-                <button onclick="saveEditorChapter()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition whitespace-nowrap">💾 Lưu Chương</button>
+                <button id="btn-editor-undo" onclick="editorFileUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1 transition duration-150 whitespace-nowrap" title="Hoàn tác lần lưu file gần nhất">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                  <span>Hoàn Tác</span>
+                </button>
+                <button id="btn-editor-redo" onclick="editorFileUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1 transition duration-150 whitespace-nowrap" title="Làm lại lần lưu file vừa hoàn tác">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+                  <span>Làm Lại</span>
+                </button>
+                <button onclick="editorPromoteToTranslated()" id="btn-editor-promote" class="hidden px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium rounded-lg border border-amber-300 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Chép sang Dịch chính</span>
+                </button>
+                <button onclick="saveEditorChapter()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <span>Lưu Chương</span>
+                </button>
               </div>
             </div>
 
@@ -739,7 +782,10 @@
               <div class="flex items-center flex-wrap gap-1.5">
                 <input type="text" id="editor-replace" placeholder="Thay bằng..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg w-44 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                 <button onclick="editorReplaceCurrent()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Thay thế vị trí đang tô vàng">Thay 1</button>
-                <button onclick="editorReplaceAll()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap">🔄 Thay hết</button>
+                <button onclick="editorReplaceAll()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1 transition duration-150 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span>Thay hết</span>
+                </button>
               </div>
             </div>
 
@@ -755,7 +801,10 @@
             <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
               <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center space-x-2 min-w-0">
-                  <span class="text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0">📖 Đối chiếu:</span>
+                  <span class="text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                    <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <span>Đối chiếu:</span>
+                  </span>
                   <select id="editor-left-source" onchange="loadEditorPane('left')" class="px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-700 shrink-0">
                     <option value="raw">Raw (Tiếng Nhật)</option>
                     <option value="translated">Dịch (translated/)</option>
@@ -766,8 +815,8 @@
                 <span id="editor-left-file" class="text-[11px] font-mono text-slate-400 truncate max-w-[140px]">—</span>
               </div>
               <div class="editor-pane-wrap bg-slate-50/40">
-                <div id="editor-left-backdrop" class="editor-backdrop"></div>
-                <textarea id="editor-left-text" readonly spellcheck="false" onscroll="syncEditorScroll('left')" class="editor-textarea-layer text-slate-700 focus:outline-none select-text"></textarea>
+                <div id="editor-left-backdrop" class="editor-backdrop font-jp"></div>
+                <textarea id="editor-left-text" readonly spellcheck="false" onscroll="syncEditorScroll('left')" class="editor-textarea-layer font-jp text-slate-700 focus:outline-none select-text"></textarea>
               </div>
             </div>
 
@@ -796,11 +845,11 @@
         <!-- ================= TAB 6: GLOSSARY STUDIO (LINGUAGACHA 1:1) ================= -->
         <div id="tab-glossary" class="tab-panel hidden space-y-4 max-w-6xl mx-auto">
           <!-- LinguaGacha Callout Banners -->
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 flex items-start space-x-3 text-xs text-amber-900">
-            <span class="text-base">💡</span>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-xs text-slate-600">
+            <svg class="icon-16 text-indigo-600" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
             <div>
-              <span class="font-semibold">Cơ chế Auto-Sync Glossary:</span>
-              Toàn bộ tên Thiên Chức, Kỹ năng, Ma thú và Bảo vật đều được tự động nhận diện và cập nhật vào terms.md dựa trên cặp ngoặc góc 『...』.
+              <span class="font-semibold text-slate-800">Auto-Sync Glossary:</span>
+              Toàn bộ tên Thiên Chức, Kỹ năng, Ma thú và Bảo vật đều được tự động nhận diện và cập nhật vào <code class="font-mono text-slate-800">terms.md</code> dựa trên cặp ngoặc góc 『...』.
             </div>
           </div>
 
@@ -808,8 +857,8 @@
           <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="space-y-0.5 min-w-0">
-                <div class="text-xs font-bold text-slate-800 flex items-center space-x-1.5">
-                  <span>🩺</span>
+                <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
                   <span>Quét &amp; Sửa Glossary</span>
                 </div>
                 <div id="glossary-health-summary" class="text-[11px] text-slate-500">
@@ -817,15 +866,17 @@
                 </div>
               </div>
               <div class="flex items-center flex-wrap gap-2">
-                <button type="button" onclick="scanGlossaryHealthUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap">
-                  🔍 Quét sức khỏe
+                <button type="button" onclick="scanGlossaryHealthUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span>Quét sức khỏe</span>
                 </button>
-                <button type="button" id="btn-glossary-dedupe" onclick="dedupeGlossaryUI()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 disabled:opacity-50 disabled:cursor-not-allowed text-amber-800 text-xs font-medium rounded-lg border border-amber-200 transition whitespace-nowrap">
-                  🧹 Gộp trùng &amp; Dọn nhiễu
+                <button type="button" id="btn-glossary-dedupe" onclick="dedupeGlossaryUI()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 disabled:opacity-50 disabled:cursor-not-allowed text-amber-800 text-xs font-medium rounded-lg border border-amber-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                  <span>Gộp trùng &amp; Dọn nhiễu</span>
                 </button>
                 <div class="flex items-center space-x-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] text-slate-700">
                   <label title="Tổng số thẻ xử lý trong 1 lượt chạy">Tổng:
-                    <select id="bf-max-cards" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px]">
+                    <select id="bf-max-cards" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px] font-mono">
                       <option value="60">60</option>
                       <option value="120" selected>120</option>
                       <option value="240">240</option>
@@ -833,7 +884,7 @@
                     </select>
                   </label>
                   <label title="Số thẻ gửi trong 1 lần gọi API">Lô:
-                    <select id="bf-batch-size" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px]">
+                    <select id="bf-batch-size" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px] font-mono">
                       <option value="20">20</option>
                       <option value="40">40</option>
                       <option value="60" selected>60</option>
@@ -841,18 +892,20 @@
                     </select>
                   </label>
                   <label title="Độ rộng đoạn raw tiếng Nhật cắt quanh vị trí từ khóa">JP:
-                    <select id="bf-jp-window" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px]">
+                    <select id="bf-jp-window" class="bg-white border border-slate-200 rounded px-1 py-0.5 text-[11px] font-mono">
                       <option value="300" selected>±300</option>
                       <option value="500">±500</option>
                       <option value="700">±700</option>
                     </select>
                   </label>
                 </div>
-                <button type="button" id="btn-glossary-backfill" onclick="backfillGlossaryRawUI(false)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium rounded-lg border border-indigo-200 transition whitespace-nowrap">
-                  🇯🇵 Bù Tên gốc từ Raw
+                <button type="button" id="btn-glossary-backfill" onclick="backfillGlossaryRawUI(false)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-50 disabled:cursor-not-allowed text-indigo-700 text-xs font-medium rounded-lg border border-indigo-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Bù Tên gốc từ Raw</span>
                 </button>
-                <button type="button" id="btn-glossary-retry" onclick="backfillGlossaryRawUI(true)" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Quét lại các thẻ trượt ở sổ nhớ bằng cách né các tập đã thử">
-                  🔄 Thử lại thẻ trượt
+                <button type="button" id="btn-glossary-retry" onclick="backfillGlossaryRawUI(true)" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap" title="Quét lại các thẻ trượt ở sổ nhớ bằng cách né các tập đã thử">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span>Thử lại thẻ trượt</span>
                 </button>
               </div>
             </div>
@@ -870,40 +923,40 @@
             <div class="p-4 border-b border-slate-100 space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center space-x-2.5">
-                  <span class="text-sm font-bold text-slate-800 whitespace-nowrap">🌟 Bảng Thuật Ngữ Canon</span>
+                  <span class="text-sm font-bold text-slate-800 whitespace-nowrap">Bảng Thuật Ngữ Canon</span>
                   <span id="glossary-total-count" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-mono whitespace-nowrap shrink-0">0 mục</span>
                 </div>
                 <div class="flex items-center flex-wrap gap-2">
-                  <button onclick="openAddTermModal()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition flex items-center space-x-1.5 whitespace-nowrap">
-                    <span>➕</span>
+                  <button onclick="openAddTermModal()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                     <span>Thêm Thuật Ngữ</span>
                   </button>
-                  <button onclick="quickAutoSyncGlossary()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap">
-                    <span>🔍</span>
+                  <button onclick="quickAutoSyncGlossary()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <span>Quét Mới</span>
                   </button>
-                  <button onclick="reorganizeGlossaryUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-amber-800 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap">
-                    <span>🧹</span>
+                  <button onclick="reorganizeGlossaryUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/></svg>
                     <span>Dọn Rác</span>
                   </button>
-                  <button id="btn-glossary-undo" onclick="glossaryUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap" title="Hoàn tác Glossary (Ctrl+Z)">
-                    <span>↩️</span>
+                  <button id="btn-glossary-undo" onclick="glossaryUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1 whitespace-nowrap" title="Hoàn tác Glossary (Ctrl+Z)">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
                     <span>Hoàn Tác</span>
                   </button>
-                  <button id="btn-glossary-redo" onclick="glossaryUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap" title="Làm lại Glossary (Ctrl+Y)">
-                    <span>↪️</span>
+                  <button id="btn-glossary-redo" onclick="glossaryUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1 whitespace-nowrap" title="Làm lại Glossary (Ctrl+Y)">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
                     <span>Làm Lại</span>
                   </button>
-                  <button onclick="openGlossaryChangelog()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap" title="Xem lịch sử thêm/sửa/xóa Glossary">
-                    <span>📜</span>
+                  <button onclick="openGlossaryChangelog()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1 whitespace-nowrap" title="Xem lịch sử thêm/sửa/xóa Glossary">
+                    <svg class="icon-16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                     <span>Lịch Sử</span>
                   </button>
-                  <button onclick="exportGlossaryJSON()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-emerald-700 text-xs font-medium rounded-lg border border-slate-200 transition flex items-center space-x-1 whitespace-nowrap">
-                    <span>📤</span>
+                  <button onclick="exportGlossaryJSON()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     <span>Export JSON</span>
                   </button>
-                  <button onclick="runCanonAudit()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium rounded-lg transition flex items-center space-x-1 whitespace-nowrap">
-                    <span>🛡️</span>
+                  <button onclick="runCanonAudit()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     <span>Kiểm Tra Lỗi</span>
                   </button>
                 </div>
@@ -933,8 +986,8 @@
             <!-- LinguaGacha Table -->
             <div class="overflow-x-auto max-h-[540px]">
               <table class="w-full text-left border-collapse text-xs select-text">
-                <thead>
-                  <tr class="bg-slate-50/80 text-slate-500 font-semibold border-b border-slate-200">
+                <thead class="sticky top-0 z-10 bg-slate-50">
+                  <tr class="text-slate-500 font-semibold border-b border-slate-200">
                     <th class="py-2.5 px-3 w-24">Mã ID</th>
                     <th class="py-2.5 px-3">Tên Thực Thể</th>
                     <th class="py-2.5 px-3 w-24">Phân Loại</th>
