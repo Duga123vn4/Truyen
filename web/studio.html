@@ -195,6 +195,10 @@
     html.dark .text-amber-800,
     html.dark .text-amber-600 { color: #fcd34d !important; }
     html.dark .sandbox-subtext { color: #E2C285 !important; }
+    html.dark .glossary-btn-warn { color: #EAB308 !important; }
+    html.dark .glossary-btn-accent { color: #3B82F6 !important; }
+    html.dark .editor-right-filename { color: #60A5FA !important; }
+    html.dark .editor-btn-jp-find:hover { color: #FCA5A5 !important; border-color: rgba(244, 63, 94, 0.45) !important; }
     html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
     html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
     html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
@@ -640,7 +644,7 @@
               </div>
 
               <!-- 5-Column Flat Table -->
-              <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+              <div class="overflow-x-auto max-h-[480px] overflow-y-auto">
                 <table class="w-full table-fixed text-left text-xs border-collapse">
                   <thead class="bg-slate-50 dark:bg-[#111216] text-slate-500 text-[11px] sticky top-0 border-b border-slate-200 z-10 select-none">
                     <tr>
@@ -783,27 +787,31 @@
                   <span>Biên Tập Đối Chiếu 2 Cột</span>
                 </span>
                 <div class="flex items-center gap-1.5 min-w-0 flex-1 sm:flex-initial">
-                  <button onclick="stepEditorChapter(1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200 shrink-0" title="Tập trước">◀</button>
-                  <select id="editor-ep-select" onchange="onEditorChapterChange()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-0 flex-1 sm:min-w-[210px] max-w-full"></select>
-                  <button onclick="stepEditorChapter(-1)" class="px-2 py-1 text-xs bg-slate-100 hover:bg-slate-200 rounded border border-slate-200 shrink-0" title="Tập sau">▶</button>
+                  <button onclick="stepEditorChapter(1)" class="px-2 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-200 shrink-0 flex items-center justify-center transition duration-150" title="Tập trước">
+                    <svg class="icon-16" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <select id="editor-ep-select" onchange="onEditorChapterChange()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#3B82F6] min-w-0 flex-1 sm:min-w-[210px] max-w-full"></select>
+                  <button onclick="stepEditorChapter(-1)" class="px-2 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-200 shrink-0 flex items-center justify-center transition duration-150" title="Tập sau">
+                    <svg class="icon-16" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
                 </div>
               </div>
               <div class="flex items-center flex-wrap gap-1.5">
                 <button id="btn-editor-undo" onclick="editorFileUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1 transition duration-150 whitespace-nowrap" title="Hoàn tác lần lưu file gần nhất">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
-                  <span>Hoàn Tác</span>
+                  <span class="btn-label">Hoàn Tác</span>
                 </button>
                 <button id="btn-editor-redo" onclick="editorFileUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1 transition duration-150 whitespace-nowrap" title="Làm lại lần lưu file vừa hoàn tác">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
-                  <span>Làm Lại</span>
+                  <span class="btn-label">Làm Lại</span>
                 </button>
                 <button onclick="editorPromoteToTranslated()" id="btn-editor-promote" class="hidden px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium rounded-lg border border-amber-300 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  <span>Chép sang Dịch chính</span>
+                  <span class="btn-label">Chép sang Dịch chính</span>
                 </button>
-                <button onclick="saveEditorChapter()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                <button onclick="saveEditorChapter()" class="px-3.5 py-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                  <span>Lưu Chương</span>
+                  <span class="btn-label">Lưu Chương</span>
                 </button>
               </div>
             </div>
@@ -811,23 +819,30 @@
             <!-- Find Text / Character (Both / Left / Right) & Replace Bar -->
             <div class="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-100">
               <div class="flex items-center flex-wrap gap-1.5 flex-1 min-w-0 w-full sm:w-auto sm:min-w-[260px]">
-                <select id="editor-find-target" onchange="editorUpdateFind(true)" class="px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <select id="editor-find-target" onchange="editorUpdateFind(true)" class="px-2 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
                   <option value="both">Tìm: Cả 2 khung</option>
                   <option value="right">Tìm: Khung Phải</option>
                   <option value="left">Tìm: Khung Trái</option>
                 </select>
-                <input type="text" id="editor-find" oninput="editorUpdateFind(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();editorFindStep(event.shiftKey?-1:1);}" placeholder="Tìm chữ, kí tự (vd: 走)..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg flex-1 min-w-[160px] max-w-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <input type="text" id="editor-find" oninput="editorUpdateFind(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();editorFindStep(event.shiftKey?-1:1);}" placeholder="Tìm chữ, kí tự (vd: 走)..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg flex-1 min-w-[160px] max-w-xs focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
                 <span id="editor-find-count" class="text-[11px] font-mono px-2 py-1 rounded bg-slate-100 text-slate-600 whitespace-nowrap min-w-[54px] text-center">0/0</span>
-                <button onclick="editorFindStep(-1)" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 transition" title="Tìm trước (Shift+Enter)">▲</button>
-                <button onclick="editorFindStep(1)" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 transition" title="Tìm tiếp (Enter)">▼</button>
-                <button onclick="editorFindJapaneseChar()" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium rounded-lg border border-rose-200 transition whitespace-nowrap" title="Tìm nhanh chữ Nhật / chữ Hán còn sót trong Khung Phải">漢 Tìm ký tự Nhật</button>
+                <button onclick="editorFindStep(-1)" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 flex items-center justify-center transition duration-150" title="Tìm trước (Shift+Enter)">
+                  <svg class="icon-16" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+                <button onclick="editorFindStep(1)" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 flex items-center justify-center transition duration-150" title="Tìm tiếp (Enter)">
+                  <svg class="icon-16" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button onclick="editorFindJapaneseChar()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 editor-btn-jp-find flex items-center gap-1.5 transition duration-150 whitespace-nowrap" title="Tìm nhanh chữ Nhật / chữ Hán còn sót trong Khung Phải">
+                  <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span class="btn-label">Tìm ký tự Nhật</span>
+                </button>
               </div>
               <div class="flex items-center flex-wrap gap-1.5">
-                <input type="text" id="editor-replace" placeholder="Thay bằng..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg w-44 focus:outline-none focus:ring-1 focus:ring-indigo-500">
-                <button onclick="editorReplaceCurrent()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Thay thế vị trí đang tô vàng">Thay 1</button>
+                <input type="text" id="editor-replace" placeholder="Thay bằng..." class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg w-44 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
+                <button onclick="editorReplaceCurrent()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition whitespace-nowrap" title="Thay thế vị trí đang tô vàng"><span class="btn-label">Thay 1</span></button>
                 <button onclick="editorReplaceAll()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1 transition duration-150 whitespace-nowrap">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                  <span>Thay hết</span>
+                  <span class="btn-label">Thay hết</span>
                 </button>
               </div>
             </div>
@@ -865,31 +880,34 @@
 
             <!-- Right Pane: Editable -->
             <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
-              <div class="px-3.5 py-2 bg-indigo-50/60 border-b border-indigo-100 flex items-center justify-between flex-wrap gap-2">
+              <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center space-x-2 min-w-0">
-                  <span class="text-xs font-semibold text-indigo-900 whitespace-nowrap shrink-0">✏️ Chỉnh sửa:</span>
-                  <select id="editor-right-source" onchange="loadEditorPane('right')" class="px-2 py-1 text-xs border border-indigo-200 rounded bg-white text-indigo-800 font-medium shrink-0">
+                  <span class="text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                    <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <span>Chỉnh sửa:</span>
+                  </span>
+                  <select id="editor-right-source" onchange="loadEditorPane('right')" class="px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-700 font-medium shrink-0">
                     <option value="translated">Dịch (translated/)</option>
                     <option value="retranslated">Dịch lại (retranslated/)</option>
                     <option value="raw">Raw (chỉ xem)</option>
                   </select>
-                  <select id="editor-right-subfile" onchange="loadEditorPane('right', true)" class="hidden px-2 py-1 text-[11px] border border-indigo-200 rounded bg-white text-indigo-700 max-w-[150px] truncate"></select>
+                  <select id="editor-right-subfile" onchange="loadEditorPane('right', true)" class="hidden px-2 py-1 text-[11px] border border-slate-300 rounded bg-white text-slate-600 max-w-[150px] truncate"></select>
                 </div>
-                <span id="editor-right-file" class="text-[11px] font-mono text-indigo-500 truncate max-w-[140px]">—</span>
+                <span id="editor-right-file" class="text-[11px] font-mono text-slate-500 editor-right-filename truncate max-w-[140px]">—</span>
               </div>
               <div class="editor-pane-wrap bg-white">
                 <div id="editor-right-backdrop" class="editor-backdrop"></div>
-                <textarea id="editor-right-text" spellcheck="false" oninput="editorUpdateFind(false)" onscroll="syncEditorScroll('right')" placeholder="Nội dung chương cần chỉnh sửa..." class="editor-textarea-layer text-slate-800 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-indigo-400 select-text"></textarea>
+                <textarea id="editor-right-text" spellcheck="false" oninput="editorUpdateFind(false)" onscroll="syncEditorScroll('right')" placeholder="Nội dung chương cần chỉnh sửa..." class="editor-textarea-layer text-slate-800 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-[#3B82F6] select-text"></textarea>
               </div>
             </div>
           </div>
         </div>
 
         <!-- ================= TAB 6: GLOSSARY STUDIO (LINGUAGACHA 1:1) ================= -->
-        <div id="tab-glossary" class="tab-panel hidden space-y-4 max-w-6xl mx-auto">
+        <div id="tab-glossary" class="tab-panel hidden space-y-4 max-w-[1440px] mx-auto">
           <!-- LinguaGacha Callout Banners -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-xs text-slate-600">
-            <svg class="icon-16 text-indigo-600" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <svg class="icon-16 text-[#3B82F6] shrink-0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
             <div>
               <span class="font-semibold text-slate-800">Auto-Sync Glossary:</span>
               Toàn bộ tên Thiên Chức, Kỹ năng, Ma thú và Bảo vật đều được tự động nhận diện và cập nhật vào <code class="font-mono text-slate-800">terms.md</code> dựa trên cặp ngoặc góc 『...』.
@@ -898,7 +916,7 @@
 
           <!-- Glossary Scanner & Repair Bar -->
           <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="space-y-0.5 min-w-0">
                 <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                   <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
@@ -908,14 +926,14 @@
                   Bấm “Quét sức khỏe” để kiểm tra thẻ thiếu tên gốc tiếng Nhật &amp; thẻ trùng lặp.
                 </div>
               </div>
-              <div class="flex items-center flex-wrap gap-2">
-                <button type="button" onclick="scanGlossaryHealthUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+              <div class="flex items-center flex-wrap gap-1.5">
+                <button type="button" onclick="scanGlossaryHealthUI()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
                   <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <span>Quét sức khỏe</span>
+                  <span class="btn-label">Quét sức khỏe</span>
                 </button>
-                <button type="button" id="btn-glossary-dedupe" onclick="dedupeGlossaryUI()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 disabled:opacity-50 disabled:cursor-not-allowed text-amber-800 text-xs font-medium rounded-lg border border-amber-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                <button type="button" id="btn-glossary-dedupe" onclick="dedupeGlossaryUI()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-amber-700 glossary-btn-warn text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
-                  <span>Gộp trùng &amp; Dọn nhiễu</span>
+                  <span class="btn-label">Gộp trùng &amp; Dọn nhiễu</span>
                 </button>
                 <div class="flex items-center space-x-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] text-slate-700">
                   <label title="Tổng số thẻ xử lý trong 1 lượt chạy">Tổng:
@@ -942,13 +960,13 @@
                     </select>
                   </label>
                 </div>
-                <button type="button" id="btn-glossary-backfill" onclick="backfillGlossaryRawUI(false)" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-50 disabled:cursor-not-allowed text-indigo-700 text-xs font-medium rounded-lg border border-indigo-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                <button type="button" id="btn-glossary-backfill" onclick="backfillGlossaryRawUI(false)" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-blue-600 glossary-btn-accent text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  <span>Bù Tên gốc từ Raw</span>
+                  <span class="btn-label">Bù Tên gốc từ Raw</span>
                 </button>
-                <button type="button" id="btn-glossary-retry" onclick="backfillGlossaryRawUI(true)" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap" title="Quét lại các thẻ trượt ở sổ nhớ bằng cách né các tập đã thử">
+                <button type="button" id="btn-glossary-retry" onclick="backfillGlossaryRawUI(true)" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap" title="Quét lại các thẻ trượt ở sổ nhớ bằng cách né các tập đã thử">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                  <span>Thử lại thẻ trượt</span>
+                  <span class="btn-label">Thử lại thẻ trượt</span>
                 </button>
               </div>
             </div>
@@ -962,51 +980,51 @@
           </div>
 
           <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-            <!-- Table Header Tools (2 clean rows, zero cramped badges) -->
+            <!-- Table Header Tools -->
             <div class="p-4 border-b border-slate-100 space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center space-x-2.5">
                   <span class="text-sm font-bold text-slate-800 whitespace-nowrap">Bảng Thuật Ngữ Canon</span>
                   <span id="glossary-total-count" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-mono whitespace-nowrap shrink-0">0 mục</span>
                 </div>
-                <div class="flex items-center flex-wrap gap-2">
-                  <button onclick="openAddTermModal()" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <button onclick="openAddTermModal()" class="px-3 py-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-medium rounded-lg shadow-sm transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
                     <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-                    <span>Thêm Thuật Ngữ</span>
+                    <span class="btn-label">Thêm Thuật Ngữ</span>
                   </button>
-                  <button onclick="quickAutoSyncGlossary()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                  <button onclick="quickAutoSyncGlossary()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
                     <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <span>Quét Mới</span>
+                    <span class="btn-label">Quét Mới</span>
                   </button>
-                  <button onclick="reorganizeGlossaryUI()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                  <button onclick="reorganizeGlossaryUI()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
                     <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/></svg>
-                    <span>Dọn Rác</span>
+                    <span class="btn-label">Dọn Rác</span>
                   </button>
                   <button id="btn-glossary-undo" onclick="glossaryUndoRedo('undo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1 whitespace-nowrap" title="Hoàn tác Glossary (Ctrl+Z)">
                     <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
-                    <span>Hoàn Tác</span>
+                    <span class="btn-label">Hoàn Tác</span>
                   </button>
                   <button id="btn-glossary-redo" onclick="glossaryUndoRedo('redo')" disabled class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1 whitespace-nowrap" title="Làm lại Glossary (Ctrl+Y)">
                     <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
-                    <span>Làm Lại</span>
+                    <span class="btn-label">Làm Lại</span>
                   </button>
                   <button onclick="openGlossaryChangelog()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1 whitespace-nowrap" title="Xem lịch sử thêm/sửa/xóa Glossary">
                     <svg class="icon-16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>Lịch Sử</span>
+                    <span class="btn-label">Lịch Sử</span>
                   </button>
-                  <button onclick="exportGlossaryJSON()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                  <button onclick="exportGlossaryJSON()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
                     <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <span>Export JSON</span>
+                    <span class="btn-label">Export JSON</span>
                   </button>
-                  <button onclick="runCanonAudit()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                  <button onclick="runCanonAudit()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
                     <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <span>Kiểm Tra Lỗi</span>
+                    <span class="btn-label">Kiểm Tra Lỗi</span>
                   </button>
                 </div>
               </div>
               <div class="flex items-center flex-wrap gap-2">
-                <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Tìm tên, mã ID, tiếng Nhật, ghi chú..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 flex-1 min-w-[200px] max-w-sm">
-                <select id="glossary-filter-cat" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="Tìm tên, mã ID, tiếng Nhật, ghi chú..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] flex-1 min-w-[200px] max-w-sm">
+                <select id="glossary-filter-cat" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
                   <option value="">Tất cả loại</option>
                   <option value="Nhân vật">Nhân vật</option>
                   <option value="Tổ chức">Tổ chức</option>
@@ -1016,7 +1034,7 @@
                   <option value="Địa danh">Địa danh</option>
                   <option value="Thuật ngữ">Thuật ngữ</option>
                 </select>
-                <select id="glossary-filter-jp" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <select id="glossary-filter-jp" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
                   <option value="">Tất cả JP</option>
                   <option value="has_jp">Có tên JP</option>
                   <option value="no_jp">Thiếu tên JP</option>
@@ -1028,15 +1046,15 @@
 
             <!-- LinguaGacha Table -->
             <div class="overflow-x-auto max-h-[540px]">
-              <table class="w-full text-left border-collapse text-xs select-text">
+              <table class="w-full table-fixed text-left border-collapse text-xs select-text">
                 <thead class="sticky top-0 z-10 bg-slate-50">
                   <tr class="text-slate-500 font-semibold border-b border-slate-200">
-                    <th class="py-2.5 px-3 w-24">Mã ID</th>
-                    <th class="py-2.5 px-3">Tên Thực Thể</th>
-                    <th class="py-2.5 px-3 w-24">Phân Loại</th>
-                    <th class="py-2.5 px-3">Tên Gốc (JP)</th>
+                    <th class="py-2.5 px-3 w-[96px] whitespace-nowrap">Mã ID</th>
+                    <th class="py-2.5 px-3 w-[18%]">Tên Thực Thể</th>
+                    <th class="py-2.5 px-3 w-[96px] whitespace-nowrap">Phân Loại</th>
+                    <th class="py-2.5 px-3 w-[25%]">Tên Gốc (JP)</th>
                     <th class="py-2.5 px-3">Ghi Chú / Tránh Dịch</th>
-                    <th class="py-2.5 px-3 w-24 text-center">Thao Tác</th>
+                    <th class="py-2.5 px-3 w-[112px] text-right whitespace-nowrap">Thao Tác</th>
                   </tr>
                 </thead>
                 <tbody id="glossary-tbody" class="divide-y divide-slate-100 font-sans">
@@ -4264,21 +4282,21 @@
       const bar = document.getElementById('editor-audit-bar');
       if (!bar) return;
       if (source === 'raw') {
-        bar.className = 'text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-600';
-        bar.innerText = '📖 Khung phải đang ở chế độ xem Raw (chỉ đọc). Hãy chọn Dịch hoặc Dịch lại để chỉnh sửa.';
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center gap-2';
+        bar.innerHTML = '<svg class="icon-16 shrink-0" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Khung phải đang ở chế độ xem Raw (chỉ đọc). Hãy chọn Dịch hoặc Dịch lại để chỉnh sửa.</span>';
         return;
       }
       if (!exists) {
-        bar.className = 'text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-500';
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-500 flex items-center gap-2';
         bar.innerText = 'Chưa có bản dịch cho nguồn này ở tập đang chọn.';
         return;
       }
       if (!audit || audit.ok) {
-        bar.className = 'text-xs px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
-        bar.innerText = '✅ Hậu kiểm sạch: Không sót tiếng Nhật, cân bằng ngoặc 『』/“”, không dính từ tránh dịch.';
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium flex items-center gap-2';
+        bar.innerHTML = '<svg class="icon-16 shrink-0" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Hậu kiểm sạch: Không sót tiếng Nhật, cân bằng ngoặc 『』/“”, không dính từ tránh dịch.</span>';
       } else {
-        bar.className = 'text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-medium';
-        bar.innerText = '⚠️ Cảnh báo hậu kiểm: ' + (audit.warnings || []).join(' • ');
+        bar.className = 'text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-medium flex items-center gap-2';
+        bar.innerHTML = `<svg class="icon-16 shrink-0" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>Cảnh báo hậu kiểm: ${escapeHtml((audit.warnings || []).join(' • '))}</span>`;
       }
     }
 
@@ -4647,13 +4665,13 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50 transition text-slate-700';
         const jpHtml = t.jp_raw
-          ? `<span class="font-mono text-xs text-slate-800">${escapeHtml(t.jp_raw)}</span>`
+          ? `<span class="font-mono text-xs text-slate-800 line-clamp-2 break-words" title="${escapeHtml(t.jp_raw)}">${escapeHtml(t.jp_raw)}</span>`
           : `<span class="text-xs text-amber-600 font-medium">Thiếu JP</span>`;
-        const forbHtml = t.forbidden ? `<div class="text-[11px] text-rose-600 font-medium">Tránh: ${escapeHtml(t.forbidden)}</div>` : '';
-        const noteHtml = t.note ? `<div class="text-xs text-slate-500 truncate max-w-xs" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : '';
+        const forbHtml = t.forbidden ? `<div class="text-[11px] text-rose-600 font-medium truncate" title="${escapeHtml(t.forbidden)}">Tránh: ${escapeHtml(t.forbidden)}</div>` : '';
+        const noteHtml = t.note ? `<div class="text-xs text-slate-500 line-clamp-2 break-words" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : '';
         tr.innerHTML = `
           <td class="py-2.5 px-3 font-mono text-xs text-slate-400 whitespace-nowrap">${escapeHtml(t.tag || 'TERM')}</td>
-          <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(t.name)}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-900 break-words">${escapeHtml(t.name)}</td>
           <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-slate-200 text-slate-600 text-[11px]">${escapeHtml(t.category)}</span></td>
           <td class="py-2.5 px-3">${jpHtml}</td>
           <td class="py-2.5 px-3">${forbHtml}${noteHtml || (!forbHtml ? '<span class="text-slate-400">—</span>' : '')}</td>
