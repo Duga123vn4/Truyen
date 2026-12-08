@@ -657,8 +657,8 @@ async def get_gemini_models(request: web.Request) -> web.Response:
 def make_folder_slug(title_or_vi: str, fallback: str = "", max_len: int = 48) -> str:
     """Tạo tên thư mục dự án chuẩn NFC, giữ dấu tiếng Việt và khoảng cách thường, cắt theo ranh giới từ."""
     import unicodedata
-    main_part = re.split(r'[～〜—–~]+', unicodedata.normalize("NFC", str(title_or_vi or "")), maxsplit=1)[0].strip()
-    cleaned = re.sub(r'[\\/*?:"<>|,;!?！？。、「」『』【】\[\]（）()・：…\r\n\t]+', ' ', main_part)
+    main_part = re.split(r'[～〜—~]+', unicodedata.normalize("NFC", str(title_or_vi or "")), maxsplit=1)[0].strip()
+    cleaned = re.sub(r'[\\/*?:"<>|,;!?！？。、「」『』【】\[\]（）()・：…–\-\r\n\t]+', ' ', main_part)
     cleaned = re.sub(r'\s+', ' ', cleaned).strip(' .')
     if len(cleaned) > max_len:
         cut = cleaned[:max_len]
