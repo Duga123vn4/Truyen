@@ -993,12 +993,60 @@ GLOSSARY_CORE_KEYS = {
     "tên_chuẩn", "ten_chuan", "tên_gốc_jp", "tên_gốc", "tránh_dịch", "tránh_dịch_thành",
     "trạng_thái", "trạng_thái_nhân_vật", "cập_nhật", "cập_nhật_tại",
     "ghi_chú", "thông_tin_thêm", "xưng_hô", "xưng_hô_chi_tiết",
-    "bối_cảnh", "cơ_cấu", "diễn_biến", "hệ_quả", "mô_tả", "vai_trò", "hiệu_ứng"
+    "bối_cảnh", "cơ_cấu", "diễn_biến", "hệ_quả", "mô_tả", "vai_trò", "hiệu_ứng", "nhóm mục"
 }
 
 
+def _clean_section_heading(raw_heading: str) -> str:
+    """Loại bỏ tiền tố markdown/emoji khỏi tiêu đề nhóm mục."""
+    s = re.sub(r'^[#\s]+', '', raw_heading or '').strip()
+    s = re.sub(r'[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]+', '', s).strip()
+    return re.sub(r'\s{2,}', ' ', s)
+
+
+def _split_nested_glossary_text(text: str, fname: str) -> Dict[str, Any]:
+    """Tách các cặp `Nhãn: Giá trị` lồng trong mô_tả / chi_tiết theo `•` hoặc xuống dòng."""
+    prose: List[str] = []
+    right2_parts: List[str] = []
+    nested_attrs: List[Dict[str, str]] = []
+    seen_keys = set()
+
+    chunks = [c.strip() for c in re.split(r'\s*•\s*|\n+', text or '') if c.strip()]
+    for seg in chunks:
+        km = re.match(r'^([A-Za-zÀ-ỹ0-9\s/\-_()]{2,36}):\s*(.+)$', seg)
+        if not km:
+            prose.append(seg)
+            continue
+        lbl = km.group(1).strip()
+        val = km.group(2).strip()
+        lbl_low = lbl.lower()
+
+        if lbl_low in ("hiệu ứng", "giới hạn", "hiệu ứng & giới hạn"):
+            right2_parts.append(f"{lbl}: {val}")
+        elif lbl_low in ("cơ cấu", "thành viên", "thành viên chủ chốt") and fname == "factions_orgs.md":
+            right2_parts.append(f"{lbl}: {val}")
+        elif lbl_low == "ghi chú":
+            cleaned = re.sub(r'^(?:CÒN SỐNG|ĐÃ CHẾT)\s*', '', val, flags=re.I).strip()
+            if cleaned.startswith("(") and cleaned.endswith(")"):
+                cleaned = cleaned[1:-1].strip()
+            if cleaned and "vai trò cốt truyện" not in seen_keys:
+                seen_keys.add("vai trò cốt truyện")
+                nested_attrs.append({"key": "Vai trò cốt truyện", "value": cleaned, "origin": "nested"})
+        elif lbl_low not in GLOSSARY_CORE_KEYS and lbl_low not in seen_keys:
+            seen_keys.add(lbl_low)
+            nested_attrs.append({"key": lbl, "value": val, "origin": "nested"})
+        else:
+            prose.append(seg)
+
+    return {
+        "prose": "\n".join(prose),
+        "right2": "\n".join(right2_parts),
+        "nested_attrs": nested_attrs,
+    }
+
+
 def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
-    """Đọc các thẻ thực thể từ file markdown kèm tên gốc JP, từ cấm, trạng thái và thuộc tính mở rộng."""
+    """Đọc các thẻ thực thể từ file markdown kèm tên gốc JP, từ cấm, trạng thái, nhóm mục và thuộc tính mở rộng."""
     if not fpath.exists():
         return []
     if fname == "events.md":
@@ -1007,11 +1055,22 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             return evt_items
     content = fpath.read_text(encoding="utf-8", errors="replace")
     items = []
-    for blk in re.split(r'(?=^## \[)', content, flags=re.M):
-        lines = blk.strip().splitlines()
-        if not lines:
+    current_section = ""
+
+    for blk in re.split(r'(?=^(?:##\s*\[|###\s+|##\s+(?!\[)))', content, flags=re.M):
+        blk_strip = blk.strip()
+        if not blk_strip:
             continue
-        m = re.match(r'^##\s*\[([^\]]+)\]\s*(.+)', lines[0].strip())
+        lines = blk_strip.splitlines()
+        first_line = lines[0].strip()
+
+        if re.match(r'^###\s+', first_line) or re.match(r'^##\s+(?!\[)', first_line):
+            sec = _clean_section_heading(first_line)
+            if sec:
+                current_section = sec
+            continue
+
+        m = re.match(r'^##\s*\[([^\]]+)\]\s*(.+)', first_line)
         if not m:
             continue
         tag = m.group(1).strip()
@@ -1031,7 +1090,10 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
         entity_status = ""
         updated_at = ""
         extra_attrs: List[Dict[str, str]] = []
+        if current_section:
+            extra_attrs.append({"key": "Nhóm mục", "value": current_section, "origin": "section"})
         note_parts = []
+
         for ln in lines[1:]:
             fm = re.match(r'^-\s*\*\*([^:*]+):\*\*\s*(.+)$', ln.strip())
             if not fm:
@@ -1058,9 +1120,18 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
                     note_parts.append(v[:80])
             elif k == "cập_nhật_tại":
                 updated_at = v
-            elif k == "mô_tả":
+            elif k in ("mô_tả", "chi_tiết"):
+                parsed_nested = _split_nested_glossary_text(v, fname)
+                if parsed_nested["nested_attrs"]:
+                    existing_keys = {a["key"].lower() for a in extra_attrs}
+                    for na in parsed_nested["nested_attrs"]:
+                        if na["key"].lower() not in existing_keys:
+                            extra_attrs.append(na)
+                            existing_keys.add(na["key"].lower())
+                if parsed_nested["right2"] and not right2:
+                    right2 = parsed_nested["right2"]
                 if not edit_note:
-                    edit_note = v
+                    edit_note = parsed_nested["prose"] or ("" if parsed_nested["nested_attrs"] or parsed_nested["right2"] else v)
                 if len(note_parts) < 2:
                     note_parts.append(v[:80])
             elif k == "vai_trò":
@@ -1068,7 +1139,7 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
                 if len(note_parts) < 2:
                     note_parts.append(v[:80])
             elif k not in GLOSSARY_CORE_KEYS:
-                extra_attrs.append({"key": raw_k, "value": v})
+                extra_attrs.append({"key": raw_k, "value": v, "origin": "field"})
 
         if not jp_raw:
             ms = re.search(r'\(([^)]+)\)', full_name)
@@ -1611,18 +1682,22 @@ async def update_glossary_term(request: web.Request) -> web.Response:
                     lines = _upsert_md_field(lines, "cập_nhật_tại", updated_at)
         if note is not None:
             note_key = "vai_trò" if (target_name == "characters.md" and any("**vai_trò:**" in l.lower() for l in lines[1:])) else "mô_tả"
-            lines = _upsert_md_field(lines, note_key, note)
+            if note.strip() or note_key == "vai_trò" or not any("**mô_tả:**" in l.lower() for l in lines[1:]):
+                lines = _upsert_md_field(lines, note_key, note)
         if pronouns is not None:
             r2_key = "xưng_hô_chi_tiết" if target_name == "characters.md" else ("cơ_cấu" if target_name == "factions_orgs.md" else "hiệu_ứng")
             lines = _upsert_md_field(lines, r2_key, pronouns)
         for rk in removed_attr_keys:
             rk_clean = str(rk).strip()
-            if rk_clean:
+            if rk_clean and rk_clean.lower() not in GLOSSARY_CORE_KEYS:
                 lines = _upsert_md_field(lines, rk_clean, "")
         if extra_attrs is not None:
             for attr in extra_attrs:
                 ak = str(attr.get("key", "")).strip()
                 av = str(attr.get("value", "")).strip()
+                origin = str(attr.get("origin", "field")).strip()
+                if origin in ("section", "nested"):
+                    continue
                 if ak and ak.lower() not in GLOSSARY_CORE_KEYS:
                     lines = _upsert_md_field(lines, ak, av)
 

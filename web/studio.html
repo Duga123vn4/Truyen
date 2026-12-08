@@ -4921,18 +4921,22 @@
       let html = escapeHtml(text || '');
       if (!text || !Array.isArray(glossaryData) || !glossaryData.length) return html;
       const candidates = glossaryData
-        .filter(x => x.tag !== currentTag && x.name && x.name.length >= 4 && !x.name.startsWith('Tập '))
+        .filter(x => x.tag !== currentTag && x.name && x.name.length >= 4 && !x.name.startsWith('Tập ') && text.includes(x.name))
         .sort((a, b) => b.name.length - a.name.length)
-        .slice(0, 120);
+        .slice(0, 40);
       const placeholders = [];
       candidates.forEach(item => {
-        const needle = escapeHtml(item.name);
-        if (!html.includes(needle)) return;
-        const idx = placeholders.length;
-        placeholders.push(
-          `<button type="button" onclick="jumpToGlossaryEntity('${escapeQuotes(item.tag)}', '${escapeQuotes(item.file || 'terms.md')}')" class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/35 text-[#3B82F6] dark:text-[#60A5FA] text-[11px] font-medium align-baseline transition duration-150" title="Nhảy sang [${escapeHtml(item.tag)}]">${needle}</button>`
-        );
-        html = html.split(needle).join(`@@GLINK_${idx}@@`);
+        const rawName = item.name;
+        const variants = [`『${rawName}』`, `【${rawName}】`, rawName];
+        variants.forEach(v => {
+          const needle = escapeHtml(v);
+          if (!html.includes(needle)) return;
+          const idx = placeholders.length;
+          placeholders.push(
+            `<button type="button" onclick="jumpToGlossaryEntity('${escapeQuotes(item.tag)}', '${escapeQuotes(item.file || 'terms.md')}')" class="obsidian-accent-badge inline-flex items-center px-1.5 py-0.5 rounded bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#3B82F6] text-[11px] font-medium align-baseline transition duration-150" title="Nhảy sang [${escapeHtml(item.tag)}]">${needle}</button>`
+          );
+          html = html.split(needle).join(`@@GLINK_${idx}@@`);
+        });
       });
       placeholders.forEach((btnHtml, idx) => {
         html = html.split(`@@GLINK_${idx}@@`).join(btnHtml);
@@ -5138,7 +5142,7 @@
       glossaryModalIsCreate = false;
       setGlossaryModalView('detail');
       const extraCopy = JSON.parse(JSON.stringify(Array.isArray(item.extra_attrs) ? item.extra_attrs : []));
-      glossaryOriginalAttrKeys = extraCopy.map(a => a.key).filter(Boolean);
+      glossaryOriginalAttrKeys = extraCopy.filter(a => (a.origin || 'field') === 'field').map(a => a.key).filter(Boolean);
       glossaryDraft = {
         ...item,
         jpChips: _splitGlossaryChips(item.jp_raw),
@@ -5203,7 +5207,7 @@
 
     function addGlossaryDynamicAttrRow() {
       if (!glossaryDraft) return;
-      glossaryDraft.attrs.push({ key: '', value: '' });
+      glossaryDraft.attrs.push({ key: '', value: '', origin: 'field' });
       _renderGlossaryModalAttrs(glossaryDraft.attrs);
     }
 
@@ -5295,7 +5299,7 @@
       const tag = document.getElementById('edit-term-tag').value;
       const file = document.getElementById('edit-term-file').value;
       const old_name = document.getElementById('edit-term-old-name').value;
-      const currentKeys = new Set(extra_attrs.map(a => a.key.trim().toLowerCase()));
+      const currentKeys = new Set(extra_attrs.filter(a => (a.origin || 'field') === 'field').map(a => a.key.trim().toLowerCase()));
       const removed_attr_keys = glossaryOriginalAttrKeys.filter(k => !currentKeys.has(k.trim().toLowerCase()));
 
       const res = await fetch('/api/glossary/term/update', {
