@@ -253,31 +253,22 @@ async def create_novel(request: web.Request) -> web.Response:
         readme_content = f"""# 📖 {title}
 - **Tên thư mục dự án:** `{clean_name}`
 - **Tác giả:** {author}
-- **Thể loại:** {tags or 'Light Novel, Chuyển sinh, Fantasy'}
+- **Thể loại:** {tags or 'Chưa phân loại'}
 - **Nguồn raw Syosetu:** {f'https://ncode.syosetu.com/{syosetu_code}/' if syosetu_code else 'Nguồn thủ công'}
 - **Mô tả:** {description or 'Dự án dịch Light Novel chất lượng cao qua NovelStudio AI Suite.'}
 - **Ngày khởi tạo:** `{now_str}`
 """
         (target_dir / "README.md").write_text(readme_content, encoding="utf-8")
 
-        # 2. glossary/characters.md
+        # 2. glossary/characters.md (sạch 0 mục)
         chars_content = f"""# 👥 DANH SÁCH NHÂN VẬT & MA TRẬN XƯNG HÔ
 *Bộ truyện: {title}*
-
-## [CHAR] 『Nhân vật chính』
-- **Vai trò:** Nhân vật chính
-- **Xưng hô:** tôi - cậu / ta - ngươi
-- **Đặc điểm:** Khởi tạo mặc định
 """
         (target_dir / "glossary" / "characters.md").write_text(chars_content, encoding="utf-8")
 
-        # 3. glossary/terms.md
+        # 3. glossary/terms.md (sạch 0 mục)
         terms_content = f"""# 📖 TỪ ĐIỂN THUẬT NGỮ & CANON DATABASE
 *Bộ truyện: {title}*
-*Quy chuẩn: Giữ nguyên ngoặc góc 『...』 cho kỹ năng, bảo vật, thiên chức.*
-
-## [TERM] 『Thuật ngữ mẫu』 (Sample Term)
-- **Ý nghĩa:** Định nghĩa mẫu khởi tạo cho bộ truyện
 """
         (target_dir / "glossary" / "terms.md").write_text(terms_content, encoding="utf-8")
 

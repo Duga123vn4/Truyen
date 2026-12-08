@@ -1249,6 +1249,54 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertEqual(d["vi_title"], "Nô lệ bị ngược đãi, phần 1 ～Phụ đề～【Book】")
             self.assertEqual(d["folder_slug"], "Nô lệ bị ngược đãi, phần 1 ～Phụ đề～【Book】")
 
+    async def test_create_novel_clean_glossary_and_sanitized_folder(self):
+        from unittest.mock import patch
+        old_novel = srv_mod.state.active_novel
+        with tempfile.TemporaryDirectory() as td:
+            proj_root = Path(td)
+            try:
+                with patch.object(srv_mod, "PROJECTS_DIR", proj_root), \
+                     patch.object(srv_mod.state, "refresh_novels", return_value=None):
+                    r = await self.client.post("/api/novel/create", json={
+                        "name": 'Truyện mới: tập 1/2 * "test" <hay> |...',
+                        "title": "Truyện mới test",
+                    })
+                    self.assertEqual(r.status, 200)
+                    d = await r.json()
+                    self.assertTrue(d["success"])
+                    self.assertEqual(d["novel"], "Truyện mới tập 1 2 test hay")
+
+                    target = proj_root / d["novel"]
+                    self.assertTrue((target / "raw").is_dir())
+                    self.assertTrue((target / "translated").is_dir())
+                    self.assertTrue((target / "images").is_dir())
+                    self.assertTrue((target / "glossary").is_dir())
+                    self.assertTrue((target / "backups" / "truoc_bien_tap").is_dir())
+                    self.assertTrue((target / "backups" / "truoc_chuan_hoa").is_dir())
+                    self.assertTrue((target / "backups" / "glossary").is_dir())
+
+                    chars_txt = (target / "glossary" / "characters.md").read_text(encoding="utf-8")
+                    terms_txt = (target / "glossary" / "terms.md").read_text(encoding="utf-8")
+                    idx_txt = (target / "glossary" / "ENTITY_INDEX.md").read_text(encoding="utf-8")
+                    readme_txt = (target / "README.md").read_text(encoding="utf-8")
+
+                    self.assertNotIn("Nhân vật chính", chars_txt)
+                    self.assertNotIn("Thuật ngữ mẫu", terms_txt)
+                    self.assertNotIn("Sample Term", terms_txt)
+                    self.assertNotIn("## [", chars_txt)
+                    self.assertNotIn("## [", terms_txt)
+                    self.assertNotIn("## [", idx_txt)
+                    self.assertNotIn("Chuyển sinh, Fantasy", readme_txt)
+
+                    srv_mod.state.active_novel = srv_mod.NovelContext(target)
+                    rg = await self.client.get("/api/glossary")
+                    self.assertEqual(rg.status, 200)
+                    dg = await rg.json()
+                    self.assertEqual(dg["total_terms"], 0)
+                    self.assertEqual(dg["terms"], [])
+            finally:
+                srv_mod.state.active_novel = old_novel
+
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items
         from tools.src.services.glossary_scanner import _insert_ten_goc
