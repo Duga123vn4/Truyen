@@ -1854,8 +1854,9 @@
 
         <div>
           <label class="block font-medium text-slate-700 mb-1">Tên Thư Mục Dự Án (tùy chọn)</label>
-          <input type="text" id="new-novel-name" oninput="markFolderManuallyEdited()" placeholder="Mặc định dùng mã Syosetu (ncode) nếu bỏ trống" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] font-mono bg-white">
-          <p class="text-[10px] text-slate-400 mt-0.5">Thư mục sẽ được tạo tại <code class="font-mono text-slate-600 px-1 py-0.5 rounded">d:\Novel\projects\&lt;tên_thư_mục&gt;</code></p>
+          <input type="text" id="new-novel-name" oninput="onFolderNameInput()" placeholder="Mặc định dùng mã Syosetu (ncode) nếu bỏ trống" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] font-mono bg-white">
+          <p class="text-[10px] text-slate-400 mt-0.5">Thư mục sẽ được tạo tại <code id="new-novel-folder-preview" class="font-mono text-slate-600 px-1 py-0.5 rounded">d:\Novel\projects\&lt;tên_thư_mục&gt;</code></p>
+          <div id="new-novel-folder-warning" class="hidden mt-1.5 text-[11px] rounded-lg p-2 flex items-start justify-between gap-2"></div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -2929,6 +2930,7 @@
       document.getElementById('new-novel-author').value = '';
       document.getElementById('new-novel-tags').value = '';
       document.getElementById('new-novel-desc').value = '';
+      updateFolderNameLengthWarning();
       titleInput.focus();
     }
 
@@ -2938,6 +2940,51 @@
 
     function markFolderManuallyEdited() {
       document.getElementById('new-novel-name').dataset.manualEdited = "true";
+    }
+
+    function onFolderNameInput() {
+      markFolderManuallyEdited();
+      updateFolderNameLengthWarning();
+    }
+
+    function truncateFolderNameTo160() {
+      const folderInput = document.getElementById('new-novel-name');
+      if (!folderInput) return;
+      let clean = (folderInput.value || '').normalize('NFC')
+        .replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[ .]+|[ .]+$/g, '');
+      if (clean.length > 160) {
+        const cut = clean.slice(0, 160);
+        const sp = cut.lastIndexOf(' ');
+        clean = (sp >= 15 ? cut.slice(0, sp) : cut).replace(/^[ .]+|[ .]+$/g, '');
+      }
+      folderInput.value = clean;
+      folderInput.dataset.manualEdited = "true";
+      updateFolderNameLengthWarning();
+    }
+
+    function updateFolderNameLengthWarning() {
+      const folderInput = document.getElementById('new-novel-name');
+      const previewEl = document.getElementById('new-novel-folder-preview');
+      const warnEl = document.getElementById('new-novel-folder-warning');
+      if (!folderInput) return;
+      const val = folderInput.value.trim();
+      if (previewEl) {
+        previewEl.textContent = `d:\\Novel\\projects\\${val || '<tên_thư_mục>'}`;
+      }
+      if (!warnEl) return;
+      const len = val.length;
+      if (len <= 160) {
+        warnEl.className = "hidden";
+        warnEl.innerHTML = "";
+      } else if (len <= 240) {
+        warnEl.className = "mt-1.5 text-[11px] rounded-lg p-2 bg-amber-50 border border-amber-200 text-amber-800 flex items-start justify-between gap-2";
+        warnEl.innerHTML = `<span>⚠️ Tên thư mục dài <b>${len}</b> ký tự (khuyến nghị ≤ 160 để tránh lỗi đường dẫn file con trên Windows nếu chưa bật Long Paths). Bạn có thể tự sửa ở trên hoặc bấm rút gọn.</span><button type="button" onclick="truncateFolderNameTo160()" class="px-2 py-0.5 rounded border border-amber-300 bg-white hover:bg-amber-100 text-amber-900 text-[10px] font-medium whitespace-nowrap shrink-0">Rút gọn về 160 ký tự</button>`;
+      } else {
+        warnEl.className = "mt-1.5 text-[11px] rounded-lg p-2 bg-rose-50 border border-rose-200 text-rose-700 flex items-start justify-between gap-2";
+        warnEl.innerHTML = `<span>🚨 Tên thư mục dài <b>${len}</b> ký tự — đường dẫn gốc đã vượt ngưỡng 259 ký tự của Windows mặc định (dễ lỗi tạo thư mục nếu chưa bật Long Paths).</span><button type="button" onclick="truncateFolderNameTo160()" class="px-2 py-0.5 rounded border border-rose-300 bg-white hover:bg-rose-100 text-rose-800 text-[10px] font-medium whitespace-nowrap shrink-0">Rút gọn về 160 ký tự</button>`;
+      }
     }
 
     function removeVietnameseTones(str) {
@@ -2964,7 +3011,10 @@
       const msgBox = document.getElementById('create-novel-msg');
       if (msgBox) msgBox.className = "hidden";
 
-      if (!q) return;
+      if (!q) {
+        updateFolderNameLengthWarning();
+        return;
+      }
       const match = q.match(/syosetu\.com\/([a-z0-9]+)/i) || q.match(/^[a-z0-9]+/i);
       if (match) {
         const code = match[1] || match[0];
@@ -2972,6 +3022,7 @@
           folderInput.value = code;
         }
       }
+      updateFolderNameLengthWarning();
     }
 
     function autoGenerateFolderName() {
@@ -2983,11 +3034,6 @@
           .replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ')
           .replace(/\s+/g, ' ')
           .replace(/^[ .]+|[ .]+$/g, '');
-        if (clean.length > 160) {
-          const cut = clean.slice(0, 160);
-          const sp = cut.lastIndexOf(' ');
-          clean = (sp >= 15 ? cut.slice(0, sp) : cut).replace(/^[ .]+|[ .]+$/g, '');
-        }
         if (!clean && syosetu) {
           const match = syosetu.match(/syosetu\.com\/([a-z0-9]+)/i) || syosetu.match(/^[a-z0-9]+/i);
           if (match) clean = match[1] || match[0];
@@ -2996,6 +3042,7 @@
           folderInput.value = clean;
         }
       }
+      updateFolderNameLengthWarning();
     }
 
     async function translateNewNovelTitle() {
@@ -3031,6 +3078,7 @@
           if (data.folder_slug && folderInput.dataset.manualEdited !== "true") {
             folderInput.value = data.folder_slug;
           }
+          updateFolderNameLengthWarning();
           if (msgBox) {
             msgBox.className = "block bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-lg p-2.5";
             msgBox.innerText = `Đã dịch tiêu đề qua ${data.source === 'mymemory' ? 'MyMemory' : 'Google GTX'} (bạn có thể chỉnh sửa trực tiếp ở trên).`;

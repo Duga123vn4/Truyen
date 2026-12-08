@@ -192,10 +192,6 @@ async def create_novel(request: web.Request) -> web.Response:
         clean_name = unicodedata.normalize("NFC", raw_name)
         clean_name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', clean_name)
         clean_name = re.sub(r'\s+', ' ', clean_name).strip(' .')
-        if len(clean_name) > 160:
-            cut = clean_name[:160]
-            sp = cut.rfind(' ')
-            clean_name = (cut[:sp] if sp >= 20 else cut).strip(' .')
         if not clean_name:
             clean_name = syosetu_code or f"Novel_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
@@ -236,14 +232,20 @@ async def create_novel(request: web.Request) -> web.Response:
             })
 
         # Create standard directory tree
-        target_dir.mkdir(parents=True, exist_ok=True)
-        (target_dir / "raw").mkdir(parents=True, exist_ok=True)
-        (target_dir / "translated").mkdir(parents=True, exist_ok=True)
-        (target_dir / "images").mkdir(parents=True, exist_ok=True)
-        (target_dir / "glossary").mkdir(parents=True, exist_ok=True)
-        (target_dir / "backups" / "truoc_bien_tap").mkdir(parents=True, exist_ok=True)
-        (target_dir / "backups" / "truoc_chuan_hoa").mkdir(parents=True, exist_ok=True)
-        (target_dir / "backups" / "glossary").mkdir(parents=True, exist_ok=True)
+        try:
+            target_dir.mkdir(parents=True, exist_ok=True)
+            (target_dir / "raw").mkdir(parents=True, exist_ok=True)
+            (target_dir / "translated").mkdir(parents=True, exist_ok=True)
+            (target_dir / "images").mkdir(parents=True, exist_ok=True)
+            (target_dir / "glossary").mkdir(parents=True, exist_ok=True)
+            (target_dir / "backups" / "truoc_bien_tap").mkdir(parents=True, exist_ok=True)
+            (target_dir / "backups" / "truoc_chuan_hoa").mkdir(parents=True, exist_ok=True)
+            (target_dir / "backups" / "glossary").mkdir(parents=True, exist_ok=True)
+        except OSError as e:
+            return web.json_response({
+                "success": False,
+                "error": f"Không thể tạo thư mục dự án (tên thư mục/đường dẫn quá dài hoặc bị Windows từ chối khi chưa bật Long Paths). Vui lòng rút gọn tên thư mục rồi thử lại. Chi tiết: {e}"
+            }, status=400)
 
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -654,16 +656,12 @@ async def get_gemini_models(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
-def make_folder_slug(title_or_vi: str, fallback: str = "", max_len: int = 160) -> str:
-    """Tạo tên thư mục dự án chuẩn NFC: chỉ lọc 9 ký tự cấm Windows, giữ dấu tiếng Việt, `~`, dấu phẩy và khoảng trắng."""
+def make_folder_slug(title_or_vi: str, fallback: str = "") -> str:
+    """Tạo tên thư mục dự án chuẩn NFC: giữ nguyên toàn bộ độ dài, chỉ lọc 9 ký tự cấm Windows, gộp khoảng trắng và cắt dấu chấm/cách ở 2 đầu."""
     import unicodedata
     text = unicodedata.normalize("NFC", str(title_or_vi or ""))
     cleaned = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', text)
     cleaned = re.sub(r'\s+', ' ', cleaned).strip(' .')
-    if len(cleaned) > max_len:
-        cut = cleaned[:max_len]
-        sp = cut.rfind(' ')
-        cleaned = (cut[:sp] if sp >= 15 else cut).strip(' .')
     return cleaned or fallback
 
 
