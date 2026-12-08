@@ -1280,6 +1280,7 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                     self.assertTrue((target / "backups" / "glossary").is_dir())
 
                     chars_txt = (target / "glossary" / "characters.md").read_text(encoding="utf-8")
+                    factions_txt = (target / "glossary" / "factions_orgs.md").read_text(encoding="utf-8")
                     terms_txt = (target / "glossary" / "terms.md").read_text(encoding="utf-8")
                     idx_txt = (target / "glossary" / "ENTITY_INDEX.md").read_text(encoding="utf-8")
                     readme_txt = (target / "README.md").read_text(encoding="utf-8")
@@ -1288,6 +1289,7 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                     self.assertNotIn("Thuật ngữ mẫu", terms_txt)
                     self.assertNotIn("Sample Term", terms_txt)
                     self.assertNotIn("## [", chars_txt)
+                    self.assertNotIn("## [", factions_txt)
                     self.assertNotIn("## [", terms_txt)
                     self.assertNotIn("## [", idx_txt)
                     self.assertNotIn("Chuyển sinh, Fantasy", readme_txt)
@@ -1300,6 +1302,32 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                     self.assertEqual(dg["terms"], [])
             finally:
                 srv_mod.state.active_novel = old_novel
+
+    def test_register_new_entities_auto_creates_missing_files(self):
+        from tools.src.services.translator import register_new_entities_from_summary
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            novel = srv_mod.NovelContext(root)
+            summary = (
+                "- [NEW_ENTITIES]\n"
+                "  - CHAR | Ametsu = アメツ | Nhân vật chính | Xưng hô: tôi\n"
+                "  - FACTION | Gia tộc Claville = クラビル伯爵家 | Gia tộc bá tước\n"
+                "  - SKILL/TERM | 『Giải trừ』 = 解除 | Ma thuật bậc thứ năm\n"
+            )
+            added = register_new_entities_from_summary(novel, summary, source_label="Tập 1")
+            self.assertEqual(added, 3)
+            chars_txt = (gdir / "characters.md").read_text(encoding="utf-8")
+            fac_txt = (gdir / "factions_orgs.md").read_text(encoding="utf-8")
+            terms_txt = (gdir / "terms.md").read_text(encoding="utf-8")
+            self.assertTrue(chars_txt.startswith("# 👥 DANH SÁCH NHÂN VẬT"))
+            self.assertIn("[CHAR-001] Ametsu (アメツ)", chars_txt)
+            self.assertTrue(fac_txt.startswith("# 🏰 PHE PHÁI & TỔ CHỨC"))
+            self.assertIn("[FACTION-001] 『Gia tộc Claville』 (クラビル伯爵家)", fac_txt)
+            self.assertTrue(terms_txt.startswith("# 📖 TỪ ĐIỂN THUẬT NGỮ"))
+            self.assertIn("[SKILL-001] 『Giải trừ』 (解除)", terms_txt)
+            self.assertNotIn("SKILL/TERM", terms_txt)
 
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items

@@ -157,7 +157,7 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
         if "=" not in item:
             continue
         kind = "TERM"
-        m_prefix = re.match(r'^([A-Za-z]+)\s*[:|]\s*(.+)$', item)
+        m_prefix = re.match(r'^([A-Za-z]+)(?:/[A-Za-z]+)?\s*[:|]\s*(.+)$', item)
         if m_prefix and m_prefix.group(1).upper() in valid_kinds:
             kind = m_prefix.group(1).upper()
             if kind == "ORG":
@@ -273,12 +273,16 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
             added += 1
             combined_low += f" {vi_name.lower()} {jp_name.lower()}"
 
-        if new_char_cards and chars_file.exists():
-            chars_file.write_text(chars_txt.rstrip() + "\n\n" + "\n".join(new_char_cards), encoding="utf-8")
-        if new_faction_cards and factions_file.exists():
-            factions_file.write_text(factions_txt.rstrip() + "\n\n" + "\n".join(new_faction_cards), encoding="utf-8")
-        if new_term_cards and terms_file.exists():
-            terms_file.write_text(terms_txt.rstrip() + "\n\n" + "\n".join(new_term_cards), encoding="utf-8")
+        def _append_cards_to_file(fpath: Path, existing_txt: str, default_header: str, cards: List[str]) -> None:
+            if not cards:
+                return
+            fpath.parent.mkdir(parents=True, exist_ok=True)
+            base = existing_txt.rstrip() or f"{default_header}\n*Bộ truyện: {novel.name}*"
+            fpath.write_text(base + "\n\n" + "\n".join(cards), encoding="utf-8")
+
+        _append_cards_to_file(chars_file, chars_txt, "# 👥 DANH SÁCH NHÂN VẬT & MA TRẬN XƯNG HÔ", new_char_cards)
+        _append_cards_to_file(factions_file, factions_txt, "# 🏰 PHE PHÁI & TỔ CHỨC (FACTIONS & ORGS)", new_faction_cards)
+        _append_cards_to_file(terms_file, terms_txt, "# 📖 TỪ ĐIỂN THUẬT NGỮ & CANON DATABASE", new_term_cards)
 
         if added > 0:
             from tools.src.services.reorganize_glossary import rebuild_entity_index

@@ -273,6 +273,12 @@ async def create_novel(request: web.Request) -> web.Response:
 """
         (target_dir / "glossary" / "terms.md").write_text(terms_content, encoding="utf-8")
 
+        # 3b. glossary/factions_orgs.md (sạch 0 mục)
+        factions_content = f"""# 🏰 PHE PHÁI & TỔ CHỨC (FACTIONS & ORGS)
+*Bộ truyện: {title}*
+"""
+        (target_dir / "glossary" / "factions_orgs.md").write_text(factions_content, encoding="utf-8")
+
         # 4. glossary/ENTITY_INDEX.md
         entity_content = f"""# 📑 MỤC LỤC THỰC THỂ TOÀN BỘ (ENTITY INDEX)
 *Bộ truyện: {title}*
