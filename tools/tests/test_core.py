@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 import copy
+import os
 import tempfile
 import unittest
 from pathlib import Path
 from aiohttp.test_utils import AioHTTPTestCase
+
+os.environ.setdefault("NOVEL_STUDIO_NO_BROWSER", "1")
 
 import tools.src.core.config as cfg_mod
 import tools.src.services.glossary_miner as gm_mod
