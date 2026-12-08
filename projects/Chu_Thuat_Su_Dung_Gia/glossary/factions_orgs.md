@@ -75,3 +75,12 @@
 - **tên_chuẩn:** 『Cận Vệ Kỵ Sĩ Đoàn』
 - **tên_gốc:** 近衛騎士団
 - **mô_tả:** Đoàn kỵ sĩ chịu trách nhiệm bảo vệ vương thành trong thảm họa rồng.
+
+---
+
+### 🏰 THỰC THỂ TỔ CHỨC & PHE PHÁI MỚI
+
+## [FACTION-001] 『Vương Quốc Sụp Đổ』
+- **tên_chuẩn:** 『Vương Quốc Sụp Đổ』
+- **tên_gốc_jp:** 王国崩壊
+- **mô_tả:** Tên quả bom lõi ma lực / sự kiện thảm họa sau sự sụp đổ của vương quốc.
