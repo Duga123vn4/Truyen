@@ -1635,6 +1635,26 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertIn("Ametsu", chars_txt)
             self.assertIn("Ma thuật khế ước", terms_txt)
 
+    async def test_resolve_studio_port_avoids_foreign_app(self):
+        from unittest.mock import patch
+
+        r = await self.client.get("/api/app/identity")
+        self.assertEqual(r.status, 200)
+        d = await r.json()
+        self.assertEqual(d["app"], "novel-studio")
+
+        # 8765 occupied by foreign app, 8766 free -> picks (8766, False)
+        with patch.object(srv_mod, "_is_port_open", side_effect=lambda h, p: p == 8765), \
+             patch.object(srv_mod, "_is_novel_studio_on_port", return_value=False):
+            port, already = srv_mod._resolve_studio_port("127.0.0.1", start_port=8765, max_tries=5)
+            self.assertEqual((port, already), (8766, False))
+
+        # 8765 occupied by our Novel Studio -> reuses (8765, True)
+        with patch.object(srv_mod, "_is_port_open", side_effect=lambda h, p: p == 8765), \
+             patch.object(srv_mod, "_is_novel_studio_on_port", return_value=True):
+            port, already = srv_mod._resolve_studio_port("127.0.0.1", start_port=8765, max_tries=5)
+            self.assertEqual((port, already), (8765, True))
+
 
 if __name__ == "__main__":
     unittest.main()

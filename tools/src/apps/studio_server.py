@@ -2174,7 +2174,7 @@ async def open_external(request: web.Request) -> web.Response:
 
     try:
         if target == "web_reader":
-            webbrowser.open("http://localhost:8765/web/index.html")
+            webbrowser.open(f"http://localhost:{_ACTIVE_SERVER_PORT}/web/index.html")
         elif target == "folder":
             if novel_name:
                 p = _safe_resolve_in_dir(str(PROJECTS_DIR / novel_name), PROJECTS_DIR)
@@ -2561,13 +2561,44 @@ async def shutdown_app(request: web.Request) -> web.Response:
     asyncio.create_task(_stop())
     return web.json_response({"success": True, "message": "Đang tắt Novel Studio Server..."})
 
+_ACTIVE_SERVER_PORT = 8765
+
+def _is_novel_studio_on_port(host: str, port: int) -> bool:
+    """Kiểm tra cổng đang mở có đúng là Novel Studio của workspace này không."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(f"http://{host}:{port}/api/app/identity")
+        with urllib.request.urlopen(req, timeout=0.8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return (
+            isinstance(data, dict)
+            and data.get("app") == "novel-studio"
+            and os.path.normcase(os.path.abspath(str(data.get("workspace") or "")))
+            == os.path.normcase(os.path.abspath(str(WORKSPACE_DIR)))
+        )
+    except Exception:
+        return False
+
+def _resolve_studio_port(host: str = "127.0.0.1", start_port: int = 8765, max_tries: int = 20) -> tuple:
+    """Tìm cổng cho Novel Studio: tái sử dụng nếu đúng app đang chạy, hoặc bỏ qua cổng bị app khác chiếm."""
+    for candidate in range(start_port, start_port + max_tries):
+        if _is_port_open(host, candidate):
+            if _is_novel_studio_on_port(host, candidate):
+                return candidate, True
+            continue
+        return candidate, False
+    raise RuntimeError(f"Không tìm thấy cổng trống trong dải {start_port}-{start_port + max_tries - 1}")
+
+async def app_identity_handler(request: web.Request) -> web.Response:
+    return web.json_response({"app": "novel-studio", "workspace": str(WORKSPACE_DIR)})
+
 async def on_startup(app: web.Application):
     if os.environ.get("NOVEL_STUDIO_NO_BROWSER") == "1":
         return
 
     async def _launch():
         await asyncio.sleep(0.8)
-        launch_desktop_window("http://localhost:8765/studio")
+        launch_desktop_window(f"http://localhost:{_ACTIVE_SERVER_PORT}/studio")
 
     asyncio.create_task(_launch())
 
@@ -2576,14 +2607,20 @@ _ALLOWED_ORIGIN_PREFIXES = (
     "http://127.0.0.1:8765",
 )
 
+def _is_allowed_local_origin(val: str) -> bool:
+    if val.startswith(_ALLOWED_ORIGIN_PREFIXES):
+        return True
+    active_prefixes = (f"http://localhost:{_ACTIVE_SERVER_PORT}", f"http://127.0.0.1:{_ACTIVE_SERVER_PORT}")
+    return val.startswith(active_prefixes)
+
 @web.middleware
 async def local_origin_middleware(request: web.Request, handler):
     if request.path.startswith("/api/"):
         origin = request.headers.get("Origin", "").strip()
         referer = request.headers.get("Referer", "").strip()
-        if origin and not origin.startswith(_ALLOWED_ORIGIN_PREFIXES):
+        if origin and not _is_allowed_local_origin(origin):
             return web.json_response({"success": False, "error": "Forbidden Origin"}, status=403)
-        if referer and not referer.startswith(_ALLOWED_ORIGIN_PREFIXES):
+        if referer and not _is_allowed_local_origin(referer):
             return web.json_response({"success": False, "error": "Forbidden Referer"}, status=403)
     return await handler(request)
 
@@ -2659,6 +2696,7 @@ def make_app() -> web.Application:
     app.router.add_get("/api/logs/prompt-files", get_prompt_log_files)
     app.router.add_get("/api/logs/prompt-read", read_prompt_log)
     app.router.add_post("/api/tools/validate-canon", validate_canon_chapters)
+    app.router.add_get("/api/app/identity", app_identity_handler)
     app.router.add_post("/api/app/shutdown", shutdown_app)
 
     # Static routes
@@ -2694,13 +2732,14 @@ if __name__ == "__main__":
     import threading
     import traceback
 
-    port = 8765
     host = "127.0.0.1"
-    url = f"http://{host}:{port}/studio"
     headless = ("--headless" in sys.argv) or (os.environ.get("NOVEL_STUDIO_HEADLESS") == "1")
 
     try:
-        if _is_port_open(host, port):
+        port, already_running = _resolve_studio_port(host, start_port=8765, max_tries=20)
+        _ACTIVE_SERVER_PORT = port
+        url = f"http://{host}:{port}/studio"
+        if already_running:
             print(f"🌟 Novel Studio đang chạy sẵn tại {url} -> Đang mở cửa sổ Desktop...")
             if os.environ.get("NOVEL_STUDIO_NO_BROWSER") != "1":
                 launch_desktop_window(f"http://localhost:{port}/studio")
