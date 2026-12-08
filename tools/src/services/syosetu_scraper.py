@@ -67,7 +67,7 @@ class SyosetuNovel:
                             self.title = title_el.get_text(strip=True)
                         author_el = soup.select_one(".p-novel__author, .novel_writername")
                         if author_el:
-                            self.author = author_el.get_text(strip=True)
+                            self.author = re.sub(r'^作者\s*[：:]\s*', '', author_el.get_text(strip=True)).strip()
                         synopsis_el = soup.select_one("#novel_ex, .p-novel__summary, .p-novel__description")
                         if synopsis_el:
                             self.synopsis = synopsis_el.get_text(strip=True)

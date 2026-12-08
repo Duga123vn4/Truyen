@@ -170,7 +170,7 @@ async def create_novel(request: web.Request) -> web.Response:
         data = await request.json()
         raw_name = data.get("name", "").strip()
         title = data.get("title", "").strip()
-        author = data.get("author", "").strip() or "Chưa rõ"
+        author = re.sub(r'^作者\s*[：:]\s*', '', data.get("author", "").strip()).strip() or "Chưa rõ"
         syosetu_code = extract_novel_code(data.get("syosetu_code", "").strip())
         description = data.get("description", "").strip()
         tags = data.get("tags", "").strip()
@@ -180,18 +180,22 @@ async def create_novel(request: web.Request) -> web.Response:
             if syosetu_code:
                 raw_name = syosetu_code
             elif title:
-                raw_name = re.sub(r'[\\/*?:"<>|\r\n\t\s]+', '_', title).strip('_')
+                raw_name = make_folder_slug(title, fallback="")
             else:
                 raw_name = f"Novel_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
         if not title:
             title = syosetu_code or raw_name
 
-        # Sanitize folder name for Windows
-        clean_name = re.sub(r'[\\/*?:"<>|\r\n\t]', '_', raw_name).strip()
-        clean_name = re.sub(r'\s+', '_', clean_name)
+        # Sanitize folder name for Windows (keep Vietnamese NFC accents and spaces)
+        import unicodedata
+        clean_name = unicodedata.normalize("NFC", raw_name)
+        clean_name = re.sub(r'[\\/*?:"<>|\r\n\t]+', ' ', clean_name)
+        clean_name = re.sub(r'\s+', ' ', clean_name).strip(' .')
         if len(clean_name) > 60:
-            clean_name = clean_name[:60].rstrip('._')
+            cut = clean_name[:60]
+            sp = cut.rfind(' ')
+            clean_name = (cut[:sp] if sp >= 20 else cut).strip(' .')
         if not clean_name:
             clean_name = syosetu_code or f"Novel_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
@@ -330,9 +334,11 @@ async def rename_novel(request: web.Request) -> web.Response:
         if not new_name:
             return web.json_response({"success": False, "error": "Tên thư mục mới không được để trống"}, status=400)
 
-        # Sanitize new_name for Windows filesystem
-        clean_new_name = re.sub(r'[\\/*?:"<>|\r\n\t]', '_', new_name).strip().strip('._')
-        clean_new_name = re.sub(r'\s+', '_', clean_new_name)
+        # Sanitize new_name for Windows filesystem (keep Vietnamese NFC accents and spaces)
+        import unicodedata
+        clean_new_name = unicodedata.normalize("NFC", new_name)
+        clean_new_name = re.sub(r'[\\/*?:"<>|\r\n\t]+', ' ', clean_new_name)
+        clean_new_name = re.sub(r'\s+', ' ', clean_new_name).strip(' .')
         if not clean_new_name:
             return web.json_response({"success": False, "error": "Tên thư mục mới chứa ký tự không hợp lệ"}, status=400)
 
@@ -648,17 +654,17 @@ async def get_gemini_models(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
-def make_folder_slug(title_or_vi: str, fallback: str = "") -> str:
-    """Tạo folder_slug không dấu nối bằng `_` từ phần tên chính trước `～`/`—` (tối đa 45 ký tự)."""
+def make_folder_slug(title_or_vi: str, fallback: str = "", max_len: int = 48) -> str:
+    """Tạo tên thư mục dự án chuẩn NFC, giữ dấu tiếng Việt và khoảng cách thường, cắt theo ranh giới từ."""
     import unicodedata
-    main_part = re.split(r'[～〜—–]+', str(title_or_vi or ""), maxsplit=1)[0].strip()
-    main_part = main_part.replace("đ", "d").replace("Đ", "D")
-    nfd = unicodedata.normalize("NFD", main_part)
-    ascii_only = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
-    slug = re.sub(r'[^A-Za-z0-9]+', '_', ascii_only).strip('_')
-    if len(slug) > 45:
-        slug = slug[:45].rstrip('_')
-    return slug or fallback
+    main_part = re.split(r'[～〜—–~]+', unicodedata.normalize("NFC", str(title_or_vi or "")), maxsplit=1)[0].strip()
+    cleaned = re.sub(r'[\\/*?:"<>|,;!?！？。、「」『』【】\[\]（）()・：…\r\n\t]+', ' ', main_part)
+    cleaned = re.sub(r'\s+', ' ', cleaned).strip(' .')
+    if len(cleaned) > max_len:
+        cut = cleaned[:max_len]
+        sp = cut.rfind(' ')
+        cleaned = (cut[:sp] if sp >= 15 else cut).strip(' .')
+    return cleaned or fallback
 
 
 def _translate_title_free(raw_title: str) -> tuple:
