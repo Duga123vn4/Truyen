@@ -192,8 +192,8 @@ async def create_novel(request: web.Request) -> web.Response:
         clean_name = unicodedata.normalize("NFC", raw_name)
         clean_name = re.sub(r'[\\/*?:"<>|\r\n\t]+', ' ', clean_name)
         clean_name = re.sub(r'\s+', ' ', clean_name).strip(' .')
-        if len(clean_name) > 60:
-            cut = clean_name[:60]
+        if len(clean_name) > 160:
+            cut = clean_name[:160]
             sp = cut.rfind(' ')
             clean_name = (cut[:sp] if sp >= 20 else cut).strip(' .')
         if not clean_name:
@@ -654,7 +654,7 @@ async def get_gemini_models(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
-def make_folder_slug(title_or_vi: str, fallback: str = "", max_len: int = 48) -> str:
+def make_folder_slug(title_or_vi: str, fallback: str = "", max_len: int = 160) -> str:
     """Tạo tên thư mục dự án chuẩn NFC, giữ dấu tiếng Việt và khoảng cách thường, cắt theo ranh giới từ."""
     import unicodedata
     main_part = re.split(r'[～〜—~]+', unicodedata.normalize("NFC", str(title_or_vi or "")), maxsplit=1)[0].strip()

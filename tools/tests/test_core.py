@@ -1226,11 +1226,14 @@ class StudioServerSecurityTests(AioHTTPTestCase):
 
     async def test_make_folder_slug_and_translate_title_endpoint(self):
         slug1 = srv_mod.make_folder_slug("Nô lệ bị ngược đãi được một tiểu thư – thiên thần ở lãnh thổ địch đón về ～Tôi chỉ vâng theo mệnh lệnh～【Đã xuất bản】")
-        self.assertLessEqual(len(slug1), 48)
+        self.assertLessEqual(len(slug1), 160)
         self.assertIn(" ", slug1)
         self.assertNotIn("_", slug1)
-        self.assertEqual(slug1, "Nô lệ bị ngược đãi được một tiểu thư thiên thần")
+        self.assertEqual(slug1, "Nô lệ bị ngược đãi được một tiểu thư thiên thần ở lãnh thổ địch đón về")
         self.assertFalse(slug1.endswith((" ", ".")))
+        long_slug = srv_mod.make_folder_slug("Đây là một tên truyện siêu dài " * 8)
+        self.assertLessEqual(len(long_slug), 160)
+        self.assertFalse(long_slug.endswith((" ", ".")))
         self.assertEqual(srv_mod.make_folder_slug("Đảo Hải Tặc, Tập 1: Khởi Đầu — Phụ đề"), "Đảo Hải Tặc Tập 1 Khởi Đầu")
         self.assertEqual(srv_mod.make_folder_slug("！！！...", fallback="n2064hh"), "n2064hh")
 
