@@ -190,7 +190,7 @@ async def create_novel(request: web.Request) -> web.Response:
         # Sanitize folder name for Windows (keep Vietnamese NFC accents and spaces)
         import unicodedata
         clean_name = unicodedata.normalize("NFC", raw_name)
-        clean_name = re.sub(r'[\\/*?:"<>|\r\n\t]+', ' ', clean_name)
+        clean_name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', clean_name)
         clean_name = re.sub(r'\s+', ' ', clean_name).strip(' .')
         if len(clean_name) > 160:
             cut = clean_name[:160]
@@ -337,7 +337,7 @@ async def rename_novel(request: web.Request) -> web.Response:
         # Sanitize new_name for Windows filesystem (keep Vietnamese NFC accents and spaces)
         import unicodedata
         clean_new_name = unicodedata.normalize("NFC", new_name)
-        clean_new_name = re.sub(r'[\\/*?:"<>|\r\n\t]+', ' ', clean_new_name)
+        clean_new_name = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', clean_new_name)
         clean_new_name = re.sub(r'\s+', ' ', clean_new_name).strip(' .')
         if not clean_new_name:
             return web.json_response({"success": False, "error": "Tên thư mục mới chứa ký tự không hợp lệ"}, status=400)
@@ -655,10 +655,10 @@ async def get_gemini_models(request: web.Request) -> web.Response:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
 def make_folder_slug(title_or_vi: str, fallback: str = "", max_len: int = 160) -> str:
-    """Tạo tên thư mục dự án chuẩn NFC, giữ dấu tiếng Việt và khoảng cách thường, cắt theo ranh giới từ."""
+    """Tạo tên thư mục dự án chuẩn NFC: chỉ lọc 9 ký tự cấm Windows, giữ dấu tiếng Việt, `~`, dấu phẩy và khoảng trắng."""
     import unicodedata
-    main_part = re.split(r'[～〜—~]+', unicodedata.normalize("NFC", str(title_or_vi or "")), maxsplit=1)[0].strip()
-    cleaned = re.sub(r'[\\/*?:"<>|,;!?！？。、「」『』【】\[\]（）()・：…–\-\r\n\t]+', ' ', main_part)
+    text = unicodedata.normalize("NFC", str(title_or_vi or ""))
+    cleaned = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', text)
     cleaned = re.sub(r'\s+', ' ', cleaned).strip(' .')
     if len(cleaned) > max_len:
         cut = cleaned[:max_len]

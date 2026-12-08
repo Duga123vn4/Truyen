@@ -1225,26 +1225,28 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                 srv_mod.state.active_novel = old_novel
 
     async def test_make_folder_slug_and_translate_title_endpoint(self):
-        slug1 = srv_mod.make_folder_slug("Nô lệ bị ngược đãi được một tiểu thư – thiên thần ở lãnh thổ địch đón về ～Tôi chỉ vâng theo mệnh lệnh～【Đã xuất bản】")
+        slug1 = srv_mod.make_folder_slug('Nô lệ: tập 1/2 * "hay" <nhất> | ~Phụ đề, phần 1~...')
         self.assertLessEqual(len(slug1), 160)
         self.assertIn(" ", slug1)
-        self.assertNotIn("_", slug1)
-        self.assertEqual(slug1, "Nô lệ bị ngược đãi được một tiểu thư thiên thần ở lãnh thổ địch đón về")
+        self.assertIn("~", slug1)
+        self.assertIn(",", slug1)
+        for ch in '\\/:*?"<>|':
+            self.assertNotIn(ch, slug1)
+        self.assertEqual(slug1, "Nô lệ tập 1 2 hay nhất ~Phụ đề, phần 1~")
         self.assertFalse(slug1.endswith((" ", ".")))
         long_slug = srv_mod.make_folder_slug("Đây là một tên truyện siêu dài " * 8)
         self.assertLessEqual(len(long_slug), 160)
         self.assertFalse(long_slug.endswith((" ", ".")))
-        self.assertEqual(srv_mod.make_folder_slug("Đảo Hải Tặc, Tập 1: Khởi Đầu — Phụ đề"), "Đảo Hải Tặc Tập 1 Khởi Đầu")
-        self.assertEqual(srv_mod.make_folder_slug("！！！...", fallback="n2064hh"), "n2064hh")
+        self.assertEqual(srv_mod.make_folder_slug('\\\\/:*?"<>|...', fallback="n2064hh"), "n2064hh")
 
         from unittest.mock import patch
-        with patch.object(srv_mod, "_translate_title_free", return_value=("Nô lệ bị ngược đãi ～Phụ đề～【Book】", "mymemory")):
+        with patch.object(srv_mod, "_translate_title_free", return_value=("Nô lệ bị ngược đãi, phần 1 ～Phụ đề～【Book】", "mymemory")):
             r = await self.client.post("/api/translate-title", json={"raw_title": "虐げられた奴隷～副題～【書籍化決定"})
             self.assertEqual(r.status, 200)
             d = await r.json()
             self.assertEqual(d["source"], "mymemory")
-            self.assertEqual(d["vi_title"], "Nô lệ bị ngược đãi ～Phụ đề～【Book】")
-            self.assertEqual(d["folder_slug"], "Nô lệ bị ngược đãi")
+            self.assertEqual(d["vi_title"], "Nô lệ bị ngược đãi, phần 1 ～Phụ đề～【Book】")
+            self.assertEqual(d["folder_slug"], "Nô lệ bị ngược đãi, phần 1 ～Phụ đề～【Book】")
 
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items
