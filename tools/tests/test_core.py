@@ -1482,6 +1482,34 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertNotIn("## [TERM-455] 『Thiên Sứ』\n- **tên_chuẩn:** 『Thiên Sứ』\n- **tên_gốc:** 天使の宮", terms_after)
             self.assertNotIn("遠方魔眼", terms_after)
 
+    def test_normalize_events_md_sorts_out_of_order_episodes(self):
+        from tools.src.services.reorganize_glossary import normalize_events_md
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            ev_file = gdir / "events.md"
+            ev_file.write_text(
+                "# DÒNG THỜI GIAN SỰ KIỆN\n\n"
+                "### Tập 3:\n• Sự kiện tập 3.\n\n"
+                "### Tập 1:\n• Sự kiện tập 1.\n\n"
+                "### Tập 2:\n• Sự kiện tập 2.\n\n"
+                "### Tập 2:\n• Sự kiện tập 2 (bản chi tiết hơn).\n",
+                encoding="utf-8",
+            )
+            res = normalize_events_md(root, log_changelog=False)
+            self.assertEqual(res["total_blocks"], 3)
+            self.assertEqual(res["deduped"], 1)
+            self.assertEqual(res["reordered"], 1)
+            out = ev_file.read_text(encoding="utf-8")
+            p1 = out.index("### Tập 1:")
+            p2 = out.index("### Tập 2:")
+            p3 = out.index("### Tập 3:")
+            self.assertLess(p1, p2)
+            self.assertLess(p2, p3)
+            self.assertIn("bản chi tiết hơn", out)
+
 
 if __name__ == "__main__":
     unittest.main()

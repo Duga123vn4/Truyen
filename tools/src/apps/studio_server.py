@@ -53,8 +53,9 @@ from tools.src.core.novel_context import NovelContext, discover_novels
 from tools.src.core.ai_client import AIClient
 from tools.src.services.syosetu_scraper import SyosetuNovel, extract_novel_code, clean_filename
 from tools.src.services.unified_scraper import get_novel_scraper
-from tools.src.services.translator import translate_chapter
+from tools.src.services.translator import translate_chapter, _glossary_write_lock
 from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+from tools.src.services.reorganize_glossary import normalize_events_md
 from tools.src.services.snapshot_history import (
     SnapshotHistory,
     append_glossary_changelog,
@@ -933,6 +934,18 @@ async def start_translation(request: web.Request) -> web.Response:
                         await state.log(f"🔍 Tự động phát hiện và bổ sung {synced_count} thực thể Glossary mới vào từ điển terms.md!", "success")
                 except Exception as sync_err:
                     await state.log(f"⚠️ Lỗi Auto-Sync Glossary tự động: {sync_err}", "warn")
+
+                # 1b. Tự động sắp xếp lại thứ tự ### Tập N: và gộp trùng trong events.md
+                try:
+                    with _glossary_write_lock:
+                        ev_res = normalize_events_md(novel.folder, log_changelog=True)
+                    if ev_res.get("reordered") or ev_res.get("deduped"):
+                        await state.log(
+                            f"🗓️ Đã sắp xếp lại events.md ({ev_res.get('total_blocks', 0)} tập, gộp {ev_res.get('deduped', 0)} tập trùng).",
+                            "info",
+                        )
+                except Exception as ev_err:
+                    await state.log(f"⚠️ Lỗi chuẩn hóa thứ tự events.md: {ev_err}", "warn")
 
                 # 2. Tự động đóng gói Web Đọc Truyện
                 try:
