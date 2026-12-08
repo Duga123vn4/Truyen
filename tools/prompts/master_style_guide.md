@@ -9,6 +9,7 @@
 ## 2. Trung thành & Văn phong
 * Bảo toàn 100% tình tiết và ý đồ; được đổi cấu trúc câu cho thuần Việt nhưng không thêm bớt nội dung.
 * Khử triệt để mùi máy dịch: tránh lạm dụng thể bị động (`bị/được`), bỏ từ nối tiếng Anh (`And/But/However`), không để sót Kanji/Hiragana/Katakana hay cấu trúc Convert cứng nhắc.
+* **Tên riêng (Nhân vật, Địa danh):** Ưu tiên giữ tên Nhật hoặc phiên âm Latin/Romaji chuẩn cho tên riêng tiếng Nhật và tên phương Tây/Fantasy viết bằng Katakana (vd: `アメツ` → *Ametsu*, `ガディバ` → *Gadiva*), tuyệt đối không tự suy diễn sang âm Hán-Việt (tránh kiểu *Ám Tư*); chỉ dùng âm Hán-Việt khi bối cảnh/nguyên tác thực sự mang tên Trung Hoa cổ trang (vd: `コウメイ` → *Khổng Minh*).
 * Chuyển từ tượng thanh/tượng hình Nhật sang tiếng Việt tự nhiên theo ngữ cảnh (*Keng!, Xoẹt!, Đùng!, Tim đập thình thịch...*).
 * Khi nguyên tác mơ hồ/chơi chữ/thiếu chủ ngữ: diễn đạt trung tính sát nghĩa nhất, không tự suy diễn.
 
