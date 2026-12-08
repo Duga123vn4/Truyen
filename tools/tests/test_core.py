@@ -1510,6 +1510,54 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertLess(p2, p3)
             self.assertIn("bản chi tiết hơn", out)
 
+    async def test_translate_chapter_writes_events_and_new_entities(self):
+        import asyncio
+        from tools.src.services.translator import translate_chapter
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            raw_dir = root / "raw"
+            trn_dir = root / "translated"
+            gdir.mkdir()
+            raw_dir.mkdir()
+            trn_dir.mkdir()
+            (gdir / "characters.md").write_text("# Characters\n", encoding="utf-8")
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "ENTITY_INDEX.md").write_text("# Index\n", encoding="utf-8")
+
+            raw_file = raw_dir / "chuong_001.txt"
+            raw_file.write_text("アメツは契約魔術で縛られていた。", encoding="utf-8")
+
+            class FakeAI:
+                config = {"glossary_mode": "full_cache"}
+                async def generate(self, sys_prompt, user_prompt, **kwargs):
+                    return (
+                        "# Chương 1: Mở đầu\n\n"
+                        "Ametsu bị trói buộc bởi Ma thuật khế ước.\n\n"
+                        "[CHAPTER_SUMMARY]\n"
+                        "- Ametsu nhận nhiệm vụ ám sát.\n"
+                        "- [NEW_ENTITIES]\n"
+                        "  - CHAR | Ametsu = アメツ | Nhân vật chính | Xưng hô: tôi\n"
+                        "  - TERM | Ma thuật khế ước = 契約魔術 | Ma thuật trói buộc nô lệ\n"
+                        "[/CHAPTER_SUMMARY]"
+                    )
+
+            sem = asyncio.Semaphore(1)
+            ok, ep, out_path, msg = await translate_chapter(
+                raw_file, srv_mod.NovelContext(root), FakeAI(), 1, sem, sandbox_if_exists=False
+            )
+            self.assertTrue(ok, msg)
+            self.assertTrue(out_path.exists())
+            ev_txt = (gdir / "events.md").read_text(encoding="utf-8")
+            chars_txt = (gdir / "characters.md").read_text(encoding="utf-8")
+            terms_txt = (gdir / "terms.md").read_text(encoding="utf-8")
+            self.assertIn("### Tập 1:", ev_txt)
+            self.assertIn("Ametsu nhận nhiệm vụ ám sát", ev_txt)
+            self.assertNotIn("[NEW_ENTITIES]", ev_txt)
+            self.assertIn("Ametsu", chars_txt)
+            self.assertIn("Ma thuật khế ước", terms_txt)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -825,6 +825,7 @@ async def translate_chapter(
                 }
                 g_hist = SnapshotHistory(novel.glossary_dir / ".history")
                 g_snap = g_hist.capture(f"Dịch Tập {chapter_num}", g_files)
+                clean_summary = _strip_entity_blocks_from_summary(summary_text)
                 if clean_summary:
                     events_file = novel.glossary_dir / "events.md"
                     entry = f"\n\n### Tập {chapter_num}:\n{clean_summary}\n"
@@ -838,8 +839,8 @@ async def translate_chapter(
                 apply_entity_updates_from_summary(novel, summary_text, source_label=f"Tập {chapter_num}")
                 auto_update_character_status(novel, chapter_num, summary_text or translated)
                 g_hist.discard_if_unchanged(g_snap, g_files)
-            except Exception:
-                pass
+            except Exception as g_err:
+                print(f"⚠️ Lỗi cập nhật Glossary sau dịch Tập {chapter_num}: {g_err}")
 
             # Lưu file dịch chuẩn markdown với slug tiếng Việt
             out_path = novel.translated_dir / out_name
