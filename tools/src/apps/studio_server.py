@@ -1095,20 +1095,23 @@ def _is_safe_glossary_md(filename: str) -> bool:
 
 
 def _iter_glossary_entity_files(gdir: Path) -> List[Path]:
-    """Quét động toàn bộ file .md thực thể trong thư mục glossary/ của dự án đang chọn."""
+    """Quét động toàn bộ file .md thực thể trong thư mục glossary/ của dự án đang chọn (luôn xếp events.md ở cuối)."""
     if not gdir.exists():
         return []
-    priority = ["characters.md", "factions_orgs.md", "events.md", "terms.md"]
+    priority = ["characters.md", "factions_orgs.md", "terms.md"]
     by_name = {
         p.name: p for p in gdir.iterdir()
         if p.is_file() and _is_safe_glossary_md(p.name) and p.name.lower() not in GLOSSARY_NON_ENTITY_FILES
     }
+    events_path = by_name.pop("events.md", None)
     ordered: List[Path] = []
     for pname in priority:
         if pname in by_name:
             ordered.append(by_name.pop(pname))
     for pname in sorted(by_name.keys()):
         ordered.append(by_name[pname])
+    if events_path is not None:
+        ordered.append(events_path)
     return ordered
 
 

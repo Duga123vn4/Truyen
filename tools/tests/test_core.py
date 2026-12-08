@@ -1097,6 +1097,7 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                 d_get = await r_get.json()
                 files_seen = {t["file"] for t in d_get["terms"]}
                 self.assertEqual(files_seen, {"characters.md", "factions_orgs.md", "events.md", "terms.md"})
+                self.assertEqual(d_get["terms"][-1]["file"], "events.md")
                 skill1 = next(t for t in d_get["terms"] if t["tag"] == "SKILL-001")
                 self.assertTrue(any(a["key"] == "Nhóm mục" and "KỸ NĂNG & MA PHÁP" in a["value"] for a in skill1["extra_attrs"]))
                 self.assertTrue(any(a["key"] == "Người sở hữu" and a["value"] == "Nhân Vật A" for a in skill1["extra_attrs"]))
