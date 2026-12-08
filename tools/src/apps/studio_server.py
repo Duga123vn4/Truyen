@@ -1268,6 +1268,7 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
         right2 = ""
         entity_status = ""
         updated_at = ""
+        needs_review = False
         extra_attrs: List[Dict[str, str]] = []
         if current_section:
             extra_attrs.append({"key": "Nhóm mục", "value": current_section, "origin": "section"})
@@ -1293,6 +1294,9 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             elif k in ("cơ_cấu", "hiệu_ứng", "hệ_quả"):
                 right2 = v
             elif k in ("trạng_thái_nhân_vật", "trạng_thái"):
+                if v.strip().lower() in ("chưa_duyệt", "chua_duyet", "unreviewed"):
+                    needs_review = True
+                    continue
                 mu = re.search(r'\(Cập nhật\s+([^)]+)\)', v, re.I)
                 if mu:
                     updated_at = mu.group(1).strip()
@@ -1353,6 +1357,7 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             "right2": right2,
             "entity_status": entity_status,
             "updated_at": updated_at,
+            "needs_review": needs_review,
             "extra_attrs": extra_attrs,
             "raw_md": blk.strip(),
             "current": name,
@@ -1852,6 +1857,10 @@ async def update_glossary_term(request: web.Request) -> web.Response:
 
         lines = old_blk.splitlines()
         lines[0] = new_header
+        lines = [
+            ln for ln in lines
+            if not re.match(r'^-\s*\*\*trạng_thái:\*\*\s*(?:chưa_duyệt|chua_duyet|unreviewed)\s*$', ln.strip(), re.I)
+        ]
         std_val = new_name if target_name == "characters.md" else f"『{new_name}』"
         lines = _upsert_md_field(lines, "tên_chuẩn", std_val)
         jp_key = "tên_gốc_jp" if (any("**tên_gốc_jp:**" in l.lower() for l in lines[1:]) or not any("**tên_gốc:**" in l.lower() for l in lines[1:])) else "tên_gốc"
@@ -1907,6 +1916,71 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         await state.log(f"Đã cập nhật [{tag}]: {old_name} -> {new_name}", "success")
         append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {old_name} -> {new_name}")
         return web.json_response({"success": True})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def approve_glossary_review(request: web.Request) -> web.Response:
+    """Đánh dấu đã duyệt các thẻ mới (gỡ cờ - **trạng_thái:** chưa_duyệt)."""
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        data = await request.json()
+        approve_all = bool(data.get("all", False))
+        items = data.get("items") if isinstance(data.get("items"), list) else []
+        targets_by_file: Dict[str, set] = {}
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            tag = str(it.get("tag") or "").strip().upper()
+            fname = str(it.get("file") or "").strip()
+            if tag:
+                targets_by_file.setdefault(fname or "*", set()).add(tag)
+
+        if not approve_all and not targets_by_file:
+            return web.json_response({"success": True, "approved": 0})
+
+        review_line_re = re.compile(r'(?m)^-\s*\*\*trạng_thái:\*\*\s*(?:chưa_duyệt|chua_duyet|unreviewed)\s*\r?\n?')
+        gdir = state.active_novel.glossary_dir
+        g_hist, g_files = _glossary_history(state.active_novel)
+        g_snap = g_hist.capture("Duyệt thẻ Glossary", g_files)
+        approved_count = 0
+
+        with _glossary_write_lock:
+            for fpath in _iter_glossary_entity_files(gdir):
+                if fpath.name == "events.md":
+                    continue
+                if not approve_all:
+                    allowed = targets_by_file.get(fpath.name, set()) | targets_by_file.get("*", set())
+                    if not allowed:
+                        continue
+                txt = fpath.read_text(encoding="utf-8")
+                if approve_all:
+                    new_txt, n = review_line_re.subn("", txt)
+                    if n > 0:
+                        fpath.write_text(new_txt, encoding="utf-8")
+                        approved_count += n
+                else:
+                    changed = False
+                    for tag in allowed:
+                        blk_pat = rf'(##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*)'
+                        m = re.search(blk_pat, txt, re.IGNORECASE)
+                        if m:
+                            old_blk = m.group(1)
+                            new_blk, n = review_line_re.subn("", old_blk)
+                            if n > 0:
+                                txt = txt.replace(old_blk, new_blk, 1)
+                                approved_count += n
+                                changed = True
+                    if changed:
+                        fpath.write_text(txt, encoding="utf-8")
+
+        if approved_count == 0:
+            g_hist.discard_if_unchanged(g_snap, g_files)
+        else:
+            append_glossary_changelog(state.active_novel.glossary_dir, "Duyệt thẻ mới", "update", f"✓ Đánh dấu đã duyệt {approved_count} thẻ mới")
+            await state.log(f"✓ Đã duyệt {approved_count} thẻ Glossary mới", "success")
+        return web.json_response({"success": True, "approved": approved_count})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
@@ -2576,6 +2650,7 @@ def make_app() -> web.Application:
     app.router.add_post("/api/glossary/term/add", add_glossary_term)
     app.router.add_post("/api/glossary/term/update", update_glossary_term)
     app.router.add_post("/api/glossary/term/delete", delete_glossary_term)
+    app.router.add_post("/api/glossary/review/approve", approve_glossary_review)
 
     app.router.add_post("/api/web/sync", sync_web)
     app.router.add_post("/api/git/sync", git_sync)

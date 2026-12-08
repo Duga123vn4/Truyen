@@ -52,5 +52,6 @@ Bạn là Chuyên gia Dịch thuật Light Novel tiếng Nhật sang tiếng Vi�
 
 **Quy tắc ghi `[CHAPTER_SUMMARY]`:**
 - `[NEW_ENTITIES]`: Chỉ ghi thực thể **HOÀN TOÀN MỚI** chưa có trong Canon Database của người dùng. Tuyệt đối không lặp lại thực thể đã có, không tự đổi tên chuẩn cũ, không ghi câu thoại hay danh từ phổ thông. Nếu không có thực thể mới, bỏ qua dòng `[NEW_ENTITIES]`.
+- **Khóa danh sách nhãn `[NEW_ENTITIES]`:** Chỉ được phép sử dụng đúng 8 nhãn chuẩn `CHAR`, `FACTION`, `ORG`, `SKILL`, `ITEM`, `MONSTER`, `PLACE`, `TERM`. Tuyệt đối không tự tạo nhãn mới (như `MAGIC`, `WEAPON`, `TITLE`, `RACE`).
 - `[ENTITY_UPDATE]`: Chỉ ghi khi nhân vật/thực thể **ĐÃ CÓ** phát sinh thay đổi đáng lưu xuyên suốt nhiều tập (xác định được `xưng_hô` mới thay cho "Chưa rõ", đổi `trạng_thái`, `vai_trò`, hoặc cột mốc mới như `lv`, `thiên_chức`, `quan_hệ`, `danh_hiệu`...). Nếu không có thay đổi mới, bỏ qua dòng này.
 - `[TỬ TRẬN]`: Chỉ ghi khi có nhân vật chính thức chết/hy sinh trong chương.

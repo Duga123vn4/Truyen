@@ -1329,6 +1329,51 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertIn("[SKILL-001] 『Giải trừ』 (解除)", terms_txt)
             self.assertNotIn("SKILL/TERM", terms_txt)
 
+    async def test_register_new_entities_normalizes_unknown_tags_and_review_flag(self):
+        from tools.src.services.translator import register_new_entities_from_summary
+        old_novel = srv_mod.state.active_novel
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            novel = srv_mod.NovelContext(root)
+            summary = (
+                "- [NEW_ENTITIES]\n"
+                "  - MAGIC | 『Pháo Ma Đạn Tất Diệt』 = 必滅魔弾砲 | Ma pháp mạnh\n"
+                "  - RACE | Long Tộc = 竜族 | Chủng tộc rồng cổ đại\n"
+            )
+            added = register_new_entities_from_summary(novel, summary, source_label="Tập 2")
+            self.assertEqual(added, 2)
+            terms_txt = (gdir / "terms.md").read_text(encoding="utf-8")
+            self.assertIn("## [SKILL-001] 『Pháo Ma Đạn Tất Diệt』 (必滅魔弾砲)", terms_txt)
+            self.assertIn("- **tên_chuẩn:** 『Pháo Ma Đạn Tất Diệt』", terms_txt)
+            self.assertNotIn("『『", terms_txt)
+            self.assertNotIn("MAGIC |", terms_txt)
+            self.assertIn("## [TERM-001] 『Long Tộc』 (竜族)", terms_txt)
+            self.assertIn("- **tên_chuẩn:** 『Long Tộc』", terms_txt)
+            self.assertNotIn("RACE |", terms_txt)
+            self.assertIn("[Phân loại: RACE]", terms_txt)
+            self.assertIn("- **trạng_thái:** chưa_duyệt", terms_txt)
+
+            try:
+                srv_mod.state.active_novel = novel
+                rg = await self.client.get("/api/glossary")
+                self.assertEqual(rg.status, 200)
+                dg = await rg.json()
+                self.assertEqual(len(dg["terms"]), 2)
+                self.assertTrue(all(t["needs_review"] for t in dg["terms"]))
+
+                ra = await self.client.post("/api/glossary/review/approve", json={"all": True})
+                self.assertEqual(ra.status, 200)
+                da = await ra.json()
+                self.assertEqual(da["approved"], 2)
+
+                rg2 = await self.client.get("/api/glossary")
+                dg2 = await rg2.json()
+                self.assertFalse(any(t["needs_review"] for t in dg2["terms"]))
+            finally:
+                srv_mod.state.active_novel = old_novel
+
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items
         from tools.src.services.glossary_scanner import _insert_ten_goc

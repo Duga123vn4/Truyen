@@ -152,22 +152,55 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
     from tools.src.services.reorganize_glossary import is_noise_term
     # entries: (kind, vi_name, jp_name, extra_parts)
     entries = []
-    valid_kinds = {"CHAR", "FACTION", "ORG", "SKILL", "ITEM", "MONSTER", "PLACE", "TERM"}
+    valid_kinds = {"CHAR", "FACTION", "SKILL", "ITEM", "MONSTER", "PLACE", "TERM"}
+    kind_aliases = {
+        "ORG": "FACTION",
+        "MAGIC": "SKILL",
+        "SPELL": "SKILL",
+        "WEAPON": "ITEM",
+        "EQUIPMENT": "ITEM",
+        "ARTIFACT": "ITEM",
+        "LOC": "PLACE",
+        "AREA": "PLACE",
+        "REGION": "PLACE",
+        "BEAST": "MONSTER",
+        "CREATURE": "MONSTER",
+    }
     for item in raw_items:
         if "=" not in item:
             continue
         kind = "TERM"
-        m_prefix = re.match(r'^([A-Za-z]+)(?:/[A-Za-z]+)?\s*[:|]\s*(.+)$', item)
-        if m_prefix and m_prefix.group(1).upper() in valid_kinds:
-            kind = m_prefix.group(1).upper()
-            if kind == "ORG":
-                kind = "FACTION"
+        unknown_tag_note = ""
+        # Bước 1: Tách tiền tố TAG | (hoặc TAG/TAG |) trước khi làm sạch tên
+        m_prefix = re.match(r'^\s*([A-Z0-9_-]+(?:/[A-Z0-9_-]+)?)\s*\|\s*(.+)$', item)
+        if not m_prefix:
+            m_prefix = re.match(r'^\s*([A-Za-z]+(?:/[A-Za-z]+)?)\s*:\s*(.+)$', item)
+        if m_prefix:
+            raw_tag = m_prefix.group(1).strip().upper()
+            primary_tag = raw_tag.split("/", 1)[0]
+            mapped_kind = kind_aliases.get(primary_tag, primary_tag)
             item = m_prefix.group(2).strip()
+            if mapped_kind in valid_kinds:
+                kind = mapped_kind
+            else:
+                kind = "TERM"
+                unknown_tag_note = f"[Phân loại: {raw_tag}]"
+
+        if "=" not in item:
+            continue
         vi, rest = item.split("=", 1)
         parts = [p.strip() for p in rest.split("|")]
-        jp_clean = parts[0].strip('『』*')
+        # Bước 2: Làm sạch dấu ngoặc lồng / thiếu ngoặc đóng sau khi đã tách tiền tố
+        jp_clean = re.sub(r'^[『』【】*\s]+|[『』【】*\s]+$', '', parts[0]).strip()
         extra = [p for p in parts[1:] if p]
-        vi_clean = re.sub(r'-(?:san|kun|chan|sama|dono|sensei)\b', '', vi.strip().strip('『』*'), flags=re.IGNORECASE).strip()
+        if unknown_tag_note:
+            if extra:
+                if unknown_tag_note not in extra[0]:
+                    extra[0] = f"{extra[0]} {unknown_tag_note}".strip()
+            else:
+                extra = [unknown_tag_note]
+        vi_no_bracket = re.sub(r'^[『』【】*\s]+|[『』【】*\s]+$', '', vi.strip()).strip()
+        vi_clean = re.sub(r'-(?:san|kun|chan|sama|dono|sensei)\b', '', vi_no_bracket, flags=re.IGNORECASE).strip()
         if len(vi_clean) >= 2 and len(jp_clean) >= 1 and not is_noise_term(vi_clean):
             entries.append((kind, vi_clean, jp_clean, extra))
     if not entries:
@@ -249,6 +282,7 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
                     f"- **tên_chuẩn:** {vi_name}",
                     f"- **tên_gốc:** {jp_name}",
                     "- **trạng_thái_nhân_vật:** CÒN SỐNG",
+                    "- **trạng_thái:** chưa_duyệt",
                 ]
                 if len(extra) >= 1:
                     lines.append(f"- **vai_trò:** {extra[0]}")
@@ -261,6 +295,7 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
                     f"## [{eid}] 『{vi_name}』 ({jp_name})",
                     f"- **tên_chuẩn:** 『{vi_name}』",
                     f"- **tên_gốc:** {jp_name}",
+                    "- **trạng_thái:** chưa_duyệt",
                 ]
                 if extra:
                     lines.append(f"- **mô_tả:** {extra[0]}")

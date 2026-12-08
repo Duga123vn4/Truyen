@@ -1071,6 +1071,11 @@
                   <option value="has_jp">Có tên JP</option>
                   <option value="no_jp">Thiếu tên JP</option>
                 </select>
+                <button type="button" id="glossary-filter-unreviewed-btn" onclick="toggleGlossaryUnreviewedFilter()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-1.5 transition" title="Lọc nhanh các thẻ mới AI vừa thêm chưa duyệt">
+                  <span>Thẻ mới chưa duyệt</span>
+                  <span id="glossary-unreviewed-count" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[10px] leading-none">0</span>
+                </button>
+                <button type="button" id="glossary-approve-all-btn" onclick="approveAllUnreviewedGlossary()" class="hidden px-2.5 py-1.5 text-xs border border-emerald-200 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium transition" title="Đánh dấu toàn bộ thẻ mới là đã duyệt">✓ Đánh dấu đã duyệt</button>
               </div>
             </div>
 
@@ -5079,14 +5084,21 @@
           : `<span class="text-xs text-amber-600 font-medium">Thiếu JP</span>`;
         const forbHtml = t.forbidden ? `<div class="text-[11px] text-rose-600 font-medium truncate" title="${escapeHtml(t.forbidden)}">Tránh: ${escapeHtml(t.forbidden)}</div>` : '';
         const noteHtml = t.note ? `<div class="text-xs text-slate-500 line-clamp-2 break-words" title="${escapeHtml(t.note)}">${escapeHtml(t.note)}</div>` : '';
+        const newBadge = t.needs_review
+          ? `<span class="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-medium align-middle">Mới</span>`
+          : '';
+        const approveBtn = t.needs_review
+          ? `<button onclick="event.stopPropagation(); approveGlossaryItems([{tag: '${escapeQuotes(t.tag || '')}', file: '${escapeQuotes(t.file || 'terms.md')}'}])" class="px-2 py-1 rounded border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs transition duration-150" title="Đánh dấu đã duyệt">✓ Duyệt</button>`
+          : '';
         tr.innerHTML = `
           <td class="py-2.5 px-3 font-mono text-xs text-slate-400 whitespace-nowrap">${escapeHtml(t.tag || 'TERM')}</td>
-          <td class="py-2.5 px-3 font-medium text-slate-900 break-words">${escapeHtml(t.name)}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-900 break-words">${escapeHtml(t.name)}${newBadge}</td>
           <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-slate-200 text-slate-600 text-[11px]">${escapeHtml(t.category)}</span></td>
           <td class="py-2.5 px-3">${jpHtml}</td>
           <td class="py-2.5 px-3">${forbHtml}${noteHtml || (!forbHtml ? '<span class="text-slate-400">—</span>' : '')}</td>
           <td class="py-2.5 px-3 text-right whitespace-nowrap" onclick="event.stopPropagation()">
             <div class="inline-flex items-center gap-1">
+              ${approveBtn}
               <button onclick="event.stopPropagation(); openEditTermModal('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs transition duration-150" title="Chỉnh sửa thẻ">Sửa</button>
               <button onclick="event.stopPropagation(); deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:border-rose-300 hover:text-rose-600 text-slate-500 text-xs transition duration-150" title="Xóa thẻ">Xóa</button>
             </div>
@@ -5484,11 +5496,52 @@
       }
     }
 
+    let glossaryUnreviewedOnly = false;
+
+    function toggleGlossaryUnreviewedFilter() {
+      glossaryUnreviewedOnly = !glossaryUnreviewedOnly;
+      const btn = document.getElementById('glossary-filter-unreviewed-btn');
+      if (btn) {
+        btn.classList.toggle('border-amber-400', glossaryUnreviewedOnly);
+        btn.classList.toggle('bg-amber-50', glossaryUnreviewedOnly);
+        btn.classList.toggle('text-amber-800', glossaryUnreviewedOnly);
+      }
+      filterGlossary();
+    }
+
+    async function approveGlossaryItems(items, approveAll = false) {
+      const res = await fetch('/api/glossary/review/approve', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(approveAll ? { all: true } : { items })
+      });
+      const data = await res.json();
+      if (data.success) {
+        if (approveAll && glossaryUnreviewedOnly) {
+          toggleGlossaryUnreviewedFilter();
+        }
+        loadGlossary();
+      } else {
+        alert(data.error || 'Không thể đánh dấu đã duyệt.');
+      }
+    }
+
+    function approveAllUnreviewedGlossary() {
+      approveGlossaryItems([], true);
+    }
+
     function filterGlossary() {
       const q = (document.getElementById('glossary-search').value || '').toLowerCase();
       const cat = (document.getElementById('glossary-filter-cat')?.value || '');
       const jpFilter = (document.getElementById('glossary-filter-jp')?.value || '');
+      const unreviewedTotal = glossaryData.filter(t => t.needs_review).length;
+      const unrevCntEl = document.getElementById('glossary-unreviewed-count');
+      if (unrevCntEl) unrevCntEl.innerText = String(unreviewedTotal);
+      const approveAllBtn = document.getElementById('glossary-approve-all-btn');
+      if (approveAllBtn) approveAllBtn.classList.toggle('hidden', unreviewedTotal === 0);
+
       const filtered = glossaryData.filter(t => {
+        if (glossaryUnreviewedOnly && !t.needs_review) return false;
         if (cat && t.category !== cat) return false;
         if (jpFilter === 'has_jp' && !t.jp_raw) return false;
         if (jpFilter === 'no_jp' && t.jp_raw) return false;
