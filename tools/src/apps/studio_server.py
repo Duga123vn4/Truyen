@@ -890,12 +890,120 @@ async def stop_task(request: web.Request) -> web.Response:
         return web.json_response({"success": True, "message": "Đã dừng tác vụ"})
     return web.json_response({"success": False, "message": "Không có tác vụ nào đang chạy"})
 
-def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
-    """Đọc các thẻ thực thể từ file markdown kèm tên gốc JP, từ cấm và mô tả ngắn."""
+def _parse_events_md_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
+    """Đọc các mốc sự kiện từ events.md (cả bảng Markdown đầu file lẫn khối ### Tập N:)."""
     if not fpath.exists():
         return []
     content = fpath.read_text(encoding="utf-8", errors="replace")
+    items: List[Dict[str, Any]] = []
+    seen_tags = set()
+
+    # 1. Table rows: | **Tập 196** | Summary | Chars | Place |
+    for raw_line in content.splitlines():
+        line = raw_line.strip()
+        if not line.startswith("|") or line.startswith("| Tập") or line.startswith("| :---"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        ep_cell = re.sub(r'\*+', '', cells[0]).strip()
+        m_ep = re.search(r'(\d+)', ep_cell)
+        if not m_ep:
+            continue
+        ep_num = m_ep.group(1)
+        tag = f"EVT-{ep_num}"
+        if tag in seen_tags:
+            continue
+        seen_tags.add(tag)
+        summary_raw = cells[1].replace("<br>", "\n").strip()
+        chars_raw = cells[2].strip() if len(cells) > 2 else ""
+        place_raw = cells[3].strip() if len(cells) > 3 else ""
+        first_bullet = re.sub(r'^[•\-\*]\s*', '', summary_raw.splitlines()[0]).strip() if summary_raw else ep_cell
+        title_short = first_bullet[:68] + ("..." if len(first_bullet) > 68 else "")
+        extra_attrs = [{"key": "Mốc tập", "value": ep_cell}]
+        if place_raw:
+            extra_attrs.append({"key": "Địa điểm", "value": place_raw})
+        if chars_raw:
+            extra_attrs.append({"key": "Nhân vật chính", "value": chars_raw})
+        items.append({
+            "tag": tag,
+            "name": f"{ep_cell} — {title_short}" if title_short else ep_cell,
+            "source": f"第{ep_num}話",
+            "jp_raw": f"第{ep_num}話",
+            "forbidden": "",
+            "edit_note": summary_raw,
+            "pronouns": chars_raw,
+            "right2": f"Nhân vật chính: {chars_raw}\nĐịa điểm: {place_raw}".strip() if (chars_raw or place_raw) else "",
+            "entity_status": "Đã kết thúc",
+            "updated_at": ep_cell,
+            "extra_attrs": extra_attrs,
+            "raw_md": line,
+            "current": ep_cell,
+            "proposed": ep_cell,
+            "category": "Sự kiện",
+            "file": fname,
+            "status": "approved",
+            "note": " • ".join(p for p in (place_raw, first_bullet[:80]) if p),
+        })
+
+    # 2. ### Tập N: blocks
+    for blk in re.split(r'(?=^###\s+Tập\s+\d+)', content, flags=re.M):
+        lines = blk.strip().splitlines()
+        if not lines:
+            continue
+        mh = re.match(r'^###\s+(Tập\s+(\d+))(?:\s*[:\-—]\s*(.*))?$', lines[0].strip(), re.I)
+        if not mh:
+            continue
+        ep_label = mh.group(1).strip()
+        ep_num = mh.group(2).strip()
+        custom_title = (mh.group(3) or "").strip()
+        tag = f"EVT-{ep_num}"
+        if tag in seen_tags:
+            continue
+        seen_tags.add(tag)
+        body_lines = [l.strip() for l in lines[1:] if l.strip()]
+        summary_raw = "\n".join(body_lines)
+        first_line = re.sub(r'^[•\-\*]\s*', '', body_lines[0]).strip() if body_lines else ""
+        title_short = custom_title or (first_line[:68] + ("..." if len(first_line) > 68 else ""))
+        items.append({
+            "tag": tag,
+            "name": f"{ep_label} — {title_short}" if title_short else ep_label,
+            "source": f"第{ep_num}話",
+            "jp_raw": f"第{ep_num}話",
+            "forbidden": "",
+            "edit_note": summary_raw,
+            "pronouns": "",
+            "right2": "",
+            "entity_status": "Đã kết thúc",
+            "updated_at": ep_label,
+            "extra_attrs": [{"key": "Mốc tập", "value": ep_label}],
+            "raw_md": blk.strip(),
+            "current": ep_label,
+            "proposed": ep_label,
+            "category": "Sự kiện",
+            "file": fname,
+            "status": "approved",
+            "note": first_line[:100] if first_line else ep_label,
+        })
+
+    return items
+
+
+def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
+    """Đọc các thẻ thực thể từ file markdown kèm tên gốc JP, từ cấm, trạng thái và thuộc tính mở rộng."""
+    if not fpath.exists():
+        return []
+    if fname == "events.md":
+        evt_items = _parse_events_md_cards(fpath, fname)
+        if evt_items:
+            return evt_items
+    content = fpath.read_text(encoding="utf-8", errors="replace")
     items = []
+    core_keys = {
+        "tên_chuẩn", "tên_gốc", "tên_gốc_jp", "tránh_dịch_thành",
+        "trạng_thái_nhân_vật", "trạng_thái", "cập_nhật_tại",
+        "mô_tả", "vai_trò", "xưng_hô_chi_tiết", "cơ_cấu", "hiệu_ứng", "hệ_quả"
+    }
     for blk in re.split(r'(?=^## \[)', content, flags=re.M):
         lines = blk.strip().splitlines()
         if not lines:
@@ -916,29 +1024,50 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
         forbidden = ""
         edit_note = ""
         pronouns = ""
+        right2 = ""
+        entity_status = ""
+        updated_at = ""
+        extra_attrs: List[Dict[str, str]] = []
         note_parts = []
         for ln in lines[1:]:
             fm = re.match(r'^-\s*\*\*([^:*]+):\*\*\s*(.+)$', ln.strip())
             if not fm:
                 continue
-            k, v = fm.group(1).strip().lower(), fm.group(2).strip()
+            raw_k = fm.group(1).strip()
+            k, v = raw_k.lower(), fm.group(2).strip()
             if k in ("tên_gốc", "tên_gốc_jp"):
                 jp_raw = v
             elif k == "tránh_dịch_thành":
                 forbidden = v
             elif k == "xưng_hô_chi_tiết":
                 pronouns = v
+                right2 = v
+            elif k in ("cơ_cấu", "hiệu_ứng", "hệ_quả"):
+                right2 = v
+            elif k in ("trạng_thái_nhân_vật", "trạng_thái"):
+                mu = re.search(r'\(Cập nhật\s+([^)]+)\)', v, re.I)
+                if mu:
+                    updated_at = mu.group(1).strip()
+                    entity_status = re.sub(r'\s*\(Cập nhật\s+[^)]+\)', '', v, flags=re.I).strip()
+                else:
+                    entity_status = v
+                if len(note_parts) < 2:
+                    note_parts.append(v[:80])
+            elif k == "cập_nhật_tại":
+                updated_at = v
             elif k == "mô_tả":
                 if not edit_note:
                     edit_note = v
+                elif fname == "characters.md":
+                    extra_attrs.append({"key": "Thông tin thêm", "value": v})
                 if len(note_parts) < 2:
                     note_parts.append(v[:80])
             elif k == "vai_trò":
                 edit_note = v
                 if len(note_parts) < 2:
                     note_parts.append(v[:80])
-            elif k == "trạng_thái_nhân_vật" and len(note_parts) < 2:
-                note_parts.append(v[:80])
+            else:
+                extra_attrs.append({"key": raw_k, "value": v})
 
         if not jp_raw:
             ms = re.search(r'\(([^)]+)\)', full_name)
@@ -950,6 +1079,8 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             cat = "Nhân vật"
         elif "FACTION" in tag_up or "ORG" in tag_up:
             cat = "Tổ chức"
+        elif "EVT" in tag_up:
+            cat = "Sự kiện"
         elif "SKILL" in tag_up:
             cat = "Kỹ năng"
         elif "ITEM" in tag_up:
@@ -961,6 +1092,9 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
         else:
             cat = "Thuật ngữ"
 
+        if not entity_status:
+            entity_status = "Hoạt động" if fname == "factions_orgs.md" else ("Canon" if fname == "terms.md" else "CÒN SỐNG")
+
         items.append({
             "tag": tag,
             "name": name,
@@ -969,6 +1103,11 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             "forbidden": forbidden,
             "edit_note": edit_note,
             "pronouns": pronouns,
+            "right2": right2,
+            "entity_status": entity_status,
+            "updated_at": updated_at,
+            "extra_attrs": extra_attrs,
+            "raw_md": blk.strip(),
             "current": name,
             "proposed": name if "CHAR" in tag_up else f"『{name}』",
             "category": cat,
@@ -986,13 +1125,13 @@ async def get_glossary(request: web.Request) -> web.Response:
 
     novel = state.active_novel
     terms = []
-    for fname in ("characters.md", "factions_orgs.md", "terms.md"):
+    for fname in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
         terms.extend(_parse_glossary_file_cards(novel.glossary_dir / fname, fname))
 
     return web.json_response({
         "novel": novel.name,
         "total_terms": len(terms),
-        "terms": terms[:2000]
+        "terms": terms[:5000]
     })
 
 def _glossary_history(novel: NovelContext) -> tuple:
@@ -1278,10 +1417,18 @@ async def add_glossary_term(request: web.Request) -> web.Response:
         raw_name = data.get("raw_name", "").strip()
         forbidden = data.get("forbidden", "").strip()
         note = data.get("note", "").strip()
+        pronouns = (data.get("pronouns") or data.get("right2") or "").strip()
+        entity_status = (data.get("entity_status") or "").strip()
+        updated_at = (data.get("updated_at") or "").strip()
+        extra_attrs = data.get("extra_attrs") if isinstance(data.get("extra_attrs"), list) else []
+        req_file = (data.get("file") or "").strip()
         if not vi_name:
             return web.json_response({"success": False, "error": "Tên tiếng Việt không được để trống"}, status=400)
 
-        target_name = "characters.md" if tag == "CHAR" else ("factions_orgs.md" if tag in ("FACTION", "ORG") else "terms.md")
+        if req_file in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
+            target_name = req_file
+        else:
+            target_name = "characters.md" if tag == "CHAR" else ("factions_orgs.md" if tag in ("FACTION", "ORG") else ("events.md" if tag == "EVT" else "terms.md"))
         target_file = state.active_novel.glossary_dir / target_name
         g_hist, g_files = _glossary_history(state.active_novel)
         g_hist.capture(f"Thêm [{tag}] {vi_name}", g_files)
@@ -1289,25 +1436,53 @@ async def add_glossary_term(request: web.Request) -> web.Response:
         nums = [int(n) for n in re.findall(rf'\[{re.escape(tag)}-(\d+)\]', existing)]
         eid = f"{tag}-{(max(nums) + 1) if nums else 1:03d}"
 
-        if tag == "CHAR":
+        if target_name == "events.md":
+            m_ep = re.search(r'(\d+)', updated_at or vi_name)
+            ep_num = m_ep.group(1) if m_ep else str((max([int(x) for x in re.findall(r'Tập\s+(\d+)', existing)] or [0]) + 1))
+            eid = f"EVT-{ep_num}"
+            bullet_lines = [f"- {ln.strip().lstrip('-• ')}" for ln in note.splitlines() if ln.strip()] or [f"- {vi_name}"]
+            entry = f"\n### Tập {ep_num}:\n" + "\n".join(bullet_lines) + "\n"
+        elif tag == "CHAR" or target_name == "characters.md":
             raw_part = f" ({raw_name})" if raw_name else ""
             entry = f"\n## [{eid}] {vi_name}{raw_part}\n- **tên_chuẩn:** {vi_name}\n"
             if raw_name:
-                entry += f"- **tên_gốc:** {raw_name}\n"
+                entry += f"- **tên_gốc_jp:** {raw_name}\n"
             if forbidden:
                 entry += f"- **tránh_dịch_thành:** {forbidden}\n"
-            entry += "- **trạng_thái_nhân_vật:** CÒN SỐNG\n"
+            st_val = entity_status or "CÒN SỐNG"
+            if updated_at:
+                st_val = f"{st_val} (Cập nhật {updated_at})"
+            entry += f"- **trạng_thái_nhân_vật:** {st_val}\n"
             if note:
-                entry += f"- **mô_tả:** {note}\n"
+                entry += f"- **vai_trò:** {note}\n"
+            if pronouns:
+                entry += f"- **xưng_hô_chi_tiết:** {pronouns}\n"
+            for attr in extra_attrs:
+                ak = str(attr.get("key", "")).strip()
+                av = str(attr.get("value", "")).strip()
+                if ak and av:
+                    entry += f"- **{ak}:** {av}\n"
         else:
             raw_part = f" ({raw_name})" if raw_name else ""
             entry = f"\n## [{eid}] 『{vi_name}』{raw_part}\n- **tên_chuẩn:** 『{vi_name}』\n"
             if raw_name:
-                entry += f"- **tên_gốc:** {raw_name}\n"
+                entry += f"- **tên_gốc_jp:** {raw_name}\n"
             if forbidden:
                 entry += f"- **tránh_dịch_thành:** {forbidden}\n"
+            if entity_status:
+                entry += f"- **trạng_thái:** {entity_status}\n"
+            if updated_at:
+                entry += f"- **cập_nhật_tại:** {updated_at}\n"
             if note:
                 entry += f"- **mô_tả:** {note}\n"
+            if pronouns:
+                r2_key = "cơ_cấu" if target_name == "factions_orgs.md" else "hiệu_ứng"
+                entry += f"- **{r2_key}:** {pronouns}\n"
+            for attr in extra_attrs:
+                ak = str(attr.get("key", "")).strip()
+                av = str(attr.get("value", "")).strip()
+                if ak and av:
+                    entry += f"- **{ak}:** {av}\n"
 
         target_file.write_text(existing.rstrip() + "\n" + entry, encoding="utf-8")
         from tools.src.services.reorganize_glossary import rebuild_entity_index
@@ -1340,7 +1515,7 @@ def _upsert_md_field(lines: List[str], field_key: str, value: Optional[str]) -> 
 
 
 async def update_glossary_term(request: web.Request) -> web.Response:
-    """Sửa đầy đủ tên chuẩn, tên gốc JP, từ tránh dịch, ghi chú/vai trò và xưng hô của 1 thẻ thực thể."""
+    """Sửa đầy đủ tên chuẩn, tên gốc JP, từ tránh dịch, ghi chú/vai trò, xưng hô và thuộc tính mở rộng của 1 thẻ."""
     if not state.active_novel:
         return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
 
@@ -1352,9 +1527,13 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         raw_name = data.get("raw_name")
         forbidden = data.get("forbidden")
         note = data.get("note")
-        pronouns = data.get("pronouns")
+        pronouns = data.get("pronouns") if data.get("pronouns") is not None else data.get("right2")
+        entity_status = data.get("entity_status")
+        updated_at = data.get("updated_at")
+        extra_attrs = data.get("extra_attrs") if isinstance(data.get("extra_attrs"), list) else None
+        removed_attr_keys = data.get("removed_attr_keys") if isinstance(data.get("removed_attr_keys"), list) else []
         target_name = data.get("file", "terms.md").strip()
-        if target_name not in ("characters.md", "factions_orgs.md", "terms.md"):
+        if target_name not in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
             target_name = "terms.md"
         if not tag or not new_name:
             return web.json_response({"success": False, "error": "Thiếu mã thẻ hoặc tên mới"}, status=400)
@@ -1364,11 +1543,43 @@ async def update_glossary_term(request: web.Request) -> web.Response:
             return web.json_response({"success": False, "error": f"Không tìm thấy {target_name}"}, status=404)
 
         content = fpath.read_text(encoding="utf-8")
+        g_hist, g_files = _glossary_history(state.active_novel)
+
+        if target_name == "events.md" and tag.upper().startswith("EVT-"):
+            ep_num = tag.split("-", 1)[1].strip()
+            row_pat = re.compile(rf'(^\|\s*\*\*Tập\s+{re.escape(ep_num)}\*\*\s*\|[^\n]*$)', re.M)
+            blk_pat = re.compile(rf'(^###\s+Tập\s+{re.escape(ep_num)}\b[^\n]*(?:\n(?!###\s+Tập\s+|\|\s*\*\*Tập).*)*)', re.M)
+            rm = row_pat.search(content)
+            bm = blk_pat.search(content)
+            if rm:
+                g_hist.capture(f"Sửa [{tag}] {new_name}", g_files)
+                old_row = rm.group(1)
+                cells = [c.strip() for c in old_row.strip("|").split("|")]
+                ep_cell = cells[0] if cells else f"**Tập {ep_num}**"
+                summary_html = "<br>".join(l.strip() for l in (note or "").splitlines() if l.strip())
+                chars_val = next((str(a.get("value", "")).strip() for a in (extra_attrs or []) if str(a.get("key", "")).lower().startswith("nhân vật")), cells[2] if len(cells) > 2 else "")
+                place_val = next((str(a.get("value", "")).strip() for a in (extra_attrs or []) if "địa điểm" in str(a.get("key", "")).lower()), cells[3] if len(cells) > 3 else "")
+                new_row = f"| {ep_cell} | {summary_html} | {chars_val} | {place_val} |"
+                content = content.replace(old_row, new_row, 1)
+                fpath.write_text(content, encoding="utf-8")
+                await state.log(f"Đã cập nhật [{tag}] trong events.md", "success")
+                append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {new_name}")
+                return web.json_response({"success": True})
+            elif bm:
+                g_hist.capture(f"Sửa [{tag}] {new_name}", g_files)
+                old_blk = bm.group(1).rstrip()
+                bullet_lines = [f"- {l.strip().lstrip('-• ')}" for l in (note or "").splitlines() if l.strip()]
+                new_blk = f"### Tập {ep_num}:\n" + "\n".join(bullet_lines)
+                content = content.replace(old_blk, new_blk, 1)
+                fpath.write_text(content, encoding="utf-8")
+                await state.log(f"Đã cập nhật [{tag}] trong events.md", "success")
+                append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {new_name}")
+                return web.json_response({"success": True})
+
         blk_pat = rf'(##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*)'
         m = re.search(blk_pat, content)
         if not m:
             return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
-        g_hist, g_files = _glossary_history(state.active_novel)
         g_hist.capture(f"Sửa [{tag}] {new_name}", g_files)
 
         old_blk = m.group(1).rstrip()
@@ -1383,13 +1594,36 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         lines[0] = new_header
         std_val = new_name if target_name == "characters.md" else f"『{new_name}』"
         lines = _upsert_md_field(lines, "tên_chuẩn", std_val)
-        lines = _upsert_md_field(lines, "tên_gốc", raw_name)
+        jp_key = "tên_gốc_jp" if (any("**tên_gốc_jp:**" in l.lower() for l in lines[1:]) or not any("**tên_gốc:**" in l.lower() for l in lines[1:])) else "tên_gốc"
+        lines = _upsert_md_field(lines, jp_key, raw_name)
         lines = _upsert_md_field(lines, "tránh_dịch_thành", forbidden)
+        if entity_status is not None or updated_at is not None:
+            if target_name == "characters.md":
+                st = (entity_status or "").strip()
+                up = (updated_at or "").strip()
+                combined_st = f"{st} (Cập nhật {up})".strip() if (st and up) else (st or (f"(Cập nhật {up})" if up else ""))
+                lines = _upsert_md_field(lines, "trạng_thái_nhân_vật", combined_st)
+            else:
+                if entity_status is not None:
+                    lines = _upsert_md_field(lines, "trạng_thái", entity_status)
+                if updated_at is not None:
+                    lines = _upsert_md_field(lines, "cập_nhật_tại", updated_at)
         if note is not None:
             note_key = "vai_trò" if (target_name == "characters.md" and any("**vai_trò:**" in l.lower() for l in lines[1:])) else "mô_tả"
             lines = _upsert_md_field(lines, note_key, note)
-        if target_name == "characters.md":
-            lines = _upsert_md_field(lines, "xưng_hô_chi_tiết", pronouns)
+        if pronouns is not None:
+            r2_key = "xưng_hô_chi_tiết" if target_name == "characters.md" else ("cơ_cấu" if target_name == "factions_orgs.md" else "hiệu_ứng")
+            lines = _upsert_md_field(lines, r2_key, pronouns)
+        for rk in removed_attr_keys:
+            rk_clean = str(rk).strip()
+            if rk_clean:
+                lines = _upsert_md_field(lines, rk_clean, "")
+        if extra_attrs is not None:
+            for attr in extra_attrs:
+                ak = str(attr.get("key", "")).strip()
+                av = str(attr.get("value", "")).strip()
+                if ak:
+                    lines = _upsert_md_field(lines, ak, av)
 
         new_blk = "\n".join(lines)
         content = content.replace(old_blk, new_blk, 1)
@@ -1397,14 +1631,14 @@ async def update_glossary_term(request: web.Request) -> web.Response:
 
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
-        await state.log(f"✏️ Đã cập nhật [{tag}]: {old_name} -> {new_name}", "success")
+        await state.log(f"Đã cập nhật [{tag}]: {old_name} -> {new_name}", "success")
         append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {old_name} -> {new_name}")
         return web.json_response({"success": True})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
 async def delete_glossary_term(request: web.Request) -> web.Response:
-    """Xóa 1 thẻ thực thể khỏi characters.md hoặc terms.md."""
+    """Xóa 1 thẻ thực thể khỏi characters.md, factions_orgs.md, events.md hoặc terms.md."""
     if not state.active_novel:
         return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
 
@@ -1412,7 +1646,7 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
         data = await request.json()
         tag = data.get("tag", "").strip()
         target_name = data.get("file", "terms.md").strip()
-        if target_name not in ("characters.md", "factions_orgs.md", "terms.md"):
+        if target_name not in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
             target_name = "terms.md"
         if not tag:
             return web.json_response({"success": False, "error": "Thiếu mã thẻ cần xóa"}, status=400)
@@ -1422,8 +1656,14 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
             return web.json_response({"success": False, "error": f"Không tìm thấy {target_name}"}, status=404)
 
         content = fpath.read_text(encoding="utf-8")
-        blk_pat = rf'\n*##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*\n*'
-        new_content, count = re.subn(blk_pat, "\n\n", content, count=1)
+        if target_name == "events.md" and tag.upper().startswith("EVT-"):
+            ep_num = tag.split("-", 1)[1].strip()
+            new_content, count = re.subn(rf'\n?^\|\s*\*\*Tập\s+{re.escape(ep_num)}\*\*\s*\|[^\n]*$', "", content, count=1, flags=re.M)
+            if count == 0:
+                new_content, count = re.subn(rf'\n*^###\s+Tập\s+{re.escape(ep_num)}\b[^\n]*(?:\n(?!###\s+Tập\s+|\|\s*\*\*Tập).*)*\n*', "\n\n", content, count=1, flags=re.M)
+        else:
+            blk_pat = rf'\n*##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*\n*'
+            new_content, count = re.subn(blk_pat, "\n\n", content, count=1)
         if count == 0:
             return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
 

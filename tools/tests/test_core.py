@@ -1051,6 +1051,84 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             finally:
                 srv_mod.state.active_novel = old_novel
 
+    async def test_glossary_four_files_and_extra_attrs_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            novel_dir = Path(tmp) / "TestNovel"
+            gdir = novel_dir / "glossary"
+            gdir.mkdir(parents=True)
+            (gdir / "characters.md").write_text(
+                "## [CHAR-001] Nhân Vật A\n"
+                "- **tên_chuẩn:** Nhân Vật A\n"
+                "- **tên_gốc_jp:** キャラA\n"
+                "- **trạng_thái_nhân_vật:** CÒN SỐNG (Cập nhật Tập 10)\n"
+                "- **vai_trò:** Thành viên Lớp 1-A\n"
+                "- **thiên_chức:** 『Kiếm Sĩ』\n"
+                "- **xưng_hô_chi_tiết:** Xưng tôi - gọi cậu.\n",
+                encoding="utf-8",
+            )
+            (gdir / "factions_orgs.md").write_text(
+                "## [FACTION-001] 『Hội B』\n"
+                "- **tên_chuẩn:** 『Hội B』\n"
+                "- **tên_gốc_jp:** ギルドB\n"
+                "- **mô_tả:** Tổ chức bảo hộ.\n",
+                encoding="utf-8",
+            )
+            (gdir / "events.md").write_text(
+                "| Tập | Tóm Tắt Diễn Biến Cốt Truyện Trọng Tâm | Nhân Vật Chính | Địa Điểm / Chiến Tuyến |\n"
+                "| :---: | :--- | :--- | :--- |\n"
+                "| **Tập 12** | • Trận chiến mở màn. | Nhân Vật A | Rừng X |\n",
+                encoding="utf-8",
+            )
+            (gdir / "terms.md").write_text(
+                "## [SKILL-001] 『Trảm Kích』\n"
+                "- **tên_chuẩn:** 『Trảm Kích』\n"
+                "- **tên_gốc_jp:** 斬撃\n"
+                "- **mô_tả:** Đòn chém nhanh.\n",
+                encoding="utf-8",
+            )
+
+            novel = srv_mod.NovelContext(novel_dir)
+            old_novel = srv_mod.state.active_novel
+            srv_mod.state.active_novel = novel
+            try:
+                r_get = await self.client.get("/api/glossary")
+                self.assertEqual(r_get.status, 200)
+                d_get = await r_get.json()
+                files_seen = {t["file"] for t in d_get["terms"]}
+                self.assertEqual(files_seen, {"characters.md", "factions_orgs.md", "events.md", "terms.md"})
+                char1 = next(t for t in d_get["terms"] if t["tag"] == "CHAR-001")
+                self.assertEqual(char1["entity_status"], "CÒN SỐNG")
+                self.assertEqual(char1["updated_at"], "Tập 10")
+                self.assertTrue(any(a["key"] == "thiên_chức" and a["value"] == "『Kiếm Sĩ』" for a in char1["extra_attrs"]))
+
+                r_upd = await self.client.post("/api/glossary/term/update", json={
+                    "tag": "CHAR-001",
+                    "file": "characters.md",
+                    "old_name": "Nhân Vật A",
+                    "new_name": "Nhân Vật A",
+                    "raw_name": "キャラA / エー",
+                    "forbidden": "Nhân Vật B",
+                    "note": "Đội trưởng Lớp 1-A",
+                    "pronouns": "Xưng ta - gọi ngươi.",
+                    "entity_status": "CÒN SỐNG",
+                    "updated_at": "Tập 25",
+                    "extra_attrs": [
+                        {"key": "thiên_chức", "value": "『Đại Kiếm Sĩ』"},
+                        {"key": "tổ_chức", "value": "『Hội B』"},
+                    ],
+                    "removed_attr_keys": [],
+                })
+                self.assertEqual(r_upd.status, 200)
+                self.assertTrue((await r_upd.json())["success"])
+
+                char_md = (gdir / "characters.md").read_text(encoding="utf-8")
+                self.assertIn("CÒN SỐNG (Cập nhật Tập 25)", char_md)
+                self.assertIn("- **tổ_chức:** 『Hội B』", char_md)
+                self.assertIn("- **thiên_chức:** 『Đại Kiếm Sĩ』", char_md)
+                self.assertTrue((gdir / "ENTITY_INDEX.md").exists())
+            finally:
+                srv_mod.state.active_novel = old_novel
+
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items
         from tools.src.services.glossary_scanner import _insert_ten_goc

@@ -1045,6 +1045,7 @@
                   <option value="Vật phẩm">Vật phẩm</option>
                   <option value="Ma thú">Ma thú</option>
                   <option value="Địa danh">Địa danh</option>
+                  <option value="Sự kiện">Sự kiện</option>
                   <option value="Thuật ngữ">Thuật ngữ</option>
                 </select>
                 <select id="glossary-filter-jp" onchange="filterGlossary()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
@@ -1615,45 +1616,183 @@
     </div>
   </div>
 
-  <!-- EDIT TERM MODAL -->
-  <div id="edit-term-modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-5 space-y-4 border border-slate-200">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <div class="font-bold text-sm text-slate-800 flex items-center space-x-1.5">
-          <span>✏️</span>
-          <span>Chỉnh Sửa Thẻ Glossary</span>
-          <span id="edit-term-badge" class="text-[11px] font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">TERM</span>
+  <!-- EDIT / DETAIL TERM MODAL (2-COLUMN NEUTRAL OBSIDIAN) -->
+  <div id="edit-term-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center z-50 p-4" onclick="if(event.target===this) closeEditTermModal()">
+    <div class="w-full max-w-[920px] max-h-[90vh] bg-white dark:bg-[#111216] border border-slate-200 dark:border-[#2E323C] rounded-xl shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true">
+      <input type="hidden" id="edit-term-tag">
+      <input type="hidden" id="edit-term-file">
+      <input type="hidden" id="edit-term-old-name">
+      <input type="hidden" id="edit-term-raw">
+      <input type="hidden" id="edit-term-forbidden">
+
+      <!-- 2-Tier Compact Header -->
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-[#23262E] bg-slate-50/70 dark:bg-[#111216] space-y-2 shrink-0">
+        <!-- Row 1: Title + ID Pill + Category + Source File + Pinned Close -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center flex-wrap gap-2 min-w-0">
+            <h3 id="glossary-modal-heading" class="text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] whitespace-nowrap">Chi Tiết Thẻ Glossary</h3>
+            <span id="edit-term-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[#3B82F6]/15 text-[#3B82F6] dark:text-[#60A5FA] border border-[#3B82F6]/40">TERM</span>
+            <span id="glossary-modal-cat-pill" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-[#16181D] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#23262E]">Thuật ngữ</span>
+            <select id="glossary-modal-cat-select" onchange="onGlossaryModalCatChange(this.value)" class="hidden px-2 py-0.5 rounded-md text-[11px] font-medium bg-white dark:bg-[#16181D] text-slate-800 dark:text-[#F3F4F6] border border-slate-300 dark:border-[#2E323C] focus:outline-none focus:border-[#3B82F6]">
+              <option value="CHAR">Nhân vật (characters.md)</option>
+              <option value="FACTION">Thế lực / Tổ chức (factions_orgs.md)</option>
+              <option value="EVT">Sự kiện (events.md)</option>
+              <option value="SKILL">Kỹ năng (terms.md)</option>
+              <option value="ITEM">Vật phẩm / Bảo vật (terms.md)</option>
+              <option value="MONSTER">Ma thú (terms.md)</option>
+              <option value="PLACE">Địa danh (terms.md)</option>
+              <option value="TERM">Thuật ngữ chung (terms.md)</option>
+            </select>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-white dark:bg-[#0A0B0E] text-slate-500 dark:text-[#9CA3AF] border border-slate-200 dark:border-[#23262E] inline-flex items-center gap-1">
+              <svg class="icon-16 text-slate-400" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="glossary-modal-source-name">terms.md</span>
+            </span>
+          </div>
+          <button type="button" onclick="closeEditTermModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#1E2128] transition duration-150 shrink-0" title="Đóng (Esc)">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
         </div>
-        <button onclick="closeEditTermModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold">✕</button>
+
+        <!-- Row 2: Back Stack + Segmented View Toggle + Card Nav -->
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-glossary-jump-back" onclick="jumpBackGlossaryHistory()" class="hidden px-2.5 py-1 rounded-lg bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-[#3B82F6] dark:text-[#60A5FA] text-[11px] font-medium flex items-center gap-1 transition duration-150">
+              <svg class="icon-16" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              <span class="btn-label">Quay lại thẻ trước</span>
+            </button>
+            <div id="glossary-seg-wrap" class="inline-flex items-center p-0.5 rounded-lg bg-slate-200/70 dark:bg-[#0A0B0E] border border-slate-200 dark:border-[#23262E]">
+              <button type="button" id="glossary-seg-detail" onclick="setGlossaryModalView('detail')" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-[#1E2128] text-slate-900 dark:text-[#F3F4F6] transition duration-150">Thẻ chi tiết</button>
+              <button type="button" id="glossary-seg-markdown" onclick="setGlossaryModalView('markdown')" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition duration-150">Mã nguồn .md</button>
+            </div>
+          </div>
+
+          <div id="glossary-nav-cluster" class="inline-flex items-center rounded-lg bg-white dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] overflow-hidden">
+            <button type="button" onclick="navigateGlossaryModal(-1)" class="px-2 py-1 text-[11px] text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#1E2128] flex items-center gap-1 transition duration-150" title="Thẻ trước (Alt + ↑)">
+              <svg class="icon-16" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+              <span class="btn-label">Trước</span>
+            </button>
+            <span id="glossary-nav-counter" class="px-2.5 py-1 text-[11px] font-mono text-slate-500 dark:text-[#9CA3AF] border-x border-slate-200 dark:border-[#23262E] bg-slate-50 dark:bg-[#111216]">1 / 1</span>
+            <button type="button" onclick="navigateGlossaryModal(1)" class="px-2 py-1 text-[11px] text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#1E2128] flex items-center gap-1 transition duration-150" title="Thẻ sau (Alt + ↓)">
+              <span class="btn-label">Sau</span>
+              <svg class="icon-16" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="space-y-3 text-xs">
-        <input type="hidden" id="edit-term-tag">
-        <input type="hidden" id="edit-term-file">
-        <input type="hidden" id="edit-term-old-name">
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Tên chuẩn (Hiển thị)</label>
-          <input type="text" id="edit-term-vi" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-medium">
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-5 bg-white dark:bg-[#111216]">
+        <!-- 2-Column Detail View -->
+        <div id="glossary-body-detail" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Left Column (5 cols) -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Tên chuẩn (Hiển thị)</label>
+              <div id="glossary-view-name" class="text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] px-0.5 py-1"></div>
+              <input type="text" id="edit-term-vi" placeholder="Nhập tên chuẩn..." class="hidden w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs font-medium text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Tên gốc (JP / Raw)</label>
+                <button type="button" onclick="suggestGlossaryRawInModal()" class="px-2 py-0.5 rounded bg-slate-50 dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-[11px] text-[#3B82F6] dark:text-[#60A5FA] font-medium flex items-center gap-1 transition duration-150">
+                  <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span class="btn-label">Gợi ý từ Raw</span>
+                </button>
+              </div>
+              <div id="glossary-jp-chips" class="flex flex-wrap gap-1.5"></div>
+              <input type="text" id="glossary-jp-chip-input" placeholder="Nhập tên gốc JP rồi nhấn Enter..." onkeydown="onGlossaryModalChipKey(event, 'jp')" class="hidden w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs font-jp font-mono text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Tránh dịch thành (Auto-Audit)</label>
+              <div id="glossary-forbidden-chips" class="flex flex-wrap gap-1.5"></div>
+              <input type="text" id="glossary-forbidden-chip-input" placeholder="Nhập cụm tránh dịch rồi nhấn Enter..." onkeydown="onGlossaryModalChipKey(event, 'forbidden')" class="hidden w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Trạng thái</label>
+                <div id="glossary-view-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-50 dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] text-slate-700 dark:text-[#D1D5DB]">
+                  <span id="glossary-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span id="glossary-status-text">CÒN SỐNG</span>
+                </div>
+                <input type="text" id="glossary-edit-status" placeholder="VD: CÒN SỐNG" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+              </div>
+              <div class="space-y-1">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Cập nhật tại</label>
+                <div id="glossary-view-updated" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-slate-50 dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] text-slate-500 dark:text-[#9CA3AF]">—</div>
+                <input type="text" id="glossary-edit-updated" placeholder="VD: Tập 205" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs font-mono text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-[#23262E]">
+              <div class="flex items-center justify-between">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Thuộc tính mở rộng</label>
+                <button type="button" id="btn-glossary-add-attr" onclick="addGlossaryDynamicAttrRow()" class="hidden px-2 py-0.5 rounded bg-slate-50 dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-[11px] text-[#3B82F6] dark:text-[#60A5FA] font-medium flex items-center gap-1 transition duration-150">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  <span class="btn-label">Thêm thuộc tính</span>
+                </button>
+              </div>
+              <div id="glossary-attrs-wrap" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Right Column (7 cols) -->
+          <div class="md:col-span-7 space-y-4 md:border-l md:border-slate-200 dark:md:border-[#23262E] md:pl-5">
+            <div class="space-y-1.5">
+              <label id="glossary-right-label-1" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Ghi chú / Vai trò</label>
+              <div id="glossary-view-right-1" class="p-3 rounded-lg bg-slate-50 dark:bg-[#16181D]/60 border border-slate-200 dark:border-[#23262E] text-xs leading-relaxed text-slate-700 dark:text-[#E5E7EB] whitespace-pre-wrap select-text"></div>
+              <textarea id="edit-term-note" rows="4" spellcheck="false" placeholder="Mô tả ngắn, vai trò hoặc ngữ cảnh..." class="hidden w-full p-3 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs leading-relaxed text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]"></textarea>
+            </div>
+
+            <div id="edit-term-pronouns-wrap" class="space-y-1.5">
+              <label id="glossary-right-label-2" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Xưng hô chi tiết</label>
+              <div id="glossary-view-right-2" class="p-3.5 rounded-lg bg-slate-50 dark:bg-[#16181D]/60 border border-slate-200 dark:border-[#23262E] text-xs leading-relaxed text-slate-700 dark:text-[#E5E7EB] min-h-[210px] whitespace-pre-wrap select-text"></div>
+              <textarea id="edit-term-pronouns" rows="10" spellcheck="false" placeholder="Nội dung chi tiết..." class="hidden w-full p-3 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs leading-relaxed text-slate-900 dark:text-[#F3F4F6] min-h-[220px] focus:outline-none focus:border-[#3B82F6]"></textarea>
+            </div>
+          </div>
         </div>
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Tên gốc (JP / Raw)</label>
-          <input type="text" id="edit-term-raw" placeholder="Ví dụ: 蒼真流 hoặc クー" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono">
-        </div>
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Tránh dịch thành (Auto-Audit sẽ cảnh báo nếu vi phạm)</label>
-          <input type="text" id="edit-term-forbidden" placeholder="Ví dụ: Souma Lưu, Cu (cách nhau bằng dấu phẩy)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-rose-400">
-        </div>
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Ghi chú / Vai trò</label>
-          <textarea id="edit-term-note" rows="2" spellcheck="false" placeholder="Mô tả ngắn, vai trò hoặc ngữ cảnh..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
-        </div>
-        <div id="edit-term-pronouns-wrap" class="hidden">
-          <label class="block font-medium text-slate-700 mb-1">Xưng hô chi tiết (Dành cho Nhân vật)</label>
-          <textarea id="edit-term-pronouns" rows="2" spellcheck="false" placeholder="Ví dụ: Với main xưng 'tôi' - gọi 'cậu'..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+
+        <!-- Raw Markdown Source View -->
+        <div id="glossary-body-markdown" class="hidden space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-500 dark:text-[#9CA3AF] font-mono">Đoạn Markdown nguyên bản trong <span id="glossary-md-filename" class="text-slate-800 dark:text-[#F3F4F6]">terms.md</span></span>
+            <button type="button" onclick="copyGlossaryMarkdownSource()" class="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-xs text-slate-700 dark:text-[#D1D5DB] font-medium flex items-center gap-1.5 transition duration-150">
+              <svg class="icon-16" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="btn-label" id="glossary-copy-md-label">Copy Markdown</span>
+            </button>
+          </div>
+          <pre id="glossary-markdown-code" class="p-4 rounded-xl bg-slate-900 obsidian-console text-xs font-mono leading-relaxed text-slate-200 dark:text-[#D1D5DB] overflow-x-auto whitespace-pre-wrap select-text"></pre>
         </div>
       </div>
-      <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100">
-        <button onclick="closeEditTermModal()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">Hủy</button>
-        <button onclick="saveEditedGlossaryTerm()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium shadow-sm transition">💾 Lưu Thay Đổi</button>
+
+      <!-- Footer -->
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-[#23262E] bg-slate-50/70 dark:bg-[#111216] flex items-center justify-between flex-wrap gap-2 shrink-0">
+        <div class="text-[11px] text-slate-400 dark:text-[#6B7280] flex items-center gap-2">
+          <span>Alt + ↑/↓ chuyển thẻ • Click chip JP để copy • Click thực thể để nhảy chéo</span>
+          <span id="glossary-modal-toast" class="hidden px-2 py-0.5 rounded bg-slate-100 dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] text-[#3B82F6] dark:text-[#60A5FA] font-medium"></span>
+        </div>
+
+        <div id="glossary-footer-view" class="flex items-center gap-2">
+          <button type="button" onclick="closeEditTermModal()" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-xs font-medium text-slate-700 dark:text-[#D1D5DB] transition duration-150">
+            <span class="btn-label">Đóng</span>
+          </button>
+          <button type="button" onclick="enableGlossaryModalEdit()" class="px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-medium text-white flex items-center gap-1.5 transition duration-150">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span class="btn-label">Chỉnh Sửa</span>
+          </button>
+        </div>
+
+        <div id="glossary-footer-edit" class="hidden flex items-center gap-2">
+          <button type="button" onclick="cancelGlossaryModalEdit()" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-xs font-medium text-slate-700 dark:text-[#D1D5DB] transition duration-150">
+            <span class="btn-label">Hủy</span>
+          </button>
+          <button type="button" onclick="saveEditedGlossaryTerm()" class="px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-medium text-white flex items-center gap-1.5 transition duration-150">
+            <svg class="icon-16" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span class="btn-label" id="glossary-save-btn-label">Lưu Thay Đổi</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -4715,12 +4854,84 @@
       refreshGlossaryHistory();
     }
 
+    let filteredGlossaryList = [];
+    let glossaryModalIdx = -1;
+    let glossaryModalIsEdit = false;
+    let glossaryModalIsCreate = false;
+    let glossaryModalViewTab = 'detail';
+    let glossaryJumpHistory = [];
+    let glossaryDraft = null;
+    let glossaryOriginalAttrKeys = [];
+
+    const GLOSSARY_LAYOUT_META = {
+      'characters.md': { right1: 'Ghi chú / Vai trò', right2: 'Xưng hô chi tiết' },
+      'factions_orgs.md': { right1: 'Bối cảnh & Mục tiêu', right2: 'Cơ cấu & Thành viên chủ chốt' },
+      'events.md': { right1: 'Diễn biến chính', right2: 'Hệ quả & Thực thể liên quan' },
+      'terms.md': { right1: 'Mô tả & Điều kiện', right2: 'Hiệu ứng & Giới hạn' }
+    };
+
+    function _splitGlossaryChips(rawStr) {
+      if (!rawStr) return [];
+      let s = String(rawStr).trim();
+      const parenM = s.match(/^[^(]*\(([^)]+)\)\s*$/);
+      if (parenM && /[\u3040-\u30ff\u4e00-\u9fff]/.test(parenM[1])) {
+        s = parenM[1];
+      }
+      return s.split(/[\/,;|]/).map(x => x.trim()).filter(Boolean);
+    }
+
+    function _joinGlossaryChips(arr, sep = ' / ') {
+      return (arr || []).map(x => String(x || '').trim()).filter(Boolean).join(sep);
+    }
+
+    function _glossaryStatusDotClass(statusText) {
+      const s = String(statusText || '').toLowerCase();
+      if (s.includes('chết') || s.includes('hủy') || s.includes('inactive')) return 'bg-rose-500';
+      if (s.includes('kết thúc') || s.includes('canon')) return 'bg-slate-400';
+      return 'bg-emerald-500';
+    }
+
+    function _showGlossaryModalToast(msg) {
+      const el = document.getElementById('glossary-modal-toast');
+      if (!el) return;
+      el.innerText = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._gModalToastTimer);
+      window._gModalToastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    function _linkifyGlossaryEntities(text, currentTag) {
+      let html = escapeHtml(text || '');
+      if (!text || !Array.isArray(glossaryData) || !glossaryData.length) return html;
+      const candidates = glossaryData
+        .filter(x => x.tag !== currentTag && x.name && x.name.length >= 4 && !x.name.startsWith('Tập '))
+        .sort((a, b) => b.name.length - a.name.length)
+        .slice(0, 120);
+      const placeholders = [];
+      candidates.forEach(item => {
+        const needle = escapeHtml(item.name);
+        if (!html.includes(needle)) return;
+        const idx = placeholders.length;
+        placeholders.push(
+          `<button type="button" onclick="jumpToGlossaryEntity('${escapeQuotes(item.tag)}', '${escapeQuotes(item.file || 'terms.md')}')" class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/35 text-[#3B82F6] dark:text-[#60A5FA] text-[11px] font-medium align-baseline transition duration-150" title="Nhảy sang [${escapeHtml(item.tag)}]">${needle}</button>`
+        );
+        html = html.split(needle).join(`@@GLINK_${idx}@@`);
+      });
+      placeholders.forEach((btnHtml, idx) => {
+        html = html.split(`@@GLINK_${idx}@@`).join(btnHtml);
+      });
+      return html;
+    }
+
     function renderGlossaryTable(terms) {
       const tbody = document.getElementById('glossary-tbody');
       tbody.innerHTML = '';
+      const activeItem = (!glossaryModalIsCreate && glossaryModalIdx >= 0) ? (filteredGlossaryList[glossaryModalIdx] || glossaryData[glossaryModalIdx]) : null;
       terms.forEach(t => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 transition text-slate-700';
+        const isSelected = activeItem && activeItem.tag === t.tag && activeItem.file === t.file && !document.getElementById('edit-term-modal')?.classList.contains('hidden');
+        tr.className = `cursor-pointer hover:bg-slate-50 transition text-slate-700 ${isSelected ? 'bg-slate-50 border-l-2 border-l-[#3B82F6]' : ''}`;
+        tr.onclick = () => openGlossaryDetailModal(t.tag || '', t.file || 'terms.md', false);
         const jpHtml = t.jp_raw
           ? `<span class="font-mono text-xs text-slate-800 line-clamp-2 break-words" title="${escapeHtml(t.jp_raw)}">${escapeHtml(t.jp_raw)}</span>`
           : `<span class="text-xs text-amber-600 font-medium">Thiếu JP</span>`;
@@ -4732,10 +4943,10 @@
           <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-slate-200 text-slate-600 text-[11px]">${escapeHtml(t.category)}</span></td>
           <td class="py-2.5 px-3">${jpHtml}</td>
           <td class="py-2.5 px-3">${forbHtml}${noteHtml || (!forbHtml ? '<span class="text-slate-400">—</span>' : '')}</td>
-          <td class="py-2.5 px-3 text-right whitespace-nowrap">
+          <td class="py-2.5 px-3 text-right whitespace-nowrap" onclick="event.stopPropagation()">
             <div class="inline-flex items-center gap-1">
-              <button onclick="openEditTermModal('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs transition duration-150" title="Chỉnh sửa thẻ">Sửa</button>
-              <button onclick="deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:border-rose-300 hover:text-rose-600 text-slate-500 text-xs transition duration-150" title="Xóa thẻ">Xóa</button>
+              <button onclick="event.stopPropagation(); openEditTermModal('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs transition duration-150" title="Chỉnh sửa thẻ">Sửa</button>
+              <button onclick="event.stopPropagation(); deleteGlossaryTerm('${escapeQuotes(t.tag || '')}', '${escapeQuotes(t.name || '')}', '${escapeQuotes(t.file || 'terms.md')}')" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:border-rose-300 hover:text-rose-600 text-slate-500 text-xs transition duration-150" title="Xóa thẻ">Xóa</button>
             </div>
           </td>
         `;
@@ -4743,57 +4954,357 @@
       });
     }
 
-    function openEditTermModal(tag, file) {
-      const item = glossaryData.find(t => t.tag === tag && t.file === file);
-      if (!item) return;
-      document.getElementById('edit-term-tag').value = item.tag || '';
-      document.getElementById('edit-term-file').value = item.file || 'terms.md';
-      document.getElementById('edit-term-old-name').value = item.name || '';
-      document.getElementById('edit-term-badge').innerText = `${item.tag} (${item.category})`;
-      document.getElementById('edit-term-vi').value = item.name || '';
-      document.getElementById('edit-term-raw').value = item.jp_raw || '';
-      document.getElementById('edit-term-forbidden').value = item.forbidden || '';
-      document.getElementById('edit-term-note').value = item.edit_note || '';
-      const prWrap = document.getElementById('edit-term-pronouns-wrap');
-      if (item.file === 'characters.md') {
-        prWrap.classList.remove('hidden');
-        document.getElementById('edit-term-pronouns').value = item.pronouns || '';
-      } else {
-        prWrap.classList.add('hidden');
-        document.getElementById('edit-term-pronouns').value = '';
+    function _renderGlossaryModalChips(wrapId, chips, kind) {
+      const wrap = document.getElementById(wrapId);
+      if (!wrap) return;
+      if (!chips.length && !glossaryModalIsEdit) {
+        wrap.innerHTML = '<span class="text-xs text-slate-400 italic">Chưa có</span>';
+        return;
       }
+      wrap.innerHTML = chips.map((val, idx) => {
+        const isForb = kind === 'forbidden';
+        const cls = isForb
+          ? 'bg-rose-500/10 border-rose-500/35 text-rose-600 dark:text-rose-300'
+          : 'bg-slate-50 dark:bg-[#16181D] border-slate-200 dark:border-[#2E323C] text-slate-800 dark:text-[#E5E7EB] hover:border-[#3B82F6]/60 font-jp font-mono';
+        const clickAttr = (!glossaryModalIsEdit && !isForb) ? `onclick="copyGlossaryChip('${escapeQuotes(val)}')"` : '';
+        const rmBtn = glossaryModalIsEdit
+          ? `<button type="button" onclick="removeGlossaryModalChip('${kind}', ${idx})" class="ml-1 text-slate-400 hover:text-slate-900 dark:hover:text-white leading-none" title="Xóa">×</button>`
+          : '';
+        return `<span ${clickAttr} class="inline-flex items-center px-2 py-0.5 rounded-md border text-xs ${(!glossaryModalIsEdit && !isForb) ? 'cursor-pointer' : ''} ${cls}" title="${(!glossaryModalIsEdit && !isForb) ? 'Click để copy nhanh' : ''}">${escapeHtml(val)}${rmBtn}</span>`;
+      }).join('');
+    }
+
+    function _renderGlossaryModalAttrs(attrs) {
+      const wrap = document.getElementById('glossary-attrs-wrap');
+      if (!wrap) return;
+      if (!attrs.length) {
+        wrap.innerHTML = '<div class="text-xs text-slate-400 italic">Không có thuộc tính mở rộng.</div>';
+        return;
+      }
+      if (!glossaryModalIsEdit) {
+        wrap.innerHTML = attrs.map(a => `
+          <div class="flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D]/60 border border-slate-200 dark:border-[#23262E] text-xs">
+            <span class="text-slate-500 dark:text-[#9CA3AF] shrink-0">${escapeHtml(a.key)}:</span>
+            <span class="text-slate-800 dark:text-[#E5E7EB] text-right break-words">${escapeHtml(a.value)}</span>
+          </div>
+        `).join('');
+      } else {
+        wrap.innerHTML = attrs.map((a, idx) => `
+          <div class="flex items-center gap-1.5">
+            <input type="text" value="${escapeHtml(a.key)}" onchange="glossaryDraft.attrs[${idx}].key = this.value" placeholder="Tên trường" class="w-1/3 px-2 py-1 rounded bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs text-slate-600 dark:text-[#9CA3AF] focus:outline-none focus:border-[#3B82F6]">
+            <input type="text" value="${escapeHtml(a.value)}" onchange="glossaryDraft.attrs[${idx}].value = this.value" placeholder="Giá trị" class="flex-1 px-2 py-1 rounded bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+            <button type="button" onclick="glossaryDraft.attrs.splice(${idx},1); _renderGlossaryModalAttrs(glossaryDraft.attrs);" class="p-1 rounded text-slate-400 hover:text-rose-500" title="Xóa thuộc tính">
+              <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function _renderGlossaryModal() {
+      const list = filteredGlossaryList.length ? filteredGlossaryList : glossaryData;
+      const item = glossaryModalIsEdit ? glossaryDraft : (list[glossaryModalIdx] || glossaryData[0]);
+      if (!item) return;
+
+      const file = item.file || 'terms.md';
+      const layoutMeta = GLOSSARY_LAYOUT_META[file] || GLOSSARY_LAYOUT_META['terms.md'];
+
+      document.getElementById('glossary-modal-heading').innerText = glossaryModalIsCreate ? 'Thêm Thẻ Glossary Mới' : 'Chi Tiết Thẻ Glossary';
+      document.getElementById('edit-term-tag').value = item.tag || '';
+      document.getElementById('edit-term-file').value = file;
+      document.getElementById('edit-term-old-name').value = item.name || '';
+      document.getElementById('edit-term-badge').innerText = glossaryModalIsCreate ? 'MỚI' : (item.tag || 'TERM');
+      document.getElementById('glossary-modal-cat-pill').innerText = item.category || 'Thuật ngữ';
+      document.getElementById('glossary-modal-source-name').innerText = file;
+      document.getElementById('glossary-md-filename').innerText = file;
+      document.getElementById('glossary-nav-counter').innerText = glossaryModalIsCreate ? 'Mới' : `${glossaryModalIdx + 1} / ${list.length}`;
+
+      document.getElementById('btn-glossary-jump-back').classList.toggle('hidden', glossaryJumpHistory.length === 0 || glossaryModalIsCreate);
+      document.getElementById('glossary-seg-wrap').classList.toggle('hidden', glossaryModalIsCreate);
+      document.getElementById('glossary-nav-cluster').classList.toggle('hidden', glossaryModalIsCreate);
+
+      // Left column
+      document.getElementById('glossary-view-name').innerText = item.name || '—';
+      document.getElementById('edit-term-vi').value = item.name || '';
+      const jpChips = glossaryModalIsEdit ? item.jpChips : _splitGlossaryChips(item.jp_raw);
+      const forbChips = glossaryModalIsEdit ? item.forbiddenChips : _splitGlossaryChips(item.forbidden);
+      _renderGlossaryModalChips('glossary-jp-chips', jpChips, 'jp');
+      _renderGlossaryModalChips('glossary-forbidden-chips', forbChips, 'forbidden');
+      document.getElementById('edit-term-raw').value = _joinGlossaryChips(jpChips, ' / ');
+      document.getElementById('edit-term-forbidden').value = _joinGlossaryChips(forbChips, ', ');
+
+      const stVal = item.entity_status || (file === 'factions_orgs.md' ? 'Hoạt động' : (file === 'terms.md' ? 'Canon' : 'CÒN SỐNG'));
+      const upVal = item.updated_at || '—';
+      document.getElementById('glossary-status-text').innerText = stVal;
+      document.getElementById('glossary-status-dot').className = `w-2 h-2 rounded-full shrink-0 ${_glossaryStatusDotClass(stVal)}`;
+      document.getElementById('glossary-edit-status').value = stVal;
+      document.getElementById('glossary-view-updated').innerText = upVal;
+      document.getElementById('glossary-edit-updated').value = item.updated_at || '';
+
+      const attrs = glossaryModalIsEdit ? item.attrs : (Array.isArray(item.extra_attrs) ? item.extra_attrs : []);
+      _renderGlossaryModalAttrs(attrs);
+
+      // Right column
+      document.getElementById('glossary-right-label-1').innerText = layoutMeta.right1;
+      document.getElementById('glossary-right-label-2').innerText = layoutMeta.right2;
+      const r1 = item.edit_note || '';
+      const r2 = item.pronouns || item.right2 || '';
+      document.getElementById('glossary-view-right-1').innerHTML = r1 ? _linkifyGlossaryEntities(r1, item.tag) : '<span class="text-slate-400 italic">Chưa có mô tả</span>';
+      document.getElementById('glossary-view-right-2').innerHTML = r2 ? _linkifyGlossaryEntities(r2, item.tag) : '<span class="text-slate-400 italic">Chưa có nội dung chi tiết</span>';
+      document.getElementById('edit-term-note').value = r1;
+      document.getElementById('edit-term-pronouns').value = r2;
+
+      document.getElementById('glossary-markdown-code').innerText = item.raw_md || `## [${item.tag || 'TERM'}] ${item.name || ''}`;
+
+      // Toggle view/edit controls
+      const togglePair = (vId, eId) => {
+        document.getElementById(vId)?.classList.toggle('hidden', glossaryModalIsEdit);
+        document.getElementById(eId)?.classList.toggle('hidden', !glossaryModalIsEdit);
+      };
+      document.getElementById('glossary-modal-cat-pill').classList.toggle('hidden', glossaryModalIsCreate);
+      document.getElementById('glossary-modal-cat-select').classList.toggle('hidden', !glossaryModalIsCreate);
+      togglePair('glossary-view-name', 'edit-term-vi');
+      togglePair('glossary-view-status', 'glossary-edit-status');
+      togglePair('glossary-view-updated', 'glossary-edit-updated');
+      togglePair('glossary-view-right-1', 'edit-term-note');
+      togglePair('glossary-view-right-2', 'edit-term-pronouns');
+      togglePair('glossary-footer-view', 'glossary-footer-edit');
+
+      document.getElementById('glossary-jp-chip-input').classList.toggle('hidden', !glossaryModalIsEdit);
+      document.getElementById('glossary-forbidden-chip-input').classList.toggle('hidden', !glossaryModalIsEdit);
+      document.getElementById('btn-glossary-add-attr').classList.toggle('hidden', !glossaryModalIsEdit);
+      document.getElementById('glossary-save-btn-label').innerText = glossaryModalIsCreate ? 'Thêm Vào Glossary' : 'Lưu Thay Đổi';
+
+      renderGlossaryTable(list);
+    }
+
+    function setGlossaryModalView(tab) {
+      glossaryModalViewTab = tab;
+      const isDetail = tab === 'detail';
+      document.getElementById('glossary-body-detail').classList.toggle('hidden', !isDetail);
+      document.getElementById('glossary-body-markdown').classList.toggle('hidden', isDetail);
+      document.getElementById('glossary-seg-detail').className = isDetail
+        ? 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-[#1E2128] text-slate-900 dark:text-[#F3F4F6] transition duration-150'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition duration-150';
+      document.getElementById('glossary-seg-markdown').className = !isDetail
+        ? 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-[#1E2128] text-slate-900 dark:text-[#F3F4F6] transition duration-150'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition duration-150';
+    }
+
+    function openGlossaryDetailModal(tag, file, editMode = false) {
+      const list = filteredGlossaryList.length ? filteredGlossaryList : glossaryData;
+      const idx = list.findIndex(t => t.tag === tag && t.file === file);
+      if (idx === -1) return;
+      glossaryModalIdx = idx;
+      glossaryModalIsCreate = false;
+      glossaryJumpHistory = [];
+      setGlossaryModalView('detail');
+      if (editMode) {
+        enableGlossaryModalEdit();
+      } else {
+        glossaryModalIsEdit = false;
+        glossaryDraft = null;
+        document.getElementById('edit-term-modal').classList.remove('hidden');
+        _renderGlossaryModal();
+      }
+    }
+
+    function openEditTermModal(tag, file) {
+      openGlossaryDetailModal(tag, file, true);
+    }
+
+    function enableGlossaryModalEdit() {
+      const list = filteredGlossaryList.length ? filteredGlossaryList : glossaryData;
+      const item = list[glossaryModalIdx];
+      if (!item) return;
+      glossaryModalIsEdit = true;
+      glossaryModalIsCreate = false;
+      setGlossaryModalView('detail');
+      const extraCopy = JSON.parse(JSON.stringify(Array.isArray(item.extra_attrs) ? item.extra_attrs : []));
+      glossaryOriginalAttrKeys = extraCopy.map(a => a.key).filter(Boolean);
+      glossaryDraft = {
+        ...item,
+        jpChips: _splitGlossaryChips(item.jp_raw),
+        forbiddenChips: _splitGlossaryChips(item.forbidden),
+        attrs: extraCopy,
+      };
       document.getElementById('edit-term-modal').classList.remove('hidden');
+      _renderGlossaryModal();
       document.getElementById('edit-term-vi').focus();
     }
 
+    function cancelGlossaryModalEdit() {
+      if (glossaryModalIsCreate) {
+        closeEditTermModal();
+        return;
+      }
+      glossaryModalIsEdit = false;
+      glossaryDraft = null;
+      _renderGlossaryModal();
+    }
+
+    function onGlossaryModalCatChange(tagPrefix) {
+      if (!glossaryDraft) return;
+      const fileMap = {
+        CHAR: 'characters.md',
+        FACTION: 'factions_orgs.md',
+        EVT: 'events.md',
+      };
+      const catMap = {
+        CHAR: 'Nhân vật',
+        FACTION: 'Tổ chức',
+        EVT: 'Sự kiện',
+        SKILL: 'Kỹ năng',
+        ITEM: 'Vật phẩm',
+        MONSTER: 'Ma thú',
+        PLACE: 'Địa danh',
+        TERM: 'Thuật ngữ',
+      };
+      glossaryDraft.tag = tagPrefix;
+      glossaryDraft.file = fileMap[tagPrefix] || 'terms.md';
+      glossaryDraft.category = catMap[tagPrefix] || 'Thuật ngữ';
+      _renderGlossaryModal();
+    }
+
+    function onGlossaryModalChipKey(e, kind) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const val = e.target.value.trim();
+      if (!val || !glossaryDraft) return;
+      const list = kind === 'jp' ? glossaryDraft.jpChips : glossaryDraft.forbiddenChips;
+      if (!list.includes(val)) list.push(val);
+      e.target.value = '';
+      _renderGlossaryModalChips(kind === 'jp' ? 'glossary-jp-chips' : 'glossary-forbidden-chips', list, kind);
+    }
+
+    function removeGlossaryModalChip(kind, idx) {
+      if (!glossaryDraft) return;
+      const list = kind === 'jp' ? glossaryDraft.jpChips : glossaryDraft.forbiddenChips;
+      list.splice(idx, 1);
+      _renderGlossaryModalChips(kind === 'jp' ? 'glossary-jp-chips' : 'glossary-forbidden-chips', list, kind);
+    }
+
+    function addGlossaryDynamicAttrRow() {
+      if (!glossaryDraft) return;
+      glossaryDraft.attrs.push({ key: '', value: '' });
+      _renderGlossaryModalAttrs(glossaryDraft.attrs);
+    }
+
+    function suggestGlossaryRawInModal() {
+      if (!glossaryModalIsEdit) {
+        enableGlossaryModalEdit();
+      }
+      document.getElementById('glossary-jp-chip-input')?.focus();
+      _showGlossaryModalToast('Nhập tên gốc JP rồi Enter để thêm chip');
+    }
+
+    function copyGlossaryChip(val) {
+      navigator.clipboard?.writeText(val).catch(() => {});
+      _showGlossaryModalToast(`Đã copy "${val}"`);
+    }
+
+    function copyGlossaryMarkdownSource() {
+      const txt = document.getElementById('glossary-markdown-code').innerText;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      const lbl = document.getElementById('glossary-copy-md-label');
+      lbl.innerText = 'Đã copy';
+      setTimeout(() => { lbl.innerText = 'Copy Markdown'; }, 1500);
+    }
+
+    function navigateGlossaryModal(delta) {
+      const list = filteredGlossaryList.length ? filteredGlossaryList : glossaryData;
+      if (!list.length || glossaryModalIsCreate) return;
+      if (glossaryModalIsEdit) cancelGlossaryModalEdit();
+      glossaryModalIdx = (glossaryModalIdx + delta + list.length) % list.length;
+      _renderGlossaryModal();
+    }
+
+    function jumpToGlossaryEntity(tag, file) {
+      const list = filteredGlossaryList.length ? filteredGlossaryList : glossaryData;
+      const idx = list.findIndex(t => t.tag === tag && t.file === file);
+      if (idx === -1) return;
+      if (glossaryModalIdx >= 0) glossaryJumpHistory.push(glossaryModalIdx);
+      if (glossaryModalIsEdit) cancelGlossaryModalEdit();
+      glossaryModalIdx = idx;
+      setGlossaryModalView('detail');
+      _renderGlossaryModal();
+    }
+
+    function jumpBackGlossaryHistory() {
+      if (!glossaryJumpHistory.length) return;
+      if (glossaryModalIsEdit) cancelGlossaryModalEdit();
+      glossaryModalIdx = glossaryJumpHistory.pop();
+      _renderGlossaryModal();
+    }
+
     function closeEditTermModal() {
+      glossaryModalIsEdit = false;
+      glossaryModalIsCreate = false;
+      glossaryDraft = null;
       document.getElementById('edit-term-modal').classList.add('hidden');
+      renderGlossaryTable(filteredGlossaryList.length ? filteredGlossaryList : glossaryData);
     }
 
     async function saveEditedGlossaryTerm() {
+      const new_name = document.getElementById('edit-term-vi').value.trim();
+      if (!new_name) return alert('Tên chuẩn không được để trống!');
+      const raw_name = glossaryDraft ? _joinGlossaryChips(glossaryDraft.jpChips, ' / ') : document.getElementById('edit-term-raw').value.trim();
+      const forbidden = glossaryDraft ? _joinGlossaryChips(glossaryDraft.forbiddenChips, ', ') : document.getElementById('edit-term-forbidden').value.trim();
+      const entity_status = document.getElementById('glossary-edit-status').value.trim();
+      const updated_at = document.getElementById('glossary-edit-updated').value.trim();
+      const note = document.getElementById('edit-term-note').value.trim();
+      const pronouns = document.getElementById('edit-term-pronouns').value.trim();
+      const extra_attrs = (glossaryDraft?.attrs || []).filter(a => String(a.key || '').trim() && String(a.value || '').trim());
+
+      if (glossaryModalIsCreate) {
+        const tag = document.getElementById('glossary-modal-cat-select').value || 'TERM';
+        const file = glossaryDraft?.file || 'terms.md';
+        const res = await fetch('/api/glossary/term/add', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ tag, file, vi_name: new_name, raw_name, forbidden, note, pronouns, entity_status, updated_at, extra_attrs })
+        });
+        const data = await res.json();
+        if (data.success) {
+          closeEditTermModal();
+          await loadGlossary();
+          appendLog(`Đã thêm thuật ngữ 『${new_name}』 [${data.id || tag}] vào Canon Glossary!`, 'success');
+        } else {
+          alert(data.error || 'Lỗi thêm thẻ');
+        }
+        return;
+      }
+
       const tag = document.getElementById('edit-term-tag').value;
       const file = document.getElementById('edit-term-file').value;
       const old_name = document.getElementById('edit-term-old-name').value;
-      const new_name = document.getElementById('edit-term-vi').value.trim();
-      const raw_name = document.getElementById('edit-term-raw').value.trim();
-      const forbidden = document.getElementById('edit-term-forbidden').value.trim();
-      const note = document.getElementById('edit-term-note').value.trim();
-      const pronouns = file === 'characters.md' ? document.getElementById('edit-term-pronouns').value.trim() : null;
+      const currentKeys = new Set(extra_attrs.map(a => a.key.trim().toLowerCase()));
+      const removed_attr_keys = glossaryOriginalAttrKeys.filter(k => !currentKeys.has(k.trim().toLowerCase()));
 
-      if (!new_name) return alert('Tên chuẩn không được để trống!');
       const res = await fetch('/api/glossary/term/update', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({tag, file, old_name, new_name, raw_name, forbidden, note, pronouns})
+        body: JSON.stringify({ tag, file, old_name, new_name, raw_name, forbidden, note, pronouns, entity_status, updated_at, extra_attrs, removed_attr_keys })
       });
       const data = await res.json();
       if (data.success) {
-        closeEditTermModal();
-        loadGlossary();
+        glossaryModalIsEdit = false;
+        glossaryDraft = null;
+        await loadGlossary();
+        openGlossaryDetailModal(tag, file, false);
+        _showGlossaryModalToast('Đã lưu thay đổi');
       } else {
         alert(data.error || 'Lỗi cập nhật thẻ');
       }
     }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('edit-term-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeEditTermModal();
+      if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); navigateGlossaryModal(-1); }
+      if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); navigateGlossaryModal(1); }
+    });
 
     async function deleteGlossaryTerm(tag, name, file) {
       if (!confirm(`Xác nhận xóa [${tag}] "${name}" khỏi ${file}?`)) return;
@@ -4834,6 +5345,7 @@
           ? `${glossaryData.length} mục`
           : `${filtered.length} / ${glossaryData.length} mục`;
       }
+      filteredGlossaryList = filtered;
       renderGlossaryTable(filtered);
     }
 
@@ -4973,8 +5485,30 @@
     }
 
     function openAddTermModal() {
-      document.getElementById('add-term-modal').classList.remove('hidden');
-      document.getElementById('modal-term-vi').focus();
+      glossaryModalIsCreate = true;
+      glossaryModalIsEdit = true;
+      glossaryModalIdx = -1;
+      glossaryJumpHistory = [];
+      glossaryOriginalAttrKeys = [];
+      glossaryDraft = {
+        tag: 'SKILL',
+        file: 'terms.md',
+        category: 'Kỹ năng',
+        name: '',
+        jpChips: [],
+        forbiddenChips: [],
+        entity_status: 'Canon',
+        updated_at: '',
+        attrs: [],
+        edit_note: '',
+        pronouns: '',
+        raw_md: '',
+      };
+      document.getElementById('glossary-modal-cat-select').value = 'SKILL';
+      setGlossaryModalView('detail');
+      document.getElementById('edit-term-modal').classList.remove('hidden');
+      _renderGlossaryModal();
+      document.getElementById('edit-term-vi').focus();
     }
 
     function closeAddTermModal() {
