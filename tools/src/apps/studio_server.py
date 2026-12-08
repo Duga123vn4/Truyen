@@ -989,6 +989,14 @@ def _parse_events_md_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
     return items
 
 
+GLOSSARY_CORE_KEYS = {
+    "tên_chuẩn", "ten_chuan", "tên_gốc_jp", "tên_gốc", "tránh_dịch", "tránh_dịch_thành",
+    "trạng_thái", "trạng_thái_nhân_vật", "cập_nhật", "cập_nhật_tại",
+    "ghi_chú", "thông_tin_thêm", "xưng_hô", "xưng_hô_chi_tiết",
+    "bối_cảnh", "cơ_cấu", "diễn_biến", "hệ_quả", "mô_tả", "vai_trò", "hiệu_ứng"
+}
+
+
 def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
     """Đọc các thẻ thực thể từ file markdown kèm tên gốc JP, từ cấm, trạng thái và thuộc tính mở rộng."""
     if not fpath.exists():
@@ -999,11 +1007,6 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             return evt_items
     content = fpath.read_text(encoding="utf-8", errors="replace")
     items = []
-    core_keys = {
-        "tên_chuẩn", "tên_gốc", "tên_gốc_jp", "tránh_dịch_thành",
-        "trạng_thái_nhân_vật", "trạng_thái", "cập_nhật_tại",
-        "mô_tả", "vai_trò", "xưng_hô_chi_tiết", "cơ_cấu", "hiệu_ứng", "hệ_quả"
-    }
     for blk in re.split(r'(?=^## \[)', content, flags=re.M):
         lines = blk.strip().splitlines()
         if not lines:
@@ -1058,15 +1061,13 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             elif k == "mô_tả":
                 if not edit_note:
                     edit_note = v
-                elif fname == "characters.md":
-                    extra_attrs.append({"key": "Thông tin thêm", "value": v})
                 if len(note_parts) < 2:
                     note_parts.append(v[:80])
             elif k == "vai_trò":
                 edit_note = v
                 if len(note_parts) < 2:
                     note_parts.append(v[:80])
-            else:
+            elif k not in GLOSSARY_CORE_KEYS:
                 extra_attrs.append({"key": raw_k, "value": v})
 
         if not jp_raw:
@@ -1622,7 +1623,7 @@ async def update_glossary_term(request: web.Request) -> web.Response:
             for attr in extra_attrs:
                 ak = str(attr.get("key", "")).strip()
                 av = str(attr.get("value", "")).strip()
-                if ak:
+                if ak and ak.lower() not in GLOSSARY_CORE_KEYS:
                     lines = _upsert_md_field(lines, ak, av)
 
         new_blk = "\n".join(lines)

@@ -207,6 +207,23 @@
     html.dark .log-subtab-btn.active { background-color: #1E2128 !important; border-color: #3B82F6 !important; color: #F3F4F6 !important; }
     html.dark .obsidian-accent-text { color: #60A5FA !important; }
     html.dark .obsidian-accent-badge { background-color: rgba(59, 130, 246, 0.14) !important; border-color: rgba(59, 130, 246, 0.35) !important; color: #93C5FD !important; }
+    html.dark .glossary-modal-surface { background-color: #111216 !important; border-color: #2E323C !important; color: #F3F4F6 !important; }
+    html.dark .glossary-modal-chrome { background-color: #0D0E12 !important; border-color: #23262E !important; color: #F3F4F6 !important; }
+    html.dark .glossary-modal-close { color: #9CA3AF !important; }
+    html.dark .glossary-modal-close:hover { background-color: #1E2128 !important; color: #F3F4F6 !important; }
+    html.dark #glossary-seg-wrap { background-color: #16181D !important; border-color: #23262E !important; }
+    html.dark #glossary-seg-detail.seg-active,
+    html.dark #glossary-seg-markdown.seg-active { background-color: #1E2128 !important; color: #F3F4F6 !important; border: 1px solid #2E323C !important; }
+    html.dark #glossary-seg-detail:not(.seg-active),
+    html.dark #glossary-seg-markdown:not(.seg-active) { color: #9CA3AF !important; }
+    html.dark #glossary-nav-cluster { background-color: #16181D !important; border-color: #23262E !important; }
+    html.dark #glossary-nav-counter { background-color: #0D0E12 !important; border-color: #23262E !important; color: #E5E7EB !important; }
+    html.dark #glossary-nav-cluster button { color: #D1D5DB !important; }
+    html.dark #glossary-nav-cluster button:hover { background-color: #1E2128 !important; color: #F3F4F6 !important; }
+    html.dark .glossary-modal-badge-source { background-color: #16181D !important; border-color: #23262E !important; color: #9CA3AF !important; }
+    html.dark .glossary-modal-id-pill { background-color: rgba(59, 130, 246, 0.15) !important; border-color: rgba(59, 130, 246, 0.4) !important; color: #60A5FA !important; }
+    html.dark .glossary-modal-btn-secondary { background-color: #16181D !important; border-color: #23262E !important; color: #D1D5DB !important; }
+    html.dark .glossary-modal-btn-secondary:hover { background-color: #1E2128 !important; color: #F3F4F6 !important; }
     html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
     html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
     html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
@@ -1618,7 +1635,7 @@
 
   <!-- EDIT / DETAIL TERM MODAL (2-COLUMN NEUTRAL OBSIDIAN) -->
   <div id="edit-term-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center z-50 p-4" onclick="if(event.target===this) closeEditTermModal()">
-    <div class="w-full max-w-[920px] max-h-[90vh] bg-white dark:bg-[#111216] border border-slate-200 dark:border-[#2E323C] rounded-xl shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true">
+    <div class="glossary-modal-surface w-full max-w-[920px] max-h-[90vh] bg-white border border-slate-200 rounded-xl shadow-2xl flex flex-col overflow-hidden" role="dialog" aria-modal="true">
       <input type="hidden" id="edit-term-tag">
       <input type="hidden" id="edit-term-file">
       <input type="hidden" id="edit-term-old-name">
@@ -1626,14 +1643,14 @@
       <input type="hidden" id="edit-term-forbidden">
 
       <!-- 2-Tier Compact Header -->
-      <div class="px-5 py-3 border-b border-slate-200 dark:border-[#23262E] bg-slate-50/70 dark:bg-[#111216] space-y-2 shrink-0">
+      <div class="glossary-modal-chrome px-5 py-3 border-b border-slate-200 bg-slate-50 space-y-2 shrink-0">
         <!-- Row 1: Title + ID Pill + Category + Source File + Pinned Close -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center flex-wrap gap-2 min-w-0">
-            <h3 id="glossary-modal-heading" class="text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] whitespace-nowrap">Chi Tiết Thẻ Glossary</h3>
-            <span id="edit-term-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[#3B82F6]/15 text-[#3B82F6] dark:text-[#60A5FA] border border-[#3B82F6]/40">TERM</span>
-            <span id="glossary-modal-cat-pill" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-[#16181D] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#23262E]">Thuật ngữ</span>
-            <select id="glossary-modal-cat-select" onchange="onGlossaryModalCatChange(this.value)" class="hidden px-2 py-0.5 rounded-md text-[11px] font-medium bg-white dark:bg-[#16181D] text-slate-800 dark:text-[#F3F4F6] border border-slate-300 dark:border-[#2E323C] focus:outline-none focus:border-[#3B82F6]">
+            <h3 id="glossary-modal-heading" class="text-sm font-semibold text-slate-900 whitespace-nowrap">Chi Tiết Thẻ Glossary</h3>
+            <span id="edit-term-badge" class="glossary-modal-id-pill px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-blue-50 text-[#3B82F6] border border-blue-200">TERM</span>
+            <span id="glossary-modal-cat-pill" class="glossary-modal-badge-source px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">Thuật ngữ</span>
+            <select id="glossary-modal-cat-select" onchange="onGlossaryModalCatChange(this.value)" class="hidden px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-slate-800 border border-slate-300 focus:outline-none focus:border-[#3B82F6]">
               <option value="CHAR">Nhân vật (characters.md)</option>
               <option value="FACTION">Thế lực / Tổ chức (factions_orgs.md)</option>
               <option value="EVT">Sự kiện (events.md)</option>
@@ -1643,12 +1660,12 @@
               <option value="PLACE">Địa danh (terms.md)</option>
               <option value="TERM">Thuật ngữ chung (terms.md)</option>
             </select>
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-white dark:bg-[#0A0B0E] text-slate-500 dark:text-[#9CA3AF] border border-slate-200 dark:border-[#23262E] inline-flex items-center gap-1">
+            <span class="glossary-modal-badge-source px-2 py-0.5 rounded-md text-[11px] font-mono bg-white text-slate-500 border border-slate-200 inline-flex items-center gap-1">
               <svg class="icon-16 text-slate-400" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span id="glossary-modal-source-name">terms.md</span>
             </span>
           </div>
-          <button type="button" onclick="closeEditTermModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#1E2128] transition duration-150 shrink-0" title="Đóng (Esc)">
+          <button type="button" onclick="closeEditTermModal()" class="glossary-modal-close p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition duration-150 shrink-0" title="Đóng (Esc)">
             <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -1656,23 +1673,23 @@
         <!-- Row 2: Back Stack + Segmented View Toggle + Card Nav -->
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-glossary-jump-back" onclick="jumpBackGlossaryHistory()" class="hidden px-2.5 py-1 rounded-lg bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-[#3B82F6] dark:text-[#60A5FA] text-[11px] font-medium flex items-center gap-1 transition duration-150">
+            <button type="button" id="btn-glossary-jump-back" onclick="jumpBackGlossaryHistory()" class="hidden glossary-modal-btn-secondary px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[#3B82F6] obsidian-accent-text text-[11px] font-medium flex items-center gap-1 transition duration-150">
               <svg class="icon-16" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
               <span class="btn-label">Quay lại thẻ trước</span>
             </button>
-            <div id="glossary-seg-wrap" class="inline-flex items-center p-0.5 rounded-lg bg-slate-200/70 dark:bg-[#0A0B0E] border border-slate-200 dark:border-[#23262E]">
-              <button type="button" id="glossary-seg-detail" onclick="setGlossaryModalView('detail')" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-[#1E2128] text-slate-900 dark:text-[#F3F4F6] transition duration-150">Thẻ chi tiết</button>
-              <button type="button" id="glossary-seg-markdown" onclick="setGlossaryModalView('markdown')" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition duration-150">Mã nguồn .md</button>
+            <div id="glossary-seg-wrap" class="inline-flex items-center p-0.5 rounded-lg bg-slate-200 border border-slate-200">
+              <button type="button" id="glossary-seg-detail" onclick="setGlossaryModalView('detail')" class="seg-active px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-slate-900 transition duration-150">Thẻ chi tiết</button>
+              <button type="button" id="glossary-seg-markdown" onclick="setGlossaryModalView('markdown')" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 hover:text-slate-900 transition duration-150">Mã nguồn .md</button>
             </div>
           </div>
 
-          <div id="glossary-nav-cluster" class="inline-flex items-center rounded-lg bg-white dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] overflow-hidden">
-            <button type="button" onclick="navigateGlossaryModal(-1)" class="px-2 py-1 text-[11px] text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#1E2128] flex items-center gap-1 transition duration-150" title="Thẻ trước (Alt + ↑)">
+          <div id="glossary-nav-cluster" class="inline-flex items-center rounded-lg bg-white border border-slate-200 overflow-hidden">
+            <button type="button" onclick="navigateGlossaryModal(-1)" class="px-2 py-1 text-[11px] text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1 transition duration-150" title="Thẻ trước (Alt + ↑)">
               <svg class="icon-16" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
               <span class="btn-label">Trước</span>
             </button>
-            <span id="glossary-nav-counter" class="px-2.5 py-1 text-[11px] font-mono text-slate-500 dark:text-[#9CA3AF] border-x border-slate-200 dark:border-[#23262E] bg-slate-50 dark:bg-[#111216]">1 / 1</span>
-            <button type="button" onclick="navigateGlossaryModal(1)" class="px-2 py-1 text-[11px] text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#1E2128] flex items-center gap-1 transition duration-150" title="Thẻ sau (Alt + ↓)">
+            <span id="glossary-nav-counter" class="px-2.5 py-1 text-[11px] font-mono text-slate-500 border-x border-slate-200 bg-slate-50">1 / 1</span>
+            <button type="button" onclick="navigateGlossaryModal(1)" class="px-2 py-1 text-[11px] text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1 transition duration-150" title="Thẻ sau (Alt + ↓)">
               <span class="btn-label">Sau</span>
               <svg class="icon-16" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
@@ -1681,55 +1698,55 @@
       </div>
 
       <!-- Body -->
-      <div class="flex-1 overflow-y-auto p-5 bg-white dark:bg-[#111216]">
+      <div class="glossary-modal-surface flex-1 overflow-y-auto p-5 bg-white">
         <!-- 2-Column Detail View -->
         <div id="glossary-body-detail" class="grid grid-cols-1 md:grid-cols-12 gap-5">
           <!-- Left Column (5 cols) -->
           <div class="md:col-span-5 space-y-4">
             <div class="space-y-1">
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Tên chuẩn (Hiển thị)</label>
-              <div id="glossary-view-name" class="text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] px-0.5 py-1"></div>
-              <input type="text" id="edit-term-vi" placeholder="Nhập tên chuẩn..." class="hidden w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs font-medium text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tên chuẩn (Hiển thị)</label>
+              <div id="glossary-view-name" class="text-sm font-semibold text-slate-900 px-0.5 py-1"></div>
+              <input type="text" id="edit-term-vi" placeholder="Nhập tên chuẩn..." class="hidden w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#3B82F6]">
             </div>
 
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Tên gốc (JP / Raw)</label>
-                <button type="button" onclick="suggestGlossaryRawInModal()" class="px-2 py-0.5 rounded bg-slate-50 dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-[11px] text-[#3B82F6] dark:text-[#60A5FA] font-medium flex items-center gap-1 transition duration-150">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tên gốc (JP / Raw)</label>
+                <button type="button" onclick="suggestGlossaryRawInModal()" class="glossary-modal-btn-secondary px-2 py-0.5 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] text-[#3B82F6] obsidian-accent-text font-medium flex items-center gap-1 transition duration-150">
                   <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                   <span class="btn-label">Gợi ý từ Raw</span>
                 </button>
               </div>
               <div id="glossary-jp-chips" class="flex flex-wrap gap-1.5"></div>
-              <input type="text" id="glossary-jp-chip-input" placeholder="Nhập tên gốc JP rồi nhấn Enter..." onkeydown="onGlossaryModalChipKey(event, 'jp')" class="hidden w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs font-jp font-mono text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+              <input type="text" id="glossary-jp-chip-input" placeholder="Nhập tên gốc JP rồi nhấn Enter..." onkeydown="onGlossaryModalChipKey(event, 'jp')" class="hidden w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs font-jp font-mono text-slate-900 focus:outline-none focus:border-[#3B82F6]">
             </div>
 
             <div class="space-y-1.5">
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Tránh dịch thành (Auto-Audit)</label>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Tránh dịch thành (Auto-Audit)</label>
               <div id="glossary-forbidden-chips" class="flex flex-wrap gap-1.5"></div>
-              <input type="text" id="glossary-forbidden-chip-input" placeholder="Nhập cụm tránh dịch rồi nhấn Enter..." onkeydown="onGlossaryModalChipKey(event, 'forbidden')" class="hidden w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+              <input type="text" id="glossary-forbidden-chip-input" placeholder="Nhập cụm tránh dịch rồi nhấn Enter..." onkeydown="onGlossaryModalChipKey(event, 'forbidden')" class="hidden w-full px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-[#3B82F6]">
             </div>
 
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Trạng thái</label>
-                <div id="glossary-view-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-50 dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] text-slate-700 dark:text-[#D1D5DB]">
-                  <span id="glossary-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Trạng thái</label>
+                <div id="glossary-view-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700">
+                  <span id="glossary-status-dot" class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: #22C55E;"></span>
                   <span id="glossary-status-text">CÒN SỐNG</span>
                 </div>
-                <input type="text" id="glossary-edit-status" placeholder="VD: CÒN SỐNG" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+                <input type="text" id="glossary-edit-status" placeholder="VD: CÒN SỐNG" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-[#3B82F6]">
               </div>
               <div class="space-y-1">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Cập nhật tại</label>
-                <div id="glossary-view-updated" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-slate-50 dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] text-slate-500 dark:text-[#9CA3AF]">—</div>
-                <input type="text" id="glossary-edit-updated" placeholder="VD: Tập 205" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs font-mono text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cập nhật tại</label>
+                <div id="glossary-view-updated" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-slate-50 border border-slate-200 text-slate-500">—</div>
+                <input type="text" id="glossary-edit-updated" placeholder="VD: Tập 205" class="hidden w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs font-mono text-slate-900 focus:outline-none focus:border-[#3B82F6]">
               </div>
             </div>
 
-            <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-[#23262E]">
+            <div class="space-y-2 pt-2 border-t border-slate-200">
               <div class="flex items-center justify-between">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Thuộc tính mở rộng</label>
-                <button type="button" id="btn-glossary-add-attr" onclick="addGlossaryDynamicAttrRow()" class="hidden px-2 py-0.5 rounded bg-slate-50 dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-[11px] text-[#3B82F6] dark:text-[#60A5FA] font-medium flex items-center gap-1 transition duration-150">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Thuộc tính mở rộng</label>
+                <button type="button" id="btn-glossary-add-attr" onclick="addGlossaryDynamicAttrRow()" class="hidden glossary-modal-btn-secondary px-2 py-0.5 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] text-[#3B82F6] obsidian-accent-text font-medium flex items-center gap-1 transition duration-150">
                   <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                   <span class="btn-label">Thêm thuộc tính</span>
                 </button>
@@ -1739,17 +1756,17 @@
           </div>
 
           <!-- Right Column (7 cols) -->
-          <div class="md:col-span-7 space-y-4 md:border-l md:border-slate-200 dark:md:border-[#23262E] md:pl-5">
+          <div class="md:col-span-7 space-y-4 md:border-l md:border-slate-200 md:pl-5">
             <div class="space-y-1.5">
-              <label id="glossary-right-label-1" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Ghi chú / Vai trò</label>
-              <div id="glossary-view-right-1" class="p-3 rounded-lg bg-slate-50 dark:bg-[#16181D]/60 border border-slate-200 dark:border-[#23262E] text-xs leading-relaxed text-slate-700 dark:text-[#E5E7EB] whitespace-pre-wrap select-text"></div>
-              <textarea id="edit-term-note" rows="4" spellcheck="false" placeholder="Mô tả ngắn, vai trò hoặc ngữ cảnh..." class="hidden w-full p-3 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs leading-relaxed text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-[#3B82F6]"></textarea>
+              <label id="glossary-right-label-1" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ghi chú / Vai trò</label>
+              <div id="glossary-view-right-1" class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs leading-relaxed text-slate-700 whitespace-pre-wrap select-text"></div>
+              <textarea id="edit-term-note" rows="4" spellcheck="false" placeholder="Mô tả ngắn, vai trò hoặc ngữ cảnh..." class="hidden w-full p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs leading-relaxed text-slate-900 focus:outline-none focus:border-[#3B82F6]"></textarea>
             </div>
 
             <div id="edit-term-pronouns-wrap" class="space-y-1.5">
-              <label id="glossary-right-label-2" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#9CA3AF]">Xưng hô chi tiết</label>
-              <div id="glossary-view-right-2" class="p-3.5 rounded-lg bg-slate-50 dark:bg-[#16181D]/60 border border-slate-200 dark:border-[#23262E] text-xs leading-relaxed text-slate-700 dark:text-[#E5E7EB] min-h-[210px] whitespace-pre-wrap select-text"></div>
-              <textarea id="edit-term-pronouns" rows="10" spellcheck="false" placeholder="Nội dung chi tiết..." class="hidden w-full p-3 rounded-lg bg-slate-50 dark:bg-[#16181D] border border-slate-300 dark:border-[#2E323C] text-xs leading-relaxed text-slate-900 dark:text-[#F3F4F6] min-h-[220px] focus:outline-none focus:border-[#3B82F6]"></textarea>
+              <label id="glossary-right-label-2" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Xưng hô chi tiết</label>
+              <div id="glossary-view-right-2" class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs leading-relaxed text-slate-700 min-h-[210px] whitespace-pre-wrap select-text"></div>
+              <textarea id="edit-term-pronouns" rows="10" spellcheck="false" placeholder="Nội dung chi tiết..." class="hidden w-full p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs leading-relaxed text-slate-900 min-h-[220px] focus:outline-none focus:border-[#3B82F6]"></textarea>
             </div>
           </div>
         </div>
@@ -1757,25 +1774,25 @@
         <!-- Raw Markdown Source View -->
         <div id="glossary-body-markdown" class="hidden space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-slate-500 dark:text-[#9CA3AF] font-mono">Đoạn Markdown nguyên bản trong <span id="glossary-md-filename" class="text-slate-800 dark:text-[#F3F4F6]">terms.md</span></span>
-            <button type="button" onclick="copyGlossaryMarkdownSource()" class="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-xs text-slate-700 dark:text-[#D1D5DB] font-medium flex items-center gap-1.5 transition duration-150">
+            <span class="text-xs text-slate-500 font-mono">Đoạn Markdown nguyên bản trong <span id="glossary-md-filename" class="text-slate-800">terms.md</span></span>
+            <button type="button" onclick="copyGlossaryMarkdownSource()" class="glossary-modal-btn-secondary px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-700 font-medium flex items-center gap-1.5 transition duration-150">
               <svg class="icon-16" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span class="btn-label" id="glossary-copy-md-label">Copy Markdown</span>
             </button>
           </div>
-          <pre id="glossary-markdown-code" class="p-4 rounded-xl bg-slate-900 obsidian-console text-xs font-mono leading-relaxed text-slate-200 dark:text-[#D1D5DB] overflow-x-auto whitespace-pre-wrap select-text"></pre>
+          <pre id="glossary-markdown-code" class="p-4 rounded-xl bg-slate-900 obsidian-console text-xs font-mono leading-relaxed text-slate-200 overflow-x-auto whitespace-pre-wrap select-text"></pre>
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="px-5 py-3 border-t border-slate-200 dark:border-[#23262E] bg-slate-50/70 dark:bg-[#111216] flex items-center justify-between flex-wrap gap-2 shrink-0">
-        <div class="text-[11px] text-slate-400 dark:text-[#6B7280] flex items-center gap-2">
+      <div class="glossary-modal-chrome px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between flex-wrap gap-2 shrink-0">
+        <div class="text-[11px] text-slate-400 flex items-center gap-2">
           <span>Alt + ↑/↓ chuyển thẻ • Click chip JP để copy • Click thực thể để nhảy chéo</span>
-          <span id="glossary-modal-toast" class="hidden px-2 py-0.5 rounded bg-slate-100 dark:bg-[#16181D] border border-slate-200 dark:border-[#23262E] text-[#3B82F6] dark:text-[#60A5FA] font-medium"></span>
+          <span id="glossary-modal-toast" class="hidden px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[#3B82F6] obsidian-accent-text font-medium"></span>
         </div>
 
         <div id="glossary-footer-view" class="flex items-center gap-2">
-          <button type="button" onclick="closeEditTermModal()" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-xs font-medium text-slate-700 dark:text-[#D1D5DB] transition duration-150">
+          <button type="button" onclick="closeEditTermModal()" class="glossary-modal-btn-secondary px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition duration-150">
             <span class="btn-label">Đóng</span>
           </button>
           <button type="button" onclick="enableGlossaryModalEdit()" class="px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-medium text-white flex items-center gap-1.5 transition duration-150">
@@ -1785,7 +1802,7 @@
         </div>
 
         <div id="glossary-footer-edit" class="hidden flex items-center gap-2">
-          <button type="button" onclick="cancelGlossaryModalEdit()" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-[#16181D] hover:bg-slate-100 dark:hover:bg-[#1E2128] border border-slate-200 dark:border-[#23262E] text-xs font-medium text-slate-700 dark:text-[#D1D5DB] transition duration-150">
+          <button type="button" onclick="cancelGlossaryModalEdit()" class="glossary-modal-btn-secondary px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition duration-150">
             <span class="btn-label">Hủy</span>
           </button>
           <button type="button" onclick="saveEditedGlossaryTerm()" class="px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-medium text-white flex items-center gap-1.5 transition duration-150">
@@ -4884,11 +4901,11 @@
       return (arr || []).map(x => String(x || '').trim()).filter(Boolean).join(sep);
     }
 
-    function _glossaryStatusDotClass(statusText) {
+    function _glossaryStatusDotColor(statusText) {
       const s = String(statusText || '').toLowerCase();
-      if (s.includes('chết') || s.includes('hủy') || s.includes('inactive')) return 'bg-rose-500';
-      if (s.includes('kết thúc') || s.includes('canon')) return 'bg-slate-400';
-      return 'bg-emerald-500';
+      if (s.includes('chết') || s.includes('hủy') || s.includes('inactive')) return '#F43F5E';
+      if (s.includes('sống') || s.includes('hoạt động') || s.includes('approved')) return '#22C55E';
+      return '#9CA3AF';
     }
 
     function _showGlossaryModalToast(msg) {
@@ -4983,9 +5000,9 @@
       }
       if (!glossaryModalIsEdit) {
         wrap.innerHTML = attrs.map(a => `
-          <div class="flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#16181D]/60 border border-slate-200 dark:border-[#23262E] text-xs">
-            <span class="text-slate-500 dark:text-[#9CA3AF] shrink-0">${escapeHtml(a.key)}:</span>
-            <span class="text-slate-800 dark:text-[#E5E7EB] text-right break-words">${escapeHtml(a.value)}</span>
+          <div class="flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+            <span class="text-slate-500 shrink-0">${escapeHtml(a.key)}:</span>
+            <span class="text-slate-800 text-right break-words">${escapeHtml(a.value)}</span>
           </div>
         `).join('');
       } else {
@@ -5036,7 +5053,7 @@
       const stVal = item.entity_status || (file === 'factions_orgs.md' ? 'Hoạt động' : (file === 'terms.md' ? 'Canon' : 'CÒN SỐNG'));
       const upVal = item.updated_at || '—';
       document.getElementById('glossary-status-text').innerText = stVal;
-      document.getElementById('glossary-status-dot').className = `w-2 h-2 rounded-full shrink-0 ${_glossaryStatusDotClass(stVal)}`;
+      document.getElementById('glossary-status-dot').style.backgroundColor = _glossaryStatusDotColor(stVal);
       document.getElementById('glossary-edit-status').value = stVal;
       document.getElementById('glossary-view-updated').innerText = upVal;
       document.getElementById('glossary-edit-updated').value = item.updated_at || '';
@@ -5084,11 +5101,11 @@
       document.getElementById('glossary-body-detail').classList.toggle('hidden', !isDetail);
       document.getElementById('glossary-body-markdown').classList.toggle('hidden', isDetail);
       document.getElementById('glossary-seg-detail').className = isDetail
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-[#1E2128] text-slate-900 dark:text-[#F3F4F6] transition duration-150'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition duration-150';
+        ? 'seg-active px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-slate-900 transition duration-150'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 hover:text-slate-900 transition duration-150';
       document.getElementById('glossary-seg-markdown').className = !isDetail
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-[#1E2128] text-slate-900 dark:text-[#F3F4F6] transition duration-150'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition duration-150';
+        ? 'seg-active px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-slate-900 transition duration-150'
+        : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-500 hover:text-slate-900 transition duration-150';
     }
 
     function openGlossaryDetailModal(tag, file, editMode = false) {
