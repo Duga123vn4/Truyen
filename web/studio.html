@@ -5392,7 +5392,23 @@
       renderGlossaryTable(filteredGlossaryList.length ? filteredGlossaryList : glossaryData);
     }
 
+    function _flushGlossaryModalChipInput(inputId, kind) {
+      const inp = document.getElementById(inputId);
+      if (!inp || !glossaryDraft) return;
+      const raw = inp.value.trim();
+      if (!raw) return;
+      const list = kind === 'jp' ? glossaryDraft.jpChips : glossaryDraft.forbiddenChips;
+      const parts = kind === 'forbidden' ? raw.split(',').map(s => s.trim()).filter(Boolean) : [raw];
+      for (const val of parts) {
+        if (!list.includes(val)) list.push(val);
+      }
+      inp.value = '';
+      _renderGlossaryModalChips(kind === 'jp' ? 'glossary-jp-chips' : 'glossary-forbidden-chips', list, kind);
+    }
+
     async function saveEditedGlossaryTerm() {
+      _flushGlossaryModalChipInput('glossary-jp-chip-input', 'jp');
+      _flushGlossaryModalChipInput('glossary-forbidden-chip-input', 'forbidden');
       const new_name = document.getElementById('edit-term-vi').value.trim();
       if (!new_name) return alert('Tên chuẩn không được để trống!');
       const raw_name = glossaryDraft ? _joinGlossaryChips(glossaryDraft.jpChips, ' / ') : document.getElementById('edit-term-raw').value.trim();
