@@ -1135,6 +1135,95 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             finally:
                 srv_mod.state.active_novel = old_novel
 
+    async def test_glossary_multi_novel_extended_files_and_template_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            novel_dir = Path(tmp) / "TemplateNovel"
+            gdir = novel_dir / "glossary"
+            gdir.mkdir(parents=True)
+            (gdir / "characters.md").write_text(
+                "## [CHAR-001] Elena\n"
+                "- **id:** CHAR-001\n"
+                "- **loại:** NHÂN VẬT\n"
+                "- **tên_chuẩn:** Elena\n"
+                "- **tên_gốc:** エレナ\n"
+                "- **canon:** CHÍNH THỨC\n"
+                "- **độ_tin_cậy:** TUYỆT ĐỐI\n"
+                "- **khóa_bảo_vệ:** CÓ\n"
+                "- **trạng_thái_nhân_vật:** BÌNH THƯỜNG (Cập nhật Tập 2)\n"
+                "- **thân_phận:** Tiểu thư quý tộc\n"
+                "- **mô_tả:**\n",
+                encoding="utf-8",
+            )
+            (gdir / "animals.md").write_text(
+                "## [ANIMAL-001] Lucas\n"
+                "- **tên_chuẩn:** Lucas\n"
+                "- **tên_gốc:** リュカ\n"
+                "- **mô_tả:** Linh thú đồng hành.\n",
+                encoding="utf-8",
+            )
+            (gdir / "locations.md").write_text(
+                "## [PLACE-001] 『Vương quốc Melba』\n"
+                "- **id:** PLACE-001\n"
+                "- **loại:** ĐỊA DANH\n"
+                "- **tên_chuẩn:** 『Vương quốc Melba』\n"
+                "- **tên_gốc:** メルバ国\n"
+                "- **mô_tả:** Quốc gia trung tâm.\n",
+                encoding="utf-8",
+            )
+            (gdir / "GLOSSARY_AUDIT_LOG.md").write_text("## [IGNORE-001] Should Not Load\n", encoding="utf-8")
+
+            novel = srv_mod.NovelContext(novel_dir)
+            old_novel = srv_mod.state.active_novel
+            srv_mod.state.active_novel = novel
+            try:
+                r_get = await self.client.get("/api/glossary")
+                self.assertEqual(r_get.status, 200)
+                d_get = await r_get.json()
+                files_seen = {t["file"] for t in d_get["terms"]}
+                self.assertEqual(files_seen, {"characters.md", "animals.md", "locations.md"})
+                self.assertNotIn("GLOSSARY_AUDIT_LOG.md", files_seen)
+
+                elena = next(t for t in d_get["terms"] if t["tag"] == "CHAR-001")
+                self.assertEqual(elena["category"], "Nhân vật")
+                self.assertEqual(elena["edit_note"], "Tiểu thư quý tộc")
+                extra_keys = {a["key"].lower() for a in elena["extra_attrs"]}
+                self.assertNotIn("id", extra_keys)
+                self.assertNotIn("loại", extra_keys)
+                self.assertIn("canon", extra_keys)
+
+                lucas = next(t for t in d_get["terms"] if t["tag"] == "ANIMAL-001")
+                self.assertEqual(lucas["category"], "Sinh vật / Thú cưng")
+
+                place = next(t for t in d_get["terms"] if t["tag"] == "PLACE-001")
+                self.assertEqual(place["category"], "Địa danh")
+
+                r_upd = await self.client.post("/api/glossary/term/update", json={
+                    "tag": "CHAR-001",
+                    "file": "characters.md",
+                    "old_name": "Elena",
+                    "new_name": "Elena",
+                    "raw_name": "エレナ",
+                    "forbidden": "",
+                    "note": "Nữ chính / Tiểu thư quý tộc",
+                    "pronouns": "",
+                    "entity_status": "BÌNH THƯỜNG",
+                    "updated_at": "Tập 5",
+                    "extra_attrs": elena["extra_attrs"],
+                    "removed_attr_keys": [],
+                })
+                self.assertEqual(r_upd.status, 200)
+                char_after = (gdir / "characters.md").read_text(encoding="utf-8")
+                self.assertIn("- **id:** CHAR-001", char_after)
+                self.assertIn("- **loại:** NHÂN VẬT", char_after)
+                self.assertIn("- **canon:** CHÍNH THỨC", char_after)
+                self.assertIn("- **thân_phận:** Nữ chính / Tiểu thư quý tộc", char_after)
+
+                idx_txt = (gdir / "ENTITY_INDEX.md").read_text(encoding="utf-8")
+                self.assertIn("[ANIMAL-001]", idx_txt)
+                self.assertIn("[PLACE-001]", idx_txt)
+            finally:
+                srv_mod.state.active_novel = old_novel
+
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items
         from tools.src.services.glossary_scanner import _insert_ten_goc

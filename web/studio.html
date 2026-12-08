@@ -1061,6 +1061,7 @@
                   <option value="Kỹ năng">Kỹ năng</option>
                   <option value="Vật phẩm">Vật phẩm</option>
                   <option value="Ma thú">Ma thú</option>
+                  <option value="Sinh vật / Thú cưng">Sinh vật / Thú cưng</option>
                   <option value="Địa danh">Địa danh</option>
                   <option value="Sự kiện">Sự kiện</option>
                   <option value="Thuật ngữ">Thuật ngữ</option>
@@ -1657,7 +1658,8 @@
               <option value="SKILL">Kỹ năng (terms.md)</option>
               <option value="ITEM">Vật phẩm / Bảo vật (terms.md)</option>
               <option value="MONSTER">Ma thú (terms.md)</option>
-              <option value="PLACE">Địa danh (terms.md)</option>
+              <option value="ANIMAL">Sinh vật / Thú cưng</option>
+              <option value="PLACE">Địa danh</option>
               <option value="TERM">Thuật ngữ chung (terms.md)</option>
             </select>
             <span class="glossary-modal-badge-source px-2 py-0.5 rounded-md text-[11px] font-mono bg-white text-slate-500 border border-slate-200 inline-flex items-center gap-1">
@@ -5166,10 +5168,14 @@
 
     function onGlossaryModalCatChange(tagPrefix) {
       if (!glossaryDraft) return;
+      const hasAnimals = glossaryData.some(t => t.file === 'animals.md');
+      const hasLocations = glossaryData.some(t => t.file === 'locations.md');
       const fileMap = {
         CHAR: 'characters.md',
         FACTION: 'factions_orgs.md',
         EVT: 'events.md',
+        ANIMAL: hasAnimals ? 'animals.md' : 'terms.md',
+        PLACE: hasLocations ? 'locations.md' : 'terms.md',
       };
       const catMap = {
         CHAR: 'Nhân vật',
@@ -5178,6 +5184,7 @@
         SKILL: 'Kỹ năng',
         ITEM: 'Vật phẩm',
         MONSTER: 'Ma thú',
+        ANIMAL: 'Sinh vật / Thú cưng',
         PLACE: 'Địa danh',
         TERM: 'Thuật ngữ',
       };

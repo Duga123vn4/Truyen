@@ -205,16 +205,25 @@ def rebuild_entity_index(novel_folder: Path):
         ""
     ]
 
-    for fname in ["characters.md", "factions_orgs.md", "terms.md"]:
-        fpath = glossary_dir / fname
-        if not fpath.exists():
-            continue
+    skip_names = {"entity_index.md", "readme.md", "changelog.md", "glossary_audit_log.md", "relationship_timeline.md"}
+    priority = ["characters.md", "factions_orgs.md", "terms.md"]
+    md_files = []
+    if glossary_dir.exists():
+        all_md = {p.name: p for p in glossary_dir.iterdir() if p.is_file() and p.suffix.lower() == ".md" and not p.name.startswith(".") and p.name.lower() not in skip_names}
+        for pn in priority:
+            if pn in all_md:
+                md_files.append(all_md.pop(pn))
+        for pn in sorted(all_md.keys()):
+            md_files.append(all_md[pn])
 
-        category_title = fname.replace(".md", "").upper()
-        index_lines.append(f"### 📌 {category_title}")
-        
+    for fpath in md_files:
         content = fpath.read_text(encoding="utf-8")
         matches = re.findall(r'##\s*\[([^\]]+)\]\s*(.*)', content)
+        if not matches:
+            continue
+
+        category_title = fpath.stem.upper()
+        index_lines.append(f"### 📌 {category_title}")
         for tag, title in matches:
             index_lines.append(f"* `[{tag}]` {title.strip()}")
         index_lines.append("")

@@ -990,11 +990,92 @@ def _parse_events_md_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
 
 
 GLOSSARY_CORE_KEYS = {
+    "id", "loại", "thân_phận",
     "tên_chuẩn", "ten_chuan", "tên_gốc_jp", "tên_gốc", "tránh_dịch", "tránh_dịch_thành",
     "trạng_thái", "trạng_thái_nhân_vật", "cập_nhật", "cập_nhật_tại",
     "ghi_chú", "thông_tin_thêm", "xưng_hô", "xưng_hô_chi_tiết",
     "bối_cảnh", "cơ_cấu", "diễn_biến", "hệ_quả", "mô_tả", "vai_trò", "hiệu_ứng", "nhóm mục"
 }
+
+GLOSSARY_NON_ENTITY_FILES = {
+    "entity_index.md", "readme.md", "changelog.md",
+    "glossary_audit_log.md", "relationship_timeline.md",
+}
+
+
+def _is_safe_glossary_md(filename: str) -> bool:
+    return bool(filename) and Path(filename).name == filename and filename.lower().endswith(".md") and not filename.startswith(".")
+
+
+def _iter_glossary_entity_files(gdir: Path) -> List[Path]:
+    """Quét động toàn bộ file .md thực thể trong thư mục glossary/ của dự án đang chọn."""
+    if not gdir.exists():
+        return []
+    priority = ["characters.md", "factions_orgs.md", "events.md", "terms.md"]
+    by_name = {
+        p.name: p for p in gdir.iterdir()
+        if p.is_file() and _is_safe_glossary_md(p.name) and p.name.lower() not in GLOSSARY_NON_ENTITY_FILES
+    }
+    ordered: List[Path] = []
+    for pname in priority:
+        if pname in by_name:
+            ordered.append(by_name.pop(pname))
+    for pname in sorted(by_name.keys()):
+        ordered.append(by_name[pname])
+    return ordered
+
+
+def _infer_glossary_category(raw_loai: str, tag: str, fname: str) -> str:
+    loai_low = (raw_loai or "").strip().lower()
+    if loai_low:
+        if "nhân vật" in loai_low:
+            return "Nhân vật"
+        if "tổ chức" in loai_low or "phe phái" in loai_low or "gia tộc" in loai_low:
+            return "Tổ chức"
+        if "địa danh" in loai_low or "quốc gia" in loai_low:
+            return "Địa danh"
+        if "sự kiện" in loai_low:
+            return "Sự kiện"
+        if "kỹ năng" in loai_low or "ma pháp" in loai_low:
+            return "Kỹ năng"
+        if "vật phẩm" in loai_low or "bảo vật" in loai_low:
+            return "Vật phẩm"
+        if "thú cưng" in loai_low or "sinh vật" in loai_low or "linh thú" in loai_low:
+            return "Sinh vật / Thú cưng"
+        if "ma thú" in loai_low or "quái vật" in loai_low:
+            return "Ma thú"
+        return raw_loai.strip().title()
+
+    tag_up = (tag or "").upper()
+    if "CHAR" in tag_up:
+        return "Nhân vật"
+    if "FACTION" in tag_up or "ORG" in tag_up:
+        return "Tổ chức"
+    if "EVT" in tag_up:
+        return "Sự kiện"
+    if "SKILL" in tag_up:
+        return "Kỹ năng"
+    if "ITEM" in tag_up:
+        return "Vật phẩm"
+    if "ANIMAL" in tag_up:
+        return "Sinh vật / Thú cưng"
+    if "MONSTER" in tag_up:
+        return "Ma thú"
+    if "PLACE" in tag_up:
+        return "Địa danh"
+
+    fname_low = (fname or "").lower()
+    if fname_low == "animals.md":
+        return "Sinh vật / Thú cưng"
+    if fname_low == "locations.md":
+        return "Địa danh"
+    if fname_low == "characters.md":
+        return "Nhân vật"
+    if fname_low == "factions_orgs.md":
+        return "Tổ chức"
+    if fname_low == "events.md":
+        return "Sự kiện"
+    return "Thuật ngữ"
 
 
 def _clean_section_heading(raw_heading: str) -> str:
@@ -1085,6 +1166,8 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
         jp_raw = ""
         forbidden = ""
         edit_note = ""
+        identity_fallback = ""
+        raw_loai = ""
         pronouns = ""
         right2 = ""
         entity_status = ""
@@ -1100,7 +1183,11 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
                 continue
             raw_k = fm.group(1).strip()
             k, v = raw_k.lower(), fm.group(2).strip()
-            if k in ("tên_gốc", "tên_gốc_jp"):
+            if k in ("id", "tên_chuẩn", "ten_chuan"):
+                continue
+            elif k == "loại":
+                raw_loai = v
+            elif k in ("tên_gốc", "tên_gốc_jp"):
                 jp_raw = v
             elif k == "tránh_dịch_thành":
                 forbidden = v
@@ -1120,6 +1207,10 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
                     note_parts.append(v[:80])
             elif k == "cập_nhật_tại":
                 updated_at = v
+            elif k == "thân_phận":
+                identity_fallback = v
+                if len(note_parts) < 2:
+                    note_parts.append(v[:80])
             elif k in ("mô_tả", "chi_tiết"):
                 parsed_nested = _split_nested_glossary_text(v, fname)
                 if parsed_nested["nested_attrs"]:
@@ -1141,28 +1232,16 @@ def _parse_glossary_file_cards(fpath: Path, fname: str) -> List[Dict[str, Any]]:
             elif k not in GLOSSARY_CORE_KEYS:
                 extra_attrs.append({"key": raw_k, "value": v, "origin": "field"})
 
+        if not edit_note and identity_fallback:
+            edit_note = identity_fallback
+
         if not jp_raw:
             ms = re.search(r'\(([^)]+)\)', full_name)
             if ms and re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', ms.group(1)):
                 jp_raw = ms.group(1).strip()
 
+        cat = _infer_glossary_category(raw_loai, tag, fname)
         tag_up = tag.upper()
-        if "CHAR" in tag_up:
-            cat = "Nhân vật"
-        elif "FACTION" in tag_up or "ORG" in tag_up:
-            cat = "Tổ chức"
-        elif "EVT" in tag_up:
-            cat = "Sự kiện"
-        elif "SKILL" in tag_up:
-            cat = "Kỹ năng"
-        elif "ITEM" in tag_up:
-            cat = "Vật phẩm"
-        elif "MONSTER" in tag_up:
-            cat = "Ma thú"
-        elif "PLACE" in tag_up:
-            cat = "Địa danh"
-        else:
-            cat = "Thuật ngữ"
 
         if not entity_status:
             entity_status = "Hoạt động" if fname == "factions_orgs.md" else ("Canon" if fname == "terms.md" else "CÒN SỐNG")
@@ -1197,8 +1276,8 @@ async def get_glossary(request: web.Request) -> web.Response:
 
     novel = state.active_novel
     terms = []
-    for fname in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
-        terms.extend(_parse_glossary_file_cards(novel.glossary_dir / fname, fname))
+    for fpath in _iter_glossary_entity_files(novel.glossary_dir):
+        terms.extend(_parse_glossary_file_cards(fpath, fpath.name))
 
     return web.json_response({
         "novel": novel.name,
@@ -1212,6 +1291,8 @@ def _glossary_history(novel: NovelContext) -> tuple:
         name: gdir / name
         for name in ("terms.md", "characters.md", "factions_orgs.md", "events.md", "ENTITY_INDEX.md")
     }
+    for p in _iter_glossary_entity_files(gdir):
+        files.setdefault(p.name, p)
     return SnapshotHistory(gdir / ".history"), files
 
 
@@ -1497,10 +1578,21 @@ async def add_glossary_term(request: web.Request) -> web.Response:
         if not vi_name:
             return web.json_response({"success": False, "error": "Tên tiếng Việt không được để trống"}, status=400)
 
-        if req_file in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
+        if _is_safe_glossary_md(req_file) and req_file.lower() not in GLOSSARY_NON_ENTITY_FILES:
             target_name = req_file
         else:
-            target_name = "characters.md" if tag == "CHAR" else ("factions_orgs.md" if tag in ("FACTION", "ORG") else ("events.md" if tag == "EVT" else "terms.md"))
+            if tag == "CHAR":
+                target_name = "characters.md"
+            elif tag in ("FACTION", "ORG"):
+                target_name = "factions_orgs.md"
+            elif tag == "EVT":
+                target_name = "events.md"
+            elif tag == "ANIMAL" and (state.active_novel.glossary_dir / "animals.md").exists():
+                target_name = "animals.md"
+            elif tag == "PLACE" and (state.active_novel.glossary_dir / "locations.md").exists():
+                target_name = "locations.md"
+            else:
+                target_name = "terms.md"
         target_file = state.active_novel.glossary_dir / target_name
         g_hist, g_files = _glossary_history(state.active_novel)
         g_hist.capture(f"Thêm [{tag}] {vi_name}", g_files)
@@ -1605,7 +1697,7 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         extra_attrs = data.get("extra_attrs") if isinstance(data.get("extra_attrs"), list) else None
         removed_attr_keys = data.get("removed_attr_keys") if isinstance(data.get("removed_attr_keys"), list) else []
         target_name = data.get("file", "terms.md").strip()
-        if target_name not in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
+        if not _is_safe_glossary_md(target_name) or target_name.lower() in GLOSSARY_NON_ENTITY_FILES:
             target_name = "terms.md"
         if not tag or not new_name:
             return web.json_response({"success": False, "error": "Thiếu mã thẻ hoặc tên mới"}, status=400)
@@ -1681,8 +1773,17 @@ async def update_glossary_term(request: web.Request) -> web.Response:
                 if updated_at is not None:
                     lines = _upsert_md_field(lines, "cập_nhật_tại", updated_at)
         if note is not None:
-            note_key = "vai_trò" if (target_name == "characters.md" and any("**vai_trò:**" in l.lower() for l in lines[1:])) else "mô_tả"
-            if note.strip() or note_key == "vai_trò" or not any("**mô_tả:**" in l.lower() for l in lines[1:]):
+            has_vaitro = any("**vai_trò:**" in l.lower() for l in lines[1:])
+            has_mota = any("**mô_tả:**" in l.lower() for l in lines[1:])
+            has_nonempty_mota = any(re.match(r'^-\s*\*\*mô_tả:\*\*\s*\S', l.strip(), re.I) for l in lines[1:])
+            has_thanphan = any("**thân_phận:**" in l.lower() for l in lines[1:])
+            if target_name == "characters.md" and has_vaitro:
+                note_key = "vai_trò"
+            elif has_thanphan and not has_nonempty_mota and not has_vaitro:
+                note_key = "thân_phận"
+            else:
+                note_key = "mô_tả"
+            if note.strip() or note_key in ("vai_trò", "thân_phận") or not has_mota:
                 lines = _upsert_md_field(lines, note_key, note)
         if pronouns is not None:
             r2_key = "xưng_hô_chi_tiết" if target_name == "characters.md" else ("cơ_cấu" if target_name == "factions_orgs.md" else "hiệu_ứng")
@@ -1722,7 +1823,7 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
         data = await request.json()
         tag = data.get("tag", "").strip()
         target_name = data.get("file", "terms.md").strip()
-        if target_name not in ("characters.md", "factions_orgs.md", "events.md", "terms.md"):
+        if not _is_safe_glossary_md(target_name) or target_name.lower() in GLOSSARY_NON_ENTITY_FILES:
             target_name = "terms.md"
         if not tag:
             return web.json_response({"success": False, "error": "Thiếu mã thẻ cần xóa"}, status=400)
