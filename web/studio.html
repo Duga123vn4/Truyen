@@ -15,19 +15,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --studio-canvas: #f8fafc;
-      --studio-surface: #ffffff;
-      --studio-border: #e2e8f0;
-      --studio-primary: #4f46e5;
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-control: #f1f5f9;
+      --bg-control-hover: #e2e8f0;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --btn-primary: #3b82f6;
+      --btn-primary-hover: #2563eb;
+      --studio-canvas: var(--bg-canvas);
+      --studio-surface: var(--bg-surface);
+      --studio-border: var(--border-subtle);
+      --studio-primary: var(--btn-primary);
       --studio-amber-bg: #fef3c7;
       --studio-amber-text: #b45309;
       --studio-danger: #e11d48;
     }
     html.dark {
-      --studio-canvas: #0f172a;
-      --studio-surface: #1e293b;
-      --studio-border: #334155;
-      --studio-primary: #6366f1;
+      --bg-canvas: #0A0B0E;
+      --bg-surface: #111216;
+      --bg-control: #16181D;
+      --bg-control-hover: #1E2128;
+      --border-subtle: #23262E;
+      --border-strong: #2E323C;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --btn-primary: #3B82F6;
+      --btn-primary-hover: #2563EB;
+      --studio-canvas: var(--bg-canvas);
+      --studio-surface: var(--bg-surface);
+      --studio-border: var(--border-subtle);
+      --studio-primary: var(--btn-primary);
     }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
@@ -106,42 +128,42 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Dark Mode Theme (Neutral Charcoal-Obsidian matching Editorial Mock-up) */
+    /* Dark Mode Theme (Neutral Obsidian) */
     html.dark { color-scheme: dark; }
-    html.dark body { background-color: #090a0d !important; color: #f4f4f5 !important; }
-    html.dark ::-webkit-scrollbar-track { background: #090a0d; }
-    html.dark ::-webkit-scrollbar-thumb { background: #272b34; }
-    html.dark ::-webkit-scrollbar-thumb:hover { background: #3f4554; }
+    html.dark body { background-color: var(--bg-canvas) !important; color: var(--text-primary) !important; }
+    html.dark ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    html.dark ::-webkit-scrollbar-thumb { background: var(--border-subtle); }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
     html.dark header,
-    html.dark aside { background-color: #121418 !important; border-color: #272b34 !important; }
-    html.dark main { background-color: #090a0d !important; }
+    html.dark aside { background-color: var(--bg-surface) !important; border-color: var(--border-subtle) !important; }
+    html.dark main { background-color: var(--bg-canvas) !important; }
     html.dark .bg-white,
-    html.dark .bg-white\/70 { background-color: #121418 !important; }
-    html.dark .bg-\[\#f8fafc\] { background-color: #090a0d !important; }
+    html.dark .bg-white\/70 { background-color: var(--bg-surface) !important; }
+    html.dark .bg-\[\#f8fafc\] { background-color: var(--bg-canvas) !important; }
     html.dark .bg-slate-50,
     html.dark .bg-slate-50\/80,
-    html.dark .bg-slate-50\/40 { background-color: #181b21 !important; }
-    html.dark .bg-slate-100 { background-color: #1e222a !important; }
+    html.dark .bg-slate-50\/40 { background-color: var(--bg-control) !important; }
+    html.dark .bg-slate-100 { background-color: var(--bg-control) !important; }
     html.dark .bg-slate-200,
-    html.dark .bg-slate-200\/60 { background-color: #262a34 !important; }
+    html.dark .bg-slate-200\/60 { background-color: var(--bg-control-hover) !important; }
     html.dark .hover\:bg-slate-50:hover,
     html.dark .hover\:bg-slate-100:hover,
     html.dark .hover\:bg-slate-200:hover,
-    html.dark .hover\:bg-slate-200\/60:hover { background-color: #232730 !important; }
+    html.dark .hover\:bg-slate-200\/60:hover { background-color: var(--bg-control-hover) !important; }
     html.dark .border-slate-100,
     html.dark .border-slate-200,
-    html.dark .border-slate-300 { border-color: #272b34 !important; }
-    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #22262e !important; }
+    html.dark .border-slate-300 { border-color: var(--border-subtle) !important; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-subtle) !important; }
     html.dark .text-slate-900,
-    html.dark .text-slate-800 { color: #f4f4f5 !important; }
-    html.dark .text-slate-700 { color: #d4d4d8 !important; }
-    html.dark .text-slate-600 { color: #a1a1aa !important; }
+    html.dark .text-slate-800 { color: var(--text-primary) !important; }
+    html.dark .text-slate-700 { color: #D1D5DB !important; }
+    html.dark .text-slate-600 { color: var(--text-secondary) !important; }
     html.dark .text-slate-500,
-    html.dark .text-slate-400 { color: #8c92a0 !important; }
-    html.dark .nav-btn.active { background-color: #1c2028 !important; color: #f4f4f5 !important; }
+    html.dark .text-slate-400 { color: var(--text-muted) !important; }
+    html.dark .nav-btn.active { background-color: var(--bg-control-hover) !important; color: var(--text-primary) !important; }
     html.dark input,
     html.dark select,
-    html.dark textarea { background-color: #090a0d !important; color: #f4f4f5 !important; border-color: #272b34 !important; }
+    html.dark textarea { background-color: var(--bg-canvas) !important; color: var(--text-primary) !important; border-color: var(--border-subtle) !important; }
     html.dark input::placeholder,
     html.dark textarea::placeholder { color: #64748b !important; }
     html.dark .bg-indigo-50,
@@ -172,6 +194,7 @@
     html.dark .text-amber-900,
     html.dark .text-amber-800,
     html.dark .text-amber-600 { color: #fcd34d !important; }
+    html.dark .sandbox-subtext { color: #E2C285 !important; }
     html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
     html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
     html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
@@ -212,9 +235,9 @@
         <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         <span>Upload Bản Dịch</span>
       </button>
-      <button onclick="syncWebReader()" id="btn-sync-web" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md flex items-center gap-1.5 transition duration-150 font-medium text-xs cursor-pointer shadow-2xs whitespace-nowrap" title="Quét toàn bộ chương đã dịch và đóng gói nạp vào Web Đọc Truyện">
+      <button onclick="syncWebReader()" id="btn-sync-web" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 font-medium text-xs cursor-pointer whitespace-nowrap" title="Quét toàn bộ chương đã dịch và đóng gói nạp vào Web Đọc Truyện">
         <svg class="icon-16" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span id="btn-sync-web-text">Cập Nhật Web</span>
+        <span id="btn-sync-web-text" class="btn-label">Cập Nhật Web</span>
       </button>
       <button onclick="openWebReader()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
         <svg class="icon-16" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -249,13 +272,12 @@
         <!-- Group 2: AI Pipelines -->
         <div class="flex md:block items-center gap-1 md:space-y-0.5">
           <div class="hidden md:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase px-2 mb-1">Quy Trình Dịch</div>
-          <button onclick="switchTab('scraper')" id="nav-scraper" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
-            <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <button onclick="switchTab('scraper')" id="nav-scraper" class="hidden" aria-hidden="true">
             <span>Cào Raw Syosetu</span>
           </button>
           <button onclick="switchTab('translate')" id="nav-translate" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
             <svg class="icon-16" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-            <span>Dịch Thuật AI</span>
+            <span>Dịch &amp; Kho Raw</span>
           </button>
           <button onclick="switchTab('editor')" id="nav-editor" class="nav-btn flex items-center gap-2 w-auto md:w-full px-2.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/60 transition duration-150 whitespace-nowrap shrink-0">
             <svg class="icon-16" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
@@ -467,262 +489,283 @@
           </div>
         </div>
 
-        <!-- ================= TAB 3: SYOSETU SCRAPER ================= -->
-        <div id="tab-scraper" class="tab-panel hidden space-y-4 max-w-4xl mx-auto">
-          <!-- Active Novel & Storage Location Banner -->
-          <div class="bg-indigo-50/80 border border-indigo-200/90 rounded-xl p-4 text-xs flex items-center justify-between shadow-2xs">
-            <div class="space-y-1">
-              <div class="flex items-center space-x-2">
-                <span class="font-semibold text-slate-800">Dự án đang chọn:</span>
-                <span id="scraper-novel-name" class="font-bold text-indigo-700 bg-indigo-100/80 px-2 py-0.5 rounded">...</span>
-              </div>
-              <div class="flex items-center space-x-1.5 text-slate-500 font-mono text-[11px]">
-                <span class="text-slate-400">📁 Thư mục lưu file raw:</span>
-                <span id="scraper-raw-path" class="text-slate-800 font-semibold select-all">d:\Novel\projects\...</span>
-              </div>
+        <!-- ================= LEGACY SCRAPER COMPATIBILITY SHELL (HIDDEN) ================= -->
+        <div id="tab-scraper" class="tab-panel hidden" aria-hidden="true">
+          <input type="text" id="raw-search-input" class="hidden">
+          <table><tbody id="raw-files-tbody"></tbody></table>
+        </div>
+
+        <!-- ================= TAB 4: UNIFIED TRANSLATOR & RAW REPOSITORY ================= -->
+        <div id="tab-translate" class="tab-panel hidden space-y-4 max-w-7xl mx-auto">
+          <!-- Hidden legacy mode buttons for JS backward compatibility -->
+          <button type="button" id="btn-trans-mode-range" class="hidden" aria-hidden="true"></button>
+          <button type="button" id="btn-trans-mode-list" class="hidden" aria-hidden="true"></button>
+
+          <!-- Workspace Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Dịch &amp; Kho Raw</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Quản lý kho raw Syosetu, chọn tập và dịch AI kèm Canon Database</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <button onclick="openRawFolder()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold flex items-center space-x-1.5 shadow-xs transition" title="Mở thư mục raw trong Windows Explorer">
-                <span>📂</span>
-                <span>Mở Thư Mục raw/</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="trans-syosetu-badge" class="hidden px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 font-mono text-[11px] text-slate-600"></span>
+              <button type="button" onclick="openRawFolder()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                <span class="btn-label">Thư mục raw/</span>
               </button>
-              <button onclick="loadRawFilesList()" class="px-2.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium transition" title="Làm mới danh sách file">
-                <span>🔄</span>
+              <button type="button" onclick="this.blur(); openScraperModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1.5 transition duration-150 whitespace-nowrap focus:outline-none">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                <span class="btn-label">Cào Raw Syosetu</span>
               </button>
             </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-            <div>
-              <h2 class="text-base font-bold text-slate-800">📥 Cào Chương Raw Từ Syosetu</h2>
-              <p class="text-xs text-slate-500">Tự động tải văn bản gốc từ Syosetu về thư mục raw/ của bộ truyện đang chọn</p>
+          <!-- 2-Column Layout: minmax(340px, 36%) Left / 1fr Right -->
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(340px,36%)_1fr] gap-4 items-start">
+            <!-- LEFT COLUMN (2 Stacked Cards) -->
+            <div class="space-y-4 min-w-0">
+              <!-- Card 1: Cấu Hình Dịch AI -->
+              <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-semibold text-slate-900 uppercase tracking-wider">Cấu Hình Dịch AI</h3>
+                </div>
+
+                <div id="trans-panel-range" class="space-y-3">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs text-slate-500 mb-1">Từ tập</label>
+                      <input type="number" id="trans-start" value="1" oninput="onTransRangeChanged()" class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                    </div>
+                    <div>
+                      <label class="block text-xs text-slate-500 mb-1">Đến tập</label>
+                      <input type="number" id="trans-end" value="1" oninput="onTransRangeChanged()" class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                    </div>
+                  </div>
+
+                  <div id="trans-range-summary" class="text-[11px] font-mono text-slate-500">
+                    0 tập đã chọn • 0 chưa dịch • 0 đã dịch
+                  </div>
+
+                  <div class="flex items-center flex-wrap gap-1.5 text-xs">
+                    <button type="button" onclick="selectNextUntranslated(5)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md text-[11px] border border-slate-200 transition duration-150">5 tập kế tiếp</button>
+                    <button type="button" onclick="selectNextUntranslated(10)" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md text-[11px] border border-slate-200 transition duration-150">10 tập kế tiếp</button>
+                    <button type="button" onclick="selectOnlyUntranslated()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md text-[11px] border border-slate-200 transition duration-150">Chưa dịch (<span id="trans-untrans-badge-count">0</span>)</button>
+                  </div>
+                </div>
+
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                  <div>
+                    <label class="block text-xs text-slate-500 mb-1">Số luồng xử lý</label>
+                    <select id="trans-concurrency" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                      <option value="1">1 Luồng (Tối ưu 100% Prompt Cache, chống 429)</option>
+                      <option value="2">2 Luồng (Tốc độ cân bằng)</option>
+                    </select>
+                  </div>
+
+                  <!-- Sandbox Box -->
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-[#1C170D] dark:border-[#4D3810] text-xs">
+                    <label class="flex items-start gap-2 cursor-pointer select-none min-w-0">
+                      <input type="checkbox" id="trans-sandbox-retranslate" checked class="mt-0.5 rounded border-amber-500 accent-amber-500 shrink-0">
+                      <span class="text-amber-900 dark:text-amber-100 leading-relaxed">
+                        <span class="font-semibold">Chế độ Sandbox:</span>
+                        <span class="sandbox-subtext text-amber-800/90"> Lưu riêng vào <code class="font-mono">retranslated/</code>, không đụng Glossary/Web</span>
+                      </span>
+                    </label>
+                    <button type="button" onclick="postOpenExternal({target: 'retranslated_folder'})" class="px-2.5 py-1 rounded-md border border-amber-400/50 bg-transparent hover:bg-amber-500/10 text-amber-800 dark:text-amber-300 text-[11px] font-medium shrink-0 transition duration-150 flex items-center gap-1">
+                      <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      <span class="btn-label">Mở</span>
+                    </button>
+                  </div>
+
+                  <!-- Action Footer: 1 Primary #3B82F6 + Muted Stop -->
+                  <div class="pt-1 flex items-center gap-2">
+                    <button onclick="startTranslation()" id="btn-start-trans" class="flex-1 py-2.5 px-3 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold rounded-lg transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer">
+                      <svg class="icon-16" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                      <span id="btn-start-trans-text" class="btn-label">Bắt Đầu Dịch (0 tập)</span>
+                    </button>
+                    <button onclick="stopCurrentTask()" id="btn-stop-trans" disabled class="px-3.5 py-2.5 bg-slate-50 border border-slate-200 text-slate-500 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium rounded-lg transition duration-150 flex items-center gap-1.5">
+                      <svg class="icon-16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                      <span class="btn-label">Dừng</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Thông Số Phiên Dịch (Read-Only) -->
+              <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                <h3 class="text-xs font-semibold text-slate-900 uppercase tracking-wider">Thông Số Phiên Dịch</h3>
+                <div class="divide-y divide-slate-100 text-xs">
+                  <div class="py-1.5 flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Model</span>
+                    <span id="trans-info-model" class="font-mono text-slate-800 truncate">—</span>
+                  </div>
+                  <div class="py-1.5 flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Prompt Cache</span>
+                    <span id="trans-info-cache" class="font-mono text-emerald-500">Tĩnh / Sẵn sàng</span>
+                  </div>
+                  <div class="py-1.5 flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Canon DB</span>
+                    <span id="trans-info-canon" class="font-mono text-slate-800">—</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="space-y-3">
+            <!-- RIGHT COLUMN: Kho File Raw & Trạng Thái -->
+            <div id="trans-panel-list" class="min-w-0 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+              <div class="p-4 border-b border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-semibold text-slate-900">Kho File Raw &amp; Trạng Thái</h3>
+                    <span id="raw-files-count-badge" class="px-2 py-0.5 bg-slate-50 border border-slate-200 text-slate-600 text-[11px] font-mono rounded-full">0 tập</span>
+                  </div>
+                  <button type="button" onclick="loadTransRawList()" class="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs flex items-center gap-1 transition duration-150" title="Làm mới danh sách file">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                    <span class="btn-label">Làm mới</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <input type="text" id="trans-raw-search" oninput="filterTransRawList()" placeholder="Lọc số tập hoặc tên file..." class="flex-1 min-w-[180px] px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                  <select id="trans-status-filter" onchange="filterTransRawList()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="untranslated">Chưa dịch</option>
+                    <option value="translated">Đã dịch</option>
+                  </select>
+                  <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100">
+                    <input type="checkbox" id="chk-trans-untrans-only" onchange="onToggleSelectUntransOnly(this.checked)" class="rounded accent-[#3B82F6]">
+                    <span>Chọn chưa dịch</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 5-Column Flat Table -->
+              <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+                <table class="w-full table-fixed text-left text-xs border-collapse">
+                  <thead class="bg-slate-50 dark:bg-[#111216] text-slate-500 text-[11px] sticky top-0 border-b border-slate-200 z-10 select-none">
+                    <tr>
+                      <th class="py-2.5 px-2 w-8 text-center">
+                        <input type="checkbox" id="chk-trans-select-all" onchange="toggleSelectAllRaw(this.checked)" class="rounded accent-[#3B82F6] cursor-pointer">
+                      </th>
+                      <th class="py-2.5 px-2 font-medium whitespace-nowrap">Tập / File Raw</th>
+                      <th class="py-2.5 px-2 font-medium w-[76px] text-right whitespace-nowrap">Dung Lượng</th>
+                      <th class="py-2.5 px-2 font-medium w-[92px] text-center whitespace-nowrap">Trạng Thái</th>
+                      <th class="py-2.5 px-2 font-medium w-[204px] text-right whitespace-nowrap">Thao Tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="trans-raw-tbody" class="divide-y divide-slate-100">
+                    <tr>
+                      <td colspan="5" class="p-6 text-center text-slate-400">Đang tải danh sách file raw...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Sync Footer -->
+              <div id="trans-selection-summary" class="px-4 py-2.5 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span>Đang đồng bộ</span>
+                  <span id="trans-selection-text" class="font-mono font-semibold text-slate-800">Đã chọn: 0 tập</span>
+                  <span>với cấu hình dịch bên trái</span>
+                </div>
+                <div id="trans-selection-detail" class="font-mono text-slate-500">(0 chưa dịch, 0 dịch lại)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= MODAL: CÀO RAW SYOSETU ================= -->
+        <div id="scraper-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4" onclick="if(event.target===this) closeScraperModal()">
+          <div class="w-full max-w-[560px] bg-white dark:bg-[#111216] border border-slate-200 dark:border-[#2E323C] rounded-xl shadow-2xl overflow-hidden text-xs">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
               <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Mã Truyện Syosetu hoặc URL</label>
-                <div class="flex space-x-2">
-                  <input type="text" id="scrape-query" placeholder="Ví dụ: n1132dk hoặc https://ncode.syosetu.com/n1132dk/" class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500">
-                  <button id="btn-fetch-syosetu" onclick="fetchSyosetuInfo()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg transition flex items-center space-x-1">
-                    <span>🔍</span>
-                    <span>Quét Thông Tin</span>
+                <h3 class="text-sm font-semibold text-slate-900">Cào Chương Raw Từ Syosetu</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Tự động tải văn bản gốc về thư mục <code class="font-mono">raw/</code> của dự án <span id="scraper-novel-name" class="font-medium text-slate-700">...</span></p>
+              </div>
+              <button type="button" onclick="closeScraperModal()" class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition duration-150" title="Đóng (Esc)">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 space-y-4">
+              <!-- Storage Path Strip -->
+              <div class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <svg class="icon-16 text-slate-400 shrink-0" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                  <span class="text-slate-500 shrink-0">Thư mục lưu:</span>
+                  <span id="scraper-raw-path" class="font-mono text-[11px] text-slate-800 truncate select-all">...</span>
+                </div>
+                <button type="button" onclick="openRawFolder()" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-medium shrink-0 transition duration-150">Mở</button>
+              </div>
+
+              <!-- URL / Code Input + Quét Thông Tin -->
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1.5">Mã Truyện Syosetu hoặc URL</label>
+                <div class="flex items-center gap-2">
+                  <input type="text" id="scrape-query" placeholder="Ví dụ: n1132dk hoặc https://ncode.syosetu.com/n1132dk/" class="flex-1 px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                  <button type="button" id="btn-fetch-syosetu" onclick="fetchSyosetuInfo()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium flex items-center gap-1.5 shrink-0 transition duration-150">
+                    <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span class="btn-label">Quét Thông Tin</span>
                   </button>
                 </div>
               </div>
 
               <!-- Syosetu Info Card -->
-              <div id="syosetu-info-card" class="hidden bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 text-xs space-y-2">
-                <div class="font-bold text-slate-800 text-sm flex items-center justify-between" id="syosetu-title">
-                  <span>Tên truyện: ...</span>
+              <div id="syosetu-info-card" class="hidden rounded-lg border border-blue-500/30 bg-slate-50 dark:bg-[#15171C] p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="syosetu-title" class="font-semibold text-slate-800 truncate">Tên truyện: ...</span>
+                  <span id="syosetu-author" class="text-[11px] text-slate-500 shrink-0">Tác giả: ...</span>
                 </div>
-                <div class="text-slate-600" id="syosetu-author">Tác giả: ...</div>
-                
-                <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px]">
-                  <div class="bg-white p-2 rounded-lg border border-slate-200"><span class="text-slate-500 font-sans">Tổng Syosetu:</span> <span id="syosetu-total-eps" class="font-bold text-slate-800">0 tập</span></div>
-                  <div class="bg-white p-2 rounded-lg border border-slate-200"><span class="text-slate-500 font-sans">Đã có trong máy:</span> <span id="syosetu-local-eps" class="font-bold text-emerald-600">0 tập</span></div>
-                  <div class="bg-white p-2 rounded-lg border border-amber-200 bg-amber-50/60"><span class="text-slate-500 font-sans">Chưa có (Cần cào):</span> <span id="syosetu-missing-eps" class="font-bold text-amber-600">0 tập</span></div>
+                <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+                  <div class="px-2.5 py-1.5 rounded border border-slate-200 bg-white"><span class="text-slate-500 font-sans">Syosetu:</span> <span id="syosetu-total-eps" class="font-semibold text-slate-800">0 tập</span></div>
+                  <div class="px-2.5 py-1.5 rounded border border-slate-200 bg-white"><span class="text-slate-500 font-sans">Trong máy:</span> <span id="syosetu-local-eps" class="font-semibold text-emerald-500">0 tập</span></div>
+                  <div class="px-2.5 py-1.5 rounded border border-slate-200 bg-white"><span class="text-slate-500 font-sans">Còn thiếu:</span> <span id="syosetu-missing-eps" class="font-semibold text-amber-500">0 tập</span></div>
                 </div>
-
-                <div id="syosetu-missing-banner" class="hidden pt-1">
-                  <button type="button" onclick="autoFillMissingRange()" class="w-full py-1.5 px-3 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-semibold text-xs transition flex items-center justify-center space-x-1.5 shadow-xs cursor-pointer">
-                    <span>⚡</span>
-                    <span id="syosetu-missing-btn-text">Chọn nhanh các tập chưa có</span>
+                <div id="syosetu-missing-banner" class="hidden pt-0.5">
+                  <button type="button" onclick="autoFillMissingRange()" class="w-full py-1.5 px-3 rounded-md border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-300 font-medium text-[11px] transition duration-150">
+                    <span id="syosetu-missing-btn-text" class="btn-label">Chọn nhanh các tập chưa có</span>
                   </button>
                 </div>
               </div>
 
-              <div id="syosetu-error-msg" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl p-3"></div>
+              <div id="syosetu-error-msg" class="hidden bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs rounded-lg p-2.5"></div>
 
-              <div class="grid grid-cols-2 gap-3 pt-1">
-                <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Từ tập</label>
-                  <input type="number" id="scrape-start" value="1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Đến tập</label>
-                  <input type="number" id="scrape-end" value="10" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
-                </div>
-              </div>
-
-              <button onclick="startScraping()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition">
-                🚀 Bắt Đầu Tải Raw Về Máy
-              </button>
-            </div>
-          </div>
-
-          <!-- Raw Files List Explorer Card -->
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div class="flex items-center space-x-2">
-                <h3 class="text-xs font-bold text-slate-800">📑 Danh Sách File Raw Đã Cào Về Máy</h3>
-                <span id="raw-files-count-badge" class="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-[11px] font-mono rounded-full font-semibold">0 tập</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <input type="text" id="raw-search-input" oninput="filterRawFiles()" placeholder="🔍 Lọc số tập hoặc tên file..." class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 w-48 bg-slate-50 focus:bg-white transition">
-                <button onclick="openRawFolder()" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium flex items-center space-x-1">
-                  <span>📂 Xem trong Explorer</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto max-h-96 overflow-y-auto">
-              <table class="w-full text-left text-xs border-collapse">
-                <thead class="bg-slate-50 text-slate-500 text-[11px] sticky top-0 border-b border-slate-200">
-                  <tr>
-                    <th class="p-2.5 font-medium">Tên File / Tập</th>
-                    <th class="p-2.5 font-medium w-24">Dung Lượng</th>
-                    <th class="p-2.5 font-medium w-28 text-center">Trạng Thái Dịch</th>
-                    <th class="p-2.5 font-medium w-36">Thời Gian Lưu</th>
-                    <th class="p-2.5 font-medium w-44 text-right">Thao Tác</th>
-                  </tr>
-                </thead>
-                <tbody id="raw-files-tbody" class="divide-y divide-slate-100">
-                  <tr>
-                    <td colspan="5" class="p-4 text-center text-slate-400">Đang tải danh sách file raw...</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ================= TAB 4: TRANSLATOR ================= -->
-        <div id="tab-translate" class="tab-panel hidden space-y-4 max-w-4xl mx-auto">
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <h2 class="text-base font-bold text-slate-800 flex items-center space-x-2">
-                  <span>🌐</span>
-                  <span>Dịch Raw Sang Tiếng Việt Chuẩn Light Novel</span>
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Dịch tự động kết hợp nạp Canon Database và bảo tồn thẻ 『...』</p>
-              </div>
-              <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-lg text-xs">
-                <button type="button" id="btn-trans-mode-range" onclick="setTransSelectMode('range')" class="px-3 py-1.5 rounded-md font-semibold text-xs transition bg-white text-indigo-600 shadow-xs">
-                  🔢 Theo Khoảng Tập
-                </button>
-                <button type="button" id="btn-trans-mode-list" onclick="setTransSelectMode('list')" class="px-3 py-1.5 rounded-md font-medium text-xs transition text-slate-600 hover:text-slate-900">
-                  📋 Chọn Danh Sách Raw (<span id="trans-untrans-badge-count">0</span> chưa dịch)
-                </button>
-              </div>
-            </div>
-
-            <!-- MODE 1: RANGE SELECTION -->
-            <div id="trans-panel-range" class="space-y-3">
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Từ tập</label>
-                  <input type="number" id="trans-start" value="1" oninput="onTransRangeChanged()" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Đến tập</label>
-                  <input type="number" id="trans-end" value="1" oninput="onTransRangeChanged()" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
-                </div>
-              </div>
-
-              <!-- Quick Selection Buttons -->
-              <div class="flex items-center space-x-2 text-xs flex-wrap gap-y-1">
-                <span class="text-slate-400 text-[11px]">Chọn nhanh:</span>
-                <button type="button" onclick="setQuickTransRange(5)" class="px-2 py-0.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded text-[11px] border border-slate-200 transition">⚡ 5 tập kế tiếp</button>
-                <button type="button" onclick="setQuickTransRange(10)" class="px-2 py-0.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded text-[11px] border border-slate-200 transition">⚡ 10 tập kế tiếp</button>
-                <button type="button" onclick="setQuickTransRange('all')" class="px-2 py-0.5 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded text-[11px] border border-slate-200 transition">⚡ Toàn bộ raw chưa dịch</button>
-                <button type="button" onclick="setTransSelectMode('list')" class="ml-auto text-[11px] text-indigo-600 hover:text-indigo-800 font-medium underline cursor-pointer">
-                  👁️ Xem chi tiết từng tập trong bảng
-                </button>
-              </div>
-            </div>
-
-            <!-- MODE 2: CHECKBOX RAW LIST SELECTION -->
-            <div id="trans-panel-list" class="hidden space-y-3 pt-1 border-t border-slate-100">
-              <!-- Action Toolbar -->
-              <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
-                <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                  <button type="button" onclick="selectOnlyUntranslated()" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md text-xs font-semibold shadow-xs transition flex items-center space-x-1 cursor-pointer">
-                    <span>⚡</span>
-                    <span>Chỉ chọn các tập CHƯA dịch</span>
-                  </button>
-                  <button type="button" onclick="selectNextUntranslated(5)" class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 rounded-md text-xs font-medium border border-slate-200 transition cursor-pointer">
-                    +5 tập chưa dịch
-                  </button>
-                  <button type="button" onclick="selectNextUntranslated(10)" class="px-2.5 py-1 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 rounded-md text-xs font-medium border border-slate-200 transition cursor-pointer">
-                    +10 tập chưa dịch
-                  </button>
-                  <button type="button" onclick="selectAllRaw(true)" class="px-2 py-1 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-md text-xs font-medium transition cursor-pointer">
-                    Chọn tất cả
-                  </button>
-                  <button type="button" onclick="selectAllRaw(false)" class="px-2 py-1 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-md text-xs font-medium transition cursor-pointer">
-                    Bỏ chọn
-                  </button>
+              <!-- Scrape Range + Quick Pills -->
+              <div class="space-y-2.5">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs text-slate-500 mb-1">Từ tập</label>
+                    <input type="number" id="scrape-start" value="1" oninput="updateScrapePreviewCount()" class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-500 mb-1">Đến tập</label>
+                    <input type="number" id="scrape-end" value="10" oninput="updateScrapePreviewCount()" class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg bg-slate-50 focus:outline-none">
+                  </div>
                 </div>
 
-                <div class="flex items-center space-x-2">
-                  <input type="text" id="trans-raw-search" oninput="filterTransRawList()" placeholder="🔍 Lọc số tập..." class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 w-36 bg-slate-50 focus:bg-white transition">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="setQuickScrapeRange(5)" class="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] transition duration-150">+5 tập mới</button>
+                  <button type="button" onclick="setQuickScrapeRange(10)" class="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] transition duration-150">+10 tập mới</button>
+                  <button type="button" onclick="autoFillMissingRange()" class="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] transition duration-150">Tất cả chưa tải</button>
                 </div>
-              </div>
 
-              <!-- Raw Chapters Checkbox Table -->
-              <div class="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-                <div class="max-h-72 overflow-y-auto">
-                  <table class="w-full text-left text-xs border-collapse">
-                    <thead class="bg-slate-50 text-slate-600 text-[11px] sticky top-0 border-b border-slate-200 z-10 select-none">
-                      <tr>
-                        <th class="p-2.5 w-10 text-center">
-                          <input type="checkbox" id="chk-trans-select-all" onchange="toggleSelectAllRaw(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
-                        </th>
-                        <th class="p-2.5 font-semibold w-24">Tập</th>
-                        <th class="p-2.5 font-semibold">Tên File Raw</th>
-                        <th class="p-2.5 font-semibold w-32 text-center">Trạng Thái Dịch</th>
-                        <th class="p-2.5 font-semibold w-24 text-right">Dung Lượng</th>
-                      </tr>
-                    </thead>
-                    <tbody id="trans-raw-tbody" class="divide-y divide-slate-100">
-                      <tr>
-                        <td colspan="5" class="p-4 text-center text-slate-400">Đang tải danh sách file raw...</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <!-- Selection Summary Bar -->
-              <div id="trans-selection-summary" class="flex items-center justify-between p-2.5 bg-indigo-50/70 border border-indigo-100 rounded-lg text-xs">
-                <div class="text-indigo-900 font-medium flex items-center space-x-1.5">
-                  <span>📌</span>
-                  <span id="trans-selection-text">Đã chọn: 0 tập</span>
-                </div>
-                <div id="trans-selection-detail" class="text-indigo-700 text-[11px]">
-                  (0 chưa dịch, 0 dịch lại)
-                </div>
-              </div>
-            </div>
-
-            <!-- SHARED CONCURRENCY & SUBMIT BUTTON -->
-            <div class="space-y-3 pt-2 border-t border-slate-100">
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Số luồng xử lý song song</label>
-                <select id="trans-concurrency" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
-                  <option value="1">1 Luồng (Khuyên dùng: Tối ưu 100% Prompt Cache, chống 429)</option>
-                  <option value="2">2 Luồng (Tốc độ cân bằng)</option>
-                </select>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 p-2.5 bg-amber-50/70 border border-amber-200/80 rounded-lg text-xs">
-                <label class="flex items-center space-x-2 text-amber-900 cursor-pointer select-none">
-                  <input type="checkbox" id="trans-sandbox-retranslate" checked class="rounded border-amber-400 text-amber-600 focus:ring-amber-500">
-                  <span>🧪 <strong>Dịch lại an toàn:</strong> Chương đã dịch lưu vào thư mục riêng <code>retranslated/</code> (không đụng Glossary/Web)</span>
+                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none pt-1">
+                  <input type="checkbox" id="scrape-skip-existing" checked class="rounded accent-[#3B82F6]">
+                  <span>Bỏ qua các tập đã tồn tại trong thư mục <code class="font-mono">raw/</code></span>
                 </label>
-                <button type="button" onclick="postOpenExternal({target: 'retranslated_folder'})" class="px-2.5 py-1 bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-md text-[11px] font-medium shrink-0 transition">
-                  📁 Mở retranslated/
-                </button>
               </div>
+            </div>
 
-              <div class="pt-1 flex space-x-2">
-                <button onclick="startTranslation()" id="btn-start-trans" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center justify-center space-x-1.5">
-                  <span>🚀</span>
-                  <span id="btn-start-trans-text">Bắt Đầu Tiến Trình Dịch</span>
-                </button>
-                <button onclick="stopCurrentTask()" class="px-4 py-2.5 bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 text-xs font-medium rounded-lg transition">
-                  ⏹️ Dừng
+            <!-- Modal Footer -->
+            <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+              <span id="scrape-preview-count" class="text-xs font-mono text-slate-500">Sẽ tải 10 tập mới</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="closeScraperModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium transition duration-150">Hủy</button>
+                <button type="button" id="btn-start-scrape" onclick="startScraping()" class="px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1.5 transition duration-150">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span id="btn-start-scrape-text" class="btn-label">Bắt Đầu Tải Raw (10 tập)</span>
                 </button>
               </div>
             </div>
@@ -1746,6 +1789,10 @@
 
     // Tab Switching
     function switchTab(tabId) {
+      if (tabId === 'scraper') {
+        tabId = 'translate';
+        setTimeout(() => openScraperModal(), 0);
+      }
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
       const activeEl = document.getElementById(`tab-${tabId}`);
       if (activeEl) activeEl.classList.remove('hidden');
@@ -1762,8 +1809,7 @@
 
       if (tabId === 'glossary') loadGlossary();
       if (tabId === 'novels') renderNovelsGrid();
-      if (tabId === 'scraper') loadRawFilesList();
-      if (tabId === 'translate') loadTransRawList();
+      if (tabId === 'translate') { loadTransRawList(); updateTransSessionInfo(); }
       if (tabId === 'editor') { loadEditorIndex(); refreshEditorHistory(); }
       if (tabId === 'settings' && !window._settingsLoadedOnce) loadSettings();
       if (tabId === 'logs') {
@@ -2243,6 +2289,11 @@
     function updateProgressBar(data) {
       const banner = document.getElementById('task-banner');
       if (banner) banner.classList.remove('hidden');
+      const stopTransBtn = document.getElementById('btn-stop-trans');
+      if (stopTransBtn) {
+        stopTransBtn.disabled = false;
+        stopTransBtn.classList.add('border-rose-500/60', 'text-rose-400');
+      }
       const pct = Number(data.pct || 0);
       const cur = Number(data.current || 0);
       const tot = Number(data.total || 0);
@@ -2294,6 +2345,11 @@
     function hideTaskBanner() {
       const banner = document.getElementById('task-banner');
       if (banner) banner.classList.add('hidden');
+      const stopTransBtn = document.getElementById('btn-stop-trans');
+      if (stopTransBtn) {
+        stopTransBtn.disabled = true;
+        stopTransBtn.classList.remove('border-rose-500/60', 'text-rose-400');
+      }
       const liveWrap = document.getElementById('live-console-progress-wrap');
       if (liveWrap) liveWrap.classList.add('hidden');
       if (window._taskTimerInterval) {
@@ -2812,7 +2868,8 @@
           if (autoScrape && (syosetu_code || data.syosetu_code)) {
             const code = syosetu_code || data.syosetu_code;
             document.getElementById('scrape-query').value = code;
-            switchTab('scraper');
+            switchTab('translate');
+            openScraperModal();
             fetchSyosetuInfo();
           } else {
             switchTab('agent');
@@ -3546,7 +3603,8 @@
 
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span class="animate-spin text-xs">⏳</span> <span>Đang quét...</span>';
+        const lbl = btn.querySelector('.btn-label');
+        if (lbl) lbl.innerText = 'Đang quét...';
       }
 
       try {
@@ -3561,8 +3619,8 @@
           const missingStart = data.missing_start || (localCount + 1);
           const missingEnd = data.missing_end || data.total_episodes;
 
-          document.getElementById('syosetu-title').innerHTML = `📖 <span>Tên truyện: ${data.title}</span>`;
-          document.getElementById('syosetu-author').innerText = `✍️ Tác giả: ${data.author || 'Chưa rõ'}`;
+          document.getElementById('syosetu-title').innerText = `Tên truyện: ${data.title}`;
+          document.getElementById('syosetu-author').innerText = `Tác giả: ${data.author || 'Chưa rõ'}`;
           document.getElementById('syosetu-total-eps').innerText = `${data.total_episodes} tập`;
           document.getElementById('syosetu-local-eps').innerText = `${localCount} tập`;
           document.getElementById('syosetu-missing-eps').innerText = `${missingCount} tập`;
@@ -3582,19 +3640,20 @@
             document.getElementById('scrape-start').value = missingStart;
             document.getElementById('scrape-end').value = missingEnd;
             if (missingBanner) missingBanner.classList.remove('hidden');
-            if (missingBtnText) missingBtnText.innerText = `⚡ Chọn nhanh ${missingCount} tập chưa có (Từ tập ${missingStart} đến ${missingEnd})`;
-            appendLog(`🔍 Quét Syosetu (${data.code}): Tìm thấy ${missingCount} tập chưa có trong máy (Từ tập ${missingStart} -> ${missingEnd}).`, 'info');
+            if (missingBtnText) missingBtnText.innerText = `Chọn nhanh ${missingCount} tập chưa có (Từ tập ${missingStart} đến ${missingEnd})`;
+            appendLog(`Quét Syosetu (${data.code}): Tìm thấy ${missingCount} tập chưa có trong máy (Từ tập ${missingStart} -> ${missingEnd}).`, 'info');
           } else {
             document.getElementById('scrape-start').value = 1;
             document.getElementById('scrape-end').value = data.total_episodes;
             if (missingBanner) missingBanner.classList.add('hidden');
-            appendLog(`🔍 Quét Syosetu (${data.code}): Đã tải đủ toàn bộ ${data.total_episodes} tập về máy!`, 'success');
+            appendLog(`Quét Syosetu (${data.code}): Đã tải đủ toàn bộ ${data.total_episodes} tập về máy!`, 'success');
           }
+          updateScrapePreviewCount();
         } else {
           if (card) card.classList.add('hidden');
           if (errBox) {
             errBox.classList.remove('hidden');
-            errBox.innerText = `❌ ${data.error || 'Lỗi quét thông tin Syosetu'}`;
+            errBox.innerText = data.error || 'Lỗi quét thông tin Syosetu';
           } else {
             alert(data.error);
           }
@@ -3603,23 +3662,64 @@
         if (card) card.classList.add('hidden');
         if (errBox) {
           errBox.classList.remove('hidden');
-          errBox.innerText = `❌ Lỗi kết nối máy chủ: ${e.message}`;
+          errBox.innerText = `Lỗi kết nối máy chủ: ${e.message}`;
         } else {
           alert(`Lỗi kết nối: ${e.message}`);
         }
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = '<span>🔍</span> <span>Quét Thông Tin</span>';
+          const lbl = btn.querySelector('.btn-label');
+          if (lbl) lbl.innerText = 'Quét Thông Tin';
         }
       }
+    }
+
+    function openScraperModal() {
+      const m = document.getElementById('scraper-modal');
+      if (m) m.classList.remove('hidden');
+      updateScrapePreviewCount();
+    }
+
+    function closeScraperModal() {
+      const m = document.getElementById('scraper-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const m = document.getElementById('scraper-modal');
+        if (m && !m.classList.contains('hidden')) closeScraperModal();
+      }
+    });
+
+    function setQuickScrapeRange(count) {
+      const localMax = transRawFiles && transRawFiles.length
+        ? Math.max(0, ...transRawFiles.map(f => Number(f.ep || 0)))
+        : 0;
+      const start = (lastSyosetuMissingInfo && lastSyosetuMissingInfo.missing_start) ? lastSyosetuMissingInfo.missing_start : (localMax + 1);
+      const maxEnd = (lastSyosetuMissingInfo && lastSyosetuMissingInfo.total_episodes) ? lastSyosetuMissingInfo.total_episodes : (start + count - 1);
+      document.getElementById('scrape-start').value = start;
+      document.getElementById('scrape-end').value = Math.min(maxEnd, start + count - 1);
+      updateScrapePreviewCount();
+    }
+
+    function updateScrapePreviewCount() {
+      const s = parseInt(document.getElementById('scrape-start')?.value) || 1;
+      const e = parseInt(document.getElementById('scrape-end')?.value) || s;
+      const cnt = Math.max(0, e - s + 1);
+      const el = document.getElementById('scrape-preview-count');
+      if (el) el.innerText = `Sẽ tải ${cnt} tập mới`;
+      const btnTxt = document.getElementById('btn-start-scrape-text');
+      if (btnTxt) btnTxt.innerText = `Bắt Đầu Tải Raw (${cnt} tập)`;
     }
 
     function autoFillMissingRange() {
       if (lastSyosetuMissingInfo && lastSyosetuMissingInfo.missing_count > 0) {
         document.getElementById('scrape-start').value = lastSyosetuMissingInfo.missing_start;
         document.getElementById('scrape-end').value = lastSyosetuMissingInfo.missing_end;
-        appendLog(`⚡ Đã chọn khoảng tập raw còn thiếu: Tập ${lastSyosetuMissingInfo.missing_start} -> ${lastSyosetuMissingInfo.missing_end}`, 'info');
+        updateScrapePreviewCount();
+        appendLog(`Đã chọn khoảng tập raw còn thiếu: Tập ${lastSyosetuMissingInfo.missing_start} -> ${lastSyosetuMissingInfo.missing_end}`, 'info');
       }
     }
 
@@ -3627,14 +3727,19 @@
       const code = document.getElementById('scrape-query').value.trim();
       const start = document.getElementById('scrape-start').value;
       const end = document.getElementById('scrape-end').value;
+      const skip_existing = document.getElementById('scrape-skip-existing')?.checked ?? true;
       const res = await fetch('/api/syosetu/scrape', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({code, start, end})
+        body: JSON.stringify({code, start, end, skip_existing})
       });
       const data = await res.json();
-      if (data.success) switchTab('agent');
-      else alert(data.error);
+      if (data.success) {
+        closeScraperModal();
+        updateProgressBar({ pct: 0, current: 0, total: Math.max(1, Number(end) - Number(start) + 1), title: `Đang cào raw (${code || 'Syosetu'})...` });
+      } else {
+        alert(data.error);
+      }
     }
 
     // ================= TRANSLATION & BULK SELECTION =================
@@ -3679,6 +3784,10 @@
         const data = await res.json();
         if (data.success) {
           transRawFiles = data.files || [];
+          currentRawFiles = transRawFiles;
+          const countBadge = document.getElementById('raw-files-count-badge');
+          if (countBadge) countBadge.innerText = `${data.total || transRawFiles.length || 0} tập`;
+
           const untrans = transRawFiles.filter(f => !f.is_translated);
           const badge = document.getElementById('trans-untrans-badge-count');
           if (badge) badge.innerText = `${untrans.length}`;
@@ -3688,8 +3797,19 @@
             if (!validEps.has(ep)) selectedRawEps.delete(ep);
           }
 
+          if (selectedRawEps.size === 0) {
+            const sVal = parseInt(document.getElementById('trans-start')?.value) || 0;
+            const eVal = parseInt(document.getElementById('trans-end')?.value) || 0;
+            if (sVal > 0 && eVal >= sVal) {
+              transRawFiles.forEach(f => {
+                if (f.ep !== null && f.ep >= sVal && f.ep <= eVal) selectedRawEps.add(f.ep);
+              });
+            }
+          }
+
           renderTransRawTable();
           updateTransSelectionSummary();
+          updateTransSessionInfo();
         } else {
           if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-rose-500">${data.error || 'Lỗi tải danh sách raw'}</td></tr>`;
         }
@@ -3700,8 +3820,11 @@
 
     function getFilteredTransRawFiles() {
       const q = (document.getElementById('trans-raw-search')?.value || '').toLowerCase().trim();
-      if (!q) return transRawFiles;
+      const st = document.getElementById('trans-status-filter')?.value || 'all';
       return transRawFiles.filter(f => {
+        if (st === 'untranslated' && f.is_translated) return false;
+        if (st === 'translated' && !f.is_translated) return false;
+        if (!q) return true;
         const epStr = f.ep !== null ? String(f.ep) : '';
         return epStr.includes(q) || f.filename.toLowerCase().includes(q);
       });
@@ -3709,6 +3832,57 @@
 
     function filterTransRawList() {
       renderTransRawTable();
+    }
+
+    function onToggleSelectUntransOnly(checked) {
+      if (checked) {
+        selectOnlyUntranslated();
+      } else {
+        selectAllRaw(false);
+      }
+    }
+
+    async function updateTransSessionInfo() {
+      const modelEl = document.getElementById('trans-info-model');
+      const cacheEl = document.getElementById('trans-info-cache');
+      const canonEl = document.getElementById('trans-info-canon');
+      const syosetuBadge = document.getElementById('trans-syosetu-badge');
+
+      const sidebarModel = document.getElementById('sidebar-model-badge')?.innerText?.trim();
+      if (modelEl && sidebarModel) modelEl.innerText = sidebarModel;
+
+      const gMode = document.getElementById('cfg-glossary-mode')?.value || 'smart_filter';
+      if (cacheEl) {
+        cacheEl.innerText = gMode === 'smart_filter' ? 'Prefix Cache + Smart Filter' : 'Full Cache';
+      }
+
+      const sq = document.getElementById('scrape-query')?.value?.trim();
+      if (syosetuBadge) {
+        if (sq) {
+          syosetuBadge.innerText = sq.replace(/^https?:\/\/ncode\.syosetu\.com\//i, '').replace(/\/+$/, '');
+          syosetuBadge.classList.remove('hidden');
+        } else {
+          syosetuBadge.classList.add('hidden');
+        }
+      }
+
+      let gCount = Array.isArray(glossaryData) ? glossaryData.length : 0;
+      if (gCount === 0 && window._canonFetchedNovel !== activeNovel) {
+        window._canonFetchedNovel = activeNovel;
+        try {
+          const res = await fetch(`/api/glossary?novel=${encodeURIComponent(activeNovel || '')}`);
+          const data = await res.json();
+          if (Array.isArray(data.terms)) {
+            glossaryData = data.terms;
+            gCount = typeof data.total_terms === 'number' ? data.total_terms : glossaryData.length;
+            const totalBadge = document.getElementById('glossary-total-count');
+            if (totalBadge) totalBadge.innerText = `${gCount} mục`;
+          }
+        } catch (e) {}
+      }
+      if (canonEl) {
+        canonEl.innerText = gCount > 0 ? `${gCount.toLocaleString('vi-VN')} thẻ Canon` : 'Chưa có thẻ';
+      }
     }
 
     function renderTransRawTable() {
@@ -3720,9 +3894,8 @@
       if (!files || files.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" class="p-6 text-center text-slate-400">
-              <div class="text-xl mb-1">📭</div>
-              <div>Không tìm thấy file raw nào phù hợp.</div>
+            <td colspan="5" class="p-8 text-center text-slate-400">
+              <div class="text-xs">Không tìm thấy file raw nào phù hợp.</div>
             </td>
           </tr>
         `;
@@ -3739,40 +3912,47 @@
 
       tbody.innerHTML = files.map(f => {
         const isChecked = f.ep !== null && selectedRawEps.has(f.ep);
-        const trBg = isChecked ? 'bg-indigo-50/70' : 'hover:bg-slate-50';
+        const trBg = isChecked ? 'bg-blue-500/10' : 'hover:bg-slate-50';
         const statusBadge = f.is_translated
-          ? `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-[11px] font-medium inline-flex items-center space-x-1" title="Đã dịch thành: ${escapeHtml(f.translated_file || '')}">
-               <span>🟢</span>
-               <span>Đã dịch</span>
-             </span>`
-          : `<span class="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded text-[11px] font-semibold inline-flex items-center space-x-1">
-               <span>⚪</span>
-               <span>Chưa dịch</span>
-             </span>`;
+          ? `<span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 rounded text-[11px] font-medium inline-flex items-center" title="Đã dịch thành: ${escapeHtml(f.translated_file || '')}">Đã dịch</span>`
+          : `<span class="px-2 py-0.5 bg-amber-500/10 text-amber-500 border border-amber-500/30 rounded text-[11px] font-medium inline-flex items-center">Chưa dịch</span>`;
 
-        const epBadge = f.ep !== null
-          ? `<span class="font-mono font-semibold px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs">Tập ${f.ep}</span>`
-          : `<span class="text-slate-400 text-[11px] italic">Không rõ</span>`;
+        const epLabel = f.ep !== null ? `Tập ${f.ep} • ` : '';
 
         return `
-          <tr class="${trBg} transition cursor-pointer select-none border-b border-slate-100 last:border-0" onclick="toggleRowCheckbox(event, ${f.ep})">
-            <td class="p-2.5 w-10 text-center" onclick="event.stopPropagation()">
+          <tr class="${trBg} transition duration-150 cursor-pointer select-none border-b border-slate-100 last:border-0" onclick="toggleRowCheckbox(event, ${f.ep})">
+            <td class="py-2 px-2 w-8 text-center" onclick="event.stopPropagation()">
               <input type="checkbox"
-                     class="trans-raw-chk rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                     class="trans-raw-chk rounded accent-[#3B82F6] cursor-pointer"
                      data-ep="${f.ep !== null ? f.ep : ''}"
                      ${isChecked ? 'checked' : ''}
                      ${f.ep === null ? 'disabled' : ''}
                      onchange="onTransCheckboxChange(${f.ep}, this.checked)">
             </td>
-            <td class="p-2.5 whitespace-nowrap">${epBadge}</td>
-            <td class="p-2.5 font-medium text-slate-800">
-              <div class="flex items-center space-x-2">
-                <span class="text-amber-500 text-sm">📄</span>
-                <span class="font-mono text-xs text-slate-700 break-all">${escapeHtml(f.filename)}</span>
+            <td class="py-2 px-2 min-w-0">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <svg class="icon-16 text-slate-400 shrink-0" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span class="font-mono text-[11px] text-slate-800 truncate" title="${escapeHtml(f.filename)}">${escapeHtml(f.filename)}</span>
               </div>
             </td>
-            <td class="p-2.5 text-center whitespace-nowrap">${statusBadge}</td>
-            <td class="p-2.5 text-right font-mono text-slate-500 text-[11px] whitespace-nowrap">${f.size_str || ''}</td>
+            <td class="py-2 px-2 text-right font-mono text-slate-500 text-[11px] whitespace-nowrap">${f.size_str || ''}</td>
+            <td class="py-2 px-2 text-center whitespace-nowrap">${statusBadge}</td>
+            <td class="py-2 px-2 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="previewRawFile('${escapeQuotes(f.full_path || '')}', '${escapeQuotes(f.filename || '')}')" class="px-1.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] inline-flex items-center gap-1 transition duration-150" title="Xem nội dung raw">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span class="btn-label">Xem</span>
+                </button>
+                <button type="button" onclick="openFileInEditor('${escapeQuotes(f.full_path || '')}')" class="px-1.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] inline-flex items-center gap-1 transition duration-150" title="Mở bằng Notepad">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  <span class="btn-label">Notepad</span>
+                </button>
+                <button type="button" onclick="locateFileInExplorer('${escapeQuotes(f.full_path || '')}')" class="px-1.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-[11px] inline-flex items-center gap-1 transition duration-150" title="Định vị trong Explorer">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                  <span class="btn-label">Mở</span>
+                </button>
+              </div>
+            </td>
           </tr>
         `;
       }).join('');
@@ -3850,9 +4030,10 @@
       updateTransSelectionSummary();
     }
 
-    function updateTransSelectionSummary() {
+    function updateTransSelectionSummary(syncRangeInputs = true) {
       const summaryText = document.getElementById('trans-selection-text');
       const summaryDetail = document.getElementById('trans-selection-detail');
+      const rangeSummary = document.getElementById('trans-range-summary');
       const badgeCount = document.getElementById('trans-untrans-badge-count');
 
       const untransTotal = transRawFiles.filter(f => !f.is_translated).length;
@@ -3869,36 +4050,46 @@
         }
       });
 
+      if (syncRangeInputs && totalSelected > 0) {
+        const sorted = Array.from(selectedRawEps).sort((a, b) => a - b);
+        const sEl = document.getElementById('trans-start');
+        const eEl = document.getElementById('trans-end');
+        if (sEl) sEl.value = sorted[0];
+        if (eEl) eEl.value = sorted[sorted.length - 1];
+      }
+
       if (summaryText) summaryText.innerText = `Đã chọn: ${totalSelected} tập`;
       if (summaryDetail) summaryDetail.innerText = `(${untransSelected} chưa dịch, ${transSelected} dịch lại)`;
+      if (rangeSummary) rangeSummary.innerText = `${totalSelected} tập đã chọn • ${untransSelected} chưa dịch • ${transSelected} đã dịch`;
 
       updateTransSubmitBtnText();
     }
 
     function onTransRangeChanged() {
-      updateTransSubmitBtnText();
+      const start = parseInt(document.getElementById('trans-start')?.value) || 0;
+      const end = parseInt(document.getElementById('trans-end')?.value) || 0;
+      selectedRawEps.clear();
+      if (start > 0 && end >= start) {
+        transRawFiles.forEach(f => {
+          if (f.ep !== null && f.ep >= start && f.ep <= end) selectedRawEps.add(f.ep);
+        });
+      }
+      renderTransRawTable();
+      updateTransSelectionSummary(false);
     }
 
     function updateTransSubmitBtnText() {
       const btnText = document.getElementById('btn-start-trans-text');
       if (!btnText) return;
 
-      if (transSelectMode === 'list') {
-        const count = selectedRawEps.size;
-        if (count === 0) {
-          btnText.innerText = `Bắt Đầu Tiến Trình Dịch (Chưa chọn tập nào)`;
-        } else {
-          const sorted = Array.from(selectedRawEps).sort((a, b) => a - b);
-          let preview = sorted.length <= 4 
-            ? sorted.join(', ') 
-            : `${sorted[0]}, ${sorted[1]}... ${sorted[sorted.length - 1]}`;
-          btnText.innerText = `Bắt Đầu Dịch ${count} Tập Đã Chọn [${preview}]`;
-        }
+      const count = selectedRawEps.size;
+      if (count > 0) {
+        btnText.innerText = `Bắt Đầu Dịch (${count} tập)`;
       } else {
         const start = parseInt(document.getElementById('trans-start')?.value) || 1;
         const end = parseInt(document.getElementById('trans-end')?.value) || 1;
         const total = Math.max(0, end - start + 1);
-        btnText.innerText = `Bắt Đầu Dịch Từ Tập ${start} Đến ${end} (${total} tập)`;
+        btnText.innerText = `Bắt Đầu Dịch (${total} tập)`;
       }
     }
 
@@ -3907,11 +4098,7 @@
       const sandbox_if_exists = document.getElementById('trans-sandbox-retranslate')?.checked ?? true;
       let payload = { concurrency, sandbox_if_exists };
 
-      if (transSelectMode === 'list') {
-        if (selectedRawEps.size === 0) {
-          alert('Vui lòng chọn ít nhất 1 tập raw trong danh sách để dịch!');
-          return;
-        }
+      if (selectedRawEps.size > 0) {
         const sortedChapters = Array.from(selectedRawEps).sort((a, b) => a - b);
         payload.chapters = sortedChapters;
         payload.start = sortedChapters[0];
@@ -3933,8 +4120,11 @@
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (data.success) switchTab('agent');
-      else alert(data.error || 'Có lỗi xảy ra khi bắt đầu dịch');
+      if (data.success) {
+        updateProgressBar({ pct: 0, current: 0, total: payload.chapters ? payload.chapters.length : Math.max(1, payload.end - payload.start + 1), title: 'Đang khởi chạy tiến trình dịch AI...' });
+      } else {
+        alert(data.error || 'Có lỗi xảy ra khi bắt đầu dịch');
+      }
     }
 
     async function stopCurrentTask() {
