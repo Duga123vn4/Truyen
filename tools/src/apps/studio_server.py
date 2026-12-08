@@ -648,6 +648,85 @@ async def get_gemini_models(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+def make_folder_slug(title_or_vi: str, fallback: str = "") -> str:
+    """Tạo folder_slug không dấu nối bằng `_` từ phần tên chính trước `～`/`—` (tối đa 45 ký tự)."""
+    import unicodedata
+    main_part = re.split(r'[～〜—–]+', str(title_or_vi or ""), maxsplit=1)[0].strip()
+    main_part = main_part.replace("đ", "d").replace("Đ", "D")
+    nfd = unicodedata.normalize("NFD", main_part)
+    ascii_only = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
+    slug = re.sub(r'[^A-Za-z0-9]+', '_', ascii_only).strip('_')
+    if len(slug) > 45:
+        slug = slug[:45].rstrip('_')
+    return slug or fallback
+
+
+def _translate_title_free(raw_title: str) -> tuple:
+    """Dịch tiêu đề qua 2 tầng miễn phí bằng urllib: Tầng 1 MyMemory, Tầng 2 Google GTX."""
+    import urllib.parse
+    import urllib.request
+
+    text = (raw_title or "").strip()
+    if not text:
+        return "", "none"
+
+    # Tier 1: MyMemory Free API
+    try:
+        mm_url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(text)}&langpair=ja|vi"
+        req = urllib.request.Request(mm_url, headers={"User-Agent": "NovelStudio/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            mm_data = json.loads(resp.read().decode("utf-8"))
+        status_code = int(mm_data.get("responseStatus") or 0)
+        translated = (mm_data.get("responseData") or {}).get("translatedText", "").strip()
+        if status_code == 200 and translated and not translated.upper().startswith("MYMEMORY WARNING"):
+            return translated, "mymemory"
+    except Exception:
+        pass
+
+    # Tier 2: Google GTX fallback
+    gg_url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=vi&dt=t&q={urllib.parse.quote(text)}"
+    req = urllib.request.Request(gg_url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        gg_data = json.loads(resp.read().decode("utf-8"))
+    gg_text = "".join(seg[0] for seg in (gg_data[0] or []) if seg and seg[0]).strip()
+    if not gg_text:
+        raise RuntimeError("Không nhận được bản dịch từ MyMemory hoặc Google GTX")
+    return gg_text, "gtx"
+
+
+async def translate_title_handler(request: web.Request) -> web.Response:
+    """POST /api/translate-title: Lấy nguyên văn tiêu đề Syosetu (nếu truyền url) và dịch miễn phí 2 tầng."""
+    try:
+        data = await request.json()
+        url_or_code = (data.get("url") or data.get("query") or "").strip()
+        raw_title = (data.get("raw_title") or "").strip()
+        code = ""
+
+        if url_or_code:
+            _, code, scraper = get_novel_scraper(url_or_code)
+            if not raw_title and code:
+                import httpx
+                async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+                    ok = await scraper.fetch_novel_info_and_toc(client)
+                    if ok and scraper.title:
+                        raw_title = scraper.title.strip()
+
+        if not raw_title:
+            return web.json_response({"success": False, "error": "Thiếu URL Syosetu hoặc tiêu đề gốc để dịch"}, status=400)
+
+        vi_title, source = await asyncio.to_thread(_translate_title_free, raw_title)
+        folder_slug = make_folder_slug(vi_title, fallback=code or "")
+        return web.json_response({
+            "success": True,
+            "raw_title": raw_title,
+            "vi_title": vi_title,
+            "folder_slug": folder_slug,
+            "source": source,
+        })
+    except Exception as e:
+        return web.json_response({"success": False, "error": f"Lỗi dịch tên truyện: {str(e)}"}, status=500)
+
+
 # ----------------- UNIFIED SCRAPER API (SYOSETU & KAKUYOMU) -----------------
 async def syosetu_info(request: web.Request) -> web.Response:
     url_or_code = request.query.get("query", "").strip()
@@ -2453,6 +2532,7 @@ def make_app() -> web.Application:
 
     app.router.add_get("/api/syosetu/info", syosetu_info)
     app.router.add_post("/api/syosetu/scrape", syosetu_scrape)
+    app.router.add_post("/api/translate-title", translate_title_handler)
 
     app.router.add_post("/api/translate/start", start_translation)
     app.router.add_post("/api/task/stop", stop_task)

@@ -1816,54 +1816,62 @@
     </div>
   </div>
   <!-- CREATE NOVEL MODAL -->
-  <div id="create-novel-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div class="font-bold text-sm text-slate-800 flex items-center space-x-2">
-          <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">✨</div>
+  <div id="create-novel-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center z-50 p-4" onclick="if(event.target===this) closeCreateNovelModal()">
+    <div class="glossary-modal-surface bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="glossary-modal-chrome flex items-center justify-between border-b border-slate-200 px-5 py-3.5 bg-slate-50">
+        <div class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+          <svg class="icon-16 text-[#3B82F6]" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
           <span>Khởi Tạo Dự Án Bộ Truyện Mới</span>
         </div>
-        <button onclick="closeCreateNovelModal()" class="text-slate-400 hover:text-slate-600 text-sm font-bold w-6 h-6 flex items-center justify-center rounded-md hover:bg-slate-100 transition">✕</button>
+        <button type="button" onclick="closeCreateNovelModal()" class="glossary-modal-close text-slate-400 hover:text-slate-600 p-1 rounded-md hover:bg-slate-100 transition duration-150" title="Đóng">
+          <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
-      <div class="space-y-3 text-xs">
+      <div class="p-5 space-y-3 text-xs">
         <div>
           <label class="block font-medium text-slate-700 mb-1">Mã Syosetu hoặc URL (Tùy chọn - Tự động điền dữ liệu)</label>
           <div class="flex space-x-2">
-            <input type="text" id="new-novel-syosetu" oninput="onSyosetuInputChanged()" placeholder="Ví dụ: n4202ed hoặc https://ncode.syosetu.com/n4202ed/" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono text-xs bg-white">
-            <button type="button" onclick="autoFetchSyosetuForNewNovel()" id="btn-fetch-syosetu-new" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition flex items-center space-x-1">
-              <span>🔍</span>
-              <span>Quét</span>
+            <input type="text" id="new-novel-syosetu" oninput="onSyosetuInputChanged()" placeholder="Ví dụ: n4202ed hoặc https://ncode.syosetu.com/n4202ed/" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] font-mono text-xs bg-white">
+            <button type="button" onclick="autoFetchSyosetuForNewNovel()" id="btn-fetch-syosetu-new" class="glossary-modal-btn-secondary px-3.5 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="btn-label">Quét</span>
             </button>
           </div>
           <p class="text-[10px] text-slate-400 mt-0.5">Nhập mã Syosetu để tự động điền Tên thư mục, Tiêu đề gốc và Tác giả</p>
         </div>
 
         <div>
-          <label class="block font-medium text-slate-700 mb-1">Tên Hiển Thị Tiếng Việt <span class="text-rose-500">*</span></label>
-          <input type="text" id="new-novel-title" oninput="autoGenerateFolderName()" placeholder="Ví dụ: Chú Thuật Sư Đăng Giá" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+          <label class="block font-medium text-slate-700 mb-1">Tên Hiển Thị (Tiếng Việt — tùy chọn)</label>
+          <div class="flex space-x-2">
+            <input type="text" id="new-novel-title" oninput="autoGenerateFolderName()" placeholder="Có thể bỏ trống hoặc bấm Dịch tên tự động..." class="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] bg-white">
+            <button type="button" onclick="translateNewNovelTitle()" id="btn-translate-novel-title" class="glossary-modal-btn-secondary px-3 py-2 bg-slate-50 hover:bg-slate-100 text-[#3B82F6] obsidian-accent-text border border-slate-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5 whitespace-nowrap" title="Dịch miễn phí tiêu đề từ Syosetu (MyMemory / Google GTX)">
+              <svg class="icon-16" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="btn-label">Dịch tên tự động</span>
+            </button>
+          </div>
         </div>
 
         <div>
-          <label class="block font-medium text-slate-700 mb-1">Tên Thư Mục Dự Án (ID) <span class="text-rose-500">*</span></label>
-          <input type="text" id="new-novel-name" oninput="markFolderManuallyEdited()" placeholder="Ví dụ: Chu_Thuat_Su_Dung_Gia hoặc n9293ik" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
-          <p class="text-[10px] text-slate-400 mt-0.5">Thư mục sẽ được tạo tại <code class="font-mono text-indigo-600 bg-indigo-50 px-1 py-0.5 rounded">d:\Novel\projects\&lt;tên_thư_mục&gt;</code></p>
+          <label class="block font-medium text-slate-700 mb-1">Tên Thư Mục Dự Án (tùy chọn)</label>
+          <input type="text" id="new-novel-name" oninput="markFolderManuallyEdited()" placeholder="Mặc định dùng mã Syosetu (ncode) nếu bỏ trống" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] font-mono bg-white">
+          <p class="text-[10px] text-slate-400 mt-0.5">Thư mục sẽ được tạo tại <code class="font-mono text-slate-600 px-1 py-0.5 rounded">d:\Novel\projects\&lt;tên_thư_mục&gt;</code></p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-slate-700 mb-1">Tác Giả</label>
-            <input type="text" id="new-novel-author" placeholder="Ví dụ: Rifu" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+            <input type="text" id="new-novel-author" placeholder="Ví dụ: Rifu" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] bg-white">
           </div>
           <div>
             <label class="block font-medium text-slate-700 mb-1">Thể Loại / Tags</label>
-            <input type="text" id="new-novel-tags" placeholder="Ví dụ: Isekai, Dark Fantasy" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+            <input type="text" id="new-novel-tags" placeholder="Ví dụ: Isekai, Dark Fantasy" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] bg-white">
           </div>
         </div>
 
         <div>
           <label class="block font-medium text-slate-700 mb-1">Mô Tả Truyện (Tùy chọn)</label>
-          <textarea id="new-novel-desc" rows="2" spellcheck="false" placeholder="Tóm tắt nội dung chính hoặc ghi chú..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white"></textarea>
+          <textarea id="new-novel-desc" rows="2" spellcheck="false" placeholder="Tóm tắt nội dung chính hoặc ghi chú..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-[#3B82F6] bg-white"></textarea>
         </div>
 
         <!-- Inline Status & Error Message -->
@@ -1871,17 +1879,17 @@
 
         <div class="pt-1">
           <label class="flex items-center space-x-2 cursor-pointer select-none">
-            <input type="checkbox" id="new-novel-auto-scrape" class="rounded text-indigo-600 focus:ring-indigo-500" checked>
-            <span class="text-slate-700 font-medium">Chuyển ngay sang tab Cào Raw Syosetu sau khi tạo dự án</span>
+            <input type="checkbox" id="new-novel-auto-scrape" class="rounded accent-[#3B82F6]" checked>
+            <span class="text-slate-700 font-medium">Chuyển ngay sang tab Dịch &amp; Kho Raw sau khi tạo dự án</span>
           </label>
         </div>
       </div>
 
-      <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
-        <button type="button" onclick="closeCreateNovelModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">Hủy</button>
-        <button type="button" onclick="submitCreateNovel()" id="btn-submit-create-novel" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center space-x-1.5">
-          <span>🚀</span>
-          <span>Khởi Tạo Dự Án</span>
+      <div class="glossary-modal-chrome flex justify-end space-x-2 px-5 py-3 border-t border-slate-200 bg-slate-50">
+        <button type="button" onclick="closeCreateNovelModal()" class="glossary-modal-btn-secondary px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-xs font-medium transition">Hủy</button>
+        <button type="button" onclick="submitCreateNovel()" id="btn-submit-create-novel" class="px-5 py-2 bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+          <svg class="icon-16" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span class="btn-label">Khởi Tạo Dự Án</span>
         </button>
       </div>
     </div>
@@ -2747,6 +2755,8 @@
         body: JSON.stringify({name})
       });
       activeNovel = name;
+      glossaryData = [];
+      window._canonFetchedNovel = null;
       loadNovels();
       switchTab('agent');
     }
@@ -2983,6 +2993,58 @@
       }
     }
 
+    async function translateNewNovelTitle() {
+      const urlVal = document.getElementById('new-novel-syosetu').value.trim();
+      const titleInput = document.getElementById('new-novel-title');
+      const folderInput = document.getElementById('new-novel-name');
+      const msgBox = document.getElementById('create-novel-msg');
+      const rawTitle = titleInput.value.trim();
+
+      if (!urlVal && !rawTitle) {
+        if (msgBox) {
+          msgBox.className = "block bg-amber-50 border border-amber-200 text-amber-700 text-xs rounded-lg p-2.5";
+          msgBox.innerText = "Vui lòng nhập URL/mã Syosetu hoặc tên gốc vào ô Tên Hiển Thị trước khi dịch.";
+        }
+        return;
+      }
+
+      const btn = document.getElementById('btn-translate-novel-title');
+      const lbl = btn?.querySelector('.btn-label');
+      const oldTxt = lbl ? lbl.innerText : '';
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.innerText = 'Đang dịch...';
+
+      try {
+        const res = await fetch('/api/translate-title', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ url: urlVal, raw_title: rawTitle })
+        });
+        const data = await res.json();
+        if (data.success) {
+          titleInput.value = data.vi_title || data.raw_title || '';
+          if (data.folder_slug && folderInput.dataset.manualEdited !== "true") {
+            folderInput.value = data.folder_slug;
+          }
+          if (msgBox) {
+            msgBox.className = "block bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-lg p-2.5";
+            msgBox.innerText = `Đã dịch tiêu đề qua ${data.source === 'mymemory' ? 'MyMemory' : 'Google GTX'} (bạn có thể chỉnh sửa trực tiếp ở trên).`;
+          }
+        } else if (msgBox) {
+          msgBox.className = "block bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg p-2.5";
+          msgBox.innerText = data.error || 'Không thể dịch tiêu đề.';
+        }
+      } catch (e) {
+        if (msgBox) {
+          msgBox.className = "block bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg p-2.5";
+          msgBox.innerText = `Lỗi kết nối: ${e.message}`;
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.innerText = oldTxt || 'Dịch tên tự động';
+      }
+    }
+
     async function autoFetchSyosetuForNewNovel() {
       const q = document.getElementById('new-novel-syosetu').value.trim();
       const msgBox = document.getElementById('create-novel-msg');
@@ -3091,6 +3153,8 @@
         if (data.success) {
           closeCreateNovelModal();
           activeNovel = data.novel;
+          glossaryData = [];
+          window._canonFetchedNovel = null;
           await loadNovels();
           appendLog(`🎉 Đã kích hoạt dự án bộ truyện: ${data.title} (${data.novel})!`, 'success');
 
@@ -4096,8 +4160,10 @@
       }
 
       let gCount = Array.isArray(glossaryData) ? glossaryData.length : 0;
-      if (gCount === 0 && window._canonFetchedNovel !== activeNovel) {
+      if (window._canonFetchedNovel !== activeNovel) {
         window._canonFetchedNovel = activeNovel;
+        glossaryData = [];
+        gCount = 0;
         try {
           const res = await fetch(`/api/glossary?novel=${encodeURIComponent(activeNovel || '')}`);
           const data = await res.json();

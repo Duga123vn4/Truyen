@@ -1224,6 +1224,23 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             finally:
                 srv_mod.state.active_novel = old_novel
 
+    async def test_make_folder_slug_and_translate_title_endpoint(self):
+        slug1 = srv_mod.make_folder_slug("Nô lệ bị ngược đãi được tiểu thư đón về ～Tôi chỉ vâng theo mệnh lệnh～【Đã xuất bản】")
+        self.assertLessEqual(len(slug1), 45)
+        self.assertTrue(slug1.startswith("No_le_bi_nguoc_dai"))
+        self.assertNotIn("Toi_chi_vang", slug1)
+        self.assertEqual(srv_mod.make_folder_slug("Đảo Hải Tặc — Chương Mở Đầu"), "Dao_Hai_Tac")
+        self.assertEqual(srv_mod.make_folder_slug("！！！", fallback="n2064hh"), "n2064hh")
+
+        from unittest.mock import patch
+        with patch.object(srv_mod, "_translate_title_free", return_value=("Nô lệ bị ngược đãi ～Phụ đề～【Book】", "mymemory")):
+            r = await self.client.post("/api/translate-title", json={"raw_title": "虐げられた奴隷～副題～【書籍化決定"})
+            self.assertEqual(r.status, 200)
+            d = await r.json()
+            self.assertEqual(d["source"], "mymemory")
+            self.assertEqual(d["vi_title"], "Nô lệ bị ngược đãi ～Phụ đề～【Book】")
+            self.assertEqual(d["folder_slug"], "No_le_bi_nguoc_dai")
+
     def test_inline_pipe_semicolon_preservation_and_romaji_ten_goc_append(self):
         from tools.src.services.translator import _collect_tagged_block_items
         from tools.src.services.glossary_scanner import _insert_ten_goc
