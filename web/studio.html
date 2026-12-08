@@ -199,6 +199,14 @@
     html.dark .glossary-btn-accent { color: #3B82F6 !important; }
     html.dark .editor-right-filename { color: #60A5FA !important; }
     html.dark .editor-btn-jp-find:hover { color: #FCA5A5 !important; border-color: rgba(244, 63, 94, 0.45) !important; }
+    html.dark .obsidian-console { background-color: #0D0E12 !important; border: 1px solid var(--border-subtle) !important; }
+    html.dark .novel-card-active { border-color: #3B82F6 !important; box-shadow: none !important; }
+    html.dark .novel-badge-active { background-color: #172554 !important; border-color: #1D4ED8 !important; color: #93C5FD !important; }
+    html.dark .novel-btn-delete:hover { color: #F43F5E !important; border-color: rgba(244, 63, 94, 0.45) !important; }
+    html.dark .provider-card-active { border-color: #3B82F6 !important; background-color: rgba(59, 130, 246, 0.08) !important; }
+    html.dark .log-subtab-btn.active { background-color: #1E2128 !important; border-color: #3B82F6 !important; color: #F3F4F6 !important; }
+    html.dark .obsidian-accent-text { color: #60A5FA !important; }
+    html.dark .obsidian-accent-badge { background-color: rgba(59, 130, 246, 0.14) !important; border-color: rgba(59, 130, 246, 0.35) !important; color: #93C5FD !important; }
     html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
     html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
     html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
@@ -331,19 +339,19 @@
         <!-- ================= TAB 1: AGENT / WORKBENCH ================= -->
         <div id="tab-agent" class="tab-panel space-y-4 max-w-5xl mx-auto">
           <!-- Active Task Alert Banner -->
-          <div id="task-banner" class="hidden bg-white border border-indigo-200 rounded-xl p-4 shadow-sm">
+          <div id="task-banner" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
             <div class="flex items-center justify-between mb-2">
               <div class="flex items-center gap-2">
-                <svg class="icon-16 animate-spin text-indigo-600" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-                <span id="task-name" class="font-semibold text-xs text-indigo-900">Đang thực thi tác vụ...</span>
+                <svg class="icon-16 animate-spin text-[#3B82F6]" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                <span id="task-name" class="font-semibold text-xs text-slate-800">Đang thực thi tác vụ...</span>
               </div>
               <button onclick="stopCurrentTask()" class="text-xs text-rose-600 hover:text-rose-700 font-medium px-2.5 py-1 border border-rose-200 rounded-md bg-rose-50 flex items-center gap-1 transition duration-150">
                 <svg class="icon-16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
-                <span>Dừng Tác Vụ</span>
+                <span class="btn-label">Dừng Tác Vụ</span>
               </button>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-1.5">
-              <div id="task-progress-bar" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div id="task-progress-bar" class="bg-[#3B82F6] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <div class="flex justify-between text-[11px] text-slate-500 font-mono">
               <span id="task-desc">Chuẩn bị...</span>
@@ -355,35 +363,36 @@
           <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
             <div class="flex items-start justify-between flex-wrap gap-4">
               <div class="min-w-0">
-                <div class="flex items-center flex-wrap gap-2 mb-1">
-                  <span class="text-xs uppercase tracking-wider font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100 whitespace-nowrap">Bộ Truyện Đang Làm Việc</span>
-                  <span id="active-novel-title-tag" class="text-xs text-slate-400 font-mono">Chu_Thuat_Su_Dung_Gia</span>
+                <div class="flex items-center flex-wrap gap-2 mb-1.5">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-200 whitespace-nowrap">Bộ Truyện Đang Làm Việc</span>
+                  <span id="active-novel-title-tag" class="hidden">Chu_Thuat_Su_Dung_Gia</span>
                 </div>
                 <h2 id="active-novel-heading" class="text-lg font-bold text-slate-800">Đang tải thông tin...</h2>
-                <p class="text-xs text-slate-500 mt-0.5" id="active-novel-folder">d:/Novel/projects/...</p>
+                <p class="text-xs text-slate-500 mt-0.5 font-mono" id="active-novel-folder">d:/Novel/projects/...</p>
               </div>
               <div class="flex items-center flex-wrap gap-2">
-                <button onclick="openRenameNovelModal()" class="text-xs bg-white hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition font-medium flex items-center space-x-1" title="Đổi tên thư mục bộ truyện đang chọn">
-                  <span>✏️</span>
-                  <span>Đổi Tên</span>
+                <button onclick="openRenameNovelModal()" class="text-xs bg-slate-50 hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition duration-150 font-medium flex items-center gap-1.5 whitespace-nowrap" title="Đổi tên thư mục bộ truyện đang chọn">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span class="btn-label">Đổi Tên</span>
                 </button>
-                <button onclick="openCreateNovelModal()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg shadow-sm transition font-medium flex items-center space-x-1">
-                  <span>➕</span>
-                  <span>Tạo Truyện Mới</span>
+                <button onclick="openCreateNovelModal()" class="text-xs bg-[#3B82F6] hover:bg-[#2563EB] text-white px-3 py-1.5 rounded-lg shadow-sm transition duration-150 font-medium flex items-center gap-1.5 whitespace-nowrap">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  <span class="btn-label">Tạo Truyện Mới</span>
                 </button>
-                <button onclick="switchTab('novels')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition font-medium">
-                  Đổi Truyện Khác
+                <button onclick="switchTab('novels')" class="text-xs bg-slate-50 hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 transition duration-150 font-medium whitespace-nowrap">
+                  <span class="btn-label">Đổi Truyện Khác</span>
                 </button>
               </div>
             </div>
 
             <!-- Stats Bar -->
-            <div class="grid grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100">
               <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3 relative group">
                 <div class="flex items-center justify-between">
                   <div class="text-[11px] font-medium text-slate-500">Chương Raw Có Sẵn</div>
-                  <button onclick="openRawFolder()" class="text-[10px] text-indigo-600 hover:text-indigo-800 font-medium flex items-center space-x-0.5" title="Mở thư mục raw trong Windows Explorer">
-                    <span>📂 Mở</span>
+                  <button onclick="openRawFolder()" class="text-[11px] text-slate-600 hover:text-slate-900 obsidian-accent-text font-medium flex items-center gap-1 transition duration-150" title="Mở thư mục raw trong Windows Explorer">
+                    <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                    <span class="btn-label">Mở</span>
                   </button>
                 </div>
                 <div id="stat-raw-count" class="text-xl font-bold text-slate-800 font-mono mt-0.5">0</div>
@@ -400,77 +409,78 @@
                 <div class="text-[10px] text-slate-400 mt-0.5">Tập raw chưa có bản dịch</div>
               </div>
               <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
-                <div class="text-[11px] font-medium text-slate-500">Glossary & Canon</div>
-                <div id="stat-glossary-status" class="text-xl font-bold text-indigo-600 font-mono mt-0.5">964+</div>
+                <div class="text-[11px] font-medium text-slate-500">Glossary &amp; Canon</div>
+                <div id="stat-glossary-status" class="text-xl font-bold text-slate-800 obsidian-accent-text font-mono mt-0.5">—</div>
                 <div class="text-[10px] text-slate-400 mt-0.5">Thực thể đã chuẩn hóa</div>
               </div>
             </div>
           </div>
 
           <!-- Quick Action Buttons -->
-          <div class="grid grid-cols-4 gap-3">
-            <button onclick="quickTranslateNext()" class="bg-white border border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-left shadow-sm hover:shadow transition group">
-              <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-base mb-2 group-hover:bg-indigo-600 group-hover:text-white transition">
-                🚀
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="quickTranslateNext()" class="bg-white border border-slate-200 hover:border-[#3B82F6] rounded-xl p-4 text-left shadow-sm transition duration-150 group">
+              <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 group-hover:text-[#3B82F6] flex items-center justify-center mb-2 transition duration-150">
+                <svg class="icon-16" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               </div>
               <div class="font-semibold text-xs text-slate-800">Dịch Tiếp Các Tập Mới</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Tự động chọn các tập raw chưa dịch</div>
             </button>
 
-            <button onclick="openUploadModal()" class="bg-white border border-slate-200 hover:border-emerald-400 rounded-xl p-4 text-left shadow-sm hover:shadow transition group">
-              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-base mb-2 group-hover:bg-emerald-600 group-hover:text-white transition">
-                📤
+            <button onclick="openUploadModal()" class="bg-white border border-slate-200 hover:border-emerald-500 rounded-xl p-4 text-left shadow-sm transition duration-150 group">
+              <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 group-hover:text-emerald-500 flex items-center justify-center mb-2 transition duration-150">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </div>
               <div class="font-semibold text-xs text-slate-800">Upload Bản Dịch Mới</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Kéo thả file .md, .txt, .docx, .zip lên Web</div>
             </button>
 
-            <button onclick="quickAutoSyncGlossary()" class="bg-white border border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-left shadow-sm hover:shadow transition group">
-              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-base mb-2 group-hover:bg-emerald-600 group-hover:text-white transition">
-                🔍
+            <button onclick="quickAutoSyncGlossary()" class="bg-white border border-slate-200 hover:border-[#3B82F6] rounded-xl p-4 text-left shadow-sm transition duration-150 group">
+              <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 group-hover:text-[#3B82F6] flex items-center justify-center mb-2 transition duration-150">
+                <svg class="icon-16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               </div>
               <div class="font-semibold text-xs text-slate-800">Auto-Sync Glossary</div>
               <div class="text-[11px] text-slate-500 mt-0.5">Quét thẻ bổ sung từ điển</div>
             </button>
 
-            <button onclick="switchTab('glossary'); runCanonAudit();" class="bg-white border border-slate-200 hover:border-indigo-400 rounded-xl p-4 text-left shadow-sm hover:shadow transition group">
-              <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-base mb-2 group-hover:bg-amber-600 group-hover:text-white transition">
-                🛡️
+            <button onclick="switchTab('glossary'); runCanonAudit();" class="bg-white border border-slate-200 hover:border-amber-500 rounded-xl p-4 text-left shadow-sm transition duration-150 group">
+              <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 group-hover:text-amber-500 flex items-center justify-center mb-2 transition duration-150">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <div class="font-semibold text-xs text-slate-800">Kiểm Tra Lỗi Canon</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Quét sót tiếng Nhật & ngoặc 『...』</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Quét sót tiếng Nhật &amp; ngoặc 『...』</div>
             </button>
           </div>
 
           <!-- Live Activity Log Preview -->
           <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-              <div class="font-semibold text-xs text-slate-700 flex items-center space-x-1.5">
-                <span>📋</span>
+              <div class="font-semibold text-xs text-slate-700 flex items-center gap-1.5">
+                <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 <span>Nhật Ký Hoạt Động (Live Console)</span>
               </div>
-              <button onclick="clearLogs()" class="text-[11px] text-slate-400 hover:text-slate-600">Xóa nhật ký</button>
+              <button onclick="clearLogs()" class="text-[11px] text-slate-400 hover:text-slate-600 transition duration-150">Xóa nhật ký</button>
             </div>
-            <div id="live-console-progress-wrap" class="hidden mb-2 p-2 rounded-lg bg-slate-50 border border-indigo-200/80 space-y-1.5">
+            <div id="live-console-progress-wrap" class="hidden mb-2 p-2 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
               <div class="flex items-center justify-between text-[11px] gap-2">
-                <span class="flex items-center space-x-1.5 font-medium text-indigo-700 min-w-0">
-                  <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping inline-block flex-shrink-0"></span>
+                <span class="flex items-center space-x-1.5 font-medium text-slate-700 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-[#3B82F6] animate-ping inline-block flex-shrink-0"></span>
                   <span id="live-console-status-text" class="truncate">Đang xử lý...</span>
                 </span>
                 <div class="flex items-center space-x-2 flex-shrink-0">
                   <span class="font-mono text-slate-600">
                     <span id="live-console-pct">0%</span> · <span id="live-console-elapsed">0.0s</span>
                   </span>
-                  <button type="button" onclick="stopCurrentTask()" class="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded text-[10px] font-semibold transition">
-                    ⏹️ Dừng
+                  <button type="button" onclick="stopCurrentTask()" class="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded text-[10px] font-semibold transition flex items-center gap-1">
+                    <svg class="icon-16" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+                    <span class="btn-label">Dừng</span>
                   </button>
                 </div>
               </div>
               <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                <div id="live-console-progress-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                <div id="live-console-progress-bar" class="h-full bg-[#3B82F6] rounded-full transition-all duration-300" style="width: 0%"></div>
               </div>
             </div>
-            <div id="live-console" class="bg-slate-900 text-slate-200 text-xs font-mono p-3 rounded-lg h-44 overflow-y-auto space-y-1">
+            <div id="live-console" class="bg-slate-900 obsidian-console text-slate-200 text-xs font-mono p-3 rounded-lg h-44 overflow-y-auto space-y-1">
               <div class="text-slate-500">[System] NovelStudio v1.0 đã sẵn sàng.</div>
             </div>
           </div>
@@ -480,15 +490,18 @@
         <div id="tab-novels" class="tab-panel hidden space-y-4 max-w-5xl mx-auto">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-base font-bold text-slate-800">📚 Quản Lý Kho Truyện</h2>
+              <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Quản Lý Kho Truyện</span>
+              </h2>
               <p class="text-xs text-slate-500">Danh sách các bộ truyện đang lưu trữ và dịch thuật trong hệ thống</p>
             </div>
-            <button onclick="openCreateNovelModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center space-x-1.5">
-              <span>➕</span>
-              <span>Tạo Bộ Truyện Mới</span>
+            <button onclick="openCreateNovelModal()" class="px-4 py-2 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold rounded-lg shadow-sm transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span class="btn-label">Tạo Bộ Truyện Mới</span>
             </button>
           </div>
-          <div id="novels-grid" class="grid grid-cols-2 gap-4">
+          <div id="novels-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Populated via JS -->
           </div>
         </div>
@@ -1069,16 +1082,19 @@
         <div id="tab-settings" class="tab-panel hidden space-y-4 max-w-3xl mx-auto">
           <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
             <div>
-              <h2 class="text-base font-bold text-slate-800">⚙️ Cài Đặt AI & Mô Hình Dịch Thuật</h2>
-              <p class="text-xs text-slate-500">Quản lý API Key, chuyển đổi đa kênh (Gemini Free / LLMGate) và kiểm tra kết nối trực tiếp</p>
+              <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Cài Đặt AI &amp; Mô Hình Dịch Thuật</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Quản lý API Key, chuyển đổi đa kênh (Gemini Free / LLMGate) và kiểm tra kết nối trực tiếp</p>
             </div>
 
             <!-- Provider Selection Cards -->
             <div class="space-y-1.5">
               <label class="block text-xs font-semibold text-slate-700">Kênh AI Hoạt Động (Active Provider)</label>
-              <div class="grid grid-cols-2 gap-3">
-                <label id="card-prov-gemini" onclick="selectProvider('gemini_free', true)" class="cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
-                  <input type="radio" name="provider" value="gemini_free" id="cfg-prov-gemini" class="mt-0.5 text-indigo-600">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label id="card-prov-gemini" onclick="selectProvider('gemini_free', true)" class="provider-card-active cursor-pointer border-2 border-[#3B82F6] bg-blue-50/40 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
+                  <input type="radio" name="provider" value="gemini_free" id="cfg-prov-gemini" class="mt-0.5 accent-[#3B82F6]">
                   <div>
                     <div class="font-semibold text-xs text-slate-900 flex items-center space-x-1.5">
                       <span>Google Gemini Free</span>
@@ -1089,11 +1105,11 @@
                 </label>
 
                 <label id="card-prov-llmgate" onclick="selectProvider('llmgate', true)" class="cursor-pointer border-2 border-slate-200 hover:border-slate-300 rounded-xl p-3.5 flex items-start space-x-3 transition select-none">
-                  <input type="radio" name="provider" value="llmgate" id="cfg-prov-llmgate" class="mt-0.5 text-indigo-600">
+                  <input type="radio" name="provider" value="llmgate" id="cfg-prov-llmgate" class="mt-0.5 accent-[#3B82F6]">
                   <div>
                     <div class="font-semibold text-xs text-slate-900 flex items-center space-x-1.5">
                       <span>LLMGate Gateway</span>
-                      <span class="px-1.5 py-0.5 bg-indigo-100 text-indigo-700 text-[10px] rounded font-mono font-medium">Multi-Model</span>
+                      <span class="obsidian-accent-badge px-1.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 text-[10px] rounded font-mono font-medium">Multi-Model</span>
                     </div>
                     <div class="text-[11px] text-slate-500 mt-0.5">Gemini 3.7 Flash, Claude 3.7 Sonnet, GPT-4o...</div>
                   </div>
@@ -1104,19 +1120,19 @@
             <!-- PANEL 1: GEMINI FREE CONFIG -->
             <div id="panel-gemini-free" class="space-y-3 p-4 bg-slate-50/80 rounded-xl border border-slate-200">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-800 flex items-center space-x-1.5">
-                  <span>💎</span>
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   <span>Cấu Hình Google Gemini Free API</span>
                 </span>
-                <span class="text-[11px] text-indigo-600 font-medium">15 RPM / 1M TPM</span>
+                <span class="text-[11px] text-blue-600 obsidian-accent-text font-medium">15 RPM / 1M TPM</span>
               </div>
 
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Gemini Free API Key</label>
                 <div class="relative">
-                  <input type="password" id="cfg-gemini-key" placeholder="AQ.Ab8..." class="w-full pl-3 pr-10 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
-                  <button type="button" onclick="togglePasswordVisibility('cfg-gemini-key', 'eye-gemini-key')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs">
-                    <span id="eye-gemini-key">👁️</span>
+                  <input type="password" id="cfg-gemini-key" placeholder="AQ.Ab8..." class="w-full pl-3 pr-10 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] font-mono bg-white">
+                  <button type="button" onclick="togglePasswordVisibility('cfg-gemini-key', 'eye-gemini-key')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs" title="Hiện/Ẩn API Key">
+                    <span id="eye-gemini-key" class="inline-flex items-center"><svg class="icon-16" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
                   </button>
                 </div>
               </div>
@@ -1125,18 +1141,18 @@
                 <div class="flex items-center justify-between mb-1">
                   <label class="block text-xs font-medium text-slate-700">Tên Model Gemini Free</label>
                   <div class="flex items-center space-x-2">
-                    <span id="gemini-models-badge" class="text-[10px] text-indigo-600 font-mono font-medium"></span>
-                    <button type="button" onclick="queryGeminiModels()" id="btn-fetch-gemini-models" class="text-[11px] text-indigo-600 hover:text-indigo-800 flex items-center space-x-1 font-medium transition">
-                      <span>🔄</span>
-                      <span>Tải danh sách model</span>
+                    <span id="gemini-models-badge" class="text-[10px] text-blue-600 obsidian-accent-text font-mono font-medium"></span>
+                    <button type="button" onclick="queryGeminiModels()" id="btn-fetch-gemini-models" class="text-[11px] text-blue-600 obsidian-accent-text hover:opacity-80 flex items-center gap-1 font-medium transition">
+                      <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                      <span class="btn-label">Tải danh sách model</span>
                     </button>
                   </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-1.5">
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-0.5">Chọn nhanh mô hình:</label>
-                    <select id="cfg-gemini-model-select" onchange="onGeminiModelSelectChange()" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white font-mono">
-                      <option value="gemini-3.5-flash">gemini-3.5-flash (⭐ Khuyên dùng cho Free)</option>
+                    <select id="cfg-gemini-model-select" onchange="onGeminiModelSelectChange()" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] bg-white font-mono">
+                      <option value="gemini-3.5-flash">gemini-3.5-flash (Khuyên dùng cho Free)</option>
                       <option value="gemini-2.5-flash">gemini-2.5-flash (Tốc độ ổn định)</option>
                       <option value="gemini-2.5-pro">gemini-2.5-pro (Suy luận sâu)</option>
                       <option value="gemini-2.0-flash">gemini-2.0-flash</option>
@@ -1144,12 +1160,12 @@
                   </div>
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-0.5">Tên model gửi API:</label>
-                    <input type="text" id="cfg-gemini-model" value="gemini-3.5-flash" onchange="autoSaveConfigPatch({ gemini_free: { model: this.value.trim() } }); updateActiveModelBadges();" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
+                    <input type="text" id="cfg-gemini-model" value="gemini-3.5-flash" onchange="autoSaveConfigPatch({ gemini_free: { model: this.value.trim() } }); updateActiveModelBadges();" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] font-mono bg-white">
                   </div>
                 </div>
                 <div class="flex items-center space-x-1.5 mt-1 text-xs flex-wrap gap-y-1">
                   <span class="text-slate-400 text-[11px]">Gợi ý:</span>
-                  <button type="button" onclick="setGeminiModel('gemini-3.5-flash')" class="px-2 py-0.5 bg-white hover:bg-indigo-50 text-indigo-700 rounded text-[11px] border border-indigo-200 transition font-mono font-semibold">gemini-3.5-flash</button>
+                  <button type="button" onclick="setGeminiModel('gemini-3.5-flash')" class="obsidian-accent-badge px-2 py-0.5 bg-white hover:bg-blue-50 text-blue-700 rounded text-[11px] border border-blue-200 transition font-mono font-semibold">gemini-3.5-flash</button>
                   <button type="button" onclick="setGeminiModel('gemini-2.5-flash')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-600 rounded text-[11px] border border-slate-200 transition font-mono">gemini-2.5-flash</button>
                   <button type="button" onclick="setGeminiModel('gemini-2.5-pro')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-600 rounded text-[11px] border border-slate-200 transition font-mono">gemini-2.5-pro</button>
                 </div>
@@ -1159,36 +1175,36 @@
             <!-- PANEL 2: LLMGATE CONFIG -->
             <div id="panel-llmgate" class="hidden space-y-3 p-4 bg-slate-50/80 rounded-xl border border-slate-200">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-800 flex items-center space-x-1.5">
-                  <span>⚡</span>
+                <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                   <span>Cấu Hình LLMGate API Gateway</span>
                 </span>
-                <span class="text-[11px] text-indigo-600 font-medium">OpenAI Compatible</span>
+                <span class="text-[11px] text-blue-600 obsidian-accent-text font-medium">OpenAI Compatible</span>
               </div>
 
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">LLMGate API Key</label>
                 <div class="relative">
-                  <input type="password" id="cfg-llmgate-key" placeholder="sk-llmgate-..." class="w-full pl-3 pr-10 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
-                  <button type="button" onclick="togglePasswordVisibility('cfg-llmgate-key', 'eye-llmgate-key')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs">
-                    <span id="eye-llmgate-key">👁️</span>
+                  <input type="password" id="cfg-llmgate-key" placeholder="sk-llmgate-..." class="w-full pl-3 pr-10 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] font-mono bg-white">
+                  <button type="button" onclick="togglePasswordVisibility('cfg-llmgate-key', 'eye-llmgate-key')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs" title="Hiện/Ẩn API Key">
+                    <span id="eye-llmgate-key" class="inline-flex items-center"><svg class="icon-16" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
                   </button>
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Base URL</label>
-                <input type="text" id="cfg-llmgate-base" value="https://llmgate.app/v1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
+                <input type="text" id="cfg-llmgate-base" value="https://llmgate.app/v1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] font-mono bg-white">
               </div>
 
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label class="block text-xs font-medium text-slate-700">Tên Model LLMGate</label>
                   <div class="flex items-center space-x-2">
-                    <span id="llmgate-models-badge" class="text-[10px] text-indigo-600 font-mono font-medium"></span>
-                    <button type="button" onclick="queryLLMGateModels()" id="btn-fetch-llmgate-models" class="text-[11px] text-indigo-600 hover:text-indigo-800 flex items-center space-x-1 font-medium transition">
-                      <span>🔄</span>
-                      <span>Tải danh sách model</span>
+                    <span id="llmgate-models-badge" class="text-[10px] text-blue-600 obsidian-accent-text font-mono font-medium"></span>
+                    <button type="button" onclick="queryLLMGateModels()" id="btn-fetch-llmgate-models" class="text-[11px] text-blue-600 obsidian-accent-text hover:opacity-80 flex items-center gap-1 font-medium transition">
+                      <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                      <span class="btn-label">Tải danh sách model</span>
                     </button>
                   </div>
                 </div>
@@ -1196,29 +1212,29 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-1.5">
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-0.5">Chọn từ danh mục model:</label>
-                    <select id="cfg-llmgate-model-select" onchange="onLLMGateModelSelectChange()" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white font-mono">
+                    <select id="cfg-llmgate-model-select" onchange="onLLMGateModelSelectChange()" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] bg-white font-mono">
                       <option value="">-- Chọn model từ danh mục --</option>
-                      <optgroup label="🌟 Google Gemini (Mới & Khuyên Dùng)">
-                        <option value="gemini-3.8-flash">gemini-3.8-flash (⚡ Mới nhất - Siêu mạnh)</option>
-                        <option value="gemini-3.7-flash" selected>gemini-3.7-flash (⭐ Chuẩn cân bằng)</option>
+                      <optgroup label="Google Gemini (Mới &amp; Khuyên Dùng)">
+                        <option value="gemini-3.8-flash">gemini-3.8-flash (Mới nhất - Siêu mạnh)</option>
+                        <option value="gemini-3.7-flash" selected>gemini-3.7-flash (Chuẩn cân bằng)</option>
                         <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-                        <option value="gemini-3.5-flash">gemini-3.5-flash (⚡ Tốc độ cao)</option>
+                        <option value="gemini-3.5-flash">gemini-3.5-flash (Tốc độ cao)</option>
                         <option value="gemini-3-flash">gemini-3-flash</option>
                         <option value="gemini-3.1-pro">gemini-3.1-pro</option>
                       </optgroup>
-                      <optgroup label="🎭 Anthropic Claude">
+                      <optgroup label="Anthropic Claude">
                         <option value="claude-sonnet-4-5">claude-sonnet-4-5</option>
                         <option value="claude-opus-4-7">claude-opus-4-7</option>
                         <option value="claude-3-7-sonnet-20250219">claude-3-7-sonnet</option>
                         <option value="claude-3-5-sonnet-20241022">claude-3-5-sonnet</option>
                       </optgroup>
-                      <optgroup label="⚡ OpenAI GPT">
+                      <optgroup label="OpenAI GPT">
                         <option value="gpt-4o">gpt-4o</option>
                         <option value="gpt-5.4">gpt-5.4</option>
                         <option value="gpt-5.5">gpt-5.5</option>
                         <option value="gpt-6-astra">gpt-6-astra</option>
                       </optgroup>
-                      <optgroup label="🧠 DeepSeek & Khác">
+                      <optgroup label="DeepSeek &amp; Khác">
                         <option value="deepseek-v4-pro">deepseek-v4-pro</option>
                         <option value="deepseek-v4-flash">deepseek-v4-flash</option>
                         <option value="glm-5.3">glm-5.3</option>
@@ -1228,13 +1244,13 @@
                   </div>
                   <div>
                     <label class="block text-[10px] text-slate-400 mb-0.5">Tên model gửi API (hoặc gõ tùy biến):</label>
-                    <input type="text" id="cfg-llmgate-model" value="gemini-3.8-flash" oninput="renderLLMGateModelPricingCard()" onchange="autoSaveConfigPatch({ llmgate: { model: this.value.trim() } }); updateActiveModelBadges();" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
+                    <input type="text" id="cfg-llmgate-model" value="gemini-3.8-flash" oninput="renderLLMGateModelPricingCard()" onchange="autoSaveConfigPatch({ llmgate: { model: this.value.trim() } }); updateActiveModelBadges();" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] font-mono bg-white">
                   </div>
                 </div>
 
                 <div class="flex items-center space-x-1.5 mt-1.5 text-xs flex-wrap gap-y-1">
                   <span class="text-slate-400 text-[11px]">Gợi ý nhanh:</span>
-                  <button type="button" onclick="setLLMGateModel('gemini-3.8-flash')" class="px-2 py-0.5 bg-white hover:bg-indigo-50 text-indigo-700 rounded text-[11px] border border-indigo-200 transition font-mono font-semibold">gemini-3.8-flash (Mới!)</button>
+                  <button type="button" onclick="setLLMGateModel('gemini-3.8-flash')" class="obsidian-accent-badge px-2 py-0.5 bg-white hover:bg-blue-50 text-blue-700 rounded text-[11px] border border-blue-200 transition font-mono font-semibold">gemini-3.8-flash (Mới!)</button>
                   <button type="button" onclick="setLLMGateModel('gemini-3.7-flash')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 rounded text-[11px] border border-slate-200 transition font-mono">gemini-3.7-flash</button>
                   <button type="button" onclick="setLLMGateModel('gemini-3.5-flash')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 rounded text-[11px] border border-slate-200 transition font-mono">gemini-3.5-flash</button>
                   <button type="button" onclick="setLLMGateModel('claude-sonnet-4-5')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 rounded text-[11px] border border-slate-200 transition font-mono">claude-sonnet-4-5</button>
@@ -1250,10 +1266,10 @@
                     <label class="block text-xs font-medium text-slate-700">Mức Suy Luận (Thinking / Reasoning)</label>
                     <span class="text-[10px] text-slate-400">Giảm đốt Output token cho DeepSeek / GLM / GPT</span>
                   </div>
-                  <select id="cfg-llmgate-reasoning" onchange="autoSaveConfigPatch({ llmgate: { reasoning_effort: this.value } })" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+                  <select id="cfg-llmgate-reasoning" onchange="autoSaveConfigPatch({ llmgate: { reasoning_effort: this.value } })" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] bg-white">
                     <option value="default">Mặc định (Theo model — an toàn nhất)</option>
-                    <option value="low">⚡ Thấp (low — giảm mạnh thinking & tiết kiệm tiền, khuyên thử)</option>
-                    <option value="none">🚀 Tắt hẳn (none — nhanh & rẻ nhất nếu model hỗ trợ)</option>
+                    <option value="low">Thấp (low — giảm mạnh thinking &amp; tiết kiệm tiền, khuyên thử)</option>
+                    <option value="none">Tắt hẳn (none — nhanh &amp; rẻ nhất nếu model hỗ trợ)</option>
                   </select>
                 </div>
               </div>
@@ -1263,7 +1279,7 @@
             <div class="space-y-3 pt-2 border-t border-slate-100">
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Chế độ nạp Glossary (Glossary Mode)</label>
-                <select id="cfg-glossary-mode" onchange="autoSaveConfigPatch({ glossary_mode: this.value })" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 bg-white">
+                <select id="cfg-glossary-mode" onchange="autoSaveConfigPatch({ glossary_mode: this.value })" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] bg-white">
                   <option value="full_cache">full_cache (Khuyên dùng: Cố định System Prompt để kích hoạt Prompt Cache, tiết kiệm 75-90% chi phí)</option>
                   <option value="smart_filter">smart_filter (Không Cache: Tự động trích xuất từ điển theo từng chương, Prompt Cache = 0)</option>
                 </select>
@@ -1271,19 +1287,24 @@
 
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Discord Webhook URL (Nhận thông báo khi hoàn tất dịch)</label>
-                <input type="text" id="cfg-discord-webhook" placeholder="https://discord.com/api/webhooks/..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono bg-white">
+                <div class="relative">
+                  <input type="password" id="cfg-discord-webhook" placeholder="https://discord.com/api/webhooks/..." class="w-full pl-3 pr-10 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] font-mono bg-white">
+                  <button type="button" onclick="togglePasswordVisibility('cfg-discord-webhook', 'eye-discord-webhook')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 text-xs" title="Hiện/Ẩn Webhook URL">
+                    <span id="eye-discord-webhook" class="inline-flex items-center"><svg class="icon-16" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                  </button>
+                </div>
               </div>
             </div>
 
             <!-- BUTTONS -->
             <div class="pt-2 flex space-x-3">
-              <button type="button" onclick="saveSettings()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center justify-center space-x-1.5">
-                <span>💾</span>
-                <span>Lưu Cài Đặt AI</span>
+              <button type="button" onclick="saveSettings()" class="flex-1 py-2.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold rounded-lg shadow-sm transition duration-150 flex items-center justify-center gap-1.5">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span class="btn-label">Lưu Cài Đặt AI</span>
               </button>
-              <button type="button" id="btn-test-connection" onclick="testConnection()" class="px-5 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold rounded-lg transition flex items-center justify-center space-x-1.5">
-                <span>🔌</span>
-                <span>Kiểm Tra Kết Nối AI</span>
+              <button type="button" id="btn-test-connection" onclick="testConnection()" class="px-5 py-2.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold rounded-lg transition duration-150 flex items-center justify-center gap-1.5">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                <span class="btn-label">Kiểm Tra Kết Nối AI</span>
               </button>
             </div>
 
@@ -1299,31 +1320,39 @@
           <!-- Sub-Tab Header Navigation -->
           <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-2">
             <div class="flex items-center flex-wrap gap-2">
-              <button id="subtab-btn-console" onclick="switchLogSubTab('console')" class="log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">
-                🖥️ Nhật Ký Hệ Thống
+              <button id="subtab-btn-console" onclick="switchLogSubTab('console')" class="log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-900 border border-[#3B82F6] shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span class="btn-label">Nhật Ký Hệ Thống</span>
               </button>
-              <button id="subtab-btn-telemetry" onclick="switchLogSubTab('telemetry')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-                📊 Nhật Ký Token & Thuật Ngữ
+              <button id="subtab-btn-telemetry" onclick="switchLogSubTab('telemetry')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span class="btn-label">Nhật Ký Token &amp; Thuật Ngữ</span>
               </button>
-              <button id="subtab-btn-prompt" onclick="switchLogSubTab('prompt')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-                📄 Canon & Prompt Log
+              <button id="subtab-btn-prompt" onclick="switchLogSubTab('prompt')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span class="btn-label">Canon &amp; Prompt Log</span>
               </button>
-              <button id="subtab-btn-changelog" onclick="switchLogSubTab('changelog')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-                📜 Lịch Sử Glossary
+              <button id="subtab-btn-changelog" onclick="switchLogSubTab('changelog')" class="log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="btn-label">Lịch Sử Glossary</span>
               </button>
             </div>
             <div class="flex items-center space-x-2">
-              <button id="btn-clear-console-log" onclick="clearLogs()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition">
-                🗑️ Xóa Console
+              <button id="btn-clear-console-log" onclick="clearLogs()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                <span class="btn-label">Xóa Console</span>
               </button>
-              <button id="btn-refresh-telemetry" onclick="loadTelemetryLogs()" class="hidden px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg border border-indigo-200 font-medium transition flex items-center space-x-1">
-                <span>🔄</span> <span>Làm Mới Data</span>
+              <button id="btn-refresh-telemetry" onclick="loadTelemetryLogs()" class="hidden px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span class="btn-label">Làm Mới Data</span>
               </button>
-              <button id="btn-refresh-prompt" onclick="loadPromptLogFiles()" class="hidden px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg border border-indigo-200 font-medium transition flex items-center space-x-1">
-                <span>🔄</span> <span>Làm Mới Log</span>
+              <button id="btn-refresh-prompt" onclick="loadPromptLogFiles()" class="hidden px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span class="btn-label">Làm Mới Log</span>
               </button>
-              <button id="btn-refresh-changelog" onclick="loadGlossaryChangelog()" class="hidden px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs rounded-lg border border-indigo-200 font-medium transition flex items-center space-x-1">
-                <span>🔄</span> <span>Làm Mới Lịch Sử</span>
+              <button id="btn-refresh-changelog" onclick="loadGlossaryChangelog()" class="hidden px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs rounded-lg border border-slate-200 font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span class="btn-label">Làm Mới Lịch Sử</span>
               </button>
             </div>
           </div>
@@ -1332,11 +1361,14 @@
           <div id="log-subpanel-console" class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-base font-bold text-slate-800">📝 Realtime Console Logs</h2>
-                <p class="text-xs text-slate-500">Lịch sử sự kiện, tiến trình dịch thuật và thông báo từ máy chủ</p>
+                <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                  <svg class="icon-16 text-slate-500" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <span>Realtime Console Logs</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">Lịch sử sự kiện, tiến trình dịch thuật và thông báo từ máy chủ</p>
               </div>
             </div>
-            <div id="full-console" class="bg-slate-900 text-slate-200 text-xs font-mono p-4 rounded-lg h-[500px] overflow-y-auto space-y-1">
+            <div id="full-console" class="bg-slate-900 obsidian-console text-slate-200 text-xs font-mono p-4 rounded-lg h-[500px] overflow-y-auto space-y-1">
               <div class="text-slate-500">[System] Khởi tạo nhật ký hệ thống...</div>
             </div>
           </div>
@@ -1346,7 +1378,9 @@
             <!-- Stats Cards Row -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg flex-shrink-0">📥</div>
+                <div class="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center justify-center flex-shrink-0">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
                 <div>
                   <div class="text-[11px] font-medium text-slate-500">Input Tokens</div>
                   <div id="stat-input-tokens" class="text-base font-bold text-slate-800 font-mono">0</div>
@@ -1354,7 +1388,9 @@
               </div>
 
               <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg flex-shrink-0">📤</div>
+                <div class="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
                 <div>
                   <div class="text-[11px] font-medium text-slate-500">Output Tokens</div>
                   <div id="stat-output-tokens" class="text-base font-bold text-slate-800 font-mono">0</div>
@@ -1362,7 +1398,9 @@
               </div>
 
               <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-lg flex-shrink-0">💰</div>
+                <div class="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-amber-600 flex items-center justify-center flex-shrink-0">
+                  <svg class="icon-16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+                </div>
                 <div>
                   <div class="text-[11px] font-medium text-slate-500">Chi Phí Ước Tính</div>
                   <div id="stat-total-cost" class="text-base font-bold text-slate-800 font-mono">$0.00</div>
@@ -1370,7 +1408,9 @@
               </div>
 
               <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-lg flex-shrink-0">🏷️</div>
+                <div class="w-9 h-9 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 obsidian-accent-text flex items-center justify-center flex-shrink-0">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+                </div>
                 <div>
                   <div class="text-[11px] font-medium text-slate-500">Thuật Ngữ Mới</div>
                   <div id="stat-total-terms" class="text-base font-bold text-slate-800 font-mono">0</div>
@@ -1382,11 +1422,11 @@
             <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 class="text-sm font-bold text-slate-800">📊 Chi Tiết Token & Thuật Ngữ Theo Chương</h3>
+                  <h3 class="text-sm font-bold text-slate-800">Chi Tiết Token &amp; Thuật Ngữ Theo Chương</h3>
                   <p class="text-[11px] text-slate-500">Danh sách các yêu cầu dịch thuật, thống kê token và thuật ngữ 『...』 tương ứng</p>
                 </div>
                 <div class="flex items-center space-x-2">
-                  <input type="text" id="telemetry-search" oninput="filterTelemetryLogs()" placeholder="🔍 Tìm chương, model, từ..." class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-400 w-48">
+                  <input type="text" id="telemetry-search" oninput="filterTelemetryLogs()" placeholder="Tìm chương, model, từ..." class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#3B82F6] w-48">
                 </div>
               </div>
 
@@ -1422,8 +1462,8 @@
               <div class="flex items-start justify-between flex-wrap gap-2">
                 <div class="space-y-1">
                   <div class="flex items-center flex-wrap gap-2">
-                    <span class="text-sm font-bold text-slate-800 whitespace-nowrap">📄 Log Riêng Bộ Truyện</span>
-                    <select id="prompt-log-ep" onchange="readPromptLog()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-indigo-500 min-w-[180px]">
+                    <span class="text-sm font-bold text-slate-800 whitespace-nowrap">Log Riêng Bộ Truyện</span>
+                    <select id="prompt-log-ep" onchange="readPromptLog()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-[#3B82F6] min-w-[180px]">
                       <option value="latest">Mới nhất (Latest)</option>
                     </select>
                   </div>
@@ -1431,19 +1471,22 @@
                 </div>
                 <div class="flex items-center flex-wrap gap-2">
                   <span id="prompt-log-stats" class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg whitespace-nowrap">0 ký tự</span>
-                  <button onclick="copyPromptLogView()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-lg shadow-sm transition whitespace-nowrap">📋 Copy Đang Xem</button>
+                  <button onclick="copyPromptLogView()" class="px-3 py-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-medium rounded-lg shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+                    <svg class="icon-16" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span class="btn-label">Copy Đang Xem</span>
+                  </button>
                 </div>
               </div>
 
               <!-- Multi-part toggles -->
               <div class="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-slate-100">
                 <div id="prompt-part-toggles" class="flex items-center flex-wrap gap-1.5 text-xs">
-                  <button type="button" onclick="togglePromptPart('full_system_prompt')" data-part="full_system_prompt" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🧩 Full System</button>
-                  <button type="button" onclick="togglePromptPart('master_rules')" data-part="master_rules" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">📖 Master Rules</button>
-                  <button type="button" onclick="togglePromptPart('canon_database')" data-part="canon_database" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🗂️ Canon Database</button>
-                  <button type="button" onclick="togglePromptPart('style_guide')" data-part="style_guide" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🎨 Style Guide</button>
-                  <button type="button" onclick="togglePromptPart('user_prompt')" data-part="user_prompt" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">📝 User Prompt</button>
-                  <button type="button" onclick="togglePromptPart('ai_response')" data-part="ai_response" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">🤖 AI Trả Về Thô</button>
+                  <button type="button" onclick="togglePromptPart('full_system_prompt')" data-part="full_system_prompt" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">Full System</button>
+                  <button type="button" onclick="togglePromptPart('master_rules')" data-part="master_rules" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">Master Rules</button>
+                  <button type="button" onclick="togglePromptPart('canon_database')" data-part="canon_database" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">Canon Database</button>
+                  <button type="button" onclick="togglePromptPart('style_guide')" data-part="style_guide" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">Style Guide</button>
+                  <button type="button" onclick="togglePromptPart('user_prompt')" data-part="user_prompt" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">User Prompt</button>
+                  <button type="button" onclick="togglePromptPart('ai_response')" data-part="ai_response" class="prompt-part-btn px-2.5 py-1 rounded-lg border text-xs font-medium transition">AI Trả Về Thô</button>
                 </div>
                 <div class="flex items-center flex-wrap gap-1 text-[11px]">
                   <button type="button" onclick="applyPromptPreset(['canon_database'])" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Chỉ Canon</button>
@@ -1464,10 +1507,13 @@
             <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-2">
                 <div>
-                  <h3 class="text-sm font-bold text-slate-800">📸 Bảng Mốc Snapshot Glossary</h3>
+                  <h3 class="text-sm font-bold text-slate-800">Bảng Mốc Snapshot Glossary</h3>
                   <p class="text-[11px] text-slate-500">Tổng hợp các mốc sao lưu trong <code>glossary/.history</code> kèm số lượng thẻ, biến động và nút hoàn tác nhanh</p>
                 </div>
-                <button onclick="loadGlossarySnapshots()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium rounded-lg transition">🔄 Làm mới</button>
+                <button onclick="loadGlossarySnapshots()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium rounded-lg transition flex items-center gap-1.5">
+                  <svg class="icon-16" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span class="btn-label">Làm mới</span>
+                </button>
               </div>
               <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-[340px] overflow-y-auto">
                 <table class="w-full text-left text-xs border-collapse">
@@ -1825,6 +1871,7 @@
         activeBtn.classList.remove('text-slate-600');
       }
 
+      if (tabId === 'agent') updateTransSessionInfo();
       if (tabId === 'glossary') loadGlossary();
       if (tabId === 'novels') renderNovelsGrid();
       if (tabId === 'translate') { loadTransRawList(); updateTransSessionInfo(); }
@@ -1927,8 +1974,8 @@
         const isActive = s === sub;
         if (btn) {
           btn.className = isActive
-            ? 'log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition'
-            : 'log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            ? 'log-subtab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-900 border border-[#3B82F6] shadow-sm transition flex items-center gap-1.5 whitespace-nowrap'
+            : 'log-subtab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 border border-transparent hover:bg-slate-200 transition flex items-center gap-1.5 whitespace-nowrap';
         }
         if (panel) panel.classList.toggle('hidden', !isActive);
       });
@@ -2477,7 +2524,7 @@
       allNovels.forEach(n => {
         const isAct = n.name === activeNovel;
         const card = document.createElement('div');
-        card.className = `bg-white border ${isAct ? 'border-indigo-500 ring-2 ring-indigo-100 shadow-md' : 'border-slate-200 shadow-xs'} rounded-xl p-4.5 space-y-3 transition flex flex-col justify-between hover:border-indigo-300`;
+        card.className = `bg-white border ${isAct ? 'novel-card-active border-[#3B82F6] shadow-sm' : 'border-slate-200 hover:border-slate-300'} rounded-xl p-4.5 space-y-3 transition duration-150 flex flex-col justify-between`;
         const displayName = n.title || n.name;
         card.innerHTML = `
           <div class="space-y-2">
@@ -2485,10 +2532,13 @@
               <div class="min-w-0 flex-1">
                 <div class="font-bold text-slate-800 text-sm leading-snug line-clamp-2" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
                 <div class="flex items-center space-x-1.5 mt-1">
-                  <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-mono truncate max-w-[200px]" title="${escapeHtml(n.name)}">📁 ${escapeHtml(n.name)}</span>
+                  <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-mono truncate max-w-[220px] inline-flex items-center gap-1" title="${escapeHtml(n.name)}">
+                    <svg class="icon-16 shrink-0" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                    <span class="truncate">${escapeHtml(n.name)}</span>
+                  </span>
                 </div>
               </div>
-              ${isAct ? '<span class="shrink-0 px-2 py-0.5 text-[10px] bg-indigo-50 text-indigo-700 font-semibold rounded border border-indigo-200">Đang chọn</span>' : ''}
+              ${isAct ? '<span class="novel-badge-active shrink-0 px-2 py-0.5 text-[10px] bg-blue-50 text-blue-700 font-semibold rounded border border-blue-200">Đang chọn</span>' : ''}
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-100">
               <div class="bg-slate-50/80 p-2 rounded-lg"><span class="text-slate-400 text-[11px] block">Số Raw:</span> <span class="font-bold text-slate-700 font-mono">${n.raw_count} tập</span></div>
@@ -2496,18 +2546,21 @@
             </div>
           </div>
           <div class="space-y-2 pt-2 border-t border-slate-100">
-            <button onclick="selectNovel('${escapeQuotes(n.name)}')" class="w-full py-1.5 ${isAct ? 'bg-slate-100 text-slate-400 cursor-default' : 'bg-indigo-600 text-white hover:bg-indigo-700'} text-xs font-medium rounded-lg transition">
-              ${isAct ? '✓ Đang Hoạt Động' : 'Chọn Bộ Này'}
+            <button onclick="selectNovel('${escapeQuotes(n.name)}')" class="w-full py-1.5 ${isAct ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-default' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200'} text-xs font-medium rounded-lg transition duration-150 flex items-center justify-center gap-1.5">
+              ${isAct ? '<svg class="icon-16" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="btn-label">Đang Hoạt Động</span>' : '<span class="btn-label">Chọn Bộ Này</span>'}
             </button>
             <div class="grid grid-cols-3 gap-1.5 text-xs">
-              <button onclick="openNovelFolder('${escapeQuotes(n.name)}')" class="py-1 px-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-lg border border-slate-200 transition text-center font-medium flex items-center justify-center space-x-1" title="Mở thư mục trong Windows Explorer">
-                <span>📂</span><span>Mở</span>
+              <button onclick="openNovelFolder('${escapeQuotes(n.name)}')" class="py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-lg border border-slate-200 transition duration-150 text-center font-medium flex items-center justify-center gap-1" title="Mở thư mục trong Windows Explorer">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                <span class="btn-label">Mở</span>
               </button>
-              <button onclick="openRenameNovelModal('${escapeQuotes(n.name)}')" class="py-1 px-1 bg-indigo-50/60 hover:bg-indigo-100 text-indigo-700 rounded-lg border border-indigo-200 transition text-center font-medium flex items-center justify-center space-x-1" title="Đổi tên thư mục dự án">
-                <span>✏️</span><span>Đổi tên</span>
+              <button onclick="openRenameNovelModal('${escapeQuotes(n.name)}')" class="py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-lg border border-slate-200 transition duration-150 text-center font-medium flex items-center justify-center gap-1" title="Đổi tên thư mục dự án">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span class="btn-label">Đổi tên</span>
               </button>
-              <button onclick="openDeleteNovelModal('${escapeQuotes(n.name)}')" class="py-1 px-1 bg-rose-50/60 hover:bg-rose-100 text-rose-600 rounded-lg border border-rose-200 transition text-center font-medium flex items-center justify-center space-x-1" title="Xóa vĩnh viễn bộ truyện này">
-                <span>🗑️</span><span>Xóa</span>
+              <button onclick="openDeleteNovelModal('${escapeQuotes(n.name)}')" class="novel-btn-delete py-1.5 px-2 bg-slate-50 hover:bg-slate-100 text-slate-500 rounded-lg border border-slate-200 transition duration-150 text-center font-medium flex items-center justify-center gap-1" title="Xóa vĩnh viễn bộ truyện này">
+                <svg class="icon-16" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                <span class="btn-label">Xóa</span>
               </button>
             </div>
           </div>
@@ -2518,12 +2571,12 @@
       // Quick Create New Novel Card
       const addCard = document.createElement('div');
       addCard.onclick = () => openCreateNovelModal();
-      addCard.className = "border-2 border-dashed border-slate-300 hover:border-indigo-500 hover:bg-indigo-50/40 rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer transition text-center group min-h-[140px]";
+      addCard.className = "border-2 border-dashed border-slate-300 hover:border-[#3B82F6] rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer transition duration-150 text-center group min-h-[140px]";
       addCard.innerHTML = `
-        <div class="w-10 h-10 rounded-xl bg-indigo-50 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center text-sm font-bold mb-2 transition shadow-xs">
-          ➕
+        <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] text-slate-600 group-hover:text-white flex items-center justify-center mb-2 transition duration-150 shadow-xs">
+          <svg class="icon-16" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
         </div>
-        <div class="text-xs font-bold text-slate-800 group-hover:text-indigo-600">Khởi Tạo Bộ Truyện Mới</div>
+        <div class="text-xs font-bold text-slate-800">Khởi Tạo Bộ Truyện Mới</div>
         <div class="text-[11px] text-slate-400 mt-0.5">Tạo dự án truyện mới từ Syosetu hoặc nạp raw thủ công</div>
       `;
       container.appendChild(addCard);
@@ -3087,14 +3140,14 @@
         geminiRadio.checked = true;
         geminiPanel.classList.remove('hidden');
         llmgatePanel.classList.add('hidden');
-        cardGemini.className = "cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
+        cardGemini.className = "provider-card-active cursor-pointer border-2 border-[#3B82F6] bg-blue-50/40 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
         cardLlmgate.className = "cursor-pointer border-2 border-slate-200 hover:border-slate-300 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
       } else {
         llmgateRadio.checked = true;
         geminiPanel.classList.add('hidden');
         llmgatePanel.classList.remove('hidden');
         cardGemini.className = "cursor-pointer border-2 border-slate-200 hover:border-slate-300 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
-        cardLlmgate.className = "cursor-pointer border-2 border-indigo-600 bg-indigo-50/50 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
+        cardLlmgate.className = "provider-card-active cursor-pointer border-2 border-[#3B82F6] bg-blue-50/40 rounded-xl p-3.5 flex items-start space-x-3 transition select-none";
       }
       updateActiveModelBadges();
       if (shouldSave) {
@@ -3107,10 +3160,10 @@
       const icon = document.getElementById(iconId);
       if (input.type === 'password') {
         input.type = 'text';
-        icon.innerText = '🙈';
+        icon.innerHTML = '<svg class="icon-16" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
       } else {
         input.type = 'password';
-        icon.innerText = '👁️';
+        icon.innerHTML = '<svg class="icon-16" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
       }
     }
 
@@ -3201,7 +3254,7 @@
         : '';
       const ctxStr = _fmtContextLen(p.context_length);
       const ownerBadge = p.owned_by ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px]">${_escPricingHtml(p.owned_by)}</span>` : '';
-      const ctxBadge = ctxStr ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px]">${ctxStr}</span>` : '';
+      const ctxBadge = ctxStr ? `<span class="obsidian-accent-badge px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-mono text-[10px]">${ctxStr}</span>` : '';
 
       const threshold = Number(p.context_threshold || 0);
       const hasTier2 = threshold > 0 && (Number(p.price_input_tier2 || 0) > 0 || Number(p.price_output_tier2 || 0) > 0);
@@ -3232,7 +3285,7 @@
           </div>
           <div class="p-2 rounded-md bg-slate-50 border border-slate-200/80">
             <div class="text-[10px] text-slate-400 uppercase">Output / 1M</div>
-            <div class="font-mono font-bold text-indigo-700">${_fmtCredits(p.price_output)} cr</div>
+            <div class="font-mono font-bold text-blue-700 obsidian-accent-text">${_fmtCredits(p.price_output)} cr</div>
             <div class="text-[10px] text-slate-500 font-mono">${_fmtVndFromCredits(p.price_output)}</div>
           </div>
           <div class="p-2 rounded-md bg-slate-50 border border-slate-200/80">
@@ -3900,6 +3953,10 @@
       }
       if (canonEl) {
         canonEl.innerText = gCount > 0 ? `${gCount.toLocaleString('vi-VN')} thẻ Canon` : 'Chưa có thẻ';
+      }
+      const statGlossaryEl = document.getElementById('stat-glossary-status');
+      if (statGlossaryEl) {
+        statGlossaryEl.innerText = gCount > 0 ? gCount.toLocaleString('vi-VN') : '0';
       }
     }
 
