@@ -1716,6 +1716,58 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertNotIn("Ngươi đang nói gì thế", terms_after)
             self.assertNotIn("Tuyệt quá", terms_after)
 
+    def test_glossary_scanner_multifile_katakana_2char_and_desc_merge(self):
+        from tools.src.services.glossary_scanner import (
+            dedupe_glossary,
+            scan_glossary_health,
+            _is_valid_jp_match,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "terms.md").write_text(
+                "# Terms\n\n"
+                "## [SKILL-001] 『Gia Tốc』 (加速)\n"
+                "- **tên_chuẩn:** 『Gia Tốc』\n"
+                "- **tên_gốc:** 加速\n",
+                encoding="utf-8",
+            )
+            (gdir / "locations.md").write_text(
+                "# Locations\n\n"
+                "## [PLACE-001] 『Thủ Đô』 (王都)\n"
+                "- **tên_chuẩn:** 『Thủ Đô』\n"
+                "- **tên_gốc:** 王都\n",
+                encoding="utf-8",
+            )
+            (gdir / "monsters.md").write_text(
+                "# Monsters\n\n"
+                "## [SKILL-002] 〈Gia Tốc〉 (加速)\n"
+                "- **tên_chuẩn:** 〈Gia Tốc〉\n"
+                "- **tên_gốc:** 加速\n"
+                "- **mô_tả:** Tăng tốc độ di chuyển tức thời\n",
+                encoding="utf-8",
+            )
+
+            novel = srv_mod.NovelContext(root)
+            health = scan_glossary_health(novel)
+            self.assertIn("locations.md", health["by_file"])
+            self.assertIn("monsters.md", health["by_file"])
+            self.assertEqual(health["duplicate_groups"], 1)
+
+            res = dedupe_glossary(novel, log_changelog=False)
+            self.assertEqual(res["merged_duplicates"], 1)
+            terms_after = (gdir / "terms.md").read_text(encoding="utf-8")
+            self.assertIn("Tăng tốc độ di chuyển tức thời", terms_after)
+            self.assertNotIn("[SKILL-002]", (gdir / "monsters.md").read_text(encoding="utf-8"))
+
+            ok_kata, norm_kata = _is_valid_jp_match("ノア", "ノアは微笑んだ。")
+            self.assertTrue(ok_kata)
+            self.assertEqual(norm_kata, "ノア")
+            ok_hira, _ = _is_valid_jp_match("これ", "これは何ですか。")
+            self.assertFalse(ok_hira)
+
 
 if __name__ == "__main__":
     unittest.main()
