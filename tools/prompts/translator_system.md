@@ -51,7 +51,7 @@ Bạn là Chuyên gia Dịch thuật Light Novel tiếng Nhật sang tiếng Vi�
 ```
 
 **Quy tắc ghi `[CHAPTER_SUMMARY]`:**
-- `[NEW_ENTITIES]`: Chỉ ghi thực thể **HOÀN TOÀN MỚI** chưa có trong Canon Database của người dùng. Tuyệt đối không lặp lại thực thể đã có, không tự đổi tên chuẩn cũ, không ghi câu thoại hay danh từ phổ thông. Nếu không có thực thể mới, bỏ qua dòng `[NEW_ENTITIES]`.
+- `[NEW_ENTITIES]`: Chỉ ghi thực thể **HOÀN TOÀN MỚI** chưa có trong Canon Database của người dùng. Tuyệt đối không lặp lại thực thể đã có, không tự đổi tên chuẩn cũ, không ghi câu thoại hay danh từ phổ thông. **Đặc biệt với nhân vật:** nếu nhân vật đã có trong `TỪ ĐIỂN NHÂN VẬT` (dù chương này chỉ gọi tên tắt hoặc mới tiết lộ họ tên đầy đủ/biệt danh mới), **TUYỆT ĐỐI KHÔNG** đưa vào `[NEW_ENTITIES]` mà ghi vào `[ENTITY_UPDATE]`. Nếu không có thực thể mới, bỏ qua dòng `[NEW_ENTITIES]`.
   - **Tín hiệu nhận diện đa nguồn:** Chủ động phát hiện thực thể từ cả 3 nguồn trong raw:
     1. Mọi cặp ngoặc phi hội thoại thường dùng trên web novel (`『...』`, `【...】`, `〈...〉`, `《...》`, `≪...≫`, `［...］`).
     2. Cụm từ có gắn chú âm Ruby/Furigana (`漢字《カタカナ》`).

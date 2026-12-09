@@ -118,10 +118,10 @@ def _compact_card_for_prompt(block: str, active_char_tokens: Optional[List[str]]
             continue
         if idx == 0 and has_ten_goc_jp:
             line = re.sub(r'\s*\([^)]*[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF][^)]*\)', '', line).rstrip()
-        elif low.startswith("- **xưng_hô_chi_tiết:**") and other_tokens:
-            prefix, val = line.split(":", 1)
+        elif low.startswith("- **xưng_hô_chi_tiết:**") and other_tokens and ":**" in line:
+            prefix, val = line.split(":**", 1)
             filtered_val = _filter_speech_branches(val.strip(), other_tokens)
-            line = f"{prefix}: {filtered_val}"
+            line = f"{prefix}:** {filtered_val}"
         kept.append(line)
     return "\n".join(kept).strip()
 
@@ -133,13 +133,45 @@ def _kw_in_text(kw: str, text_lower_nfkc: str) -> bool:
     return bool(re.search(rf'(?<!\w){re.escape(kw_norm)}(?!\w)', text_lower_nfkc))
 
 
-def _select_matching_blocks(text_lower: str, section_ctx: str, always_keep_markers: Tuple[str, ...]) -> List[str]:
+def _select_matching_blocks(
+    text_lower: str,
+    section_ctx: str,
+    always_keep_markers: Tuple[str, ...],
+    is_characters: bool = False,
+) -> List[str]:
     if not section_ctx.strip():
         return []
     text_norm = unicodedata.normalize("NFKC", text_lower)
     blocks = re.split(r'\n(?=## |\n---|\n### )', section_ctx)
+
+    # Lượt 1 (riêng characters.md): đếm số thẻ sở hữu mỗi mảnh JP tách bởi ・ để lọc mảnh họ trùng (ambiguous_segments)
+    ambiguous_segments: set = set()
+    block_extra_jp: dict = {}
+    if is_characters:
+        from tools.src.services.pronoun_memory import _extract_jp_variants, split_jp_name_segments
+        seg_owners: dict = {}
+        for idx, blk in enumerate(blocks):
+            if not blk.strip().startswith("## "):
+                continue
+            segs_for_blk: List[str] = []
+            for ln in blk.splitlines():
+                if ln.strip().startswith("## "):
+                    m_h = re.search(r'[（(]([^()（）]+)[)）]\s*$', ln)
+                    if m_h:
+                        for jv in _extract_jp_variants(m_h.group(1)):
+                            segs_for_blk.extend(split_jp_name_segments(jv))
+                elif ln.strip().lower().startswith(("- **tên_gốc:**", "- **tên_gốc_jp:**")):
+                    val = ln.split(":**", 1)[1] if ":**" in ln else ln.split(":", 1)[1]
+                    for jv in _extract_jp_variants(val):
+                        segs_for_blk.extend(split_jp_name_segments(jv))
+            uniq_segs = list(dict.fromkeys(s.lower() for s in segs_for_blk if len(s) >= 2))
+            block_extra_jp[idx] = uniq_segs
+            for sg in uniq_segs:
+                seg_owners[sg] = seg_owners.get(sg, 0) + 1
+        ambiguous_segments = {sg for sg, cnt in seg_owners.items() if cnt >= 2}
+
     matched: List[str] = []
-    for blk in blocks:
+    for idx, blk in enumerate(blocks):
         s = blk.strip()
         if not s:
             continue
@@ -148,21 +180,25 @@ def _select_matching_blocks(text_lower: str, section_ctx: str, always_keep_marke
             matched.append(s)
             continue
         kws = _extract_keywords_from_block(blk)
+        if is_characters and idx in block_extra_jp:
+            for sg in block_extra_jp[idx]:
+                if sg not in ambiguous_segments and sg not in kws:
+                    kws.append(sg)
         if any(_kw_in_text(kw, text_norm) for kw in kws):
             matched.append(s)
     return matched
 
 
-def _filter_section(text_lower: str, section_ctx: str, always_keep_markers: Tuple[str, ...]) -> str:
+def _filter_section(text_lower: str, section_ctx: str, always_keep_markers: Tuple[str, ...], is_characters: bool = False) -> str:
     """Lọc các block markdown thực sự có từ khóa xuất hiện trong text_lower và rút gọn metadata thừa."""
-    matched = _select_matching_blocks(text_lower, section_ctx, always_keep_markers)
+    matched = _select_matching_blocks(text_lower, section_ctx, always_keep_markers, is_characters=is_characters)
     return "\n\n---\n\n".join(r for r in (_compact_card_for_prompt(s) for s in matched) if r)
 
 
 def extract_relevant_glossary(chapter_text: str, characters_ctx: str, terms_ctx: str) -> Tuple[str, str]:
     """Lọc các mục trong characters.md và terms.md thực sự xuất hiện trong nội dung chương."""
     text_lower = chapter_text.lower()
-    relevant_chars = _filter_section(text_lower, characters_ctx, ("nhân vật chính", "nam chính", "ma trận xưng hô"))
+    relevant_chars = _filter_section(text_lower, characters_ctx, ("nhân vật chính", "nam chính", "ma trận xưng hô"), is_characters=True)
     relevant_terms = _filter_section(text_lower, terms_ctx, ("quy tắc", "hướng dẫn"))
     return (relevant_chars, relevant_terms)
 
@@ -322,6 +358,7 @@ def build_smart_canon_context(novel, chapter_text: str, chapter_num: int = 0) ->
         combined_match_lower,
         chars_ctx,
         ("nhân vật chính", "nam chính", "ma trận xưng hô", "[char-001]", "[char-002]"),
+        is_characters=True,
     )
     active_char_tokens: List[str] = []
     for cb in char_blocks:

@@ -95,20 +95,131 @@ def _split_outside_parens(text: str) -> List[str]:
 
 
 def _extract_jp_variants(raw_jp: str) -> List[str]:
+    """Tách các biến thể tên tiếng Nhật, bao gồm cả các biến thể phân tách bằng /, ; 、 bên trong ngoặc."""
     variants: List[str] = []
+    seen: Set[str] = set()
+    non_paren_brackets = "『』【】〈〉《》≪≫［］「」\"'“”‘’"
+
+    def _add(v: str) -> None:
+        sv = v.strip().strip(_OUTER_BRACKETS).strip()
+        if sv and _ANY_JP_RE.search(sv) and sv not in seen:
+            seen.add(sv)
+            variants.append(sv)
+
     for seg in _split_outside_parens(raw_jp):
-        s = seg.strip().strip(_OUTER_BRACKETS).strip()
+        s = seg.strip().strip(non_paren_brackets).strip()
         if not s:
             continue
         m_par = re.match(r"^(.*?)\s*[（(]([^()（）]+)[)）]\s*$", s)
         if m_par:
             outer = m_par.group(1).strip()
             inner = m_par.group(2).strip()
-            if outer and not _ANY_JP_RE.search(outer) and _ANY_JP_RE.search(inner):
-                variants.append(inner)
-                continue
-        variants.append(s)
+            if outer and _ANY_JP_RE.search(outer):
+                _add(outer)
+            for sub in re.split(r"[/,;、]", inner):
+                _add(sub)
+            continue
+        _add(s)
     return variants
+
+
+def _extract_latin_outer_names(raw_jp: str) -> List[str]:
+    """Trích tên Latin/Romaji đứng ngoài ngoặc trong trường tên_gốc (vd 'Yamakawa Jun'ichirou (ヤマジュン)')."""
+    outers: List[str] = []
+    non_paren_brackets = "『』【】〈〉《》≪≫［］「」\"'“”‘’"
+    for seg in _split_outside_parens(raw_jp):
+        s = seg.strip().strip(non_paren_brackets).strip()
+        m_par = re.match(r"^(.*?)\s*[（(]([^()（）]+)[)）]\s*$", s)
+        if m_par:
+            outer = m_par.group(1).strip().strip(_OUTER_BRACKETS).strip()
+            inner = m_par.group(2).strip()
+            if outer and not _ANY_JP_RE.search(outer) and _ANY_JP_RE.search(inner):
+                if outer not in outers:
+                    outers.append(outer)
+    return outers
+
+
+_JP_HONORIFICS: Tuple[str, ...] = (
+    "伯爵", "侯爵", "公爵", "子爵", "男爵",
+    "先生", "先輩", "ちゃん", "きゅん",
+    "様", "さん", "くん", "殿", "嬢", "卿",
+)
+
+_VI_TITLE_PREFIX_RE = re.compile(
+    r"^(?:tiểu thư|ngài|bá tước|hầu tước|công tước|nam tước|tử tước|đại nhân|thánh nữ|nữ dũng giả|dũng giả|lão|cô|cậu|anh|chị|ông|bà)\s+(.+)$",
+    re.IGNORECASE,
+)
+
+_ROMAJI_HONORIFIC_RE = re.compile(
+    r"(?:-(?:san|kun|chan|sama|dono|sensei|senpai|kyun))+$",
+    re.IGNORECASE,
+)
+
+
+def strip_jp_honorifics(jp: str) -> str:
+    """Gọt hậu tố kính ngữ/tước vị JP ở cuối nếu phần còn lại vẫn hợp lệ."""
+    s = _nfkc(jp).strip().strip(_OUTER_BRACKETS).strip()
+    if not s:
+        return ""
+    for suf in _JP_HONORIFICS:
+        if s.endswith(suf) and len(s) > len(suf):
+            rem = s[:-len(suf)].strip()
+            if _ANY_JP_RE.search(rem) and (len(rem) >= 2 or (len(rem) == 1 and "\u4e00" <= rem <= "\u9faf")):
+                return rem
+    return s
+
+
+def strip_vi_titles(name: str) -> str:
+    """Gọt hậu tố Romaji (-san/-sama...) và tiền tố danh xưng VI (bắt buộc có khoảng trắng sau danh xưng)."""
+    s = _nfc(name).strip().strip(_OUTER_BRACKETS).strip()
+    if not s:
+        return ""
+    rom = _ROMAJI_HONORIFIC_RE.sub("", s).strip()
+    if len(rom) >= 2:
+        s = rom
+    for _ in range(3):
+        m = _VI_TITLE_PREFIX_RE.match(s)
+        if not m:
+            break
+        rem = m.group(1).strip()
+        if len(rem) >= 2:
+            s = rem
+        else:
+            break
+    return s
+
+
+def split_jp_name_segments(jp: str) -> List[str]:
+    """Chỉ tách mảnh tên JP khi có dấu phân cách tường minh [・･＝=\\s\\u3000], không chặt mù Kanji liền."""
+    s = _nfkc(jp).strip().strip(_OUTER_BRACKETS).strip()
+    if not s:
+        return []
+    parts = re.split(r"[・･＝=\s\u3000]+", s)
+    out: List[str] = []
+    for p in parts:
+        p = p.strip()
+        if len(p) >= 2 and _ANY_JP_RE.search(p) and p not in out:
+            out.append(p)
+    return out
+
+
+def extract_vi_name_tokens(name: str) -> List[str]:
+    """Trích các token tên Latin/VI đã chuẩn hóa (giữ ' và - nội bộ, bỏ token < 3 ký tự & danh xưng)."""
+    s = _nfc(name or "")
+    s = re.sub(r"[（(][^()（）]*[)）]", " ", s)
+    s = strip_vi_titles(s)
+    s = re.sub(r"\bkị\b", "kỵ", s, flags=re.IGNORECASE)
+    s = s.replace("Kị", "Kỵ").replace("kị", "kỵ")
+    tokens: List[str] = []
+    for raw_tok in re.findall(r"[A-Za-zÀ-ỹ0-9'-]+", s):
+        tok = raw_tok.strip("'-")
+        if len(tok) < 3:
+            continue
+        if tok.casefold() in _COMMON_TITLE_TOKENS:
+            continue
+        if tok.casefold() not in {t.casefold() for t in tokens}:
+            tokens.append(tok)
+    return tokens
 
 
 def _parse_int_chapter(val: str) -> Optional[int]:
@@ -189,6 +300,29 @@ class NameResolver:
                     if hv not in jp_names:
                         jp_names.append(hv)
 
+            extra_aliases: List[str] = []
+            can_main = canonical
+            m_can_par = re.match(r"^(.*?)\s*[（(]([^()（）]+)[)）]\s*$", canonical)
+            if m_can_par:
+                can_outer = m_can_par.group(1).strip()
+                can_inner = m_can_par.group(2).strip()
+                if can_outer:
+                    can_main = can_outer
+                    extra_aliases.append(can_outer)
+                for sub in re.split(r"[/,;]", can_inner):
+                    sub = sub.strip()
+                    if not sub:
+                        continue
+                    if _ANY_JP_RE.search(sub):
+                        if sub not in jp_names:
+                            jp_names.append(sub)
+                    else:
+                        extra_aliases.append(sub)
+
+            for lo in _extract_latin_outer_names(jp_raw):
+                if _norm_key(lo) != _norm_key(canonical):
+                    extra_aliases.append(lo)
+
             alias_raw = " , ".join(
                 v for v in (
                     fields.get("bí_danh", ""),
@@ -203,6 +337,9 @@ class NameResolver:
                 for a in _split_outside_parens(alias_raw)
                 if a.strip()
             ]
+            for ea in extra_aliases:
+                if ea and ea not in aliases:
+                    aliases.append(ea)
 
             role_blob = " ".join(
                 fields.get(k, "") for k in ("vai_trò", "xưng_hô_chi_tiết", "biệt_danh", "bí_danh")
@@ -222,7 +359,7 @@ class NameResolver:
             self.entries.append(entry)
             self._by_canonical_key[_norm_key(canonical)] = entry
 
-            # Canonical & JP keys take direct precedence; aliases check ambiguity
+            # Tier-1 explicit keys
             for k in [canonical] + jp_names:
                 nk = _norm_key(k)
                 if nk:
@@ -233,6 +370,15 @@ class NameResolver:
                 if na:
                     key_owners.setdefault(na, set()).add(canonical)
 
+            # Tier-2 derived single keys (main name tokens + JP explicit segments)
+            tier2_keys: List[str] = extract_vi_name_tokens(can_main)
+            for jp in jp_names:
+                tier2_keys.extend(split_jp_name_segments(jp))
+            for t2 in tier2_keys:
+                nt2 = _norm_key(t2)
+                if nt2:
+                    key_owners.setdefault(nt2, set()).add(canonical)
+
         for nk, owners in key_owners.items():
             if len(owners) > 1 and nk not in self._by_canonical_key:
                 self._ambiguous_keys.add(nk)
@@ -242,6 +388,14 @@ class NameResolver:
                 na = _norm_key(a)
                 if na and na not in self._ambiguous_keys and na not in self._lookup:
                     self._lookup[na] = entry.canonical
+            can_main = re.sub(r"\s*[（(][^()（）]+[)）]\s*$", "", entry.canonical).strip()
+            tier2_keys = extract_vi_name_tokens(can_main)
+            for jp in entry.jp_names:
+                tier2_keys.extend(split_jp_name_segments(jp))
+            for t2 in tier2_keys:
+                nt2 = _norm_key(t2)
+                if nt2 and nt2 not in self._ambiguous_keys and nt2 not in self._lookup:
+                    self._lookup[nt2] = entry.canonical
 
     def resolve(self, name: str) -> str:
         raw = str(name or "").strip()
@@ -252,6 +406,10 @@ class NameResolver:
         nk = _norm_key(cleaned)
         if nk in self._lookup:
             return self._lookup[nk]
+        for cand in (strip_vi_titles(cleaned), strip_jp_honorifics(cleaned)):
+            nc = _norm_key(cand)
+            if nc and nc in self._lookup:
+                return self._lookup[nc]
         return cleaned
 
     def get_entry(self, canonical_or_name: str) -> Optional[CharEntry]:
@@ -831,6 +989,9 @@ def format_pronoun_context(
                 jp_n = _nfkc(jp).strip()
                 if len(jp_n) >= 2 and jp_n in raw_nfkc:
                     return True, is_narr
+                for seg in split_jp_name_segments(jp_n):
+                    if _norm_key(seg) not in resolver._ambiguous_keys and seg in raw_nfkc:
+                        return True, is_narr
             for cand in [entry.canonical] + entry.aliases:
                 if _name_in_context(cand, ctx_lower):
                     return True, is_narr

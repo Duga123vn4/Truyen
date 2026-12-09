@@ -209,6 +209,274 @@ def _extract_glossary_identity_keys(md_text: str) -> Tuple[set, set]:
     return vi_keys, jp_keys
 
 
+def _build_char_index_from_blocks(blocks: List[str]) -> List[Dict[str, Any]]:
+    """Dựng chỉ mục đối chiếu nhân vật từ danh sách block của characters.md."""
+    from tools.src.services.pronoun_memory import (
+        _extract_jp_variants,
+        _extract_latin_outer_names,
+        extract_vi_name_tokens,
+        split_jp_name_segments,
+        strip_jp_honorifics,
+        strip_vi_titles,
+    )
+
+    index: List[Dict[str, Any]] = []
+    for idx, blk in enumerate(blocks):
+        s = blk.strip()
+        if not s.startswith("## ["):
+            continue
+        lines = s.splitlines()
+        m_hdr = re.match(r'^##\s*\[([A-Za-z0-9_-]+)\]\s*(.+)$', lines[0].strip())
+        if not m_hdr:
+            continue
+        cid = m_hdr.group(1).strip()
+        hdr_rest = m_hdr.group(2).strip()
+        hdr_jp = ""
+        m_hjp = re.match(r'^(.*?)\s*[（(]([^()（）]+)[)）]\s*$', hdr_rest)
+        if m_hjp and re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', m_hjp.group(2)):
+            hdr_name = m_hjp.group(1).strip().strip("『』").strip()
+            hdr_jp = m_hjp.group(2).strip()
+        else:
+            hdr_name = hdr_rest.strip("『』").strip()
+
+        fields: Dict[str, str] = {}
+        for ln in lines[1:]:
+            fm = re.match(r'^-\s*\*\*([^:*]+):\*\*\s*(.*)$', ln.strip())
+            if fm:
+                fields[fm.group(1).strip().lower()] = fm.group(2).strip()
+
+        canonical = (fields.get("tên_chuẩn") or fields.get("ten_chuan") or hdr_name).strip().strip("『』").strip()
+        if not canonical:
+            continue
+
+        explicit_vi: set = set()
+        vi_token_sets: List[set] = []
+
+        def _reg_vi(v: str) -> None:
+            nk = _normalize_entity_key(v)
+            if nk:
+                explicit_vi.add(nk)
+            nk_stripped = _normalize_entity_key(strip_vi_titles(v))
+            if nk_stripped:
+                explicit_vi.add(nk_stripped)
+            toks = {t.casefold() for t in extract_vi_name_tokens(v)}
+            if toks and toks not in vi_token_sets:
+                vi_token_sets.append(toks)
+
+        _reg_vi(canonical)
+        m_cp = re.match(r'^(.*?)\s*[（(]([^()（）]+)[)）]\s*$', canonical)
+        if m_cp:
+            if m_cp.group(1).strip():
+                _reg_vi(m_cp.group(1).strip())
+            for sub in re.split(r'[/,;]', m_cp.group(2)):
+                if sub.strip() and not re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', sub):
+                    _reg_vi(sub.strip())
+        if hdr_name and hdr_name != canonical:
+            _reg_vi(hdr_name)
+
+        jp_raw = fields.get("tên_gốc") or fields.get("tên_gốc_jp") or hdr_jp
+        for lo in _extract_latin_outer_names(jp_raw):
+            _reg_vi(lo)
+
+        for ak in ("bí_danh", "tên_khác", "ten_khac", "alias", "biệt_danh"):
+            av = fields.get(ak, "")
+            if av:
+                for part in re.split(r'[,/|;]', av):
+                    p = part.strip()
+                    if p and not re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', p):
+                        _reg_vi(p)
+
+        jp_variants: List[str] = []
+        for raw_j in (jp_raw, hdr_jp):
+            for jv in _extract_jp_variants(raw_j):
+                sj = strip_jp_honorifics(jv)
+                if sj and sj not in jp_variants:
+                    jp_variants.append(sj)
+        jp_compact = {re.sub(r'[・･＝=\s\u3000]+', '', j) for j in jp_variants if j}
+        jp_segs = {seg for j in jp_variants for seg in split_jp_name_segments(j)}
+
+        index.append({
+            "idx": idx,
+            "cid": cid,
+            "canonical": canonical,
+            "explicit_vi": explicit_vi,
+            "vi_token_sets": vi_token_sets,
+            "jp_variants": jp_variants,
+            "jp_compact": jp_compact,
+            "jp_segs": jp_segs,
+        })
+    return index
+
+
+def _match_char_card(vi_name: str, jp_name: str, char_index: List[Dict[str, Any]]) -> Tuple[str, List[str]]:
+    """Đối chiếu 1 mục CHAR theo quy tắc Bao hàm Toàn phần + Duy nhất (Strict Subset + Uniqueness)."""
+    from tools.src.services.pronoun_memory import (
+        _extract_jp_variants,
+        extract_vi_name_tokens,
+        split_jp_name_segments,
+        strip_jp_honorifics,
+        strip_vi_titles,
+    )
+
+    cand_vi_raw = _normalize_entity_key(vi_name)
+    cand_vi_str = _normalize_entity_key(strip_vi_titles(vi_name))
+    cand_vi_tokens = {t.casefold() for t in extract_vi_name_tokens(vi_name)}
+
+    cand_jp_vars = [strip_jp_honorifics(v) for v in _extract_jp_variants(jp_name)]
+    if not cand_jp_vars and jp_name and re.search(r'[\u3040-\u30ff\u4e00-\u9faf]', jp_name):
+        sj = strip_jp_honorifics(jp_name)
+        if sj:
+            cand_jp_vars = [sj]
+    cand_jp_compact = {re.sub(r'[・･＝=\s\u3000]+', '', j) for j in cand_jp_vars if j}
+    cand_jp_segs = {seg for j in cand_jp_vars for seg in split_jp_name_segments(j)}
+
+    def _jp_status(card: Dict[str, Any]) -> Tuple[bool, bool]:
+        if not cand_jp_compact or not card["jp_compact"]:
+            return False, False
+        if cand_jp_compact & card["jp_compact"]:
+            return True, False
+        if (cand_jp_segs & card["jp_segs"]) or (cand_jp_segs & card["jp_compact"]) or (cand_jp_compact & card["jp_segs"]):
+            return True, False
+        for c in cand_jp_compact:
+            for k in card["jp_compact"]:
+                if len(c) >= 2 and (k.startswith(c) or k.endswith(c)):
+                    return True, False
+                if len(k) >= 2 and (c.startswith(k) or c.endswith(k)):
+                    return True, False
+        return False, True
+
+    explicit_matches: List[str] = []
+    homonym_cids: List[str] = []
+    for card in char_index:
+        vi_hit = (cand_vi_raw and cand_vi_raw in card["explicit_vi"]) or (cand_vi_str and cand_vi_str in card["explicit_vi"])
+        jp_hit = bool(cand_jp_compact and (cand_jp_compact & card["jp_compact"]))
+        _, jp_conflict = _jp_status(card)
+        if vi_hit and jp_conflict:
+            homonym_cids.append(card["cid"])
+            continue
+        if (vi_hit or jp_hit) and not jp_conflict:
+            explicit_matches.append(card["cid"])
+
+    if len(explicit_matches) == 1:
+        return "match", explicit_matches
+    if len(explicit_matches) >= 2:
+        return "ambiguous", explicit_matches
+
+    subset_matches: List[str] = []
+    for card in char_index:
+        jp_ok, jp_conflict = _jp_status(card)
+        if jp_conflict:
+            continue
+        vi_ok = bool(cand_vi_tokens) and any(
+            cand_vi_tokens <= vts or vts <= cand_vi_tokens
+            for vts in card["vi_token_sets"]
+        )
+        if vi_ok and (jp_ok or not cand_jp_compact or not card["jp_compact"]):
+            subset_matches.append(card["cid"])
+
+    if len(subset_matches) == 1:
+        return "match", subset_matches
+    if len(subset_matches) >= 2:
+        return "ambiguous", subset_matches
+    if homonym_cids:
+        return "homonym", homonym_cids
+    return "new", []
+
+
+def _merge_char_block_in_ram(
+    blk: str,
+    vi_name: str,
+    jp_name: str,
+    extra: List[str],
+) -> Tuple[str, bool, str]:
+    """Gộp trực tiếp vi_name (vào bí_danh), jp_name (vào tên_gốc) và vai_trò/xưng_hô vào block CHAR trong RAM."""
+    from tools.src.services.pronoun_memory import _extract_jp_variants, strip_jp_honorifics, strip_vi_titles
+
+    lines = blk.splitlines()
+    if not lines:
+        return blk, False, ""
+    m_hdr = re.match(r'^##\s*\[([A-Za-z0-9_-]+)\]\s*(.+)$', lines[0].strip())
+    cid = m_hdr.group(1).strip() if m_hdr else ""
+    canonical = ""
+    for ln in lines[1:]:
+        fm = re.match(r'^-\s*\*\*tên_chuẩn:\*\*\s*(.*)$', ln.strip(), re.IGNORECASE)
+        if fm:
+            canonical = fm.group(1).strip()
+            break
+
+    changed = False
+
+    def _find_line(key: str) -> int:
+        pat = re.compile(rf'^-\s*\*\*{re.escape(key)}:\*\*', re.IGNORECASE)
+        for i, ln in enumerate(lines):
+            if pat.match(ln.strip()):
+                return i
+        return -1
+
+    # 1. Bổ sung bí_danh nếu vi_name khác canonical
+    vi_clean = strip_vi_titles(vi_name) or vi_name.strip()
+    if vi_clean and _normalize_entity_key(vi_clean) != _normalize_entity_key(canonical):
+        idx_bd = _find_line("bí_danh")
+        if idx_bd >= 0:
+            cur_val = lines[idx_bd].split(":**", 1)[1].strip() if ":**" in lines[idx_bd] else ""
+            existing_parts = [p.strip() for p in re.split(r'[,/|;]', cur_val) if p.strip()]
+            if not any(_normalize_entity_key(p) == _normalize_entity_key(vi_clean) for p in existing_parts):
+                lines[idx_bd] = f"- **bí_danh:** {cur_val}, {vi_clean}" if cur_val else f"- **bí_danh:** {vi_clean}"
+                changed = True
+        else:
+            ins_idx = _find_line("tên_gốc")
+            if ins_idx < 0:
+                ins_idx = _find_line("tên_chuẩn")
+            lines.insert((ins_idx + 1) if ins_idx >= 0 else 1, f"- **bí_danh:** {vi_clean}")
+            changed = True
+
+    # 2. Bổ sung tên_gốc mới ngăn cách bằng ' / '
+    if jp_name:
+        idx_jp = _find_line("tên_gốc")
+        if idx_jp >= 0:
+            cur_jp = lines[idx_jp].split(":**", 1)[1].strip() if ":**" in lines[idx_jp] else ""
+            existing_jp = {
+                re.sub(r'[・･＝=\s\u3000]+', '', strip_jp_honorifics(v))
+                for v in _extract_jp_variants(cur_jp)
+            }
+            new_jp_norm = re.sub(r'[・･＝=\s\u3000]+', '', strip_jp_honorifics(jp_name))
+            if new_jp_norm and new_jp_norm not in existing_jp:
+                lines[idx_jp] = f"- **tên_gốc:** {cur_jp} / {jp_name}" if cur_jp else f"- **tên_gốc:** {jp_name}"
+                changed = True
+        else:
+            lines.insert(2 if len(lines) >= 2 else 1, f"- **tên_gốc:** {jp_name}")
+            changed = True
+
+    # 3. Bổ sung vai_trò? / xưng_hô_chi_tiết
+    role_val = extra[0].strip() if len(extra) >= 1 else ""
+    pron_val = extra[1].strip() if len(extra) >= 2 else ""
+    if role_val and role_val.lower() not in ("chưa rõ", "chua ro"):
+        idx_r = _find_line("vai_trò")
+        if idx_r < 0:
+            lines.append(f"- **vai_trò:** {role_val}")
+            changed = True
+        else:
+            cur_r = lines[idx_r].split(":**", 1)[1].strip() if ":**" in lines[idx_r] else ""
+            if not cur_r or cur_r.lower() in ("chưa rõ", "chua ro"):
+                lines[idx_r] = f"- **vai_trò:** {role_val}"
+                changed = True
+    if pron_val and pron_val.lower() not in ("chưa rõ", "chua ro"):
+        idx_p = _find_line("xưng_hô_chi_tiết")
+        if idx_p < 0:
+            lines.append(f"- **xưng_hô_chi_tiết:** {pron_val}")
+            changed = True
+        else:
+            cur_p = lines[idx_p].split(":**", 1)[1].strip() if ":**" in lines[idx_p] else ""
+            if not cur_p or "chưa rõ" in cur_p.lower() or "chua ro" in cur_p.lower():
+                lines[idx_p] = f"- **xưng_hô_chi_tiết:** {pron_val}"
+                changed = True
+            elif pron_val.lower() not in cur_p.lower():
+                lines[idx_p] = f"- **xưng_hô_chi_tiết:** {cur_p} | {pron_val}"
+                changed = True
+
+    return "\n".join(lines).rstrip() + "\n", changed, f"[{cid}] {canonical or vi_name}"
+
+
 def register_new_entities_from_summary(novel: NovelContext, summary_text: str, source_label: str = "AI Dịch") -> int:
     """Trích xuất thực thể từ [NEW_ENTITIES] (hỗ trợ cả cú pháp `;` cũ lẫn mỗi thực thể 1 dòng mới) và ghi đúng file Glossary."""
     raw_items = _collect_tagged_block_items(summary_text, "NEW_ENTITIES")
@@ -273,34 +541,11 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
         return 0
 
     added = 0
-    with _glossary_write_lock:
-        for target_name in ("characters.md", "factions_orgs.md", "terms.md"):
-            fpath = novel.glossary_dir / target_name
-            if not fpath.exists():
-                continue
-            content = fpath.read_text(encoding="utf-8")
-            changed = False
-            for _, vi_name, jp_name, _ in entries:
-                if jp_name in content:
-                    continue
-                blk_pat = rf'(##\s*\[[^\]]+\][^\n]*{re.escape(vi_name)}[^\n]*\n(?:(?!\n##\s*\[).)*)'
-                m = re.search(blk_pat, content, re.DOTALL | re.IGNORECASE)
-                if m and "**tên_gốc:**" not in m.group(1):
-                    old_blk = m.group(1).rstrip()
-                    new_blk = old_blk + f"\n- **tên_gốc:** {jp_name}\n"
-                    content = content.replace(old_blk, new_blk, 1)
-                    changed = True
-                    added += 1
-                elif m and "**tên_gốc:**" in m.group(1) and jp_name not in m.group(1):
-                    old_blk = m.group(1)
-                    new_blk = re.sub(r'(-\s*\*\*tên_gốc:\*\*\s*[^\n]+)', rf'\g<1> ({jp_name})', old_blk, count=1)
-                    if new_blk != old_blk:
-                        content = content.replace(old_blk, new_blk, 1)
-                        changed = True
-                        added += 1
-            if changed:
-                atomic_write_text(fpath, content, encoding="utf-8")
+    created_labels: List[str] = []
+    merged_labels: List[str] = []
+    fallback_updates: List[Tuple[str, str, List[Tuple[str, str]]]] = []
 
+    with _glossary_write_lock:
         chars_file = novel.glossary_dir / "characters.md"
         factions_file = novel.glossary_dir / "factions_orgs.md"
         terms_file = novel.glossary_dir / "terms.md"
@@ -308,9 +553,6 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
         chars_txt = chars_file.read_text(encoding="utf-8") if chars_file.exists() else ""
         factions_txt = factions_file.read_text(encoding="utf-8") if factions_file.exists() else ""
         terms_txt = terms_file.read_text(encoding="utf-8") if terms_file.exists() else ""
-        existing_vi_keys, existing_jp_keys = _extract_glossary_identity_keys(
-            chars_txt + "\n" + factions_txt + "\n" + terms_txt
-        )
 
         def _next_num(prefix: str, txt: str) -> int:
             nums = [int(n) for n in re.findall(rf'\[{re.escape(prefix)}-(\d+)\]', txt)]
@@ -326,41 +568,89 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
             "TERM": _next_num("TERM", terms_txt),
         }
 
-        new_char_cards, new_faction_cards, new_term_cards = [], [], []
-        created_labels: List[str] = []
-        fallback_updates: List[Tuple[str, str, List[Tuple[str, str]]]] = []
-        for kind, vi_name, jp_name, extra in entries:
-            vi_key = _normalize_entity_key(vi_name)
-            jp_key = _normalize_entity_key(jp_name)
-            if (vi_key and vi_key in existing_vi_keys) or (jp_key and jp_key in existing_jp_keys):
-                fb_fields: List[Tuple[str, str]] = []
-                if kind == "CHAR":
-                    if len(extra) >= 2 and extra[1]:
-                        fb_fields.append(("xưng_hô_chi_tiết", extra[1]))
-                    if len(extra) >= 1 and extra[0]:
-                        fb_fields.append(("vai_trò?", extra[0]))
-                elif extra and extra[0]:
-                    fb_fields.append(("mô_tả?", extra[0]))
-                if fb_fields:
-                    fallback_updates.append((vi_name, jp_name, fb_fields))
-                continue
-            eid = f"{kind}-{next_ids[kind]:03d}"
-            next_ids[kind] += 1
-            if kind == "CHAR":
-                lines = [
-                    f"## [{eid}] {vi_name} ({jp_name})",
-                    f"- **tên_chuẩn:** {vi_name}",
-                    f"- **tên_gốc:** {jp_name}",
-                    "- **trạng_thái_nhân_vật:** CÒN SỐNG",
-                    "- **trạng_thái:** chưa_duyệt",
-                ]
-                if len(extra) >= 1:
-                    lines.append(f"- **vai_trò:** {extra[0]}")
-                if len(extra) >= 2:
-                    lines.append(f"- **xưng_hô_chi_tiết:** {extra[1]}")
-                new_char_cards.append("\n".join(lines) + "\n")
-                created_labels.append(f"[{eid}] {vi_name}")
-            else:
+        # --- Xử lý CHAR nguyên tử trong RAM (sắp theo độ dài tên giảm dần để tên đầy đủ xét trước) ---
+        char_entries = [e for e in entries if e[0] == "CHAR"]
+        char_entries.sort(key=lambda e: len(e[1]), reverse=True)
+        if char_entries:
+            char_parts = re.split(r'(?=^##\s*\[)', chars_txt, flags=re.M) if chars_txt.strip() else []
+            preamble = ""
+            char_blocks: List[str] = []
+            for cp in char_parts:
+                if cp.strip().startswith("## ["):
+                    char_blocks.append(cp.strip() + "\n")
+                elif cp.strip():
+                    preamble = (preamble + "\n" + cp.strip()).strip() if preamble else cp.strip()
+            if not preamble:
+                preamble = f"# 👥 DANH SÁCH NHÂN VẬT & MA TRẬN XƯNG HÔ\n*Bộ truyện: {novel.name}*"
+
+            char_index = _build_char_index_from_blocks(char_blocks)
+            chars_changed = False
+
+            for _, vi_name, jp_name, extra in char_entries:
+                status, matched_cids = _match_char_card(vi_name, jp_name, char_index)
+                if status == "match":
+                    target_cid = matched_cids[0]
+                    target_idx = next(c["idx"] for c in char_index if c["cid"] == target_cid)
+                    new_blk, blk_changed, mlabel = _merge_char_block_in_ram(char_blocks[target_idx], vi_name, jp_name, extra)
+                    if blk_changed:
+                        char_blocks[target_idx] = new_blk
+                        char_index = _build_char_index_from_blocks(char_blocks)
+                        chars_changed = True
+                        merged_labels.append(mlabel)
+                        added += 1
+                elif status == "ambiguous":
+                    try:
+                        console.print(f"[yellow]⚠️ Bỏ qua CHAR mơ hồ '{vi_name} ({jp_name})' (khớp nhiều thẻ: {', '.join(matched_cids)})[/yellow]")
+                    except Exception:
+                        pass
+                else:
+                    eid = f"CHAR-{next_ids['CHAR']:03d}"
+                    next_ids["CHAR"] += 1
+                    lines = [
+                        f"## [{eid}] {vi_name} ({jp_name})",
+                        f"- **tên_chuẩn:** {vi_name}",
+                        f"- **tên_gốc:** {jp_name}",
+                        "- **trạng_thái_nhân_vật:** CÒN SỐNG",
+                        "- **trạng_thái:** chưa_duyệt",
+                    ]
+                    if status == "homonym":
+                        lines.append(f"- **ghi_chú:** ⚠️ Trùng tên Việt với {', '.join(matched_cids)} nhưng khác tên gốc")
+                    if len(extra) >= 1:
+                        lines.append(f"- **vai_trò:** {extra[0]}")
+                    if len(extra) >= 2:
+                        lines.append(f"- **xưng_hô_chi_tiết:** {extra[1]}")
+                    char_blocks.append("\n".join(lines) + "\n")
+                    char_index = _build_char_index_from_blocks(char_blocks)
+                    created_labels.append(f"[{eid}] {vi_name}")
+                    chars_changed = True
+                    added += 1
+
+            if chars_changed:
+                chars_file.parent.mkdir(parents=True, exist_ok=True)
+                atomic_write_text(chars_file, preamble.rstrip() + "\n\n" + "\n".join(char_blocks), encoding="utf-8")
+
+        # --- Xử lý các loại phi-CHAR (FACTION, SKILL, ITEM, MONSTER, PLACE, TERM) ---
+        non_char_entries = [e for e in entries if e[0] != "CHAR"]
+        if non_char_entries:
+            fac_vi, fac_jp = _extract_glossary_identity_keys(factions_txt)
+            trm_vi, trm_jp = _extract_glossary_identity_keys(terms_txt)
+            new_faction_cards, new_term_cards = [], []
+
+            for kind, vi_name, jp_name, extra in non_char_entries:
+                vi_key = _normalize_entity_key(vi_name)
+                jp_key = _normalize_entity_key(jp_name)
+                if kind == "FACTION":
+                    e_vi, e_jp = fac_vi, fac_jp
+                else:
+                    e_vi, e_jp = trm_vi, trm_jp
+
+                if (vi_key and vi_key in e_vi) or (jp_key and jp_key in e_jp):
+                    if extra and extra[0]:
+                        fallback_updates.append((vi_name, jp_name, [("mô_tả?", extra[0])]))
+                    continue
+
+                eid = f"{kind}-{next_ids[kind]:03d}"
+                next_ids[kind] += 1
                 lines = [
                     f"## [{eid}] 『{vi_name}』 ({jp_name})",
                     f"- **tên_chuẩn:** 『{vi_name}』",
@@ -375,44 +665,50 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
                 else:
                     new_term_cards.append(card)
                 created_labels.append(f"[{eid}] 『{vi_name}』")
-            added += 1
-            if vi_key:
-                existing_vi_keys.add(vi_key)
-            if jp_key:
-                existing_jp_keys.add(jp_key)
+                added += 1
+                if vi_key:
+                    e_vi.add(vi_key)
+                if jp_key:
+                    e_jp.add(jp_key)
 
-        def _append_cards_to_file(fpath: Path, existing_txt: str, default_header: str, cards: List[str]) -> None:
-            if not cards:
-                return
-            fpath.parent.mkdir(parents=True, exist_ok=True)
-            base = existing_txt.rstrip() or f"{default_header}\n*Bộ truyện: {novel.name}*"
-            atomic_write_text(fpath, base + "\n\n" + "\n".join(cards), encoding="utf-8")
+            def _append_cards_to_file(fpath: Path, existing_txt: str, default_header: str, cards: List[str]) -> None:
+                if not cards:
+                    return
+                fpath.parent.mkdir(parents=True, exist_ok=True)
+                base = existing_txt.rstrip() or f"{default_header}\n*Bộ truyện: {novel.name}*"
+                atomic_write_text(fpath, base + "\n\n" + "\n".join(cards), encoding="utf-8")
 
-        _append_cards_to_file(chars_file, chars_txt, "# 👥 DANH SÁCH NHÂN VẬT & MA TRẬN XƯNG HÔ", new_char_cards)
-        _append_cards_to_file(factions_file, factions_txt, "# 🏰 PHE PHÁI & TỔ CHỨC (FACTIONS & ORGS)", new_faction_cards)
-        _append_cards_to_file(terms_file, terms_txt, "# 📖 TỪ ĐIỂN THUẬT NGỮ & CANON DATABASE", new_term_cards)
+            _append_cards_to_file(factions_file, factions_txt, "# 🏰 PHE PHÁI & TỔ CHỨC (FACTIONS & ORGS)", new_faction_cards)
+            _append_cards_to_file(terms_file, terms_txt, "# 📖 TỪ ĐIỂN THUẬT NGỮ & CANON DATABASE", new_term_cards)
 
         if added > 0:
             from tools.src.services.reorganize_glossary import rebuild_entity_index
             rebuild_entity_index(novel.folder)
+            from tools.src.services.snapshot_history import append_glossary_changelog
             if created_labels:
-                from tools.src.services.snapshot_history import append_glossary_changelog
                 append_glossary_changelog(
                     novel.glossary_dir,
                     source_label,
                     "add",
                     f"+ Thêm {len(created_labels)} thẻ mới: {', '.join(created_labels[:8])}" + ("..." if len(created_labels) > 8 else ""),
                 )
+            if merged_labels:
+                append_glossary_changelog(
+                    novel.glossary_dir,
+                    source_label,
+                    "merge",
+                    f"~ Gộp thẻ CHAR trùng từ [NEW_ENTITIES]: {', '.join(merged_labels[:8])}" + ("..." if len(merged_labels) > 8 else ""),
+                )
 
     if fallback_updates:
-        merged_count, merged_labels = _apply_updates_to_glossary_files(novel, fallback_updates)
+        merged_count, fb_labels = _apply_updates_to_glossary_files(novel, fallback_updates)
         if merged_count > 0:
             from tools.src.services.snapshot_history import append_glossary_changelog
             append_glossary_changelog(
                 novel.glossary_dir,
                 source_label,
                 "merge",
-                f"~ Gộp bổ sung từ [NEW_ENTITIES]: {', '.join(merged_labels[:8])}" + ("..." if len(merged_labels) > 8 else ""),
+                f"~ Gộp bổ sung từ [NEW_ENTITIES]: {', '.join(fb_labels[:8])}" + ("..." if len(fb_labels) > 8 else ""),
             )
             added += merged_count
     return added
@@ -1006,12 +1302,13 @@ async def translate_chapter(
                     if parsed_pronouns is not None:
                         from tools.src.services.pronoun_memory import update_pronouns_from_chapter
                         p_res = update_pronouns_from_chapter(novel, chapter_num, parsed_pronouns)
+                        log_payload["pronoun_audit"] = {
+                            "updated": p_res.get("updated", 0),
+                            "lock_violations": p_res.get("lock_violations", []),
+                            "sudden_changes": p_res.get("sudden_changes", []),
+                        }
+                        write_novel_prompt_log(novel, chapter_num, log_payload)
                         if p_res.get("lock_violations") or p_res.get("sudden_changes"):
-                            log_payload["pronoun_audit"] = {
-                                "lock_violations": p_res.get("lock_violations", []),
-                                "sudden_changes": p_res.get("sudden_changes", []),
-                            }
-                            write_novel_prompt_log(novel, chapter_num, log_payload)
                             p_warns = p_res.get("lock_violations", []) + p_res.get("sudden_changes", [])
                             lint_suffix += " | " + "; ".join(p_warns[:2])
                 g_hist.discard_if_unchanged(g_snap, g_files)

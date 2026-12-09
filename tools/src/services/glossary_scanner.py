@@ -243,8 +243,12 @@ def _group_duplicate_and_noise_cards(
     }
     vi_first: Dict[str, int] = {}
     jp_first: Dict[str, int] = {}
+    char_indices: List[int] = []
     for i, c in enumerate(all_cards):
         if i in is_noise_idx:
+            continue
+        if c["file"] == "characters.md":
+            char_indices.append(i)
             continue
         sig = _token_sig(c["canonical"])
         if sig:
@@ -252,13 +256,41 @@ def _group_duplicate_and_noise_cards(
                 union(vi_first[sig], i)
             else:
                 vi_first[sig] = i
-        if c["file"] != "characters.md":
-            for jk in (c.get("jp_keys") or ([c["jp_key"]] if c.get("jp_key") else [])):
-                if jk not in _COMMON_JP_BLACKLIST and len(jk) >= 2:
-                    if jk in jp_first:
-                        union(jp_first[jk], i)
-                    else:
-                        jp_first[jk] = i
+        for jk in (c.get("jp_keys") or ([c["jp_key"]] if c.get("jp_key") else [])):
+            if jk not in _COMMON_JP_BLACKLIST and len(jk) >= 2:
+                if jk in jp_first:
+                    union(jp_first[jk], i)
+                else:
+                    jp_first[jk] = i
+
+    if len(char_indices) >= 2:
+        from tools.src.services.translator import _build_char_index_from_blocks, _match_char_card
+        char_blocks = [all_cards[i]["block"] for i in char_indices]
+        char_index = _build_char_index_from_blocks(char_blocks)
+        cid_to_global = {c["cid"]: char_indices[pos] for pos, c in enumerate(char_index)}
+        cid_map = {c["cid"]: c for c in char_index}
+        ambiguous_cids = set()
+        for pos, c_info in enumerate(char_index):
+            others = [o for o_pos, o in enumerate(char_index) if o_pos != pos]
+            jp_str = " / ".join(c_info["jp_variants"])
+            status, matched_cids = _match_char_card(c_info["canonical"], jp_str, others)
+            if status == "ambiguous":
+                longer_or_eq = sum(
+                    1 for mc in matched_cids
+                    if len(c_info["canonical"]) <= len(cid_map[mc]["canonical"])
+                )
+                if longer_or_eq >= 2:
+                    ambiguous_cids.add(c_info["cid"])
+        filtered_index = [c for c in char_index if c["cid"] not in ambiguous_cids]
+        for pos, c_info in enumerate(filtered_index):
+            others = [o for o_pos, o in enumerate(filtered_index) if o_pos != pos]
+            jp_str = " / ".join(c_info["jp_variants"])
+            status, matched_cids = _match_char_card(c_info["canonical"], jp_str, others)
+            if status == "match" and len(matched_cids) == 1:
+                g_a = cid_to_global.get(c_info["cid"])
+                g_b = cid_to_global.get(matched_cids[0])
+                if g_a is not None and g_b is not None:
+                    union(g_a, g_b)
 
     groups: Dict[int, List[int]] = {}
     for i in range(len(all_cards)):
@@ -331,18 +363,39 @@ def scan_glossary_health(novel: NovelContext) -> Dict[str, Any]:
     }
 
 
-def _merge_card_block(winner_block: str, loser_canonical: str, loser_desc: str = "") -> str:
+def _merge_card_block(
+    winner_block: str,
+    loser_canonical: str,
+    loser_desc: str = "",
+    loser_jp: str = "",
+) -> str:
     out = winner_block
     if loser_canonical and loser_canonical.lower() not in out.lower():
         lines = out.splitlines()
         merged_alias = False
         for i, ln in enumerate(lines):
             if ln.strip().lower().startswith("- **bí_danh:**"):
-                lines[i] = f"{ln.rstrip()} / {loser_canonical}"
+                cur = ln.split(":**", 1)[1].strip() if ":**" in ln else ""
+                lines[i] = f"- **bí_danh:** {cur}, {loser_canonical}" if cur else f"- **bí_danh:** {loser_canonical}"
                 merged_alias = True
                 break
         if not merged_alias:
             lines.append(f"- **bí_danh:** {loser_canonical}")
+        out = "\n".join(lines)
+    if loser_jp:
+        lines = out.splitlines()
+        loser_norm = re.sub(r'[・･＝=\s\u3000]+', '', _nfkc(loser_jp))
+        merged_jp = False
+        for i, ln in enumerate(lines):
+            if ln.strip().lower().startswith(("- **tên_gốc:**", "- **tên_gốc_jp:**")):
+                cur = ln.split(":**", 1)[1].strip() if ":**" in ln else ""
+                cur_norm = re.sub(r'[・･＝=\s\u3000]+', '', _nfkc(cur))
+                if loser_norm and loser_norm not in cur_norm:
+                    lines[i] = f"- **tên_gốc:** {cur} / {loser_jp}" if cur else f"- **tên_gốc:** {loser_jp}"
+                merged_jp = True
+                break
+        if not merged_jp and loser_norm:
+            lines.append(f"- **tên_gốc:** {loser_jp}")
         out = "\n".join(lines)
     if loser_desc and "- **mô_tả:**" not in out.lower() and "- **vai_trò:**" not in out.lower():
         out = out.rstrip() + f"\n- **mô_tả:** {loser_desc}"
@@ -367,7 +420,7 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
             file_prio = 1
         else:
             file_prio = 0
-        return (1 if c["has_jp"] else 0, file_prio, freq)
+        return (1 if c["has_jp"] else 0, file_prio, len(c["canonical"]) if c["file"] == "characters.md" else 0, freq)
 
     skipped_map = _load_backfill_skipped(novel)
     skipped_changed = False
@@ -415,11 +468,16 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
                 details.append(
                     f"Gộp [{other['id']}] {other['canonical']} → giữ [{winner['id']}] {winner['canonical']}"
                 )
-                if other["canonical"].lower() != winner["canonical"].lower() or (not winner.get("has_desc") and other.get("desc")):
+                if other["canonical"].lower() != winner["canonical"].lower() or (not winner.get("has_desc") and other.get("desc")) or other.get("jp_key"):
+                    other_jp = ""
+                    m_ojp = re.search(r'-\s*\*\*tên_gốc(?:_jp)?:\*\*\s*(.+)', other["block"], re.IGNORECASE)
+                    if m_ojp:
+                        other_jp = m_ojp.group(1).strip()
                     w_block = _merge_card_block(
                         w_block,
                         other["canonical"] if other["canonical"].lower() != winner["canonical"].lower() else "",
                         other.get("desc", ""),
+                        loser_jp=other_jp,
                     )
             winner_blocks[w_idx] = w_block
 

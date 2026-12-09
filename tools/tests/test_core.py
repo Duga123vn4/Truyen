@@ -2071,6 +2071,313 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             a_novel = audit_novel_chapters(novel)
             self.assertTrue(any("[PRONOUN_UPDATES]" in str(it) for it in a_novel["issues"]))
 
+    def test_l15_name_resolver_honorifics_variants_and_ambiguity(self):
+        from tools.src.services.pronoun_memory import (
+            NameResolver,
+            _extract_jp_variants,
+            split_jp_name_segments,
+            strip_jp_honorifics,
+            strip_vi_titles,
+        )
+
+        self.assertEqual(
+            _extract_jp_variants("Momokawa Kotarou (桃川小太郎 / 桃川 / モモカ)"),
+            ["桃川小太郎", "桃川", "モモカ"],
+        )
+        self.assertEqual(split_jp_name_segments("レイナ・Ａ・綾瀬"), ["レイナ", "綾瀬"])
+        self.assertEqual(split_jp_name_segments("ティルミ・リグルット"), ["ティルミ", "リグルット"])
+        self.assertEqual(strip_jp_honorifics("ティルミ様"), "ティルミ")
+        self.assertEqual(strip_vi_titles("Tiểu thư Tilmi"), "Tilmi")
+        self.assertEqual(strip_vi_titles("Côla"), "Côla")  # no space -> must NOT strip
+
+        chars_md = (
+            "# Characters\n\n"
+            "## [CHAR-001] Momokawa Kotarou\n"
+            "- **tên_chuẩn:** Momokawa Kotarou\n"
+            "- **tên_gốc:** Momokawa Kotarou (桃川小太郎 / 桃川 / モモカ)\n\n"
+            "## [CHAR-002] Hayama Ritsuki (Rerite)\n"
+            "- **tên_chuẩn:** Hayama Ritsuki (Rerite)\n"
+            "- **tên_gốc:** 葉山律樹\n\n"
+            "## [CHAR-003] Yamakawa Jun'ichirou\n"
+            "- **tên_chuẩn:** Yamakawa Jun'ichirou\n"
+            "- **tên_gốc:** Yamakawa Jun'ichirou (ヤマジュン)\n"
+            "- **bí_danh:** Yama-Jun\n\n"
+            "## [CHAR-004] Reina Adelheid Ayase\n"
+            "- **tên_chuẩn:** Reina Adelheid Ayase\n"
+            "- **tên_gốc:** レイナ・Ａ・綾瀬\n\n"
+            "## [CHAR-005] Lilith Godland Astoria\n"
+            "- **tên_chuẩn:** Lilith Godland Astoria\n"
+            "- **tên_gốc:** リリス\n"
+            "- **bí_danh:** Nữ Dũng Giả Lilith / Lilith\n\n"
+            "## [CHAR-006] Tilmi Rigrutt\n"
+            "- **tên_chuẩn:** Tilmi Rigrutt\n"
+            "- **tên_gốc:** ティルミ・リグルット\n\n"
+            "## [CHAR-007] Juan Rigrutt\n"
+            "- **tên_chuẩn:** Juan Rigrutt\n"
+            "- **tên_gốc:** フアン・リグルット\n\n"
+            "## [CHAR-008] Satou Souma\n"
+            "- **tên_chuẩn:** Satou Souma\n"
+            "- **tên_gốc:** 佐藤蒼真\n\n"
+            "## [CHAR-009] Satou Kenji\n"
+            "- **tên_chuẩn:** Satou Kenji\n"
+            "- **tên_gốc:** 佐藤健二\n\n"
+            "## [CHAR-010] Tanaka Souma\n"
+            "- **tên_chuẩn:** Tanaka Souma\n"
+            "- **tên_gốc:** 田中蒼真\n"
+        )
+        r = NameResolver(chars_md)
+        self.assertEqual(r.resolve("モモカ"), "Momokawa Kotarou")
+        self.assertEqual(r.resolve("Kotarou"), "Momokawa Kotarou")
+        self.assertEqual(r.resolve("Rerite"), "Hayama Ritsuki (Rerite)")
+        self.assertEqual(r.resolve("Yama-Jun"), "Yamakawa Jun'ichirou")
+        self.assertEqual(r.resolve("ヤマジュン"), "Yamakawa Jun'ichirou")
+        self.assertEqual(r.resolve("綾瀬"), "Reina Adelheid Ayase")
+        self.assertEqual(r.resolve("Dũng"), "Dũng")  # NOT extracted from multi-word bí_danh
+        self.assertEqual(r.resolve("Giả"), "Giả")
+        self.assertEqual(r.resolve("Tilmi"), "Tilmi Rigrutt")
+        self.assertEqual(r.resolve("ティルミ"), "Tilmi Rigrutt")
+        self.assertEqual(r.resolve("Tiểu thư Tilmi"), "Tilmi Rigrutt")
+        self.assertEqual(r.resolve("ティルミ様"), "Tilmi Rigrutt")
+        # Ambiguous keys must NOT resolve
+        self.assertEqual(r.resolve("Souma"), "Souma")
+        self.assertEqual(r.resolve("Satou"), "Satou")
+        self.assertEqual(r.resolve("Rigrutt"), "Rigrutt")
+        self.assertEqual(r.resolve("リグルット"), "リグルット")
+
+    def test_l15_smart_filter_two_pass_and_colon_fix(self):
+        from tools.src.services.smart_filter import _compact_card_for_prompt, build_smart_canon_context
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text(
+                "# Characters\n\n"
+                "## [CHAR-001] Ametsu (アメツ)\n"
+                "- **tên_chuẩn:** Ametsu\n"
+                "- **tên_gốc:** アメツ\n"
+                "- **vai_trò:** Nhân vật chính\n\n"
+                "## [CHAR-003] Tilmi Rigrutt (ティルミ・リグルット)\n"
+                "- **tên_chuẩn:** Tilmi Rigrutt\n"
+                "- **tên_gốc:** ティルミ・リグルット\n"
+                "- **xưng_hô_chi_tiết:** Ametsu: ta/anh | Khác: tôi/ngài\n\n"
+                "## [CHAR-006] Juan Rigrutt (フアン・リグルット)\n"
+                "- **tên_chuẩn:** Juan Rigrutt\n"
+                "- **tên_gốc:** フアン・リグルット\n\n"
+                "## [CHAR-007] Almudena Rigrutt (アルムデナ・リグルット)\n"
+                "- **tên_chuẩn:** Almudena Rigrutt\n"
+                "- **tên_gốc:** アルムデナ・リグルット\n",
+                encoding="utf-8",
+            )
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "events.md").write_text("# Events\n", encoding="utf-8")
+            novel = srv_mod.NovelContext(root)
+
+            # Raw only mentions ティルミ -> pulls CHAR-003 without bí_danh, does NOT pull Juan/Almudena
+            ctx1 = build_smart_canon_context(novel, "アメツはティルミを見た。", chapter_num=6)
+            self.assertIn("Tilmi Rigrutt", ctx1)
+            self.assertNotIn("Juan Rigrutt", ctx1)
+            self.assertNotIn("Almudena Rigrutt", ctx1)
+            self.assertNotIn("xưng_hô_chi_tiết: **", ctx1)
+
+            # Raw only mentions リグルット -> ambiguous segment must NOT pull Juan/Almudena/Tilmi
+            ctx2 = build_smart_canon_context(novel, "リグルット家は名門だ。", chapter_num=6)
+            self.assertNotIn("Juan Rigrutt", ctx2)
+            self.assertNotIn("Almudena Rigrutt", ctx2)
+            self.assertNotIn("Tilmi Rigrutt", ctx2)
+
+            compacted = _compact_card_for_prompt(
+                "## [CHAR-003] Tilmi Rigrutt\n- **xưng_hô_chi_tiết:** Ametsu: ta/anh | Khác: tôi/ngài",
+                active_char_tokens=["ametsu"],
+            )
+            self.assertIn("- **xưng_hô_chi_tiết:** ", compacted)
+            self.assertNotIn("- **xưng_hô_chi_tiết: **", compacted)
+
+    def test_l15_register_new_entities_char_dedupe_homonym_and_atomic_ram(self):
+        from tools.src.services.translator import register_new_entities_from_summary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text(
+                "# Characters\n\n"
+                "## [CHAR-003] Tilmi Rigrutt (ティルミ・リグルット)\n"
+                "- **tên_chuẩn:** Tilmi Rigrutt\n"
+                "- **tên_gốc:** ティルミ・リグルット\n"
+                "- **trạng_thái_nhân_vật:** CÒN SỐNG\n\n"
+                "## [CHAR-010] Ooyama Daisuke (大山大輔)\n"
+                "- **tên_chuẩn:** Ooyama Daisuke\n"
+                "- **tên_gốc:** 大山大輔\n\n"
+                "## [CHAR-011] Satou Kenji (佐藤健二)\n"
+                "- **tên_chuẩn:** Satou Kenji\n"
+                "- **tên_gốc:** 佐藤健二\n\n"
+                "## [CHAR-012] Akira (明)\n"
+                "- **tên_chuẩn:** Akira\n"
+                "- **tên_gốc:** 明\n",
+                encoding="utf-8",
+            )
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            novel = srv_mod.NovelContext(root)
+
+            summary = (
+                "- [NEW_ENTITIES]\n"
+                "  - CHAR | Tilmi = ティルミ | Tiểu thư | ta/anh\n"
+                "  - CHAR | Narha = ナルハ | Nữ hầu gái | tôi/tiểu thư\n"
+                "  - CHAR | Daisuke = 大輔 | Bạn học | tôi/cậu\n"
+                "  - CHAR | Juan Rigrutt = フアン・リグルット | Cha Tilmi | Chưa rõ\n"
+                "  - CHAR | Satou Aya = 佐藤彩 | Em gái | Chưa rõ\n"
+                "  - CHAR | Akira = 晶 | Nhân vật khác trùng tên Việt | Chưa rõ\n"
+            )
+            register_new_entities_from_summary(novel, summary, source_label="Tập 6")
+            chars_after = (gdir / "characters.md").read_text(encoding="utf-8")
+            # Merged Tilmi into CHAR-003 AND added Narha in same run (no overwrite!)
+            self.assertIn("- **bí_danh:** Tilmi", chars_after)
+            self.assertIn("Narha", chars_after)
+            self.assertNotIn("] Tilmi (", chars_after)
+            # Kanji suffix Daisuke merged into Ooyama Daisuke
+            self.assertIn("- **bí_danh:** Daisuke", chars_after)
+            self.assertNotIn("] Daisuke (", chars_after)
+            # New family members created cleanly
+            self.assertIn("Juan Rigrutt", chars_after)
+            self.assertIn("Satou Aya", chars_after)
+            # Homonym Akira (晶) created with warning note
+            self.assertIn("晶", chars_after)
+            self.assertIn("Trùng tên Việt với CHAR-012", chars_after)
+
+            # Ambiguous surname-only entries must be blocked (now >=2 Rigrutt & >=2 Satou exist)
+            before_amb = chars_after
+            register_new_entities_from_summary(
+                novel,
+                "- [NEW_ENTITIES]\n  - CHAR | Rigrutt = リグルット | Họ | Chưa rõ\n  - CHAR | Satou = 佐藤 | Họ | Chưa rõ\n",
+                source_label="Tập 7",
+            )
+            self.assertEqual((gdir / "characters.md").read_text(encoding="utf-8"), before_amb)
+
+            # Same chapter emitting both Tilmi and Tilmi Rigrutt -> only 1 card with bí_danh: Tilmi
+            root2 = Path(tmp) / "n2"
+            (root2 / "glossary").mkdir(parents=True)
+            novel2 = srv_mod.NovelContext(root2)
+            register_new_entities_from_summary(
+                novel2,
+                "- [NEW_ENTITIES]\n  - CHAR | Tilmi = ティルミ | Tiểu thư | ta\n  - CHAR | Tilmi Rigrutt = ティルミ・リグルット | Trưởng nữ | ta\n",
+                source_label="Tập 1",
+            )
+            c2 = (root2 / "glossary" / "characters.md").read_text(encoding="utf-8")
+            self.assertEqual(c2.count("## [CHAR-"), 1)
+            self.assertIn("Tilmi Rigrutt", c2)
+            self.assertIn("- **bí_danh:** Tilmi", c2)
+
+    def test_l15_dedupe_glossary_characters_no_transitivity_and_42_cards(self):
+        from tools.src.services.glossary_scanner import dedupe_glossary
+        from tools.src.services.pronoun_memory import PairBlock, PronounRecord, parse_pronouns_md, render_pronouns_md
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text(
+                "# Characters\n\n"
+                "## [CHAR-003] Tilmi Rigrutt (ティルミ・リグルット)\n"
+                "- **tên_chuẩn:** Tilmi Rigrutt\n"
+                "- **tên_gốc:** ティルミ・リグルット\n\n"
+                "## [CHAR-004] Tilmi (ティルミ)\n"
+                "- **tên_chuẩn:** Tilmi\n"
+                "- **tên_gốc:** ティルミ\n\n"
+                "## [CHAR-006] Juan Rigrutt (フアン・リグルット)\n"
+                "- **tên_chuẩn:** Juan Rigrutt\n"
+                "- **tên_gốc:** フアン・リグルット\n\n"
+                "## [CHAR-007] Almudena Rigrutt (アルムデナ・リグルット)\n"
+                "- **tên_chuẩn:** Almudena Rigrutt\n"
+                "- **tên_gốc:** アルムデナ・リグルット\n\n"
+                "## [CHAR-008] Daniol Rigrutt (ダニオール・リグルット)\n"
+                "- **tên_chuẩn:** Daniol Rigrutt\n"
+                "- **tên_gốc:** ダニオール・リグルット\n\n"
+                "## [CHAR-099] Rigrutt (リグルット)\n"
+                "- **tên_chuẩn:** Rigrutt\n"
+                "- **tên_gốc:** リグルット\n",
+                encoding="utf-8",
+            )
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "pronouns.md").write_text(
+                render_pronouns_md([PairBlock("Ametsu", "Tilmi", records=[PronounRecord(6, "ai", "Ametsu", "Tilmi", "tôi", "tiểu thư")])]),
+                encoding="utf-8",
+            )
+            novel = srv_mod.NovelContext(root)
+            res = dedupe_glossary(novel, log_changelog=False)
+            self.assertEqual(res["merged_duplicates"], 1)  # ONLY Tilmi -> Tilmi Rigrutt; Rigrutt must NOT bridge family!
+            c_after = (gdir / "characters.md").read_text(encoding="utf-8")
+            self.assertIn("[CHAR-003]", c_after)
+            self.assertNotIn("[CHAR-004]", c_after)
+            self.assertIn("[CHAR-006]", c_after)
+            self.assertIn("[CHAR-007]", c_after)
+            self.assertIn("[CHAR-008]", c_after)
+            self.assertIn("[CHAR-099]", c_after)
+            p_after = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            self.assertEqual({p_after[0].char_a, p_after[0].char_b}, {"Ametsu", "Tilmi Rigrutt"})
+
+            # Synthetic 42-card Chu_Thuat_Su_Dung_Gia-style dataset -> 0 false merges
+            cards_42 = ["# Characters\n"]
+            for idx in range(1, 43):
+                surname = ["佐藤", "田中", "鈴木", "高橋", "桃川", "葉山", "山川"][idx % 7]
+                rom_sur = ["Satou", "Tanaka", "Suzuki", "Takahashi", "Momokawa", "Hayama", "Yamakawa"][idx % 7]
+                given_jp = f"名{chr(0x4E00 + idx)}"
+                given_rom = f"Given{idx:02d}"
+                cards_42.append(
+                    f"## [CHAR-{idx:03d}] {rom_sur} {given_rom} ({surname}{given_jp})\n"
+                    f"- **tên_chuẩn:** {rom_sur} {given_rom}\n"
+                    f"- **tên_gốc:** {surname}{given_jp}\n"
+                )
+            root42 = Path(tmp) / "n42"
+            (root42 / "glossary").mkdir(parents=True)
+            (root42 / "glossary" / "characters.md").write_text("\n".join(cards_42), encoding="utf-8")
+            (root42 / "glossary" / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            res42 = dedupe_glossary(srv_mod.NovelContext(root42), log_changelog=False)
+            self.assertEqual(res42["merged_duplicates"], 0)
+
+    def test_l15_translate_chapter_always_writes_pronoun_audit(self):
+        import asyncio
+        import json
+        from tools.src.services.translator import translate_chapter
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "raw").mkdir()
+            (root / "translated").mkdir()
+            (root / "glossary").mkdir()
+            (root / "glossary" / "characters.md").write_text(
+                "# Characters\n\n## [CHAR-001] Ametsu (アメツ)\n- **tên_chuẩn:** Ametsu\n- **tên_gốc:** アメツ\n",
+                encoding="utf-8",
+            )
+            (root / "glossary" / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (root / "glossary" / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (root / "glossary" / "events.md").write_text("# Events\n", encoding="utf-8")
+            raw_p = root / "raw" / "chuong_1_raw.txt"
+            raw_p.write_text("アメツは歩いた。\n" + ("テスト文。\n" * 10), encoding="utf-8")
+            novel = srv_mod.NovelContext(root)
+
+            class _FakeAI:
+                provider = "fake"
+                model = "fake-model"
+                config = {"glossary_mode": "smart_filter"}
+
+                async def generate(self, sys_p, user_p, **kwargs):
+                    return (
+                        "# Chương 1\nNội dung bản dịch đủ dài để vượt qua ngưỡng kiểm tra năm mươi ký tự.\n\n"
+                        "[CHAPTER_SUMMARY]\n- Ametsu đi dạo.\n[/CHAPTER_SUMMARY]\n\n"
+                        "[PRONOUN_UPDATES]\n{\"character_pairs\": []}\n[/PRONOUN_UPDATES]\n"
+                    )
+
+            ok, _, _, _ = asyncio.run(translate_chapter(raw_p, novel, _FakeAI(), 1, asyncio.Semaphore(1), sandbox_if_exists=False))
+            self.assertTrue(ok)
+            log1 = json.loads((novel.logs_dir / "history" / "tap_1.json").read_text(encoding="utf-8"))
+            self.assertIn("pronoun_audit", log1)
+            self.assertEqual(log1["pronoun_audit"]["updated"], 0)
+            self.assertEqual(log1["pronoun_audit"]["lock_violations"], [])
+            self.assertEqual(log1["pronoun_audit"]["sudden_changes"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
