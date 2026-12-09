@@ -21,9 +21,9 @@ from tools.src.core.novel_context import NovelContext
 from tools.src.core.ai_client import AIClient
 from tools.src.services.smart_filter import build_smart_canon_context
 from tools.src.services.canon_audit import lint_and_autofix_translation
+from tools.src.services.snapshot_history import glossary_write_lock as _glossary_write_lock
 
 console = Console()
-_glossary_write_lock = threading.Lock()
 
 def auto_update_character_status(novel: NovelContext, chapter_num: int, text: str):
     """Quét nội dung tóm tắt/bản dịch để phát hiện sự kiện hy sinh/tử trận và tự động cập nhật characters.md."""

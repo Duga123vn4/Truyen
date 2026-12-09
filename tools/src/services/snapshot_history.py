@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 
 
 _HISTORY_LOCK = threading.Lock()
+glossary_write_lock = threading.Lock()
 
 
 class SnapshotHistory:

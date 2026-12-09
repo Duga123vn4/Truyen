@@ -15,7 +15,7 @@ from typing import Dict, Any, List, Optional, Tuple, Callable
 
 from tools.src.core.novel_context import NovelContext
 from tools.src.services.reorganize_glossary import is_noise_term, rebuild_entity_index
-from tools.src.services.snapshot_history import SnapshotHistory, append_glossary_changelog
+from tools.src.services.snapshot_history import SnapshotHistory, append_glossary_changelog, glossary_write_lock
 
 _ANY_JP_RE = re.compile(r'[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]')
 _GLOSSARY_SKIP_FILES = {
@@ -25,10 +25,10 @@ _GLOSSARY_SKIP_FILES = {
 
 
 def _iter_glossary_files(gdir: Path) -> List[str]:
-    """Liệt kê động toàn bộ file *.md thực thể trong glossary/ (loại trừ ENTITY_INDEX, events, style_guide)."""
+    """Liệt kê động toàn bộ file *.md thực thể trong glossary/ theo thứ tự xác định."""
     if not gdir.exists():
         return []
-    priority = ["characters.md", "factions_orgs.md", "terms.md"]
+    priority = ["characters.md", "factions_orgs.md", "locations.md", "monsters.md", "animals.md", "terms.md"]
     by_name = {
         p.name: p.name for p in gdir.iterdir()
         if p.is_file()
@@ -47,6 +47,7 @@ def _iter_glossary_files(gdir: Path) -> List[str]:
 _COMMON_JP_BLACKLIST = {
     "必要", "転移", "呪術", "ナイフ", "活動", "調整", "停止", "無し",
     "胸", "目", "武", "魔法", "魔術", "保護", "攻撃", "防御", "回復", "状態",
+    "ダメ", "マジ", "バカ", "クソ", "ウソ", "ゼロ",
 }
 
 _IY_TONE_MAP = {
@@ -102,6 +103,32 @@ def _split_blocks(text: str) -> Tuple[str, List[str]]:
 _STRIP_ALL_BRACKETS = ' \t*『』【】〈〉《》≪≫［］「」'
 
 
+def _split_outside_parens(text: str) -> List[str]:
+    """Tách chuỗi theo / , ; 、 chỉ ở cấp ngoài dấu ngoặc () và （）."""
+    parts: List[str] = []
+    buf: List[str] = []
+    depth = 0
+    for ch in text:
+        if ch in "(（":
+            depth += 1
+            buf.append(ch)
+        elif ch in ")）":
+            if depth > 0:
+                depth -= 1
+            buf.append(ch)
+        elif depth == 0 and ch in "/,;、":
+            seg = "".join(buf).strip()
+            if seg:
+                parts.append(seg)
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return parts
+
+
 def _parse_card(block: str, filename: str) -> Dict[str, Any]:
     lines = block.splitlines()
     first = lines[0]
@@ -129,13 +156,13 @@ def _parse_card(block: str, filename: str) -> Dict[str, Any]:
             val = _nfkc(ln.split(":", 1)[1].strip(' \t*'))
             if _ANY_JP_RE.search(val):
                 has_jp_field = True
-                for seg in re.split(r'[/,;、]', val):
-                    seg_s = seg.strip()
-                    if not seg_s:
-                        continue
-                    # Nếu có dạng "Romaji (Kanji)" hoặc "Romaji （Kanji）" thì ưu tiên trích tiếng Nhật trong ngoặc
+                for seg_s in _split_outside_parens(val):
+                    # Chỉ trích bên trong () / （） nếu phần đứng trước ngoặc không chứa chữ Nhật (vd: "Romaji (Kanji)")
                     m_in_paren = re.search(r'[（(]([^）)]*[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF][^）)]*)[）)]', seg_s)
-                    cand_jp = (m_in_paren.group(1) if m_in_paren else seg_s).strip()
+                    if m_in_paren and not _ANY_JP_RE.search(seg_s[:m_in_paren.start()]):
+                        cand_jp = m_in_paren.group(1).strip()
+                    else:
+                        cand_jp = seg_s.strip()
                     if cand_jp and _ANY_JP_RE.search(cand_jp) and cand_jp not in jp_keys:
                         jp_keys.append(cand_jp)
                         for o_br, c_br in _BRACKET_PAIRS:
@@ -211,7 +238,7 @@ def _group_duplicate_and_noise_cards(
 
     is_noise_idx = {
         i for i, c in enumerate(all_cards)
-        if c["file"] != "characters.md" and is_noise_term(c["canonical"])
+        if c["file"] == "terms.md" and is_noise_term(c["canonical"])
     }
     vi_first: Dict[str, int] = {}
     jp_first: Dict[str, int] = {}
@@ -333,74 +360,80 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
     def _usage_score(c: Dict[str, Any]) -> Tuple[int, int, int]:
         canon_low = c["canonical"].lower()
         freq = sum(1 for t in trans_lowers if canon_low and canon_low in t)
-        file_prio = 2 if c["file"] == "characters.md" else (1 if c["file"] == "factions_orgs.md" else 0)
+        if c["file"] == "characters.md":
+            file_prio = 2
+        elif c["file"] in ("factions_orgs.md", "locations.md", "monsters.md", "animals.md"):
+            file_prio = 1
+        else:
+            file_prio = 0
         return (1 if c["has_jp"] else 0, file_prio, freq)
 
-    file_chunks: Dict[str, List[Tuple[str, Optional[Dict[str, Any]]]]] = {}
-    all_cards: List[Dict[str, Any]] = []
-    for fname in _iter_glossary_files(gdir):
-        fpath = gdir / fname
-        if not fpath.exists():
-            continue
-        chunks = _split_preserving_sections(fpath.read_text(encoding="utf-8", errors="ignore"))
-        parsed_chunks: List[Tuple[str, Optional[Dict[str, Any]]]] = []
-        for kind, raw_chunk in chunks:
-            if kind == "card":
-                c = _parse_card(raw_chunk, fname)
-                all_cards.append(c)
-                parsed_chunks.append(("card", c))
-            else:
-                parsed_chunks.append((raw_chunk, None))
-        file_chunks[fname] = parsed_chunks
-
-    # Dùng chung logic Union-Find (_token_sig + NFKC tên_gốc) với scan_glossary_health
-    dup_idx_groups, is_noise_idx = _group_duplicate_and_noise_cards(all_cards)
-
-    merged_count = 0
-    removed_noise = len(is_noise_idx)
-    details: List[str] = []
-    drop_ids: set = {all_cards[i]["id"] for i in is_noise_idx}
-    for i in is_noise_idx:
-        details.append(f"Xóa nhiễu [{all_cards[i]['id']}] {all_cards[i]['canonical']}")
-
-    winner_blocks: Dict[int, str] = {}
-    for grp_idxs in dup_idx_groups:
-        w_idx = max(grp_idxs, key=lambda idx: _usage_score(all_cards[idx]))
-        winner = all_cards[w_idx]
-        w_block = winner["block"]
-        for idx in grp_idxs:
-            if idx == w_idx:
-                continue
-            other = all_cards[idx]
-            merged_count += 1
-            drop_ids.add(other["id"])
-            details.append(
-                f"Gộp [{other['id']}] {other['canonical']} → giữ [{winner['id']}] {winner['canonical']}"
-            )
-            if other["canonical"].lower() != winner["canonical"].lower() or (not winner.get("has_desc") and other.get("desc")):
-                w_block = _merge_card_block(
-                    w_block,
-                    other["canonical"] if other["canonical"].lower() != winner["canonical"].lower() else "",
-                    other.get("desc", ""),
-                )
-        winner_blocks[w_idx] = w_block
-
-    if merged_count == 0 and removed_noise == 0:
-        return {
-            "success": True,
-            "merged_duplicates": 0,
-            "removed_noise": 0,
-            "details": [],
-        }
-
-    # Áp dụng thay đổi bảo toàn thứ tự section ### trong từng file (có khóa ghi & SnapshotHistory)
-    from tools.src.services.translator import _glossary_write_lock
-    card_obj_to_idx = {id(c): i for i, c in enumerate(all_cards)}
     skipped_map = _load_backfill_skipped(novel)
     skipped_changed = False
-    g_files = {fn: gdir / fn for fn in file_chunks}
-    g_hist = SnapshotHistory(gdir / ".history")
-    with _glossary_write_lock:
+    merged_count = 0
+    removed_noise = 0
+    details: List[str] = []
+
+    with glossary_write_lock:
+        file_chunks: Dict[str, List[Tuple[str, Optional[Dict[str, Any]]]]] = {}
+        all_cards: List[Dict[str, Any]] = []
+        for fname in _iter_glossary_files(gdir):
+            fpath = gdir / fname
+            if not fpath.exists():
+                continue
+            chunks = _split_preserving_sections(fpath.read_text(encoding="utf-8", errors="ignore"))
+            parsed_chunks: List[Tuple[str, Optional[Dict[str, Any]]]] = []
+            for kind, raw_chunk in chunks:
+                if kind == "card":
+                    c = _parse_card(raw_chunk, fname)
+                    all_cards.append(c)
+                    parsed_chunks.append(("card", c))
+                else:
+                    parsed_chunks.append((raw_chunk, None))
+            file_chunks[fname] = parsed_chunks
+
+        # Dùng chung logic Union-Find (_token_sig + NFKC tên_gốc) với scan_glossary_health
+        dup_idx_groups, is_noise_idx = _group_duplicate_and_noise_cards(all_cards)
+
+        removed_noise = len(is_noise_idx)
+        drop_ids: set = {all_cards[i]["id"] for i in is_noise_idx}
+        for i in is_noise_idx:
+            details.append(f"Xóa nhiễu [{all_cards[i]['id']}] {all_cards[i]['canonical']}")
+
+        winner_blocks: Dict[int, str] = {}
+        for grp_idxs in dup_idx_groups:
+            w_idx = max(grp_idxs, key=lambda idx: _usage_score(all_cards[idx]))
+            winner = all_cards[w_idx]
+            w_block = winner["block"]
+            for idx in grp_idxs:
+                if idx == w_idx:
+                    continue
+                other = all_cards[idx]
+                merged_count += 1
+                drop_ids.add(other["id"])
+                details.append(
+                    f"Gộp [{other['id']}] {other['canonical']} → giữ [{winner['id']}] {winner['canonical']}"
+                )
+                if other["canonical"].lower() != winner["canonical"].lower() or (not winner.get("has_desc") and other.get("desc")):
+                    w_block = _merge_card_block(
+                        w_block,
+                        other["canonical"] if other["canonical"].lower() != winner["canonical"].lower() else "",
+                        other.get("desc", ""),
+                    )
+            winner_blocks[w_idx] = w_block
+
+        if merged_count == 0 and removed_noise == 0:
+            return {
+                "success": True,
+                "merged_duplicates": 0,
+                "removed_noise": 0,
+                "details": [],
+            }
+
+        # Áp dụng thay đổi bảo toàn thứ tự section ### trong từng file (có SnapshotHistory)
+        card_obj_to_idx = {id(c): i for i, c in enumerate(all_cards)}
+        g_files = {fn: gdir / fn for fn in file_chunks}
+        g_hist = SnapshotHistory(gdir / ".history")
         g_snap = g_hist.capture("Gộp trùng & Dọn nhiễu Glossary", g_files)
         any_written = False
         for fname, chunks in file_chunks.items():
@@ -426,10 +459,11 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
                 any_written = True
         if not any_written:
             g_hist.discard_if_unchanged(g_snap, g_files)
+        else:
+            rebuild_entity_index(novel.folder)
 
     if skipped_changed:
         _save_backfill_skipped(novel, skipped_map)
-    rebuild_entity_index(novel.folder)
     if log_changelog:
         detail_str = " | ".join(details[:8]) + (" ..." if len(details) > 8 else "")
         append_glossary_changelog(
@@ -1115,12 +1149,11 @@ async def backfill_missing_japanese_names(
     anchor_total = sum(1 for it in items if it.get("align_mode") == "anchor")
     ratio_total = len(items) - anchor_total
     if verified_updates:
-        from tools.src.services.translator import _glossary_write_lock
         gdir = novel.glossary_dir
-        glossary_fnames = _iter_glossary_files(gdir)
-        g_files = {fn: gdir / fn for fn in glossary_fnames}
-        g_hist = SnapshotHistory(gdir / ".history")
-        with _glossary_write_lock:
+        with glossary_write_lock:
+            glossary_fnames = _iter_glossary_files(gdir)
+            g_files = {fn: gdir / fn for fn in glossary_fnames}
+            g_hist = SnapshotHistory(gdir / ".history")
             g_snap = g_hist.capture("Bù Tên Gốc Từ Raw", g_files)
             for fname in glossary_fnames:
                 fpath = gdir / fname
@@ -1158,9 +1191,9 @@ async def backfill_missing_japanese_names(
                     fpath.write_text("\n\n".join(new_parts).strip() + "\n", encoding="utf-8")
             if updated == 0:
                 g_hist.discard_if_unchanged(g_snap, g_files)
-        if updated > 0:
-            rebuild_entity_index(novel.folder)
-            if log_changelog:
+            else:
+                rebuild_entity_index(novel.folder)
+        if updated > 0 and log_changelog:
                 detail_str = " | ".join(details[:8]) + (" ..." if len(details) > 8 else "")
                 append_glossary_changelog(
                     novel.glossary_dir,

@@ -1731,7 +1731,24 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                 "# Terms\n\n"
                 "## [SKILL-001] 『Gia Tốc』 (加速)\n"
                 "- **tên_chuẩn:** 『Gia Tốc』\n"
-                "- **tên_gốc:** 加速\n",
+                "- **tên_gốc:** 加速\n"
+                "- **mô_tả:** Tăng tốc độ di chuyển tức thời\n\n"
+                "## [TERM-010] 『Ma thuật hệ thống』 (系統魔術)\n"
+                "- **tên_chuẩn:** 『Ma thuật hệ thống』\n"
+                "- **tên_gốc:** 系統魔術 (自然: 火/風/水/土; 神聖: 治癒/結界/契約)\n\n"
+                "## [SKILL-010] 『Kết Giới』 (結界)\n"
+                "- **tên_chuẩn:** 『Kết Giới』\n"
+                "- **tên_gốc:** 結界\n",
+                encoding="utf-8",
+            )
+            (gdir / "factions_orgs.md").write_text(
+                "# Factions\n\n"
+                "## [FACTION-010] 『Gia tộc Bá tước Claville』 (クラビル伯爵家)\n"
+                "- **tên_chuẩn:** 『Gia tộc Bá tước Claville』\n"
+                "- **tên_gốc:** クラビル伯爵家 / クラビル家\n\n"
+                "## [FACTION-011] 『Nhà Claville』 (クラビル家)\n"
+                "- **tên_chuẩn:** 『Nhà Claville』\n"
+                "- **tên_gốc:** クラビル家\n",
                 encoding="utf-8",
             )
             (gdir / "locations.md").write_text(
@@ -1745,8 +1762,7 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                 "# Monsters\n\n"
                 "## [SKILL-002] 〈Gia Tốc〉 (加速)\n"
                 "- **tên_chuẩn:** 〈Gia Tốc〉\n"
-                "- **tên_gốc:** 加速\n"
-                "- **mô_tả:** Tăng tốc độ di chuyển tức thời\n",
+                "- **tên_gốc:** 加速\n",
                 encoding="utf-8",
             )
 
@@ -1754,17 +1770,29 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             health = scan_glossary_health(novel)
             self.assertIn("locations.md", health["by_file"])
             self.assertIn("monsters.md", health["by_file"])
-            self.assertEqual(health["duplicate_groups"], 1)
+            self.assertEqual(health["duplicate_groups"], 2)
 
             res = dedupe_glossary(novel, log_changelog=False)
-            self.assertEqual(res["merged_duplicates"], 1)
+            self.assertEqual(res["merged_duplicates"], 2)
+            # File chuyên biệt (monsters.md) thắng terms.md và giữ lại mô_tả từ thẻ bị gộp
+            monsters_after = (gdir / "monsters.md").read_text(encoding="utf-8")
             terms_after = (gdir / "terms.md").read_text(encoding="utf-8")
-            self.assertIn("Tăng tốc độ di chuyển tức thời", terms_after)
-            self.assertNotIn("[SKILL-002]", (gdir / "monsters.md").read_text(encoding="utf-8"))
+            factions_after = (gdir / "factions_orgs.md").read_text(encoding="utf-8")
+            self.assertIn("[SKILL-002]", monsters_after)
+            self.assertIn("Tăng tốc độ di chuyển tức thời", monsters_after)
+            self.assertNotIn("[SKILL-001]", terms_after)
+            # Không tách nhầm 結界 bên trong ngoặc giải thích của 系統魔術
+            self.assertIn("[TERM-010]", terms_after)
+            self.assertIn("[SKILL-010]", terms_after)
+            # Tách đúng ngoài ngoặc クラビル伯爵家 / クラビル家 để gộp FACTION-011
+            self.assertIn("[FACTION-010]", factions_after)
+            self.assertNotIn("[FACTION-011]", factions_after)
 
             ok_kata, norm_kata = _is_valid_jp_match("ノア", "ノアは微笑んだ。")
             self.assertTrue(ok_kata)
             self.assertEqual(norm_kata, "ノア")
+            ok_black, _ = _is_valid_jp_match("ダメ", "ダメだと言った。")
+            self.assertFalse(ok_black)
             ok_hira, _ = _is_valid_jp_match("これ", "これは何ですか。")
             self.assertFalse(ok_hira)
 
