@@ -81,10 +81,23 @@ def auto_sync_glossary_from_translated(novel: NovelContext) -> int:
     term_chapters: Dict[str, set] = {}
     canonical_display: Dict[str, str] = {}
 
+    _BRACKET_SCAN_PATS = (
+        r'『([^』]+)』',
+        r'【([^】]+)】',
+        r'〈([^〉]+)〉',
+        r'《([^》]+)》',
+        r'≪([^≫]+)≫',
+        r'［([^］]+)］',
+    )
     for ch_num, fpath in chapters:
         text = fpath.read_text(encoding="utf-8", errors="ignore")
-        for m in re.findall(r'『([^』]+)』', text):
+        raw_matches = []
+        for pat in _BRACKET_SCAN_PATS:
+            raw_matches.extend(re.findall(pat, text))
+        for m in raw_matches:
             m_clean = m.strip()
+            if not m_clean or len(m_clean) > 25 or re.search(r'[。！？.!?]', m_clean):
+                continue
             if is_noise_term(m_clean):
                 continue
             words = m_clean.split()

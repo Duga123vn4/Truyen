@@ -1655,6 +1655,67 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             port, already = srv_mod._resolve_studio_port("127.0.0.1", start_port=8765, max_tries=5)
             self.assertEqual((port, already), (8765, True))
 
+    def test_exact_identity_dedupe_and_extended_bracket_scanner(self):
+        from tools.src.services.translator import register_new_entities_from_summary
+        from tools.src.services.glossary_scanner import _extract_bracket_candidates
+        from tools.src.services.glossary_miner import auto_sync_glossary_from_translated
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            trn_dir = root / "translated"
+            gdir.mkdir()
+            trn_dir.mkdir()
+            (gdir / "characters.md").write_text(
+                "# Characters\n\n"
+                "## [CHAR-002] Gadiva Claville (ガディバ・クラビル)\n"
+                "- **tên_chuẩn:** Gadiva Claville\n"
+                "- **tên_gốc:** ガディバ・クラビル\n",
+                encoding="utf-8",
+            )
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "terms.md").write_text(
+                "# Terms\n\n"
+                "## [MONSTER-001] 『Người Khổng Lồ Đá』 (岩の巨兵)\n"
+                "- **tên_chuẩn:** 『Người Khổng Lồ Đá』\n"
+                "- **tên_gốc:** 岩の巨兵\n"
+                "- **mô_tả:** Ma vật mạnh, khi bị hạ sẽ rơi ra ma thạch chất lượng cao\n",
+                encoding="utf-8",
+            )
+
+            novel = srv_mod.NovelContext(root)
+            summary = (
+                "- [NEW_ENTITIES]\n"
+                "  - TERM | Ma thạch = 魔石 | Đá ma lực từ ma vật\n"
+                "  - FACTION | Gia tộc Bá tước Claville = クラビル伯爵家 | Gia tộc của Gadiva\n"
+            )
+            added = register_new_entities_from_summary(novel, summary, source_label="Tập 5")
+            self.assertEqual(added, 2)
+            self.assertIn("Ma thạch", (gdir / "terms.md").read_text(encoding="utf-8"))
+            self.assertIn("Gia tộc Bá tước Claville", (gdir / "factions_orgs.md").read_text(encoding="utf-8"))
+
+            # 3. Bộ quét ngoặc mở rộng bắt 〈...〉 nhưng lọc câu dài hoặc có dấu ？ / ！
+            jp_sample = (
+                "彼は〈必滅魔弾砲〉を放ち、"
+                "〈これは絶対に許されない裏切りなのか？〉と叫び、"
+                "〈すごいわね！〉と笑った。"
+            )
+            cands = _extract_bracket_candidates(jp_sample)
+            self.assertIn("必滅魔弾砲", cands)
+            self.assertNotIn("これは絶対に許されない裏切りなのか？", cands)
+            self.assertNotIn("すごいわね！", cands)
+
+            (trn_dir / "chuong_001.md").write_text(
+                "# Tập 1\nCậu dùng 〈Pháo Ma Đạn〉, 〈Ngươi đang nói gì thế？〉 và 〈Tuyệt quá！〉.\n",
+                encoding="utf-8",
+            )
+            synced = auto_sync_glossary_from_translated(novel)
+            self.assertEqual(synced, 1)
+            terms_after = (gdir / "terms.md").read_text(encoding="utf-8")
+            self.assertIn("Pháo Ma Đạn", terms_after)
+            self.assertNotIn("Ngươi đang nói gì thế", terms_after)
+            self.assertNotIn("Tuyệt quá", terms_after)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,7 +32,7 @@ _IY_TONE_MAP = {
 }
 _IY_RE = re.compile(r'\b(kị|kì|kỉ|kĩ|kí|tị|lí)\b')
 
-_BRACKET_PAIRS = (("「", "」"), ("『", "』"), ("【", "】"), ("《", "》"), ("(", ")"), ("（", "）"))
+_BRACKET_PAIRS = (("「", "」"), ("『", "』"), ("【", "】"), ("〈", "〉"), ("《", "》"), ("≪", "≫"), ("［", "］"), ("(", ")"), ("（", "）"))
 
 
 def _nfkc(s: str) -> str:
@@ -622,11 +622,13 @@ def _load_character_anchors(novel: NovelContext) -> List[Tuple[str, List[str]]]:
 
 
 def _extract_bracket_candidates(jp_win: str, limit: int = 15) -> List[str]:
-    found = re.findall(r'[『【《「]([^』】》」\n]{2,25})[』】》」]', jp_win)
+    found = re.findall(r'[『【〈《≪［「]([^』】〉》≫］」\n]{2,40})[』】〉》≫］」]', jp_win)
     uniq: List[str] = []
     for item in found:
         s = item.strip()
-        if s and _ANY_JP_RE.search(s) and s not in uniq:
+        if not s or len(s) > 25 or re.search(r'[。！？.!?]', s):
+            continue
+        if _ANY_JP_RE.search(s) and s not in uniq:
             uniq.append(s)
             if len(uniq) >= limit:
                 break
@@ -638,7 +640,7 @@ def _find_plain_term_pos(vi_txt: str, needle: str) -> int:
     if not needle:
         return -1
     pat = re.compile(rf'(?<!\w){re.escape(needle)}(?!\w)', flags=re.IGNORECASE)
-    bracket_pairs = (("『", "』"), ("【", "】"), ("《", "》"))
+    bracket_pairs = (("『", "』"), ("【", "】"), ("〈", "〉"), ("《", "》"), ("≪", "≫"), ("［", "］"))
     for m in pat.finditer(vi_txt):
         s, e = m.start(), m.end()
         inside_longer_bracket = False
@@ -896,11 +898,11 @@ def _is_valid_jp_match(jp_clean: str, raw_nfkc: str) -> Tuple[bool, str]:
         return False, ""
 
     if len(norm) == 1:
-        bracketed = any(f"{o}{norm}{c}" in raw_nfkc for o, c in (("『", "』"), ("【", "】"), ("「", "」"), ("《", "》")))
+        bracketed = any(f"{o}{norm}{c}" in raw_nfkc for o, c in (("『", "』"), ("【", "】"), ("〈", "〉"), ("《", "》"), ("≪", "≫"), ("［", "］"), ("「", "」")))
         if not bracketed:
             return False, ""
     elif len(norm) == 2 and not re.fullmatch(r'[\u4E00-\u9FAF]{2}', norm):
-        bracketed = any(f"{o}{norm}{c}" in raw_nfkc for o, c in (("『", "』"), ("【", "】"), ("「", "」"), ("《", "》")))
+        bracketed = any(f"{o}{norm}{c}" in raw_nfkc for o, c in (("『", "』"), ("【", "】"), ("〈", "〉"), ("《", "》"), ("≪", "≫"), ("［", "］"), ("「", "」")))
         if not bracketed:
             return False, ""
     return True, norm

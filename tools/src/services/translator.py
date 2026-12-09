@@ -143,6 +143,71 @@ def _strip_entity_blocks_from_summary(summary_text: str) -> str:
     return "\n".join(kept).strip()
 
 
+def _normalize_entity_key(text: str) -> str:
+    """Chuẩn hóa khóa định danh thực thể: NFKC, chữ thường, gộp khoảng trắng và gỡ ngoặc bao ngoài."""
+    import unicodedata
+    s = unicodedata.normalize("NFKC", str(text or ""))
+    s = re.sub(r'[『』【】〈〉《》≪≫［］\[\]]+', '', s)
+    s = re.sub(r'\s+', ' ', s).strip().lower()
+    return s
+
+
+def _extract_glossary_identity_keys(md_text: str) -> Tuple[set, set]:
+    """Chỉ trích xuất khóa định danh (tiêu đề, tên_chuẩn, tên_khác, tên_gốc) — loại trừ hoàn toàn mô_tả/ghi chú."""
+    vi_keys, jp_keys = set(), set()
+    if not md_text:
+        return vi_keys, jp_keys
+    for block in re.split(r'(?m)(?=^##\s*\[)', md_text):
+        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        m_hdr = re.match(r'^##\s*\[[^\]]+\]\s*(.+)$', lines[0])
+        if not m_hdr:
+            continue
+        hdr_body = m_hdr.group(1).strip()
+        m_tail_paren = re.search(r'\(([^()]+)\)\s*$', hdr_body)
+        if m_tail_paren:
+            paren_val = m_tail_paren.group(1).strip()
+            if re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', paren_val):
+                nk = _normalize_entity_key(paren_val)
+                if nk:
+                    jp_keys.add(nk)
+            hdr_vi = hdr_body[:m_tail_paren.start()].strip()
+        else:
+            hdr_vi = hdr_body
+        nk_hdr = _normalize_entity_key(hdr_vi)
+        if nk_hdr:
+            vi_keys.add(nk_hdr)
+
+        for ln in lines[1:]:
+            fm = re.match(r'^-\s*\*\*([^:*]+):\*\*\s*(.+)$', ln)
+            if not fm:
+                continue
+            k = fm.group(1).strip().lower()
+            v = fm.group(2).strip()
+            if k in ("tên_chuẩn", "ten_chuan"):
+                nk = _normalize_entity_key(v)
+                if nk:
+                    vi_keys.add(nk)
+            elif k in ("tên_khác", "ten_khac", "alias", "bí_danh"):
+                for part in re.split(r'[,/|;]', v):
+                    nk = _normalize_entity_key(part)
+                    if nk:
+                        if re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', part):
+                            jp_keys.add(nk)
+                        else:
+                            vi_keys.add(nk)
+            elif k in ("tên_gốc", "tên_gốc_jp"):
+                nk_full = _normalize_entity_key(v)
+                if nk_full:
+                    jp_keys.add(nk_full)
+                for part in re.split(r'[/,;、\(\)（）]', v):
+                    nk = _normalize_entity_key(part)
+                    if nk:
+                        jp_keys.add(nk)
+    return vi_keys, jp_keys
+
+
 def register_new_entities_from_summary(novel: NovelContext, summary_text: str, source_label: str = "AI Dịch") -> int:
     """Trích xuất thực thể từ [NEW_ENTITIES] (hỗ trợ cả cú pháp `;` cũ lẫn mỗi thực thể 1 dòng mới) và ghi đúng file Glossary."""
     raw_items = _collect_tagged_block_items(summary_text, "NEW_ENTITIES")
@@ -242,7 +307,9 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
         chars_txt = chars_file.read_text(encoding="utf-8") if chars_file.exists() else ""
         factions_txt = factions_file.read_text(encoding="utf-8") if factions_file.exists() else ""
         terms_txt = terms_file.read_text(encoding="utf-8") if terms_file.exists() else ""
-        combined_low = (chars_txt + "\n" + factions_txt + "\n" + terms_txt).lower()
+        existing_vi_keys, existing_jp_keys = _extract_glossary_identity_keys(
+            chars_txt + "\n" + factions_txt + "\n" + terms_txt
+        )
 
         def _next_num(prefix: str, txt: str) -> int:
             nums = [int(n) for n in re.findall(rf'\[{re.escape(prefix)}-(\d+)\]', txt)]
@@ -262,7 +329,9 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
         created_labels: List[str] = []
         fallback_updates: List[Tuple[str, str, List[Tuple[str, str]]]] = []
         for kind, vi_name, jp_name, extra in entries:
-            if vi_name.lower() in combined_low or jp_name.lower() in combined_low:
+            vi_key = _normalize_entity_key(vi_name)
+            jp_key = _normalize_entity_key(jp_name)
+            if (vi_key and vi_key in existing_vi_keys) or (jp_key and jp_key in existing_jp_keys):
                 fb_fields: List[Tuple[str, str]] = []
                 if kind == "CHAR":
                     if len(extra) >= 2 and extra[1]:
@@ -306,7 +375,10 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
                     new_term_cards.append(card)
                 created_labels.append(f"[{eid}] 『{vi_name}』")
             added += 1
-            combined_low += f" {vi_name.lower()} {jp_name.lower()}"
+            if vi_key:
+                existing_vi_keys.add(vi_key)
+            if jp_key:
+                existing_jp_keys.add(jp_key)
 
         def _append_cards_to_file(fpath: Path, existing_txt: str, default_header: str, cards: List[str]) -> None:
             if not cards:
