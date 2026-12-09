@@ -9,6 +9,7 @@ Dịch vụ Quy Hoạch & Tối Ưu Hóa Glossary (Glossary Reorganizer V3.5)
 import re
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
+from tools.src.core.safe_io import atomic_write_text
 
 NOISE_WORDS = {
     "đối thoại", "xóa", "sửa", "hệ thống", "thông báo", "xe", "người", "tập", "chương",
@@ -171,7 +172,7 @@ def reorganize_novel_glossary(novel_folder: Path) -> Dict[str, int]:
     for idx, entry in enumerate(term_list, 1):
         new_terms_lines.append(_format_card("TERM", idx, entry))
 
-    terms_file.write_text("\n".join(new_terms_lines), encoding="utf-8")
+    atomic_write_text(terms_file, "\n".join(new_terms_lines), encoding="utf-8")
 
     # Update factions_orgs.md if new factions exist
     if faction_list:
@@ -179,7 +180,7 @@ def reorganize_novel_glossary(novel_folder: Path) -> Dict[str, int]:
         for idx, entry in enumerate(faction_list, 1):
             faction_append.append(_format_card("FACTION", idx, entry))
         
-        factions_file.write_text(factions_text.rstrip() + "\n".join(faction_append), encoding="utf-8")
+        atomic_write_text(factions_file, factions_text.rstrip() + "\n".join(faction_append), encoding="utf-8")
 
     # Re-build ENTITY_INDEX.md
     rebuild_entity_index(novel_folder)
@@ -205,7 +206,7 @@ def rebuild_entity_index(novel_folder: Path):
         ""
     ]
 
-    skip_names = {"entity_index.md", "readme.md", "changelog.md", "glossary_audit_log.md", "relationship_timeline.md"}
+    skip_names = {"entity_index.md", "readme.md", "changelog.md", "glossary_audit_log.md", "relationship_timeline.md", "pronouns.md"}
     priority = ["characters.md", "factions_orgs.md", "terms.md"]
     md_files = []
     if glossary_dir.exists():
@@ -228,7 +229,7 @@ def rebuild_entity_index(novel_folder: Path):
             index_lines.append(f"* `[{tag}]` {title.strip()}")
         index_lines.append("")
 
-    index_file.write_text("\n".join(index_lines), encoding="utf-8")
+    atomic_write_text(index_file, "\n".join(index_lines), encoding="utf-8")
 
 
 def normalize_events_md(novel_folder: Path, log_changelog: bool = True) -> Dict[str, int]:
@@ -277,7 +278,7 @@ def normalize_events_md(novel_folder: Path, log_changelog: bool = True) -> Dict[
     new_text = (preamble + "\n\n" + "\n\n\n".join(ep_map[ep] for ep in sorted_eps)).rstrip() + "\n"
 
     if new_text != text:
-        events_file.write_text(new_text, encoding="utf-8")
+        atomic_write_text(events_file, new_text, encoding="utf-8")
         if log_changelog:
             from tools.src.services.snapshot_history import append_glossary_changelog
             append_glossary_changelog(

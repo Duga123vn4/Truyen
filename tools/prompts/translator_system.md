@@ -60,3 +60,16 @@ Bạn là Chuyên gia Dịch thuật Light Novel tiếng Nhật sang tiếng Vi�
 - **Khóa danh sách nhãn `[NEW_ENTITIES]`:** Chỉ được phép sử dụng đúng 8 nhãn chuẩn `CHAR`, `FACTION`, `ORG`, `SKILL`, `ITEM`, `MONSTER`, `PLACE`, `TERM`. Tuyệt đối không tự tạo nhãn mới (như `MAGIC`, `WEAPON`, `TITLE`, `RACE`).
 - `[ENTITY_UPDATE]`: Chỉ ghi khi nhân vật/thực thể **ĐÃ CÓ** phát sinh thay đổi đáng lưu xuyên suốt nhiều tập (xác định được `xưng_hô` mới thay cho "Chưa rõ", đổi `trạng_thái`, `vai_trò`, hoặc cột mốc mới như `lv`, `thiên_chức`, `quan_hệ`, `danh_hiệu`...). Nếu không có thay đổi mới, bỏ qua dòng này.
 - `[TỬ TRẬN]`: Chỉ ghi khi có nhân vật chính thức chết/hy sinh trong chương.
+
+4. **Khối cập nhật xưng hô tùy chọn (ngay sau `[/CHAPTER_SUMMARY]`):** Nếu chương có hội thoại giữa các nhân vật cụ thể, xuất thêm 1 khối JSON gọn sau `[/CHAPTER_SUMMARY]` (nếu không có hội thoại, xuất `{"character_pairs": []}` hoặc bỏ qua):
+
+```markdown
+[PRONOUN_UPDATES]
+{"character_pairs": [{"speaker": "Tên chuẩn người nói", "listener": "Tên chuẩn người nghe", "speaker_self": "tự xưng", "speaker_to_listener": "gọi đối phương", "temporary_address": "", "relationship_status": "mô tả quan hệ ngắn", "emotional_tone": "giọng điệu"}]}
+[/PRONOUN_UPDATES]
+```
+
+**Quy tắc ghi `[PRONOUN_UPDATES]`:**
+- `speaker` và `listener` dùng **tên nhân vật chuẩn**; tách riêng 2 chiều `A → B` và `B → A`.
+- **TUYỆT ĐỐI KHÔNG** điền tên riêng/bí danh nhân vật vào `speaker_self` hoặc `speaker_to_listener` (để `""` nếu không có bằng chứng đại từ hợp lệ; vẫn chấp nhận danh xưng độc lập như `tiểu thư`, `sư phụ`, `đại nhân`).
+- Bỏ qua các đoạn kể chuyện thuần túy không đối thoại và không gán cho nhóm đông người; trả `{"character_pairs": []}` nếu không có hội thoại.

@@ -11,9 +11,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from tools.src.core.safe_io import atomic_write_text, glossary_write_lock
+
 
 _HISTORY_LOCK = threading.Lock()
-glossary_write_lock = threading.Lock()
 
 
 class SnapshotHistory:
@@ -39,9 +40,9 @@ class SnapshotHistory:
 
     def _save_meta(self, meta: Dict[str, List[Dict[str, Any]]]) -> None:
         self.history_root.mkdir(parents=True, exist_ok=True)
-        self.meta_file.write_text(
+        atomic_write_text(
+            self.meta_file,
             json.dumps(meta, ensure_ascii=False, indent=2),
-            encoding="utf-8",
         )
 
     def _remove_snap_dir(self, snap_id: str) -> None:
@@ -252,7 +253,7 @@ def append_glossary_changelog(
         if len(items) > max_entries:
             items = items[:max_entries]
         glossary_dir.mkdir(parents=True, exist_ok=True)
-        changelog_file.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_text(changelog_file, json.dumps(items, ensure_ascii=False, indent=2))
 
 
 def read_glossary_changelog(glossary_dir: Path, limit: int = 200) -> List[Dict[str, Any]]:

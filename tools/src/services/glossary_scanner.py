@@ -14,13 +14,14 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Callable
 
 from tools.src.core.novel_context import NovelContext
+from tools.src.core.safe_io import atomic_write_text, parse_complete_json_object
 from tools.src.services.reorganize_glossary import is_noise_term, rebuild_entity_index
 from tools.src.services.snapshot_history import SnapshotHistory, append_glossary_changelog, glossary_write_lock
 
 _ANY_JP_RE = re.compile(r'[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF]')
 _GLOSSARY_SKIP_FILES = {
     "entity_index.md", "events.md", "style_guide.md", "readme.md",
-    "changelog.md", "glossary_audit_log.md", "relationship_timeline.md",
+    "changelog.md", "glossary_audit_log.md", "relationship_timeline.md", "pronouns.md",
 }
 
 
@@ -423,6 +424,8 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
             winner_blocks[w_idx] = w_block
 
         if merged_count == 0 and removed_noise == 0:
+            from tools.src.services.pronoun_memory import canonicalize_pronouns_file
+            canonicalize_pronouns_file(novel)
             return {
                 "success": True,
                 "merged_duplicates": 0,
@@ -455,12 +458,14 @@ def dedupe_glossary(novel: NovelContext, log_changelog: bool = True) -> Dict[str
             new_content = "\n\n".join(out_parts).strip() + "\n"
             old_content = fpath.read_text(encoding="utf-8", errors="ignore") if fpath.exists() else ""
             if new_content != old_content:
-                fpath.write_text(new_content, encoding="utf-8")
+                atomic_write_text(fpath, new_content, encoding="utf-8")
                 any_written = True
         if not any_written:
             g_hist.discard_if_unchanged(g_snap, g_files)
         else:
             rebuild_entity_index(novel.folder)
+        from tools.src.services.pronoun_memory import canonicalize_pronouns_file
+        canonicalize_pronouns_file(novel)
 
     if skipped_changed:
         _save_backfill_skipped(novel, skipped_map)
@@ -512,7 +517,7 @@ def _load_backfill_skipped(novel: NovelContext) -> Dict[str, List[Any]]:
 def _save_backfill_skipped(novel: NovelContext, data: Dict[str, List[int]]) -> None:
     p = _skipped_file(novel)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_text(p, json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def reset_backfill_skipped(novel: NovelContext) -> int:
@@ -945,18 +950,17 @@ def _insert_missing_fields(block: str, jp_name: str = "", desc: str = "") -> str
 
 def _parse_backfill_json(raw_reply: str) -> Dict[str, Any]:
     """Parse JSON kết quả đối chiếu, có fallback cứu các entry hợp lệ nếu JSON bị cắt giữa chừng."""
-    m_json = re.search(r'\{.*', raw_reply, re.DOTALL)
+    parsed = parse_complete_json_object(
+        raw_reply,
+        validator=lambda d: bool(d) and not ({"tên_gốc", "ten_goc", "mô_tả", "mo_ta"} & set(d.keys())),
+    )
+    if parsed is not None:
+        return parsed
+
+    m_json = re.search(r'\{.*', raw_reply or "", re.DOTALL)
     if not m_json:
         return {}
     blob = m_json.group(0)
-    m_full = re.search(r'\{.*\}', blob, re.DOTALL)
-    if m_full:
-        try:
-            data = json.loads(m_full.group(0))
-            if isinstance(data, dict):
-                return data
-        except Exception:
-            pass
 
     recovered: Dict[str, Any] = {}
     for m_obj in re.finditer(r'"([A-Za-z0-9_-]+)"\s*:\s*(\{[^{}]*\})', blob):
@@ -1188,7 +1192,7 @@ async def backfill_missing_japanese_names(
                             )
                     new_parts.append(b)
                 if changed:
-                    fpath.write_text("\n\n".join(new_parts).strip() + "\n", encoding="utf-8")
+                    atomic_write_text(fpath, "\n\n".join(new_parts).strip() + "\n", encoding="utf-8")
             if updated == 0:
                 g_hist.discard_if_unchanged(g_snap, g_files)
             else:
@@ -1212,7 +1216,8 @@ async def backfill_missing_japanese_names(
     try:
         log_dir = novel.logs_dir / "history"
         log_dir.mkdir(parents=True, exist_ok=True)
-        (log_dir / "backfill_latest.json").write_text(
+        atomic_write_text(
+            log_dir / "backfill_latest.json",
             json.dumps({
                 "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "model": f"{getattr(ai, 'provider', '')} / {getattr(ai, 'model', '')}",

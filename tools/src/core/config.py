@@ -15,6 +15,7 @@ from rich.console import Console
 from rich.prompt import Prompt, Confirm
 
 from tools.src.core.paths import CONFIG_FILE
+from tools.src.core.safe_io import atomic_write_text
 
 console = Console()
 
@@ -62,8 +63,7 @@ def load_config() -> Dict[str, Any]:
 
 def save_config(cfg: Dict[str, Any]) -> None:
     """Lưu cấu hình vào ai_config.json."""
-    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, ensure_ascii=False, indent=2)
+    atomic_write_text(CONFIG_FILE, json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
 
 def _extract_llmgate_origin(base_url: str) -> Optional[str]:
     """Trả về origin (scheme://host[:port]) nếu base_url trỏ tới llmgate.app, ngược lại trả None."""

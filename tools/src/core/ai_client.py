@@ -15,6 +15,7 @@ from typing import Dict, Any, Optional
 
 from tools.src.core.paths import WEB_DIR
 from tools.src.core.config import get_llmgate_public_pricing_sync
+from tools.src.core.safe_io import atomic_write_text
 
 _telemetry_lock = threading.Lock()
 
@@ -113,8 +114,7 @@ def log_api_telemetry(
             data = data[:1000]
 
         try:
-            with open(log_file, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
+            atomic_write_text(log_file, json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception:
             pass
 

@@ -48,6 +48,7 @@ if str(WORKSPACE_DIR) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_DIR))
 
 from tools.src.core.paths import PROJECTS_DIR, WEB_DIR, TOOLS_DIR
+from tools.src.core.safe_io import atomic_write_text
 from tools.src.core.config import load_config, save_config, fetch_llmgate_models, fetch_llmgate_models_with_pricing
 from tools.src.core.novel_context import NovelContext, discover_novels
 from tools.src.core.ai_client import AIClient
@@ -1092,7 +1093,7 @@ GLOSSARY_CORE_KEYS = {
 
 GLOSSARY_NON_ENTITY_FILES = {
     "entity_index.md", "readme.md", "changelog.md",
-    "glossary_audit_log.md", "relationship_timeline.md",
+    "glossary_audit_log.md", "relationship_timeline.md", "pronouns.md",
 }
 
 
@@ -1390,7 +1391,7 @@ def _glossary_history(novel: NovelContext) -> tuple:
     gdir = novel.glossary_dir
     files = {
         name: gdir / name
-        for name in ("terms.md", "characters.md", "factions_orgs.md", "events.md", "ENTITY_INDEX.md")
+        for name in ("terms.md", "characters.md", "factions_orgs.md", "events.md", "ENTITY_INDEX.md", "pronouns.md")
     }
     for p in _iter_glossary_entity_files(gdir):
         files.setdefault(p.name, p)
@@ -1749,7 +1750,8 @@ async def add_glossary_term(request: web.Request) -> web.Response:
                 if ak and av:
                     entry += f"- **{ak}:** {av}\n"
 
-        target_file.write_text(existing.rstrip() + "\n" + entry, encoding="utf-8")
+        with _glossary_write_lock:
+            atomic_write_text(target_file, existing.rstrip() + "\n" + entry, encoding="utf-8")
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
 
@@ -1826,7 +1828,8 @@ async def update_glossary_term(request: web.Request) -> web.Response:
                 place_val = next((str(a.get("value", "")).strip() for a in (extra_attrs or []) if "địa điểm" in str(a.get("key", "")).lower()), cells[3] if len(cells) > 3 else "")
                 new_row = f"| {ep_cell} | {summary_html} | {chars_val} | {place_val} |"
                 content = content.replace(old_row, new_row, 1)
-                fpath.write_text(content, encoding="utf-8")
+                with _glossary_write_lock:
+                    atomic_write_text(fpath, content, encoding="utf-8")
                 await state.log(f"Đã cập nhật [{tag}] trong events.md", "success")
                 append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {new_name}")
                 return web.json_response({"success": True})
@@ -1836,7 +1839,8 @@ async def update_glossary_term(request: web.Request) -> web.Response:
                 bullet_lines = [f"- {l.strip().lstrip('-• ')}" for l in (note or "").splitlines() if l.strip()]
                 new_blk = f"### Tập {ep_num}:\n" + "\n".join(bullet_lines)
                 content = content.replace(old_blk, new_blk, 1)
-                fpath.write_text(content, encoding="utf-8")
+                with _glossary_write_lock:
+                    atomic_write_text(fpath, content, encoding="utf-8")
                 await state.log(f"Đã cập nhật [{tag}] trong events.md", "success")
                 append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {new_name}")
                 return web.json_response({"success": True})
@@ -1909,7 +1913,8 @@ async def update_glossary_term(request: web.Request) -> web.Response:
 
         new_blk = "\n".join(lines)
         content = content.replace(old_blk, new_blk, 1)
-        fpath.write_text(content, encoding="utf-8")
+        with _glossary_write_lock:
+            atomic_write_text(fpath, content, encoding="utf-8")
 
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
@@ -1958,7 +1963,7 @@ async def approve_glossary_review(request: web.Request) -> web.Response:
                 if approve_all:
                     new_txt, n = review_line_re.subn("", txt)
                     if n > 0:
-                        fpath.write_text(new_txt, encoding="utf-8")
+                        atomic_write_text(fpath, new_txt, encoding="utf-8")
                         approved_count += n
                 else:
                     changed = False
@@ -1973,7 +1978,7 @@ async def approve_glossary_review(request: web.Request) -> web.Response:
                                 approved_count += n
                                 changed = True
                     if changed:
-                        fpath.write_text(txt, encoding="utf-8")
+                        atomic_write_text(fpath, txt, encoding="utf-8")
 
         if approved_count == 0:
             g_hist.discard_if_unchanged(g_snap, g_files)
@@ -2014,9 +2019,10 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
         if count == 0:
             return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
 
-        g_hist, g_files = _glossary_history(state.active_novel)
-        g_hist.capture(f"Xóa [{tag}]", g_files)
-        fpath.write_text(new_content.strip() + "\n", encoding="utf-8")
+        with _glossary_write_lock:
+            g_hist, g_files = _glossary_history(state.active_novel)
+            g_hist.capture(f"Xóa [{tag}]", g_files)
+            atomic_write_text(fpath, new_content.strip() + "\n", encoding="utf-8")
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
         await state.log(f"🗑️ Đã xóa thẻ [{tag}] khỏi {target_name}", "warn")
@@ -2149,7 +2155,7 @@ async def save_chapter_content(request: web.Request) -> web.Response:
         ed_hist = _editor_history(novel)
         ed_files = {f"{source}/{filename}": target_path}
         ed_snap = ed_hist.capture(f"Lưu {source}/{filename}", ed_files)
-        target_path.write_text(content, encoding="utf-8")
+        atomic_write_text(target_path, content, encoding="utf-8")
         ed_hist.discard_if_unchanged(ed_snap, ed_files)
         from tools.src.services.translator import audit_translated_chapter
         audit = audit_translated_chapter(novel, content)

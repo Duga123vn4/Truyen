@@ -176,9 +176,11 @@ def audit_novel_chapters(novel: NovelContext) -> Dict[str, Any]:
         if open_cnt != close_cnt:
             chap_problems.append(f"Lệch ngoặc thuật ngữ 『 ({open_cnt}) vs 』 ({close_cnt})")
 
-        # 2. Kiểm tra sót khối [CHAPTER_SUMMARY] trong bản dịch
+        # 2. Kiểm tra sót khối [CHAPTER_SUMMARY] / [PRONOUN_UPDATES] trong bản dịch
         if "[CHAPTER_SUMMARY]" in text or "[/CHAPTER_SUMMARY]" in text:
             chap_problems.append("Sót thẻ [CHAPTER_SUMMARY] chưa tách")
+        if "[PRONOUN_UPDATES]" in text or "[/PRONOUN_UPDATES]" in text:
+            chap_problems.append("Sót thẻ [PRONOUN_UPDATES] chưa tách")
 
         # 3. Kiểm tra sót Hiragana/Katakana (bỏ qua dòng tiêu đề Tên gốc ở đầu chương)
         body_lines = [

@@ -17,6 +17,7 @@ from typing import Tuple, Optional, Dict, Any, List
 from rich.console import Console
 
 from tools.src.core.paths import MASTER_STYLE_GUIDE_FILE, TRANSLATOR_PROMPT_FILE
+from tools.src.core.safe_io import atomic_write_text, parse_complete_json_object
 from tools.src.core.novel_context import NovelContext
 from tools.src.core.ai_client import AIClient
 from tools.src.services.smart_filter import build_smart_canon_context
@@ -73,7 +74,7 @@ def auto_update_character_status(novel: NovelContext, chapter_num: int, text: st
                             updated = True
 
         if updated:
-            chars_file.write_text(content, encoding="utf-8")
+            atomic_write_text(chars_file, content, encoding="utf-8")
             from tools.src.services.reorganize_glossary import rebuild_entity_index
             rebuild_entity_index(novel.folder)
 
@@ -298,7 +299,7 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
                         changed = True
                         added += 1
             if changed:
-                fpath.write_text(content, encoding="utf-8")
+                atomic_write_text(fpath, content, encoding="utf-8")
 
         chars_file = novel.glossary_dir / "characters.md"
         factions_file = novel.glossary_dir / "factions_orgs.md"
@@ -385,7 +386,7 @@ def register_new_entities_from_summary(novel: NovelContext, summary_text: str, s
                 return
             fpath.parent.mkdir(parents=True, exist_ok=True)
             base = existing_txt.rstrip() or f"{default_header}\n*Bộ truyện: {novel.name}*"
-            fpath.write_text(base + "\n\n" + "\n".join(cards), encoding="utf-8")
+            atomic_write_text(fpath, base + "\n\n" + "\n".join(cards), encoding="utf-8")
 
         _append_cards_to_file(chars_file, chars_txt, "# 👥 DANH SÁCH NHÂN VẬT & MA TRẬN XƯNG HÔ", new_char_cards)
         _append_cards_to_file(factions_file, factions_txt, "# 🏰 PHE PHÁI & TỔ CHỨC (FACTIONS & ORGS)", new_faction_cards)
@@ -577,7 +578,7 @@ def _apply_updates_to_glossary_files(
                     remaining.append((vi_name, jp_name, fields))
 
             if file_changed:
-                fpath.write_text("".join(blocks), encoding="utf-8")
+                atomic_write_text(fpath, "".join(blocks), encoding="utf-8")
             updates = remaining
 
     return updated_count, labels
@@ -623,6 +624,11 @@ def audit_translated_chapter(novel: NovelContext, translated_text: str) -> Dict[
                 b = bad.strip().strip('『』*')
                 if len(b) >= 2 and re.search(rf'(?<!\w){re.escape(b)}(?!\w)', translated_text):
                     forbidden_hits.append(b)
+    if "[CHAPTER_SUMMARY]" in translated_text or "[/CHAPTER_SUMMARY]" in translated_text:
+        warnings.append("Sót thẻ [CHAPTER_SUMMARY] chưa tách")
+    if "[PRONOUN_UPDATES]" in translated_text or "[/PRONOUN_UPDATES]" in translated_text:
+        warnings.append("Sót thẻ [PRONOUN_UPDATES] chưa tách")
+
     if forbidden_hits:
         uniq = list(dict.fromkeys(forbidden_hits))
         warnings.append(f"Dính từ cấm: {', '.join(uniq[:5])}")
@@ -654,14 +660,6 @@ def strip_leaked_meta_preface(text: str) -> str:
     return cleaned
 
 
-def _atomic_write_text(path: Path, text: str) -> None:
-    """Ghi file an toàn qua tệp tạm rồi replace để tránh rách dữ liệu khi chạy song song."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_suffix(path.suffix + f".tmp_{threading.get_ident()}")
-    tmp_path.write_text(text, encoding="utf-8")
-    os.replace(tmp_path, path)
-
-
 def _prune_novel_log_history(history_dir: Path, keep_max: int = 30) -> None:
     """Chỉ giữ tối đa keep_max file tap_*.json gần nhất trong logs/history/."""
     files = []
@@ -688,7 +686,7 @@ def write_novel_prompt_log(novel: NovelContext, ep: int, payload: Dict[str, Any]
 
         ep_file = history_dir / f"tap_{ep}.json"
         json_text = json.dumps(payload, ensure_ascii=False, indent=2)
-        _atomic_write_text(ep_file, json_text)
+        atomic_write_text(ep_file, json_text)
 
         canon_raw = (payload.get("parts") or {}).get("canon_database", "")
         with _glossary_write_lock:
@@ -702,12 +700,56 @@ def write_novel_prompt_log(novel: NovelContext, ep: int, payload: Dict[str, Any]
                 except Exception:
                     pass
             if should_update_latest or ep == 0:
-                _atomic_write_text(latest_file, json_text)
+                atomic_write_text(latest_file, json_text)
                 if canon_raw:
-                    _atomic_write_text(logs_dir / "canon_database_latest.txt", canon_raw)
+                    atomic_write_text(logs_dir / "canon_database_latest.txt", canon_raw)
             _prune_novel_log_history(history_dir, keep_max=30)
     except Exception:
         pass
+
+
+def extract_and_strip_pronoun_updates(text: str) -> Tuple[str, str]:
+    """Bóc và gỡ sạch mọi khối [PRONOUN_UPDATES] (có/không thẻ đóng, trong/ngoài summary, bọc fence ```json)."""
+    if not text:
+        return "", ""
+    blobs: List[str] = []
+    cleaned = text
+
+    closed_pat = re.compile(
+        r'(?:^|\n)\s*(?:---?\s*)?\[PRONOUN_UPDATES\](.*?)\[/PRONOUN_UPDATES\]',
+        re.DOTALL | re.IGNORECASE,
+    )
+    for m in closed_pat.finditer(cleaned):
+        if m.group(1).strip():
+            blobs.append(m.group(1).strip())
+    cleaned = closed_pat.sub("", cleaned)
+
+    inline_closed_pat = re.compile(
+        r'\[PRONOUN_UPDATES\](.*?)\[/PRONOUN_UPDATES\]',
+        re.DOTALL | re.IGNORECASE,
+    )
+    for m in inline_closed_pat.finditer(cleaned):
+        if m.group(1).strip():
+            blobs.append(m.group(1).strip())
+    cleaned = inline_closed_pat.sub("", cleaned)
+
+    unclosed_pat = re.compile(
+        r'(?:^|\n)\s*(?:---?\s*)?\[PRONOUN_UPDATES\](.*)$',
+        re.DOTALL | re.IGNORECASE,
+    )
+    m_un = unclosed_pat.search(cleaned)
+    if m_un:
+        if m_un.group(1).strip():
+            blobs.append(m_un.group(1).strip())
+        cleaned = unclosed_pat.sub("", cleaned)
+    elif "[PRONOUN_UPDATES]" in cleaned.upper():
+        idx = cleaned.upper().find("[PRONOUN_UPDATES]")
+        tail = cleaned[idx + len("[PRONOUN_UPDATES]"):].strip()
+        if tail:
+            blobs.append(tail)
+        cleaned = cleaned[:idx]
+
+    return cleaned.strip(), "\n".join(blobs).strip()
 
 
 def build_translation_prompt_parts(novel: NovelContext, raw_text: str, glossary_mode: str = "full_cache", chapter_num: int = 0) -> Dict[str, str]:
@@ -721,6 +763,9 @@ def build_translation_prompt_parts(novel: NovelContext, raw_text: str, glossary_
         canon_text = novel.get_full_canon_text()
     else:
         canon_text = build_smart_canon_context(novel, raw_text, chapter_num=chapter_num)
+
+    from tools.src.services.pronoun_memory import format_pronoun_context
+    pronoun_ctx = format_pronoun_context(novel, raw_text, chapter_num=chapter_num)
 
     if TRANSLATOR_PROMPT_FILE.exists():
         template = TRANSLATOR_PROMPT_FILE.read_text(encoding="utf-8")
@@ -737,6 +782,8 @@ def build_translation_prompt_parts(novel: NovelContext, raw_text: str, glossary_
 
     ep_label = f" (Tập {chapter_num})" if chapter_num else ""
     canon_block = canon_text.strip() or "(Chưa có dữ liệu Canon)"
+    if pronoun_ctx:
+        canon_block = f"{canon_block}\n\n{pronoun_ctx}"
     user_prompt = (
         f"## CANON DATABASE & NGỮ CẢNH LIỀN KỀ\n{canon_block}\n\n"
         f"---\n\n"
@@ -748,6 +795,7 @@ def build_translation_prompt_parts(novel: NovelContext, raw_text: str, glossary_
         "user_prompt": user_prompt,
         "master_rules": master_rules,
         "canon_database": canon_text,
+        "pronoun_context": pronoun_ctx,
         "style_guide": style_ctx,
     }
 
@@ -860,11 +908,11 @@ async def translate_chapter(
                                 continue
                             chunk_text = "\n".join(chunk_lines)
                             if i == 0:
-                                chunk_note = "Đây là phần ĐẦU của chương. Hãy dịch kèm tiêu đề `# ...` nhưng TUYỆT ĐỐI KHÔNG xuất khối [CHAPTER_SUMMARY]."
+                                chunk_note = "Đây là phần ĐẦU của chương. Hãy dịch kèm tiêu đề `# ...` nhưng TUYỆT ĐỐI KHÔNG xuất khối [CHAPTER_SUMMARY] hay [PRONOUN_UPDATES]."
                             elif i < num_splits - 1:
-                                chunk_note = "Đây là phần GIỮA nối tiếp. CHỈ dịch nội dung tiếp nối, KHÔNG viết lại tiêu đề `# ...` và KHÔNG xuất [CHAPTER_SUMMARY]."
+                                chunk_note = "Đây là phần GIỮA nối tiếp. CHỈ dịch nội dung tiếp nối, KHÔNG viết lại tiêu đề `# ...` và KHÔNG xuất [CHAPTER_SUMMARY] hay [PRONOUN_UPDATES]."
                             else:
-                                chunk_note = "Đây là phần CUỐI của chương. KHÔNG viết lại tiêu đề `# ...`, chỉ dịch phần tiếp nối rồi xuất 1 khối [CHAPTER_SUMMARY]...[/CHAPTER_SUMMARY] ở cuối."
+                                chunk_note = "Đây là phần CUỐI của chương. KHÔNG viết lại tiêu đề `# ...`, chỉ dịch phần tiếp nối rồi xuất 1 khối [CHAPTER_SUMMARY]...[/CHAPTER_SUMMARY] và 1 khối [PRONOUN_UPDATES]...[/PRONOUN_UPDATES] ở cuối."
                             part_prompt = f"Dịch trích đoạn {i+1}/{num_splits} của chương {chapter_num} sang tiếng Việt.\n({chunk_note})\n\n{chunk_text}"
                             part_trans = await ai.generate(
                                 sys_prompt,
@@ -896,12 +944,16 @@ async def translate_chapter(
 
             translated = strip_leaked_meta_preface(translated)
 
-            # Bóc tách toàn bộ khối [CHAPTER_SUMMARY] (kể cả khi Smart Chunking lỡ sinh nhiều khối)
+            # Bóc tách toàn bộ khối [CHAPTER_SUMMARY] & [PRONOUN_UPDATES]
             summary_matches = re.findall(r'\[CHAPTER_SUMMARY\](.*?)\[/CHAPTER_SUMMARY\]', translated, re.DOTALL)
             summary_text = "\n".join(s.strip() for s in summary_matches if s.strip()).strip()
             if summary_matches:
                 translated = re.sub(r'---?\s*\[CHAPTER_SUMMARY\].*?\[/CHAPTER_SUMMARY\]', '', translated, flags=re.DOTALL).strip()
                 translated = re.sub(r'\[CHAPTER_SUMMARY\].*?\[/CHAPTER_SUMMARY\]', '', translated, flags=re.DOTALL).strip()
+
+            translated, pronoun_blob_outer = extract_and_strip_pronoun_updates(translated)
+            summary_text, pronoun_blob_inner = extract_and_strip_pronoun_updates(summary_text)
+            pronoun_blob = pronoun_blob_outer or pronoun_blob_inner
 
             # Hậu kiểm 2 chiều Raw ↔ Bản dịch & Auto-Fix các lỗi tránh_dịch_thành trước khi lưu
             translated, autofixed_glossary, lint_warnings = lint_and_autofix_translation(
@@ -924,7 +976,7 @@ async def translate_chapter(
                 if out_path.exists():
                     ts = datetime.now().strftime("%H%M%S")
                     out_path = retrans_dir / f"{out_path.stem}_{ts}.md"
-                out_path.write_text(translated, encoding="utf-8")
+                atomic_write_text(out_path, translated, encoding="utf-8")
                 return (True, chapter_num, out_path, f"🧪 Dịch lại an toàn -> retranslated/{out_path.name} ({len(translated)} ký tự, không đụng Glossary{lint_suffix})")
 
             # Tự động lưu tên gốc Nhật (Kanji/Katakana) từ [NEW_ENTITIES], cập nhật thẻ in-place từ [ENTITY_UPDATE] & trạng thái
@@ -932,7 +984,7 @@ async def translate_chapter(
                 from tools.src.services.snapshot_history import SnapshotHistory
                 g_files = {
                     name: novel.glossary_dir / name
-                    for name in ("terms.md", "characters.md", "factions_orgs.md", "events.md", "ENTITY_INDEX.md")
+                    for name in ("terms.md", "characters.md", "factions_orgs.md", "events.md", "ENTITY_INDEX.md", "pronouns.md")
                 }
                 g_hist = SnapshotHistory(novel.glossary_dir / ".history")
                 g_snap = g_hist.capture(f"Dịch Tập {chapter_num}", g_files)
@@ -942,20 +994,33 @@ async def translate_chapter(
                     entry = f"\n\n### Tập {chapter_num}:\n{clean_summary}\n"
                     try:
                         with _glossary_write_lock:
-                            with open(events_file, "a", encoding="utf-8") as f:
-                                f.write(entry)
+                            existing_ev = events_file.read_text(encoding="utf-8") if events_file.exists() else ""
+                            atomic_write_text(events_file, existing_ev + entry, encoding="utf-8")
                     except Exception:
                         pass
                 register_new_entities_from_summary(novel, summary_text, source_label=f"Tập {chapter_num}")
                 apply_entity_updates_from_summary(novel, summary_text, source_label=f"Tập {chapter_num}")
                 auto_update_character_status(novel, chapter_num, summary_text or translated)
+                if pronoun_blob:
+                    parsed_pronouns = parse_complete_json_object(pronoun_blob, required_keys=("character_pairs",))
+                    if parsed_pronouns is not None:
+                        from tools.src.services.pronoun_memory import update_pronouns_from_chapter
+                        p_res = update_pronouns_from_chapter(novel, chapter_num, parsed_pronouns)
+                        if p_res.get("lock_violations") or p_res.get("sudden_changes"):
+                            log_payload["pronoun_audit"] = {
+                                "lock_violations": p_res.get("lock_violations", []),
+                                "sudden_changes": p_res.get("sudden_changes", []),
+                            }
+                            write_novel_prompt_log(novel, chapter_num, log_payload)
+                            p_warns = p_res.get("lock_violations", []) + p_res.get("sudden_changes", [])
+                            lint_suffix += " | " + "; ".join(p_warns[:2])
                 g_hist.discard_if_unchanged(g_snap, g_files)
             except Exception as g_err:
                 print(f"⚠️ Lỗi cập nhật Glossary sau dịch Tập {chapter_num}: {g_err}")
 
             # Lưu file dịch chuẩn markdown với slug tiếng Việt
             out_path = novel.translated_dir / out_name
-            out_path.write_text(translated, encoding="utf-8")
+            atomic_write_text(out_path, translated, encoding="utf-8")
 
             # Dọn dẹp file .txt cũ nếu có
             old_raw_txt = novel.translated_dir / f"chuong_{chapter_num}_raw.txt"

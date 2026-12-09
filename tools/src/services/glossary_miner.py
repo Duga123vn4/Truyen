@@ -12,6 +12,7 @@ from rich.console import Console
 
 from tools.src.core.novel_context import NovelContext
 from tools.src.core.ai_client import AIClient
+from tools.src.core.safe_io import atomic_write_text
 from tools.src.services.reorganize_glossary import is_noise_term, rebuild_entity_index
 
 console = Console()
@@ -160,18 +161,19 @@ def auto_sync_glossary_from_translated(novel: NovelContext) -> int:
                     "chapters": sorted(term_chapters.get(c_name.lower(), set())),
                 })
         staging_file.parent.mkdir(parents=True, exist_ok=True)
-        staging_file.write_text(
+        atomic_write_text(
+            staging_file,
             json.dumps(existing_staging_items + new_staging, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
     else:
         if new_terms_cards:
             updated_terms = existing_terms_text.rstrip() + "\n\n" + "\n".join(new_terms_cards)
-            terms_file.write_text(updated_terms, encoding="utf-8")
+            atomic_write_text(terms_file, updated_terms, encoding="utf-8")
 
         if new_factions_cards:
             updated_factions = existing_factions_text.rstrip() + "\n\n" + "\n".join(new_factions_cards)
-            factions_file.write_text(updated_factions, encoding="utf-8")
+            atomic_write_text(factions_file, updated_factions, encoding="utf-8")
 
     if added_count > 0 and not has_raw_files:
         rebuild_entity_index(novel.folder)

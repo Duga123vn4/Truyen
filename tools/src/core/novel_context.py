@@ -115,7 +115,7 @@ class NovelContext:
         # Nạp thêm bất kỳ file .md nào khác trong glossary nếu chưa có
         loaded_names = {item[1] for item in canon_order}
         for f in sorted(self.glossary_dir.glob("*.md")):
-            if f.name not in loaded_names and not f.name.startswith("GLOSSARY_AUDIT"):
+            if f.name not in loaded_names and f.name.lower() != "pronouns.md" and not f.name.startswith("GLOSSARY_AUDIT"):
                 txt = f.read_text(encoding="utf-8").strip()
                 if txt:
                     full_parts.append(f"=== {f.stem.upper().replace('_', ' ')} ===\n{txt}")

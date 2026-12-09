@@ -1796,6 +1796,281 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             ok_hira, _ = _is_valid_jp_match("これ", "これは何ですか。")
             self.assertFalse(ok_hira)
 
+    def test_safe_io_lock_atomic_and_truncated_json_guard(self):
+        from tools.src.core import safe_io
+        from tools.src.services import snapshot_history
+        from tools.src.services.glossary_scanner import _parse_backfill_json
+
+        self.assertIs(safe_io.glossary_write_lock, snapshot_history.glossary_write_lock)
+        # RLock nested acquisition must not deadlock
+        with safe_io.glossary_write_lock:
+            with safe_io.glossary_write_lock:
+                acquired_nested = True
+        self.assertTrue(acquired_nested)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "nested" / "sample.md"
+            safe_io.atomic_write_text(target, "hello safe io\n")
+            self.assertEqual(target.read_text(encoding="utf-8"), "hello safe io\n")
+            leftover_tmps = [p for p in target.parent.iterdir() if p.name.endswith(".tmp")]
+            self.assertEqual(leftover_tmps, [])
+
+        # parse_complete_json_object: wrapped prose + fence works, truncated root does NOT swallow child
+        wrapped = 'Dưới đây là kết quả:\n```json\n{"character_pairs": [{"speaker": "A", "listener": "B"}]}\n```\nGhi chú thêm.'
+        parsed = safe_io.parse_complete_json_object(wrapped, required_keys=("character_pairs",))
+        self.assertIsNotNone(parsed)
+        self.assertEqual(len(parsed["character_pairs"]), 1)
+
+        truncated_pronoun = '{"character_pairs": [{"speaker": "A", "listener": "B", "speaker_self": "tôi"}'
+        self.assertIsNone(safe_io.parse_complete_json_object(truncated_pronoun, required_keys=("character_pairs",)))
+
+        # _parse_backfill_json: truncated root {"SKILL-001": {"tên_gốc": ...}} must NOT swallow child {"tên_gốc": ...}
+        truncated_backfill = '{"SKILL-001": {"tên_gốc": "魔法", "mô_tả": "Phép"}, "SKILL-002": {"tên_gốc": "剣'
+        bf = _parse_backfill_json(truncated_backfill)
+        self.assertIn("SKILL-001", bf)
+        self.assertNotIn("tên_gốc", bf)
+
+    def test_pronouns_md_roundtrip_and_repo_exclusions(self):
+        from tools.src.services.pronoun_memory import (
+            PairBlock,
+            PronounRecord,
+            parse_pronouns_md,
+            render_pronouns_md,
+        )
+        from tools.src.services.glossary_scanner import _iter_glossary_files
+        from tools.src.services.reorganize_glossary import rebuild_entity_index
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text("# Characters\n\n## [CHAR-001] Ametsu (アメツ)\n- **tên_chuẩn:** Ametsu\n- **tên_gốc:** アメツ\n", encoding="utf-8")
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "events.md").write_text("# Events\n", encoding="utf-8")
+
+            pairs = [
+                PairBlock(
+                    char_a="Ametsu",
+                    char_b="Tilmi",
+                    locked=True,
+                    status="đã_duyệt",
+                    updated_at="Tập 6",
+                    relationship="Ân nhân | chủ tớ",
+                    notes="Khi ở riêng\nxưng tôi - tiểu thư",
+                    records=[
+                        PronounRecord(6, "manual", "Ametsu", "Tilmi", "tôi", "tiểu thư|ngài", "", "kính trọng\nnhẹ nhàng"),
+                    ],
+                )
+            ]
+            md_text = render_pronouns_md(pairs)
+            (gdir / "pronouns.md").write_text(md_text, encoding="utf-8")
+
+            parsed = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            self.assertEqual(len(parsed), 1)
+            self.assertTrue(parsed[0].locked)
+            self.assertEqual(parsed[0].status, "đã_duyệt")
+            self.assertIn("Khi ở riêng xưng tôi - tiểu thư", parsed[0].notes)
+            self.assertEqual(parsed[0].records[0].source, "manual")
+            self.assertEqual(parsed[0].records[0].speaker_to_listener, "tiểu thư/ngài")
+            # 8 columns check
+            table_rows = [ln for ln in md_text.splitlines() if ln.startswith("| 6 |")]
+            self.assertEqual(len(table_rows), 1)
+            self.assertEqual(table_rows[0].count("|"), 9)
+
+            novel = srv_mod.NovelContext(root)
+            full_canon = novel.get_full_canon_text()
+            self.assertNotIn("Ametsu ↔ Tilmi", full_canon)
+            self.assertNotIn("Khi ở riêng xưng tôi - tiểu thư", full_canon)
+            self.assertNotIn("pronouns.md", _iter_glossary_files(gdir))
+            self.assertIn("pronouns.md", srv_mod.GLOSSARY_NON_ENTITY_FILES)
+            rebuild_entity_index(root)
+            self.assertNotIn("pronouns.md", (gdir / "ENTITY_INDEX.md").read_text(encoding="utf-8"))
+            _, hist_files = srv_mod._glossary_history(novel)
+            self.assertIn("pronouns.md", hist_files)
+
+    def test_pronoun_keyframe_out_of_order_lock_relevance_and_canonicalize(self):
+        from tools.src.services.pronoun_memory import (
+            NameResolver,
+            PairBlock,
+            PronounRecord,
+            canonicalize_pronouns_file,
+            collect_directions,
+            format_pronoun_context,
+            parse_pronouns_md,
+            render_pronouns_md,
+            update_pronouns_from_chapter,
+        )
+        from tools.src.services.glossary_scanner import dedupe_glossary
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text(
+                "# Characters\n\n"
+                "## [CHAR-001] Ametsu (アメツ)\n"
+                "- **tên_chuẩn:** Ametsu\n"
+                "- **tên_gốc:** アメツ\n"
+                "- **bí_danh:** tôi, Ám Tư, BíChung\n"
+                "- **vai_trò:** Nhân vật chính\n\n"
+                "## [CHAR-002] Tilmi Rigrutt (ティルミ)\n"
+                "- **tên_chuẩn:** Tilmi Rigrutt\n"
+                "- **tên_gốc:** ティルミ\n"
+                "- **bí_danh:** Tilmi, BíChung\n\n"
+                "## [CHAR-003] Gadiva Claville (ガディバ)\n"
+                "- **tên_chuẩn:** Gadiva Claville\n"
+                "- **tên_gốc:** ガディバ\n",
+                encoding="utf-8",
+            )
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            novel = srv_mod.NovelContext(root)
+
+            resolver = NameResolver(gdir / "characters.md")
+            self.assertEqual(resolver.resolve("Ám Tư"), "Ametsu")
+            self.assertEqual(resolver.resolve("BíChung"), "BíChung")  # ambiguous alias ignored
+            self.assertTrue(resolver.get_entry("Ametsu").is_narrator)
+
+            # Out-of-order: Tập 8 before Tập 6 with same pronouns -> compresses to 1 row at Tập 6, cập_nhật: Tập 8
+            r8 = update_pronouns_from_chapter(
+                novel, 8,
+                {"character_pairs": [{"speaker": "Ametsu", "listener": "Tilmi", "speaker_self": "ta", "speaker_to_listener": "cô"}]},
+                resolver=resolver,
+            )
+            self.assertEqual(r8["sudden_changes"], [])
+            r6 = update_pronouns_from_chapter(
+                novel, 6,
+                {"character_pairs": [{"speaker": "Ám Tư", "listener": "Tilmi Rigrutt", "speaker_self": "ta", "speaker_to_listener": "cô"}]},
+                resolver=resolver,
+            )
+            self.assertEqual(r6["sudden_changes"], [])
+            pairs_after = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            self.assertEqual(len(pairs_after), 1)
+            self.assertEqual(len(pairs_after[0].records), 1)
+            self.assertEqual(pairs_after[0].records[0].chapter, 6)
+            self.assertEqual(pairs_after[0].updated_at, "Tập 8")
+
+            # Proper name leaked into speaker_self is stripped
+            r7_bad = update_pronouns_from_chapter(
+                novel, 7,
+                {"character_pairs": [{"speaker": "Ametsu", "listener": "Tilmi", "speaker_self": "Ametsu", "speaker_to_listener": "Tilmi", "temporary_address": "ngốc"}]},
+                resolver=resolver,
+            )
+            self.assertEqual(r7_bad["sudden_changes"], [])
+
+            # Tập 9 changes ta/cô -> tôi/cô -> adds 2nd row & triggers sudden_changes + chờ_duyệt
+            r9 = update_pronouns_from_chapter(
+                novel, 9,
+                {"character_pairs": [{"speaker": "Ametsu", "listener": "Tilmi", "speaker_self": "tôi", "speaker_to_listener": "cô"}]},
+                resolver=resolver,
+            )
+            self.assertEqual(len(r9["sudden_changes"]), 1)
+            pairs_9 = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            self.assertEqual(len(pairs_9[0].records), 2)
+            self.assertEqual(pairs_9[0].status, "chờ_duyệt")
+
+            # Future leak guard: before_chapter=7 must see ta/cô, not Tập 9 tôi/cô
+            dirs_ep7 = collect_directions(pairs_9, resolver, before_chapter=7)
+            self.assertEqual(dirs_ep7[0]["speaker_self"], "ta")
+
+            # Locked pair + relevance ranking: match_count=2 unlocked beats locked with match_count=1, match_count=0 dropped
+            pairs_9.append(PairBlock(
+                char_a="Tilmi Rigrutt",
+                char_b="Gadiva Claville",
+                locked=True,
+                status="đã_duyệt",
+                updated_at="Tập 5",
+                notes="Giữ khoảng cách quý tộc",
+                records=[PronounRecord(5, "manual", "Tilmi Rigrutt", "Gadiva Claville", "tôi", "ngài")],
+            ))
+            pairs_9.append(PairBlock(
+                char_a="Gadiva Claville",
+                char_b="Nhân Vật Khác",
+                locked=False,
+                records=[PronounRecord(5, "ai", "Gadiva Claville", "Nhân Vật Khác", "ta", "ngươi")],
+            ))
+            (gdir / "pronouns.md").write_text(render_pronouns_md(pairs_9), encoding="utf-8")
+
+            lock_res = update_pronouns_from_chapter(
+                novel, 10,
+                {"character_pairs": [{"speaker": "Tilmi Rigrutt", "listener": "Gadiva Claville", "speaker_self": "mình", "speaker_to_listener": "ông"}]},
+                resolver=resolver,
+            )
+            self.assertEqual(len(lock_res["lock_violations"]), 1)
+            # Locked pair must NOT be overwritten
+            pairs_locked_chk = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            locked_pair = [p for p in pairs_locked_chk if "Gadiva" in p.char_a or "Gadiva" in p.char_b][0]
+            self.assertEqual(len(locked_pair.records), 1)
+
+            # raw_text mentions アメツ and ティルミ -> Ametsu↔Tilmi match_count=2, Tilmi↔Gadiva match_count=1, Gadiva↔Khác match_count=0
+            ctx = format_pronoun_context(novel, "アメツはティルミに微笑んだ。", chapter_num=10)
+            self.assertIn("Ametsu ↔ Tilmi Rigrutt", ctx)
+            self.assertIn("Tilmi Rigrutt ↔ Gadiva Claville", ctx)
+            self.assertIn("Ghi chú hoàn cảnh: Giữ khoảng cách quý tộc", ctx)
+            self.assertNotIn("Nhân Vật Khác", ctx)
+            self.assertLess(ctx.index("Ametsu ↔ Tilmi Rigrutt"), ctx.index("Tilmi Rigrutt ↔ Gadiva Claville"))
+
+            # canonicalize_pronouns_file + dedupe_glossary without deadlock
+            (gdir / "pronouns.md").write_text(
+                render_pronouns_md([
+                    PairBlock("Ám Tư", "Tilmi", records=[PronounRecord(1, "ai", "Ám Tư", "Tilmi", "tôi", "cô")]),
+                    PairBlock("Ametsu", "Tilmi Rigrutt", records=[PronounRecord(2, "ai", "Ametsu", "Tilmi Rigrutt", "ta", "cô")]),
+                ]),
+                encoding="utf-8",
+            )
+            dedupe_res = dedupe_glossary(novel, log_changelog=False)
+            self.assertTrue(dedupe_res["success"])
+            merged_canon = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            self.assertEqual(len(merged_canon), 1)
+            self.assertEqual(canonicalize_pronouns_file(novel), 0)
+
+    def test_extract_and_strip_pronoun_updates_all_positions_and_audit(self):
+        from tools.src.services.translator import (
+            audit_translated_chapter,
+            extract_and_strip_pronoun_updates,
+        )
+        from tools.src.services.canon_audit import audit_novel_chapters
+
+        payload = '```json\n{"character_pairs": [{"speaker": "A", "listener": "B", "speaker_self": "tôi", "speaker_to_listener": "cậu"}]}\n```'
+
+        # 1. Closed outside [CHAPTER_SUMMARY]
+        t1 = f"# Chương 1\nNội dung.\n\n---\n[PRONOUN_UPDATES]\n{payload}\n[/PRONOUN_UPDATES]\n"
+        c1, b1 = extract_and_strip_pronoun_updates(t1)
+        self.assertEqual(c1, "# Chương 1\nNội dung.")
+        self.assertIn("character_pairs", b1)
+
+        # 2. Unclosed at end of translated
+        t2 = f"# Chương 2\nNội dung.\n[PRONOUN_UPDATES]\n{payload}"
+        c2, b2 = extract_and_strip_pronoun_updates(t2)
+        self.assertEqual(c2, "# Chương 2\nNội dung.")
+        self.assertIn("character_pairs", b2)
+
+        # 3. Closed inside summary_text
+        s3 = f"- Sự kiện 1\n[PRONOUN_UPDATES]\n{payload}\n[/PRONOUN_UPDATES]"
+        cs3, bs3 = extract_and_strip_pronoun_updates(s3)
+        self.assertEqual(cs3, "- Sự kiện 1")
+        self.assertIn("character_pairs", bs3)
+
+        # 4. Unclosed at end of summary_text
+        s4 = f"- Sự kiện 2\n[PRONOUN_UPDATES]\n{payload}"
+        cs4, bs4 = extract_and_strip_pronoun_updates(s4)
+        self.assertEqual(cs4, "- Sự kiện 2")
+        self.assertIn("character_pairs", bs4)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "glossary").mkdir()
+            (root / "translated").mkdir()
+            novel = srv_mod.NovelContext(root)
+            leaked = "# Chương 1\nVăn bản.\n[PRONOUN_UPDATES]\n{}\n[/PRONOUN_UPDATES]"
+            a_chap = audit_translated_chapter(novel, leaked)
+            self.assertFalse(a_chap["ok"])
+            self.assertTrue(any("[PRONOUN_UPDATES]" in w for w in a_chap["warnings"]))
+
+            (root / "translated" / "chuong_1.md").write_text(leaked, encoding="utf-8")
+            a_novel = audit_novel_chapters(novel)
+            self.assertTrue(any("[PRONOUN_UPDATES]" in str(it) for it in a_novel["issues"]))
+
 
 if __name__ == "__main__":
     unittest.main()
