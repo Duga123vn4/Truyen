@@ -46,7 +46,7 @@ Bạn là Chuyên gia Dịch thuật Light Novel tiếng Nhật sang tiếng Vi�
   - SKILL/ITEM/MONSTER/PLACE/FACTION/TERM | Tên Việt = Tên gốc | Mô tả ngắn
 - [ENTITY_UPDATE]
   - Tên Việt | tên_mục: giá trị mới | tên_mục: giá trị mới
-- [TỬ TRẬN] Tên nhân vật
+- [CHẾT] Tên nhân vật
 [/CHAPTER_SUMMARY]
 ```
 
@@ -60,7 +60,7 @@ Bạn là Chuyên gia Dịch thuật Light Novel tiếng Nhật sang tiếng Vi�
 - **Khóa danh sách nhãn `[NEW_ENTITIES]`:** Chỉ được phép sử dụng đúng 8 nhãn chuẩn `CHAR`, `FACTION`, `ORG`, `SKILL`, `ITEM`, `MONSTER`, `PLACE`, `TERM`. Tuyệt đối không tự tạo nhãn mới (như `MAGIC`, `WEAPON`, `TITLE`, `RACE`).
   - **Phân loại ưu tiên:** `PLACE` (địa danh, quốc gia, trường học, công trình), `FACTION`/`ORG` (tổ chức, gia tộc, phe phái, hội nhóm), `SKILL` (kỹ năng, ma pháp), `ITEM` (vật phẩm, trang bị), `MONSTER` (ma thú, quái vật), `CHAR` (nhân vật); **chỉ dùng `TERM`** cho khái niệm, hệ thống hoặc danh hiệu trừu tượng không thuộc các nhóm trên (không đưa danh từ chung chưa có tên riêng vào `[NEW_ENTITIES]`).
 - `[ENTITY_UPDATE]`: Chỉ ghi khi nhân vật/thực thể **ĐÃ CÓ** phát sinh thay đổi đáng lưu xuyên suốt nhiều tập (xác định được `xưng_hô` mới thay cho "Chưa rõ", đổi `trạng_thái`, `vai_trò`, hoặc cột mốc mới như `lv`, `thiên_chức`, `quan_hệ`, `danh_hiệu`...). Nếu không có thay đổi mới, bỏ qua dòng này.
-- `[TỬ TRẬN]`: Chỉ ghi khi có nhân vật chính thức chết/hy sinh trong chương.
+- `[CHẾT]`: Chỉ ghi khi có nhân vật chính thức chết trong chương (không ghi nếu chỉ là suy đoán, tin đồn hoặc suýt chết; bỏ qua dòng này nếu không có).
 
 4. **Khối cập nhật xưng hô tùy chọn (ngay sau `[/CHAPTER_SUMMARY]`):** Nếu chương có hội thoại giữa các nhân vật cụ thể, xuất thêm 1 khối JSON gọn sau `[/CHAPTER_SUMMARY]` (nếu không có hội thoại, xuất `{"character_pairs": []}` hoặc bỏ qua):
 

@@ -91,6 +91,60 @@ class CoreUnitTests(unittest.TestCase):
             tr_mod.auto_update_character_status(DummyNovel(), 10, "Yuuto suýt bị giết bởi ác ma.")
             self.assertNotIn("ĐÃ CHẾT", cf.read_text(encoding="utf-8"))
 
+    def test_death_tag_only_and_card_boundary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "glossary").mkdir()
+            cf = p / "glossary" / "characters.md"
+            initial_chars = (
+                "## [CHAR-001] Gadiba Clabill\n"
+                "- **tên_chuẩn:** Gadiba Clabill\n"
+                "- **tên_gốc:** ガディバ・クラビル\n"
+                "- **trạng_thái_nhân_vật:** CÒN SỐNG\n\n"
+                "## [CHAR-002] Ametsu\n"
+                "- **tên_chuẩn:** Ametsu\n"
+                "- **tên_gốc:** アメツ\n"
+                "- **trạng_thái_nhân_vật:** CÒN SỐNG\n"
+            )
+            cf.write_text(initial_chars, encoding="utf-8")
+
+            class DummyNovel:
+                folder = p
+                glossary_dir = p / "glossary"
+
+            # 1. Câu suy đoán đa nhân vật không có thẻ -> không đánh dấu ai chết
+            tr_mod.auto_update_character_status(
+                DummyNovel(),
+                5,
+                "Gadiba Clabill cho rằng Ametsu có lẽ đã chết sau khi thất bại.",
+            )
+            self.assertNotIn("ĐÃ CHẾT", cf.read_text(encoding="utf-8"))
+
+            # 3. Thẻ [CHẾT] Không có -> không đánh dấu ai chết
+            tr_mod.auto_update_character_status(DummyNovel(), 5, "- [CHẾT] Không có")
+            self.assertNotIn("ĐÃ CHẾT", cf.read_text(encoding="utf-8"))
+
+            # 2. Thẻ tường minh - [CHẾT] Ametsu -> chỉ cập nhật CHAR-002
+            tr_mod.auto_update_character_status(DummyNovel(), 5, "- [CHẾT] Ametsu")
+            updated = cf.read_text(encoding="utf-8")
+            char1_blk, char2_blk = updated.split("## [CHAR-002]")
+            self.assertIn("CÒN SỐNG", char1_blk)
+            self.assertNotIn("ĐÃ CHẾT", char1_blk)
+            self.assertIn("✝️ ĐÃ CHẾT (Tập 5)", char2_blk)
+
+            # 4. CHAR-001 thiếu dòng trạng_thái_nhân_vật + [CHẾT] Char1 -> không tràn sang CHAR-002
+            cf.write_text(
+                "## [CHAR-001] Char1\n"
+                "- **tên_chuẩn:** Char1\n\n"
+                "## [CHAR-002] Char2\n"
+                "- **tên_chuẩn:** Char2\n"
+                "- **trạng_thái_nhân_vật:** CÒN SỐNG\n",
+                encoding="utf-8",
+            )
+            tr_mod.auto_update_character_status(DummyNovel(), 8, "- [CHẾT] Char1")
+            after_boundary = cf.read_text(encoding="utf-8")
+            self.assertNotIn("ĐÃ CHẾT", after_boundary)
+
     def test_canon_audit_detects_issues(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)

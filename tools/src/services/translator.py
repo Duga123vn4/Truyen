@@ -26,55 +26,81 @@ from tools.src.services.snapshot_history import glossary_write_lock as _glossary
 
 console = Console()
 
+_DEATH_TAG_RE = re.compile(r'\[(?:chết|tử\s*trận)\]\s*:?\s*(.+)$', re.IGNORECASE)
+_DEATH_EMPTY_VALUES = {"không", "không có", "none", "n/a", "chưa có", "tên nhân vật", "rỗng"}
+
+
 def auto_update_character_status(novel: NovelContext, chapter_num: int, text: str):
-    """Quét nội dung tóm tắt/bản dịch để phát hiện sự kiện hy sinh/tử trận và tự động cập nhật characters.md."""
+    """Chỉ cập nhật trạng thái chết trong characters.md khi AI xuất thẻ tường minh [CHẾT] (hoặc [TỬ TRẬN])."""
     chars_file = novel.glossary_dir / "characters.md"
-    if not chars_file.exists():
+    if not text or not chars_file.exists():
         return
 
-    death_keywords = ["tử trận", "hy sinh", "hi sinh", "bị tiêu diệt", "tử vong", "qua đời", "đã chết", "bị giết"]
-    negation_keywords = ["suýt", "không chết", "chưa chết", "thoát chết", "chẳng chết"]
+    dead_names_raw: List[str] = []
+    for line in text.splitlines():
+        m_tag = _DEATH_TAG_RE.search(line.strip())
+        if not m_tag:
+            continue
+        payload = m_tag.group(1).strip()
+        for part in re.split(r'[,;、/]+', payload):
+            cleaned = re.sub(r'^[\s\-•*]+', '', part).strip().strip('『』「」"').strip()
+            if not cleaned or cleaned.lower() in _DEATH_EMPTY_VALUES:
+                continue
+            dead_names_raw.append(cleaned)
 
-    text_lower = text.lower()
-    has_explicit_tag = "[tử trận]" in text_lower
-    if not has_explicit_tag and not any(k in text_lower for k in death_keywords):
+    if not dead_names_raw:
         return
 
     with _glossary_write_lock:
         content = chars_file.read_text(encoding="utf-8")
-        char_blocks = re.findall(r'##\s*\[(CHAR-\d+)\]\s*([^\n]+)', content)
-        updated = False
+        from tools.src.services.pronoun_memory import NameResolver
+        resolver = NameResolver(content)
 
-        for cid, name_header in char_blocks:
-            name_clean = re.sub(r'\(.*?\)', '', name_header).strip().strip('『』')
-            if len(name_clean) < 2:
+        canonical_by_low: Dict[str, str] = {
+            e.canonical.lower(): e.canonical for e in resolver.entries if e.canonical
+        }
+        target_canonicals = set()
+        for raw_name in dead_names_raw:
+            cand = resolver.resolve(raw_name)
+            if cand.lower() not in canonical_by_low:
+                base_name = re.sub(r'\s*[\(（][^)）]*[\)）]\s*$', '', raw_name).strip()
+                if base_name and base_name != raw_name:
+                    cand = resolver.resolve(base_name)
+            if cand.lower() in canonical_by_low:
+                target_canonicals.add(cand.lower())
+
+        if not target_canonicals:
+            return
+
+        blocks = re.split(r'(?=^##\s*\[)', content, flags=re.M)
+        updated = False
+        for i, blk in enumerate(blocks):
+            m_hdr = re.match(r'^##\s*\[(CHAR-\d+)\]\s*([^\n]+)', blk)
+            if not m_hdr:
+                continue
+            m_canon = re.search(r'^-\s*\*\*tên_chuẩn:\*\*\s*([^\n]+)', blk, flags=re.M)
+            if m_canon:
+                card_canon = m_canon.group(1).strip().strip('『』')
+            else:
+                card_canon = re.sub(r'\(.*?\)', '', m_hdr.group(2)).strip().strip('『』')
+
+            if card_canon.lower() not in target_canonicals:
                 continue
 
-            name_lower = name_clean.lower()
-            if name_lower in text_lower:
-                for l in text_lower.splitlines():
-                    is_explicit_death = "[tử trận]" in l and name_lower in l
-                    is_keyword_death = (
-                        not has_explicit_tag
-                        and name_lower in l
-                        and any(k in l for k in death_keywords)
-                        and not any(neg in l for neg in negation_keywords)
-                    )
-                    if is_explicit_death or is_keyword_death:
-                        pattern = rf'(##\s*\[{cid}\].*?-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)([^\n]+)'
-                        m_status = re.search(pattern, content, re.DOTALL)
-                        if m_status and "ĐÃ CHẾT" not in m_status.group(2).upper():
-                            new_status = f"✝️ ĐÃ CHẾT (Hy sinh ở Tập {chapter_num})"
-                            content = re.sub(
-                                rf'(##\s*\[{cid}\][^\n]*\n.*?-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)[^\n]+',
-                                rf'\g<1>{new_status}',
-                                content,
-                                flags=re.DOTALL
-                            )
-                            updated = True
+            m_status = re.search(r'(^-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)([^\n]+)', blk, flags=re.M)
+            if m_status and "ĐÃ CHẾT" not in m_status.group(2).upper():
+                new_status = f"✝️ ĐÃ CHẾT (Tập {chapter_num})"
+                blocks[i] = re.sub(
+                    r'(^-\s*\*\*trạng_thái_nhân_vật:\*\*\s*)[^\n]+',
+                    rf'\g<1>{new_status}',
+                    blk,
+                    count=1,
+                    flags=re.M,
+                )
+                updated = True
 
         if updated:
-            atomic_write_text(chars_file, content, encoding="utf-8")
+            atomic_write_text(chars_file, "".join(blocks), encoding="utf-8")
             from tools.src.services.reorganize_glossary import rebuild_entity_index
             rebuild_entity_index(novel.folder)
 
@@ -110,7 +136,7 @@ def _collect_tagged_block_items(summary_text: str, tag: str) -> List[str]:
             continue
         if in_block:
             # Thoát khối nếu gặp một tag khác hoặc gạch đầu dòng cấp 1 (không thụt lề) không có dấu `=`/`|`
-            if re.search(r'\[(?:new_entities|entity_update|tử trận)\]', stripped, re.IGNORECASE):
+            if re.search(r'\[(?:new_entities|entity_update|chết|tử\s*trận)\]', stripped, re.IGNORECASE):
                 in_block = False
                 continue
             is_indented = len(line) > len(line.lstrip())
