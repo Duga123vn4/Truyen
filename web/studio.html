@@ -224,6 +224,7 @@
     html.dark .glossary-modal-id-pill { background-color: rgba(59, 130, 246, 0.15) !important; border-color: rgba(59, 130, 246, 0.4) !important; color: #60A5FA !important; }
     html.dark .glossary-modal-btn-secondary { background-color: #16181D !important; border-color: #23262E !important; color: #D1D5DB !important; }
     html.dark .glossary-modal-btn-secondary:hover { background-color: #1E2128 !important; color: #F3F4F6 !important; }
+    html.dark #glossary-modal-cat-select { background-color: #16181D !important; color: #F3F4F6 !important; border-color: #2E323C !important; }
     html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.15) !important; }
     html.dark .bg-rose-100 { background-color: rgba(244, 63, 94, 0.24) !important; }
     html.dark .border-rose-200 { border-color: rgba(244, 63, 94, 0.35) !important; }
@@ -5391,8 +5392,22 @@
         document.getElementById(vId)?.classList.toggle('hidden', glossaryModalIsEdit);
         document.getElementById(eId)?.classList.toggle('hidden', !glossaryModalIsEdit);
       };
-      document.getElementById('glossary-modal-cat-pill').classList.toggle('hidden', glossaryModalIsCreate);
-      document.getElementById('glossary-modal-cat-select').classList.toggle('hidden', !glossaryModalIsCreate);
+      const isEvtCard = String(item.tag || '').toUpperCase().startsWith('EVT-') || item.file === 'events.md';
+      const showCatSelect = glossaryModalIsCreate || (glossaryModalIsEdit && !isEvtCard);
+      document.getElementById('glossary-modal-cat-pill').classList.toggle('hidden', showCatSelect);
+      const catSel = document.getElementById('glossary-modal-cat-select');
+      if (catSel) {
+        catSel.classList.toggle('hidden', !showCatSelect);
+        const evtOpt = catSel.querySelector('option[value="EVT"]');
+        if (evtOpt) evtOpt.disabled = !glossaryModalIsCreate;
+        if (showCatSelect) {
+          let curPrefix = (glossaryDraft?.new_tag_prefix || String(item.tag || 'TERM').split('-')[0]).toUpperCase();
+          if (curPrefix === 'ORG') curPrefix = 'FACTION';
+          if (Array.from(catSel.options).some(o => o.value === curPrefix)) {
+            catSel.value = curPrefix;
+          }
+        }
+      }
       togglePair('glossary-view-name', 'edit-term-vi');
       togglePair('glossary-view-status', 'glossary-edit-status');
       togglePair('glossary-view-updated', 'glossary-edit-updated');
@@ -5495,8 +5510,12 @@
         PLACE: 'Địa danh',
         TERM: 'Thuật ngữ',
       };
-      glossaryDraft.tag = tagPrefix;
-      glossaryDraft.file = fileMap[tagPrefix] || 'terms.md';
+      if (glossaryModalIsCreate) {
+        glossaryDraft.tag = tagPrefix;
+        glossaryDraft.file = fileMap[tagPrefix] || 'terms.md';
+      } else {
+        glossaryDraft.new_tag_prefix = tagPrefix;
+      }
       glossaryDraft.category = catMap[tagPrefix] || 'Thuật ngữ';
       _renderGlossaryModal();
     }
@@ -5629,20 +5648,22 @@
       const tag = document.getElementById('edit-term-tag').value;
       const file = document.getElementById('edit-term-file').value;
       const old_name = document.getElementById('edit-term-old-name').value;
+      const isEvtCard = String(tag || '').toUpperCase().startsWith('EVT-') || file === 'events.md';
+      const new_tag_prefix = isEvtCard ? '' : (document.getElementById('glossary-modal-cat-select')?.value || '');
       const currentKeys = new Set(extra_attrs.filter(a => (a.origin || 'field') === 'field').map(a => a.key.trim().toLowerCase()));
       const removed_attr_keys = glossaryOriginalAttrKeys.filter(k => !currentKeys.has(k.trim().toLowerCase()));
 
       const res = await fetch('/api/glossary/term/update', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ tag, file, old_name, new_name, raw_name, forbidden, note, pronouns, entity_status, updated_at, extra_attrs, removed_attr_keys })
+        body: JSON.stringify({ tag, file, old_name, new_name, new_tag_prefix, raw_name, forbidden, note, pronouns, entity_status, updated_at, extra_attrs, removed_attr_keys })
       });
       const data = await res.json();
       if (data.success) {
         glossaryModalIsEdit = false;
         glossaryDraft = null;
         await loadGlossary();
-        openGlossaryDetailModal(tag, file, false);
+        openGlossaryDetailModal(data.new_tag || tag, data.new_file || file, false);
         _showGlossaryModalToast('Đã lưu thay đổi');
       } else {
         alert(data.error || 'Lỗi cập nhật thẻ');

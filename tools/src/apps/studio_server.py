@@ -1799,6 +1799,9 @@ async def update_glossary_term(request: web.Request) -> web.Response:
         updated_at = data.get("updated_at")
         extra_attrs = data.get("extra_attrs") if isinstance(data.get("extra_attrs"), list) else None
         removed_attr_keys = data.get("removed_attr_keys") if isinstance(data.get("removed_attr_keys"), list) else []
+        new_tag_prefix = str(data.get("new_tag_prefix") or "").strip().upper()
+        if new_tag_prefix == "ORG":
+            new_tag_prefix = "FACTION"
         target_name = data.get("file", "terms.md").strip()
         if not _is_safe_glossary_md(target_name) or target_name.lower() in GLOSSARY_NON_ENTITY_FILES:
             target_name = "terms.md"
@@ -1845,82 +1848,155 @@ async def update_glossary_term(request: web.Request) -> web.Response:
                 append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {new_name}")
                 return web.json_response({"success": True})
 
-        blk_pat = rf'(##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*)'
-        m = re.search(blk_pat, content)
-        if not m:
-            return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
-        g_hist.capture(f"Sửa [{tag}] {new_name}", g_files)
+        old_prefix = tag.split("-", 1)[0].strip().upper() if "-" in tag else ""
+        valid_prefixes = {"CHAR", "FACTION", "SKILL", "ITEM", "MONSTER", "PLACE", "TERM", "ANIMAL"}
+        is_reclassify = bool(
+            new_tag_prefix in valid_prefixes
+            and new_tag_prefix != old_prefix
+            and not tag.upper().startswith("EVT-")
+            and target_name != "events.md"
+        )
 
-        old_blk = m.group(1).rstrip()
-        raw_clean = raw_name.strip() if isinstance(raw_name, str) else ""
-        if target_name == "characters.md":
-            new_header = f"## [{tag}] {new_name}"
-        else:
-            raw_suffix = f" ({raw_clean})" if raw_clean else ""
-            new_header = f"## [{tag}] 『{new_name}』{raw_suffix}"
-
-        lines = old_blk.splitlines()
-        lines[0] = new_header
-        lines = [
-            ln for ln in lines
-            if not re.match(r'^-\s*\*\*trạng_thái:\*\*\s*(?:chưa_duyệt|chua_duyet|unreviewed)\s*$', ln.strip(), re.I)
-        ]
-        std_val = new_name if target_name == "characters.md" else f"『{new_name}』"
-        lines = _upsert_md_field(lines, "tên_chuẩn", std_val)
-        jp_key = "tên_gốc_jp" if (any("**tên_gốc_jp:**" in l.lower() for l in lines[1:]) or not any("**tên_gốc:**" in l.lower() for l in lines[1:])) else "tên_gốc"
-        lines = _upsert_md_field(lines, jp_key, raw_name)
-        lines = _upsert_md_field(lines, "tránh_dịch_thành", forbidden)
-        if entity_status is not None or updated_at is not None:
-            if target_name == "characters.md":
-                st = (entity_status or "").strip()
-                up = (updated_at or "").strip()
-                combined_st = f"{st} (Cập nhật {up})".strip() if (st and up) else (st or (f"(Cập nhật {up})" if up else ""))
-                lines = _upsert_md_field(lines, "trạng_thái_nhân_vật", combined_st)
-            else:
-                if entity_status is not None:
-                    lines = _upsert_md_field(lines, "trạng_thái", entity_status)
-                if updated_at is not None:
-                    lines = _upsert_md_field(lines, "cập_nhật_tại", updated_at)
-        if note is not None:
-            has_vaitro = any("**vai_trò:**" in l.lower() for l in lines[1:])
-            has_mota = any("**mô_tả:**" in l.lower() for l in lines[1:])
-            has_nonempty_mota = any(re.match(r'^-\s*\*\*mô_tả:\*\*\s*\S', l.strip(), re.I) for l in lines[1:])
-            has_thanphan = any("**thân_phận:**" in l.lower() for l in lines[1:])
-            if target_name == "characters.md" and has_vaitro:
-                note_key = "vai_trò"
-            elif has_thanphan and not has_nonempty_mota and not has_vaitro:
-                note_key = "thân_phận"
-            else:
-                note_key = "mô_tả"
-            if note.strip() or note_key in ("vai_trò", "thân_phận") or not has_mota:
-                lines = _upsert_md_field(lines, note_key, note)
-        if pronouns is not None:
-            r2_key = "xưng_hô_chi_tiết" if target_name == "characters.md" else ("cơ_cấu" if target_name == "factions_orgs.md" else "hiệu_ứng")
-            lines = _upsert_md_field(lines, r2_key, pronouns)
-        for rk in removed_attr_keys:
-            rk_clean = str(rk).strip()
-            if rk_clean and rk_clean.lower() not in GLOSSARY_CORE_KEYS:
-                lines = _upsert_md_field(lines, rk_clean, "")
-        if extra_attrs is not None:
-            for attr in extra_attrs:
-                ak = str(attr.get("key", "")).strip()
-                av = str(attr.get("value", "")).strip()
-                origin = str(attr.get("origin", "field")).strip()
-                if origin in ("section", "nested"):
-                    continue
-                if ak and ak.lower() not in GLOSSARY_CORE_KEYS:
-                    lines = _upsert_md_field(lines, ak, av)
-
-        new_blk = "\n".join(lines)
-        content = content.replace(old_blk, new_blk, 1)
         with _glossary_write_lock:
-            atomic_write_text(fpath, content, encoding="utf-8")
+            content = fpath.read_text(encoding="utf-8")
+            blk_pat = rf'(##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*)'
+            m = re.search(blk_pat, content)
+            if not m:
+                return web.json_response({"success": False, "error": f"Không tìm thấy thẻ [{tag}]"}, status=404)
+
+            if is_reclassify:
+                gdir = state.active_novel.glossary_dir
+                if new_tag_prefix == "CHAR":
+                    dest_name = "characters.md"
+                elif new_tag_prefix == "FACTION":
+                    dest_name = "factions_orgs.md"
+                elif new_tag_prefix == "PLACE":
+                    dest_name = "locations.md" if (gdir / "locations.md").exists() else "terms.md"
+                elif new_tag_prefix == "ANIMAL":
+                    dest_name = "animals.md" if (gdir / "animals.md").exists() else "terms.md"
+                else:
+                    dest_name = "terms.md"
+                dest_path = gdir / dest_name
+                g_hist.capture(f"Đổi loại [{tag}] → {new_tag_prefix}", g_files)
+                dest_txt = dest_path.read_text(encoding="utf-8") if dest_path.exists() else ""
+                nums = [int(n) for n in re.findall(rf'\[{re.escape(new_tag_prefix)}-(\d+)\]', dest_txt)]
+                active_tag = f"{new_tag_prefix}-{(max(nums) + 1) if nums else 1:03d}"
+            else:
+                dest_name = target_name
+                dest_path = fpath
+                active_tag = tag
+                g_hist.capture(f"Sửa [{tag}] {new_name}", g_files)
+
+            old_blk = m.group(1).rstrip()
+            clean_new_name = new_name.strip("『』").strip()
+            raw_clean = raw_name.strip() if isinstance(raw_name, str) else ""
+            if dest_name == "characters.md":
+                new_header = f"## [{active_tag}] {clean_new_name}"
+            else:
+                raw_suffix = f" ({raw_clean})" if raw_clean else ""
+                new_header = f"## [{active_tag}] 『{clean_new_name}』{raw_suffix}"
+
+            lines = old_blk.splitlines()
+            lines[0] = new_header
+            lines = [
+                ln for ln in lines
+                if not re.match(r'^-\s*\*\*trạng_thái:\*\*\s*(?:chưa_duyệt|chua_duyet|unreviewed)\s*$', ln.strip(), re.I)
+            ]
+
+            if is_reclassify:
+                if dest_name == "characters.md":
+                    has_vt = any("**vai_trò:**" in l.lower() for l in lines[1:])
+                    if not has_vt:
+                        lines = [
+                            re.sub(r'^-\s*\*\*mô_tả:\*\*', '- **vai_trò:**', l, flags=re.I)
+                            for l in lines
+                        ]
+                    if not any("**trạng_thái_nhân_vật:**" in l.lower() for l in lines[1:]):
+                        lines.append("- **trạng_thái_nhân_vật:** CÒN SỐNG")
+                else:
+                    has_mt = any("**mô_tả:**" in l.lower() for l in lines[1:])
+                    if not has_mt:
+                        lines = [
+                            re.sub(r'^-\s*\*\*vai_trò:\*\*', '- **mô_tả:**', l, flags=re.I)
+                            for l in lines
+                        ]
+
+            std_val = clean_new_name if dest_name == "characters.md" else f"『{clean_new_name}』"
+            lines = _upsert_md_field(lines, "tên_chuẩn", std_val)
+            jp_key = "tên_gốc_jp" if (any("**tên_gốc_jp:**" in l.lower() for l in lines[1:]) or not any("**tên_gốc:**" in l.lower() for l in lines[1:])) else "tên_gốc"
+            lines = _upsert_md_field(lines, jp_key, raw_name)
+            lines = _upsert_md_field(lines, "tránh_dịch_thành", forbidden)
+            if entity_status is not None or updated_at is not None:
+                if dest_name == "characters.md":
+                    st = (entity_status or "").strip()
+                    up = (updated_at or "").strip()
+                    combined_st = f"{st} (Cập nhật {up})".strip() if (st and up) else (st or (f"(Cập nhật {up})" if up else ""))
+                    lines = _upsert_md_field(lines, "trạng_thái_nhân_vật", combined_st)
+                else:
+                    if entity_status is not None:
+                        lines = _upsert_md_field(lines, "trạng_thái", entity_status)
+                    if updated_at is not None:
+                        lines = _upsert_md_field(lines, "cập_nhật_tại", updated_at)
+            if note is not None:
+                has_vaitro = any("**vai_trò:**" in l.lower() for l in lines[1:])
+                has_mota = any("**mô_tả:**" in l.lower() for l in lines[1:])
+                has_nonempty_mota = any(re.match(r'^-\s*\*\*mô_tả:\*\*\s*\S', l.strip(), re.I) for l in lines[1:])
+                has_thanphan = any("**thân_phận:**" in l.lower() for l in lines[1:])
+                if dest_name == "characters.md" and has_vaitro:
+                    note_key = "vai_trò"
+                elif has_thanphan and not has_nonempty_mota and not has_vaitro:
+                    note_key = "thân_phận"
+                else:
+                    note_key = "mô_tả"
+                if note.strip() or note_key in ("vai_trò", "thân_phận") or not has_mota:
+                    lines = _upsert_md_field(lines, note_key, note)
+            if pronouns is not None:
+                r2_key = "xưng_hô_chi_tiết" if dest_name == "characters.md" else ("cơ_cấu" if dest_name == "factions_orgs.md" else "hiệu_ứng")
+                lines = _upsert_md_field(lines, r2_key, pronouns)
+            for rk in removed_attr_keys:
+                rk_clean = str(rk).strip()
+                if rk_clean and rk_clean.lower() not in GLOSSARY_CORE_KEYS:
+                    lines = _upsert_md_field(lines, rk_clean, "")
+            if extra_attrs is not None:
+                for attr in extra_attrs:
+                    ak = str(attr.get("key", "")).strip()
+                    av = str(attr.get("value", "")).strip()
+                    origin = str(attr.get("origin", "field")).strip()
+                    if origin in ("section", "nested"):
+                        continue
+                    if ak and ak.lower() not in GLOSSARY_CORE_KEYS:
+                        lines = _upsert_md_field(lines, ak, av)
+
+            new_blk = "\n".join(lines).rstrip()
+            if dest_name == target_name:
+                content = content.replace(old_blk, new_blk, 1)
+                atomic_write_text(fpath, content, encoding="utf-8")
+            else:
+                src_cleaned, _ = re.subn(
+                    rf'\n*##\s*\[{re.escape(tag)}\][^\n]*(?:\n(?!##\s*\[).*)*\n*',
+                    "\n\n",
+                    content,
+                    count=1,
+                )
+                atomic_write_text(fpath, src_cleaned.strip() + "\n", encoding="utf-8")
+                default_hdrs = {
+                    "characters.md": "# 👥 DANH SÁCH NHÂN VẬT & MA TRẬN XƯNG HÔ",
+                    "factions_orgs.md": "# 🏰 PHE PHÁI & TỔ CHỨC (FACTIONS & ORGS)",
+                    "locations.md": "# 🗺️ ĐỊA DANH & THẾ GIỚI (LOCATIONS)",
+                    "terms.md": "# 📖 TỪ ĐIỂN THUẬT NGỮ & CANON DATABASE",
+                }
+                dest_base = dest_txt.rstrip() if dest_txt.strip() else f"{default_hdrs.get(dest_name, '# GLOSSARY')}\n*Bộ truyện: {state.active_novel.name}*"
+                atomic_write_text(dest_path, dest_base + "\n\n" + new_blk + "\n", encoding="utf-8")
 
         from tools.src.services.reorganize_glossary import rebuild_entity_index
         rebuild_entity_index(state.active_novel.folder)
+        if is_reclassify:
+            await state.log(f"🔄 Đã đổi loại [{tag}] → [{active_tag}] ({dest_name})", "success")
+            append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Đổi loại [{tag}] → [{active_tag}] {clean_new_name}")
+            return web.json_response({"success": True, "new_tag": active_tag, "new_file": dest_name, **g_hist.status()})
         await state.log(f"Đã cập nhật [{tag}]: {old_name} -> {new_name}", "success")
         append_glossary_changelog(state.active_novel.glossary_dir, "Sửa thủ công", "update", f"~ Sửa [{tag}] {old_name} -> {new_name}")
-        return web.json_response({"success": True})
+        return web.json_response({"success": True, **g_hist.status()})
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 

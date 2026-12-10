@@ -2561,6 +2561,92 @@ class StudioServerSecurityTests(AioHTTPTestCase):
                 srv_mod.state.is_task_running = orig_running
                 srv_mod.state.current_task = orig_task
 
+    async def test_reclassify_glossary_term_same_file_cross_file_and_char(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            gdir.mkdir()
+            (gdir / "characters.md").write_text("# Characters\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "terms.md").write_text(
+                "# Terms\n\n"
+                "## [TERM-008] 『Trường ma thuật』 (魔術学校)\n"
+                "- **tên_chuẩn:** 『Trường ma thuật』\n"
+                "- **tên_gốc:** 魔術学校\n"
+                "- **trạng_thái:** chưa_duyệt\n"
+                "- **mô_tả:** Ngôi trường Tilmi đang theo học\n",
+                encoding="utf-8",
+            )
+            novel = srv_mod.NovelContext(root)
+            orig_novel = srv_mod.state.active_novel
+            try:
+                srv_mod.state.active_novel = novel
+
+                # 1. TERM-008 -> PLACE (same file terms.md -> PLACE-001)
+                r1 = await self.client.post("/api/glossary/term/update", json={
+                    "tag": "TERM-008",
+                    "file": "terms.md",
+                    "old_name": "Trường ma thuật",
+                    "new_name": "Trường ma thuật",
+                    "new_tag_prefix": "PLACE",
+                    "raw_name": "魔術学校",
+                    "note": "Ngôi trường Tilmi đang theo học",
+                })
+                self.assertEqual(r1.status, 200)
+                d1 = await r1.json()
+                self.assertEqual(d1["new_tag"], "PLACE-001")
+                self.assertEqual(d1["new_file"], "terms.md")
+                terms_1 = (gdir / "terms.md").read_text(encoding="utf-8")
+                self.assertIn("[PLACE-001]", terms_1)
+                self.assertNotIn("[TERM-008]", terms_1)
+                self.assertIn("魔術学校", terms_1)
+                self.assertIn("Ngôi trường Tilmi đang theo học", terms_1)
+                self.assertNotIn("chưa_duyệt", terms_1)
+
+                # 2. PLACE-001 -> FACTION (cross-file terms.md -> factions_orgs.md) + Undo restores both
+                r2 = await self.client.post("/api/glossary/term/update", json={
+                    "tag": "PLACE-001",
+                    "file": "terms.md",
+                    "old_name": "Trường ma thuật",
+                    "new_name": "Trường ma thuật",
+                    "new_tag_prefix": "FACTION",
+                    "raw_name": "魔術学校",
+                    "note": "Ngôi trường Tilmi đang theo học",
+                })
+                self.assertEqual(r2.status, 200)
+                d2 = await r2.json()
+                self.assertEqual(d2["new_tag"], "FACTION-001")
+                self.assertEqual(d2["new_file"], "factions_orgs.md")
+                self.assertNotIn("[PLACE-001]", (gdir / "terms.md").read_text(encoding="utf-8"))
+                self.assertIn("[FACTION-001]", (gdir / "factions_orgs.md").read_text(encoding="utf-8"))
+
+                r_undo = await self.client.post("/api/glossary/undo")
+                self.assertEqual(r_undo.status, 200)
+                self.assertIn("[PLACE-001]", (gdir / "terms.md").read_text(encoding="utf-8"))
+                self.assertNotIn("[FACTION-001]", (gdir / "factions_orgs.md").read_text(encoding="utf-8"))
+
+                # 3. PLACE-001 -> CHAR (cross-file -> characters.md, strips 『』 from tên_chuẩn)
+                r3 = await self.client.post("/api/glossary/term/update", json={
+                    "tag": "PLACE-001",
+                    "file": "terms.md",
+                    "old_name": "Trường ma thuật",
+                    "new_name": "Trường ma thuật",
+                    "new_tag_prefix": "CHAR",
+                    "raw_name": "魔術学校",
+                    "note": "Ngôi trường Tilmi đang theo học",
+                })
+                self.assertEqual(r3.status, 200)
+                d3 = await r3.json()
+                self.assertEqual(d3["new_tag"], "CHAR-001")
+                self.assertEqual(d3["new_file"], "characters.md")
+                chars_3 = (gdir / "characters.md").read_text(encoding="utf-8")
+                self.assertIn("- **tên_chuẩn:** Trường ma thuật", chars_3)
+                self.assertNotIn("『Trường ma thuật』", chars_3)
+                self.assertIn("魔術学校", chars_3)
+                self.assertIn("- **vai_trò:** Ngôi trường Tilmi đang theo học", chars_3)
+            finally:
+                srv_mod.state.active_novel = orig_novel
+
 
 if __name__ == "__main__":
     unittest.main()
