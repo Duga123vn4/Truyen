@@ -2031,6 +2031,317 @@ async def delete_glossary_term(request: web.Request) -> web.Response:
     except Exception as e:
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+
+async def get_glossary_pronouns(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    novel = state.active_novel
+    from tools.src.services.pronoun_memory import (
+        NameResolver,
+        collect_directions,
+        pair_key,
+        parse_pronouns_md,
+    )
+
+    pfile = novel.glossary_dir / "pronouns.md"
+    text = pfile.read_text(encoding="utf-8", errors="ignore") if pfile.exists() else ""
+    pairs = parse_pronouns_md(text)
+    resolver = NameResolver(novel.glossary_dir / "characters.md")
+    dirs = collect_directions(pairs, resolver, before_chapter=0)
+    dirs_by_pkey: Dict[tuple, List[Dict[str, Any]]] = {}
+    for d in dirs:
+        dirs_by_pkey.setdefault(d["pair_key"], []).append(d)
+
+    out_pairs = []
+    for p in pairs:
+        pk = pair_key(p.char_a, p.char_b)
+        out_pairs.append({
+            "char_a": p.char_a,
+            "char_b": p.char_b,
+            "locked": p.locked,
+            "status": p.status,
+            "updated_at": p.updated_at,
+            "relationship": p.relationship,
+            "notes": p.notes,
+            "directions": [
+                {
+                    "speaker": d["speaker"],
+                    "listener": d["listener"],
+                    "speaker_self": d["speaker_self"],
+                    "speaker_to_listener": d["speaker_to_listener"],
+                    "temporary_address": d["temporary_address"],
+                    "emotional_tone": d["emotional_tone"],
+                    "latest_chapter": d["latest_chapter"],
+                }
+                for d in dirs_by_pkey.get(pk, [])
+            ],
+            "records": [
+                {
+                    "chapter": r.chapter,
+                    "source": r.source,
+                    "speaker": r.speaker,
+                    "listener": r.listener,
+                    "speaker_self": r.speaker_self,
+                    "speaker_to_listener": r.speaker_to_listener,
+                    "temporary_address": r.temporary_address,
+                    "emotional_tone": r.emotional_tone,
+                }
+                for r in p.records
+            ],
+        })
+
+    audits: List[Dict[str, Any]] = []
+    history_dir = novel.logs_dir / "history"
+    if history_dir.exists():
+        ep_files = []
+        for fp in history_dir.glob("tap_*.json"):
+            m_ep = re.match(r"^tap_(\d+)\.json$", fp.name)
+            if m_ep:
+                ep_files.append((int(m_ep.group(1)), fp))
+        ep_files.sort(key=lambda x: x[0], reverse=True)
+        for ep, fp in ep_files[:30]:
+            try:
+                payload = json.loads(fp.read_text(encoding="utf-8", errors="ignore"))
+                pa = payload.get("pronoun_audit") or {}
+                lv = pa.get("lock_violations") or []
+                sc = pa.get("sudden_changes") or []
+                if lv or sc:
+                    audits.append({
+                        "ep": ep,
+                        "timestamp": payload.get("timestamp", ""),
+                        "lock_violations": lv,
+                        "sudden_changes": sc,
+                    })
+            except Exception:
+                pass
+
+    return web.json_response({
+        "success": True,
+        "pairs": out_pairs,
+        "characters": [e.canonical for e in resolver.entries],
+        "audits": audits,
+    })
+
+
+async def save_glossary_pronoun_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        data = await request.json()
+        novel = state.active_novel
+        from tools.src.services.pronoun_memory import save_pronoun_pair
+
+        g_hist, g_files = _glossary_history(novel)
+        label_pair = f"{data.get('char_a', '')} ↔ {data.get('char_b', '')}".strip(" ↔")
+        snap = g_hist.capture(f"Lưu xưng hô {label_pair}", g_files)
+        res = save_pronoun_pair(novel, data)
+        if not res.get("success"):
+            g_hist.discard_if_unchanged(snap, g_files)
+            return web.json_response(res, status=400)
+        if not res.get("changed"):
+            g_hist.discard_if_unchanged(snap, g_files)
+        else:
+            append_glossary_changelog(
+                novel.glossary_dir,
+                "Xưng hô (Thủ công)",
+                "update",
+                f"💬 Lưu cặp xưng hô {res.get('char_a')} ↔ {res.get('char_b')}",
+            )
+            await state.log(f"💬 Đã lưu cặp xưng hô {res.get('char_a')} ↔ {res.get('char_b')}", "success")
+        return web.json_response({**res, **g_hist.status()})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def toggle_glossary_pronoun_lock_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        data = await request.json()
+        novel = state.active_novel
+        char_a = str(data.get("char_a") or "").strip()
+        char_b = str(data.get("char_b") or "").strip()
+        locked = data.get("locked") if "locked" in data else None
+        from tools.src.services.pronoun_memory import toggle_pronoun_lock
+
+        g_hist, g_files = _glossary_history(novel)
+        snap = g_hist.capture(f"Khóa/Mở khóa {char_a} ↔ {char_b}", g_files)
+        res = toggle_pronoun_lock(novel, char_a, char_b, locked=locked)
+        if not res.get("success"):
+            g_hist.discard_if_unchanged(snap, g_files)
+            return web.json_response(res, status=404)
+        if not res.get("changed"):
+            g_hist.discard_if_unchanged(snap, g_files)
+        else:
+            badge = "🔒 Khóa" if res.get("locked") else "🔓 Mở khóa"
+            append_glossary_changelog(
+                novel.glossary_dir,
+                "Xưng hô (Thủ công)",
+                "update",
+                f"{badge} cặp {char_a} ↔ {char_b}",
+            )
+            await state.log(f"{badge} cặp xưng hô {char_a} ↔ {char_b}", "info")
+        return web.json_response({**res, **g_hist.status()})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def approve_glossary_pronouns_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        try:
+            data = await request.json()
+        except Exception:
+            data = {}
+        novel = state.active_novel
+        approve_all = bool(data.get("approve_all", False))
+        pairs_filter = data.get("pairs")
+        if not approve_all and not pairs_filter and data.get("char_a") and data.get("char_b"):
+            pairs_filter = [{"char_a": str(data.get("char_a")), "char_b": str(data.get("char_b"))}]
+        from tools.src.services.pronoun_memory import approve_pronoun_pairs
+
+        g_hist, g_files = _glossary_history(novel)
+        snap = g_hist.capture("Duyệt xưng hô", g_files)
+        res = approve_pronoun_pairs(novel, pairs_filter=pairs_filter, approve_all=approve_all)
+        if not res.get("changed"):
+            g_hist.discard_if_unchanged(snap, g_files)
+        else:
+            cnt = res.get("approved", 0)
+            append_glossary_changelog(
+                novel.glossary_dir,
+                "Xưng hô (Thủ công)",
+                "update",
+                f"✓ Duyệt {cnt} cặp xưng hô",
+            )
+            await state.log(f"✓ Đã duyệt {cnt} cặp xưng hô", "success")
+        return web.json_response({**res, **g_hist.status()})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def delete_glossary_pronoun_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    try:
+        data = await request.json()
+        novel = state.active_novel
+        char_a = str(data.get("char_a") or "").strip()
+        char_b = str(data.get("char_b") or "").strip()
+        from tools.src.services.pronoun_memory import delete_pronoun_pair
+
+        g_hist, g_files = _glossary_history(novel)
+        snap = g_hist.capture(f"Xóa xưng hô {char_a} ↔ {char_b}", g_files)
+        res = delete_pronoun_pair(novel, char_a, char_b)
+        if not res.get("success"):
+            g_hist.discard_if_unchanged(snap, g_files)
+            return web.json_response(res, status=404)
+        if not res.get("changed"):
+            g_hist.discard_if_unchanged(snap, g_files)
+        else:
+            append_glossary_changelog(
+                novel.glossary_dir,
+                "Xưng hô (Thủ công)",
+                "delete",
+                f"🗑️ Xóa cặp xưng hô {char_a} ↔ {char_b}",
+            )
+            await state.log(f"🗑️ Đã xóa cặp xưng hô {char_a} ↔ {char_b}", "warn")
+        return web.json_response({**res, **g_hist.status()})
+    except Exception as e:
+        return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+async def seed_glossary_pronouns_handler(request: web.Request) -> web.Response:
+    if not state.active_novel:
+        return web.json_response({"success": False, "error": "Chưa chọn truyện"}, status=400)
+    if state.is_task_running or (state.current_task and not state.current_task.done()):
+        return web.json_response({"success": False, "error": "Đang có tiến trình khác chạy ngầm"}, status=409)
+
+    try:
+        data = await request.json()
+    except Exception:
+        data = {}
+
+    novel = state.active_novel
+    try:
+        start_ep = int(data.get("start_ep", 1))
+        end_ep = int(data.get("end_ep", start_ep))
+    except Exception:
+        return web.json_response({"success": False, "error": "Số tập không hợp lệ"}, status=400)
+    if start_ep > end_ep:
+        start_ep, end_ep = end_ep, start_ep
+
+    raw_map = {ep: p for ep, p in novel.list_raw_chapters()}
+    trn_map = {ep: p for ep, p in novel.list_translated_chapters()}
+    targets = []
+    skipped_eps = []
+    for ep in range(start_ep, end_ep + 1):
+        if ep in raw_map and ep in trn_map:
+            targets.append((ep, raw_map[ep], trn_map[ep]))
+        else:
+            skipped_eps.append(ep)
+
+    if not targets:
+        return web.json_response(
+            {"success": False, "error": f"Không có tập nào đủ cả raw/ và translated/ trong khoảng {start_ep}–{end_ep}"},
+            status=400,
+        )
+
+    async def run_seed():
+        g_hist, g_files = _glossary_history(novel)
+        snap = g_hist.capture("Quét Xưng Hô Chương Cũ", g_files)
+        total = len(targets)
+        total_updated = 0
+        state.is_task_running = True
+        state.task_info = {"name": f"Quét xưng hô Tập {start_ep}–{end_ep}", "progress": 0, "total": total, "status": "running"}
+        try:
+            from tools.src.services.pronoun_memory import apply_pronoun_seed_reply, build_pronoun_seed_prompts
+
+            ai = state.ai or AIClient(state.cfg, log_cb=state.log)
+            await state.log(f"⚡ Bắt đầu quét bù xưng hô {total} tập ({start_ep}→{end_ep})...", "info")
+            if skipped_eps:
+                await state.log(f"⏭️ Bỏ qua {len(skipped_eps)} tập thiếu raw hoặc bản dịch: {skipped_eps[:8]}", "info")
+
+            for idx, (ep, r_path, t_path) in enumerate(targets, 1):
+                if not state.is_task_running:
+                    await state.log("⏹️ Đã dừng quét xưng hô chương cũ theo yêu cầu.", "warn")
+                    break
+                raw_txt = r_path.read_text(encoding="utf-8", errors="ignore")
+                trn_txt = t_path.read_text(encoding="utf-8", errors="ignore")
+                sys_p, user_p = build_pronoun_seed_prompts(novel, ep, raw_txt, trn_txt)
+                reply = await ai.generate(sys_p, user_p, temperature=0.1, chapter_title=f"Seed Xưng Hô Tập {ep}", chapter_ep=ep)
+                res_ep = apply_pronoun_seed_reply(novel, ep, reply or "")
+                total_updated += res_ep.get("updated", 0)
+                state.task_info = {"name": f"Quét xưng hô Tập {ep}", "progress": idx, "total": total, "status": "running"}
+                await state.broadcast("progress", state.task_info)
+                await state.log(f"💬 Seed Tập {ep}: +{res_ep.get('updated', 0)} cặp", "info")
+
+            g_hist.discard_if_unchanged(snap, g_files)
+            if total_updated > 0:
+                append_glossary_changelog(
+                    novel.glossary_dir,
+                    "Quét Xưng Hô Chương Cũ",
+                    "update",
+                    f"⚡ Quét bù {total} tập ({start_ep}→{end_ep}): cập nhật {total_updated} lượt cặp xưng hô",
+                )
+            await state.log(f"✅ Hoàn tất quét xưng hô chương cũ: {total_updated} lượt cập nhật.", "success")
+            await state.broadcast("pronouns_updated", {"updated": total_updated, **g_hist.status()})
+        except asyncio.CancelledError:
+            g_hist.discard_if_unchanged(snap, g_files)
+            await state.log("⏹️ Tác vụ quét xưng hô đã bị hủy.", "warn")
+        except Exception as ex:
+            g_hist.discard_if_unchanged(snap, g_files)
+            await state.log(f"❌ Lỗi quét xưng hô chương cũ: {ex}", "error")
+        finally:
+            state.is_task_running = False
+            state.task_info = {"name": "", "progress": 0, "total": 0, "status": "idle"}
+            if state.current_task is asyncio.current_task():
+                state.current_task = None
+            await state.broadcast("task_finished", {"task": "seed_pronouns"})
+
+    state.current_task = asyncio.create_task(run_seed())
+    return web.json_response({"success": True, "started": True, "total": len(targets), "skipped": skipped_eps})
+
 _BLOCKED_EXEC_EXTS = {'.exe', '.bat', '.cmd', '.ps1', '.vbs', '.vbe', '.msi', '.scr', '.com', '.js', '.jse', '.wsf', '.hta'}
 
 def _safe_resolve_in_dir(raw_path: str, base_dir: Path) -> Optional[Path]:
@@ -2694,6 +3005,12 @@ def make_app() -> web.Application:
     app.router.add_post("/api/glossary/term/update", update_glossary_term)
     app.router.add_post("/api/glossary/term/delete", delete_glossary_term)
     app.router.add_post("/api/glossary/review/approve", approve_glossary_review)
+    app.router.add_get("/api/glossary/pronouns", get_glossary_pronouns)
+    app.router.add_post("/api/glossary/pronouns/save", save_glossary_pronoun_handler)
+    app.router.add_post("/api/glossary/pronouns/toggle-lock", toggle_glossary_pronoun_lock_handler)
+    app.router.add_post("/api/glossary/pronouns/approve", approve_glossary_pronouns_handler)
+    app.router.add_post("/api/glossary/pronouns/delete", delete_glossary_pronoun_handler)
+    app.router.add_post("/api/glossary/pronouns/seed", seed_glossary_pronouns_handler)
 
     app.router.add_post("/api/web/sync", sync_web)
     app.router.add_post("/api/git/sync", git_sync)

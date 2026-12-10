@@ -1009,7 +1009,20 @@
             </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <!-- Sub-tab Switcher: Canon Terms vs Pronouns -->
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
+              <button type="button" id="btn-glossary-subtab-canon" onclick="switchGlossarySubtab('canon')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#3B82F6] text-white transition duration-150">
+                📖 Thuật ngữ &amp; Canon
+              </button>
+              <button type="button" id="btn-glossary-subtab-pronouns" onclick="switchGlossarySubtab('pronouns')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition duration-150 flex items-center gap-1.5">
+                <span>💬 Xưng hô</span>
+                <span id="pronouns-tab-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="glossary-canon-card" class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
             <!-- Table Header Tools -->
             <div class="p-4 border-b border-slate-100 space-y-3">
               <div class="flex items-center justify-between flex-wrap gap-2">
@@ -1098,6 +1111,52 @@
                   <!-- Populated via JS -->
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <!-- SUB-TAB: PRONOUNS MATRIX (💬 XƯNG HÔ) -->
+          <div id="glossary-pronouns-card" class="hidden bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center space-x-2.5">
+                  <span class="text-sm font-bold text-slate-800 whitespace-nowrap">💬 Ma Trận Xưng Hô</span>
+                  <span id="pronouns-total-count" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-mono whitespace-nowrap shrink-0">0 cặp</span>
+                </div>
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <button type="button" onclick="openPronounModal(null)" class="px-3 py-1.5 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-medium rounded-lg shadow-sm transition duration-150 flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="btn-label">+ Thêm cặp</span>
+                  </button>
+                  <button type="button" onclick="approveAllPronounsUI()" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-medium rounded-lg border border-emerald-200 transition duration-150 whitespace-nowrap">
+                    ✓ Duyệt tất cả
+                  </button>
+                  <button type="button" onclick="openPronounSeedModal()" class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 glossary-btn-warn text-xs font-medium rounded-lg border border-amber-200 transition duration-150 whitespace-nowrap">
+                    ⚡ Quét chương cũ
+                  </button>
+                  <button type="button" onclick="loadPronouns()" class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition duration-150 whitespace-nowrap">
+                    Làm mới
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center flex-wrap gap-2">
+                <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg p-0.5 text-xs">
+                  <button type="button" id="pfilter-all" onclick="setPronounFilter('all')" class="px-2.5 py-1 rounded-md font-medium bg-white text-slate-800 shadow-xs">Tất cả</button>
+                  <button type="button" id="pfilter-locked" onclick="setPronounFilter('locked')" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900">🔒 Đã khóa</button>
+                  <button type="button" id="pfilter-pending" onclick="setPronounFilter('pending')" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900">🆕 Chờ duyệt</button>
+                  <button type="button" id="pfilter-audit" onclick="setPronounFilter('audit')" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900">⚠️ Cảnh báo</button>
+                </div>
+                <input type="text" id="pronouns-search" oninput="renderPronounsList()" placeholder="Tìm tên nhân vật, quan hệ, ghi chú..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#3B82F6] flex-1 min-w-[200px] max-w-sm">
+              </div>
+            </div>
+
+            <div id="pronouns-audit-banner" class="hidden px-4 pt-3">
+              <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 space-y-1">
+                <div class="font-semibold">⚠️ Cảnh báo xưng hô gần đây (từ nhật ký dịch):</div>
+                <ul id="pronouns-audit-list" class="list-disc pl-5 space-y-0.5 font-mono text-[11px]"></ul>
+              </div>
+            </div>
+
+            <div id="pronouns-list" class="p-4 space-y-3 max-h-[600px] overflow-y-auto select-text">
+              <!-- Populated via JS -->
             </div>
           </div>
         </div>
@@ -1820,6 +1879,106 @@
       </div>
     </div>
   </div>
+  <!-- PRONOUN PAIR EDIT MODAL -->
+  <div id="pronoun-edit-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center z-50 p-4" onclick="if(event.target===this) closePronounModal()">
+    <div class="glossary-modal-surface bg-white rounded-xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200 flex flex-col max-h-[90vh]">
+      <div class="glossary-modal-chrome flex items-center justify-between border-b border-slate-200 px-5 py-3.5 bg-slate-50">
+        <div id="pronoun-modal-title" class="font-semibold text-sm text-slate-800">💬 Chỉnh sửa cặp xưng hô</div>
+        <button type="button" onclick="closePronounModal()" class="glossary-modal-close p-1 rounded-lg text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        <datalist id="pronoun-char-datalist"></datalist>
+        <input type="hidden" id="pm-orig-a">
+        <input type="hidden" id="pm-orig-b">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Nhân vật A</label>
+            <input type="text" id="pm-char-a" list="pronoun-char-datalist" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Nhân vật B</label>
+            <input type="text" id="pm-char-b" list="pronoun-char-datalist" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="pm-locked" class="accent-[#3B82F6]">
+            <span>🔒 Khóa cặp xưng hô</span>
+          </label>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Trạng thái</label>
+            <select id="pm-status" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white">
+              <option value="đã_duyệt">đã_duyệt</option>
+              <option value="chờ_duyệt">chờ_duyệt</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Quan hệ</label>
+            <input type="text" id="pm-relationship" placeholder="Vd: Tiểu thư và người phụng sự" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-600 mb-1">Ghi chú hoàn cảnh (tiêm thẳng cho AI)</label>
+          <input type="text" id="pm-notes" placeholder="Vd: Khi ở riêng xưng tôi - tiểu thư; trước mặt người ngoài giữ khoảng cách" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-slate-700">Bảng mốc xưng hô (8 cột • thêm/sửa từ UI tự gắn Nguồn = tay)</span>
+            <button type="button" onclick="addPronounRowUI()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium">+ Thêm mốc tập</button>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <tr>
+                  <th class="p-1.5 w-14">Tập</th>
+                  <th class="p-1.5 w-16">Nguồn</th>
+                  <th class="p-1.5">Người nói</th>
+                  <th class="p-1.5">Người nghe</th>
+                  <th class="p-1.5 w-24">Tự xưng</th>
+                  <th class="p-1.5 w-24">Gọi</th>
+                  <th class="p-1.5 w-24">Tạm gọi</th>
+                  <th class="p-1.5">Giọng điệu</th>
+                  <th class="p-1.5 w-8"></th>
+                </tr>
+              </thead>
+              <tbody id="pm-rows-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="glossary-modal-chrome flex items-center justify-end gap-2 border-t border-slate-200 px-5 py-3 bg-slate-50">
+        <button type="button" onclick="closePronounModal()" class="glossary-modal-btn-secondary px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Hủy</button>
+        <button type="button" onclick="savePronounModal()" class="px-3.5 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-medium text-white">Lưu cặp xưng hô</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRONOUN SEED MODAL -->
+  <div id="pronoun-seed-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center z-50 p-4" onclick="if(event.target===this) closePronounSeedModal()">
+    <div class="glossary-modal-surface bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="glossary-modal-chrome flex items-center justify-between border-b border-slate-200 px-5 py-3.5 bg-slate-50">
+        <div class="font-semibold text-sm text-slate-800">⚡ Quét bù xưng hô chương cũ</div>
+        <button type="button" onclick="closePronounSeedModal()" class="glossary-modal-close p-1 rounded-lg text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-600">
+        <p>Đọc song ngữ <code class="font-mono">raw/</code> ↔ <code class="font-mono">translated/</code> các tập đã dịch để trích xuất xưng hô vào <code class="font-mono">pronouns.md</code>. Các cặp đã khóa (<code class="font-mono">🔒</code>) và dòng sửa tay được bảo toàn tuyệt đối.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Từ tập</label>
+            <input type="number" id="pseed-start" value="1" min="1" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg font-mono">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Đến tập</label>
+            <input type="number" id="pseed-end" value="5" min="1" class="w-full px-3 py-1.5 border border-slate-200 rounded-lg font-mono">
+          </div>
+        </div>
+      </div>
+      <div class="glossary-modal-chrome flex items-center justify-end gap-2 border-t border-slate-200 px-5 py-3 bg-slate-50">
+        <button type="button" onclick="closePronounSeedModal()" class="glossary-modal-btn-secondary px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Hủy</button>
+        <button type="button" onclick="startPronounSeedUI()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-xs font-medium text-white">Bắt đầu quét</button>
+      </div>
+    </div>
+  </div>
   <!-- CREATE NOVEL MODAL -->
   <div id="create-novel-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] flex items-center justify-center z-50 p-4" onclick="if(event.target===this) closeCreateNovelModal()">
     <div class="glossary-modal-surface bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
@@ -2100,6 +2259,9 @@
             }
             loadGlossary();
             scanGlossaryHealthUI();
+            if (typeof loadPronouns === 'function') loadPronouns();
+          } else if (msg.event === 'pronouns_updated') {
+            if (typeof loadPronouns === 'function') loadPronouns();
           }
         } catch (err) {
           console.error(err);
@@ -2233,6 +2395,7 @@
             loadGlossaryChangelog(),
             refreshGlossaryHistory(),
             typeof loadGlossary === 'function' ? loadGlossary() : Promise.resolve(),
+            typeof loadPronouns === 'function' ? loadPronouns() : Promise.resolve(),
           ]);
         } else {
           alert(data.error || 'Không thể khôi phục mốc snapshot');
@@ -2762,8 +2925,10 @@
       });
       activeNovel = name;
       glossaryData = [];
+      pronounsState = { pairs: [], characters: [], audits: [], filter: 'all' };
       window._canonFetchedNovel = null;
       loadNovels();
+      if (typeof loadPronouns === 'function') loadPronouns();
       switchTab('agent');
     }
 
@@ -4938,6 +5103,7 @@
           const verb = dir === 'undo' ? 'Đã hoàn tác' : 'Đã làm lại';
           appendLog(`↩️ ${verb} Glossary: ${data.label || ''}`, 'info');
           await loadGlossary();
+          if (typeof loadPronouns === 'function') await loadPronouns();
         } else {
           alert(data.error || 'Không có bước nào để thực hiện');
         }
@@ -5958,6 +6124,328 @@
         appendLog(`❌ Lỗi kết nối upload: ${err.message}`, 'error');
         if (btn) btn.disabled = false;
       }
+    }
+
+    // ================= PRONOUNS MATRIX UI (💬 XƯNG HÔ) =================
+    let pronounsState = { pairs: [], characters: [], audits: [], filter: 'all' };
+    let glossarySubtab = 'canon';
+
+    function switchGlossarySubtab(sub) {
+      glossarySubtab = sub === 'pronouns' ? 'pronouns' : 'canon';
+      const canonCard = document.getElementById('glossary-canon-card');
+      const pronCard = document.getElementById('glossary-pronouns-card');
+      const btnCanon = document.getElementById('btn-glossary-subtab-canon');
+      const btnPron = document.getElementById('btn-glossary-subtab-pronouns');
+      if (canonCard) canonCard.classList.toggle('hidden', glossarySubtab !== 'canon');
+      if (pronCard) pronCard.classList.toggle('hidden', glossarySubtab !== 'pronouns');
+      if (btnCanon) {
+        btnCanon.className = glossarySubtab === 'canon'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#3B82F6] text-white transition duration-150'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition duration-150';
+      }
+      if (btnPron) {
+        btnPron.className = glossarySubtab === 'pronouns'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#3B82F6] text-white transition duration-150 flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition duration-150 flex items-center gap-1.5';
+      }
+      if (glossarySubtab === 'pronouns') loadPronouns();
+    }
+
+    function setPronounFilter(f) {
+      pronounsState.filter = f;
+      ['all', 'locked', 'pending', 'audit'].forEach(k => {
+        const b = document.getElementById(`pfilter-${k}`);
+        if (!b) return;
+        b.className = k === f
+          ? 'px-2.5 py-1 rounded-md font-medium bg-white text-slate-800 shadow-xs'
+          : 'px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900';
+      });
+      renderPronounsList();
+    }
+
+    async function loadPronouns() {
+      try {
+        const res = await fetch('/api/glossary/pronouns');
+        const data = await res.json();
+        if (!data.success) return;
+        pronounsState.pairs = data.pairs || [];
+        pronounsState.characters = data.characters || [];
+        pronounsState.audits = data.audits || [];
+        const badge = document.getElementById('pronouns-tab-badge');
+        if (badge) badge.textContent = String(pronounsState.pairs.length);
+        const total = document.getElementById('pronouns-total-count');
+        if (total) total.textContent = `${pronounsState.pairs.length} cặp`;
+        const dl = document.getElementById('pronoun-char-datalist');
+        if (dl) dl.innerHTML = pronounsState.characters.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+        renderPronounAuditBanner();
+        renderPronounsList();
+      } catch (e) {}
+    }
+
+    function _getAuditNamesSet() {
+      const s = new Set();
+      (pronounsState.audits || []).forEach(a => {
+        [...(a.lock_violations || []), ...(a.sudden_changes || [])].forEach(msg => s.add(msg));
+      });
+      return s;
+    }
+
+    function _pairHasAudit(p) {
+      const msgs = Array.from(_getAuditNamesSet());
+      return msgs.some(m => m.includes(p.char_a) && m.includes(p.char_b));
+    }
+
+    function renderPronounAuditBanner() {
+      const box = document.getElementById('pronouns-audit-banner');
+      const list = document.getElementById('pronouns-audit-list');
+      if (!box || !list) return;
+      const items = [];
+      (pronounsState.audits || []).forEach(a => {
+        (a.lock_violations || []).forEach(v => items.push(`Tập ${a.ep}: ${v}`));
+        (a.sudden_changes || []).forEach(v => items.push(`Tập ${a.ep}: ${v}`));
+      });
+      if (!items.length) {
+        box.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      list.innerHTML = items.slice(0, 10).map(it => `<li>${escapeHtml(it)}</li>`).join('');
+    }
+
+    function renderPronounsList() {
+      const container = document.getElementById('pronouns-list');
+      if (!container) return;
+      const q = (document.getElementById('pronouns-search')?.value || '').toLowerCase().trim();
+      const filtered = (pronounsState.pairs || []).filter(p => {
+        if (pronounsState.filter === 'locked' && !p.locked) return false;
+        if (pronounsState.filter === 'pending' && p.status !== 'chờ_duyệt') return false;
+        if (pronounsState.filter === 'audit' && !_pairHasAudit(p)) return false;
+        if (q) {
+          const hay = `${p.char_a} ${p.char_b} ${p.relationship || ''} ${p.notes || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Chưa có cặp xưng hô nào phù hợp.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((p, idx) => {
+        const realIdx = pronounsState.pairs.indexOf(p);
+        const lockBadge = p.locked
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">🔒 Đã khóa</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Mở</span>`;
+        const statusBadge = p.status === 'chờ_duyệt'
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">🆕 Chờ duyệt</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700">✓ Đã duyệt</span>`;
+        const auditBadge = _pairHasAudit(p)
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-700">⚠️ Cảnh báo</span>`
+          : '';
+        const dirsHtml = (p.directions || []).map(d => `
+          <div class="text-xs text-slate-700 flex flex-wrap items-center gap-1.5">
+            <span class="font-semibold text-slate-900">${escapeHtml(d.speaker)} → ${escapeHtml(d.listener)}:</span>
+            <span>tự xưng <code class="px-1 py-0.5 bg-slate-100 rounded font-mono">"${escapeHtml(d.speaker_self || '—')}"</code></span>
+            <span>gọi <code class="px-1 py-0.5 bg-slate-100 rounded font-mono">"${escapeHtml(d.speaker_to_listener || '—')}"</code></span>
+            ${d.temporary_address ? `<span class="text-amber-700">tạm gọi "${escapeHtml(d.temporary_address)}"</span>` : ''}
+            ${d.emotional_tone ? `<span class="text-slate-400">(${escapeHtml(d.emotional_tone)})</span>` : ''}
+          </div>
+        `).join('');
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 bg-white hover:border-slate-300 transition">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="text-sm font-bold text-slate-900">${escapeHtml(p.char_a)} ↔ ${escapeHtml(p.char_b)}</span>
+                ${lockBadge} ${statusBadge} ${auditBadge}
+                ${p.updated_at ? `<span class="text-[11px] font-mono text-slate-400">${escapeHtml(p.updated_at)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" onclick="togglePronounLockUI(${realIdx})" class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700">${p.locked ? '🔓 Mở khóa' : '🔒 Khóa'}</button>
+                ${p.status === 'chờ_duyệt' ? `<button type="button" onclick="approveSinglePronounUI(${realIdx})" class="px-2 py-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700">✓ Duyệt</button>` : ''}
+                <button type="button" onclick="openPronounModal(${realIdx})" class="px-2 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700">Sửa</button>
+                <button type="button" onclick="deletePronounUI(${realIdx})" class="px-2 py-1 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600">Xóa</button>
+              </div>
+            </div>
+            ${p.relationship ? `<div class="text-[11px] text-slate-500"><b>Quan hệ:</b> ${escapeHtml(p.relationship)}</div>` : ''}
+            ${p.notes ? `<div class="text-[11px] text-blue-700 bg-blue-50/60 border border-blue-100 rounded px-2 py-1"><b>Ghi chú hoàn cảnh:</b> ${escapeHtml(p.notes)}</div>` : ''}
+            <div class="space-y-1 pt-1">${dirsHtml || '<div class="text-xs text-slate-400">(Chưa có dòng xưng hô hiệu lực)</div>'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function _renderPronounModalRow(r, isNew = false) {
+      const src = isNew ? 'manual' : (r.source || 'manual');
+      return `
+        <tr data-orig-source="${escapeHtml(src)}" data-edited="${isNew ? '1' : '0'}">
+          <td class="p-1"><input type="number" min="1" class="pm-r-ch w-full px-1.5 py-1 border border-slate-200 rounded font-mono" value="${Number(r.chapter || 1)}" onchange="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1 text-slate-500 font-mono">${src === 'ai' ? 'ai' : 'tay'}</td>
+          <td class="p-1"><input type="text" list="pronoun-char-datalist" class="pm-r-spk w-full px-1.5 py-1 border border-slate-200 rounded" value="${escapeHtml(r.speaker || '')}" oninput="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1"><input type="text" list="pronoun-char-datalist" class="pm-r-lst w-full px-1.5 py-1 border border-slate-200 rounded" value="${escapeHtml(r.listener || '')}" oninput="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1"><input type="text" class="pm-r-self w-full px-1.5 py-1 border border-slate-200 rounded" value="${escapeHtml(r.speaker_self || '')}" oninput="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1"><input type="text" class="pm-r-to w-full px-1.5 py-1 border border-slate-200 rounded" value="${escapeHtml(r.speaker_to_listener || '')}" oninput="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1"><input type="text" class="pm-r-temp w-full px-1.5 py-1 border border-slate-200 rounded" value="${escapeHtml(r.temporary_address || '')}" oninput="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1"><input type="text" class="pm-r-tone w-full px-1.5 py-1 border border-slate-200 rounded" value="${escapeHtml(r.emotional_tone || '')}" oninput="this.closest('tr').dataset.edited='1'"></td>
+          <td class="p-1 text-center"><button type="button" onclick="this.closest('tr').remove()" class="text-rose-500 hover:text-rose-700 font-bold">✕</button></td>
+        </tr>
+      `;
+    }
+
+    function addPronounRowUI() {
+      const tbody = document.getElementById('pm-rows-tbody');
+      if (!tbody) return;
+      const a = document.getElementById('pm-char-a')?.value || '';
+      const b = document.getElementById('pm-char-b')?.value || '';
+      tbody.insertAdjacentHTML('beforeend', _renderPronounModalRow({ chapter: 1, speaker: a, listener: b }, true));
+    }
+
+    function openPronounModal(idx) {
+      const modal = document.getElementById('pronoun-edit-modal');
+      if (!modal) return;
+      const p = (idx !== null && idx >= 0) ? pronounsState.pairs[idx] : null;
+      document.getElementById('pronoun-modal-title').textContent = p ? `💬 Sửa cặp ${p.char_a} ↔ ${p.char_b}` : '💬 Thêm cặp xưng hô mới';
+      document.getElementById('pm-orig-a').value = p ? p.char_a : '';
+      document.getElementById('pm-orig-b').value = p ? p.char_b : '';
+      document.getElementById('pm-char-a').value = p ? p.char_a : '';
+      document.getElementById('pm-char-b').value = p ? p.char_b : '';
+      document.getElementById('pm-locked').checked = p ? !!p.locked : false;
+      document.getElementById('pm-status').value = p ? (p.status || 'đã_duyệt') : 'đã_duyệt';
+      document.getElementById('pm-relationship').value = p ? (p.relationship || '') : '';
+      document.getElementById('pm-notes').value = p ? (p.notes || '') : '';
+      const tbody = document.getElementById('pm-rows-tbody');
+      if (tbody) {
+        const recs = p ? (p.records || []) : [{ chapter: 1, speaker: '', listener: '', speaker_self: '', speaker_to_listener: '' }];
+        tbody.innerHTML = recs.map(r => _renderPronounModalRow(r, !p)).join('');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closePronounModal() {
+      document.getElementById('pronoun-edit-modal')?.classList.add('hidden');
+    }
+
+    async function savePronounModal() {
+      const rows = Array.from(document.querySelectorAll('#pm-rows-tbody tr')).map(tr => ({
+        chapter: Number(tr.querySelector('.pm-r-ch')?.value || 1),
+        source: tr.dataset.origSource || 'manual',
+        edited: tr.dataset.edited === '1',
+        speaker: tr.querySelector('.pm-r-spk')?.value || '',
+        listener: tr.querySelector('.pm-r-lst')?.value || '',
+        speaker_self: tr.querySelector('.pm-r-self')?.value || '',
+        speaker_to_listener: tr.querySelector('.pm-r-to')?.value || '',
+        temporary_address: tr.querySelector('.pm-r-temp')?.value || '',
+        emotional_tone: tr.querySelector('.pm-r-tone')?.value || '',
+      }));
+      const payload = {
+        orig_char_a: document.getElementById('pm-orig-a')?.value || '',
+        orig_char_b: document.getElementById('pm-orig-b')?.value || '',
+        char_a: document.getElementById('pm-char-a')?.value || '',
+        char_b: document.getElementById('pm-char-b')?.value || '',
+        locked: !!document.getElementById('pm-locked')?.checked,
+        status: document.getElementById('pm-status')?.value || 'đã_duyệt',
+        relationship: document.getElementById('pm-relationship')?.value || '',
+        notes: document.getElementById('pm-notes')?.value || '',
+        records: rows,
+      };
+      const res = await fetch('/api/glossary/pronouns/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        alert(data.error || 'Không thể lưu cặp xưng hô');
+        return;
+      }
+      syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+      closePronounModal();
+      await loadPronouns();
+    }
+
+    async function togglePronounLockUI(idx) {
+      const p = pronounsState.pairs[idx];
+      if (!p) return;
+      const res = await fetch('/api/glossary/pronouns/toggle-lock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ char_a: p.char_a, char_b: p.char_b }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+        await loadPronouns();
+      }
+    }
+
+    async function approveSinglePronounUI(idx) {
+      const p = pronounsState.pairs[idx];
+      if (!p) return;
+      const res = await fetch('/api/glossary/pronouns/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ char_a: p.char_a, char_b: p.char_b }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+        await loadPronouns();
+      }
+    }
+
+    async function approveAllPronounsUI() {
+      const res = await fetch('/api/glossary/pronouns/approve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approve_all: true }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+        await loadPronouns();
+      }
+    }
+
+    async function deletePronounUI(idx) {
+      const p = pronounsState.pairs[idx];
+      if (!p || !confirm(`Xóa cặp xưng hô ${p.char_a} ↔ ${p.char_b}?`)) return;
+      const res = await fetch('/api/glossary/pronouns/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ char_a: p.char_a, char_b: p.char_b }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        syncHistoryButtons('btn-glossary-undo', 'btn-glossary-redo', data);
+        await loadPronouns();
+      }
+    }
+
+    function openPronounSeedModal() {
+      document.getElementById('pronoun-seed-modal')?.classList.remove('hidden');
+    }
+
+    function closePronounSeedModal() {
+      document.getElementById('pronoun-seed-modal')?.classList.add('hidden');
+    }
+
+    async function startPronounSeedUI() {
+      const start_ep = Number(document.getElementById('pseed-start')?.value || 1);
+      const end_ep = Number(document.getElementById('pseed-end')?.value || start_ep);
+      const res = await fetch('/api/glossary/pronouns/seed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ start_ep, end_ep }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        alert(data.error || 'Không thể bắt đầu quét');
+        return;
+      }
+      closePronounSeedModal();
+      appendLog(`⚡ Đang quét bù xưng hô ${data.total} tập...`, 'info');
     }
 
     // Boot

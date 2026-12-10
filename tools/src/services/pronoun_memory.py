@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 from tools.src.core.novel_context import NovelContext
-from tools.src.core.safe_io import atomic_write_text, glossary_write_lock
+from tools.src.core.safe_io import atomic_write_text, glossary_write_lock, parse_complete_json_object
 
 PRONOUNS_HEADER = "# 💬 MA TRẬN XƯNG HÔ (PRONOUNS)"
 PRONOUNS_TABLE_HEADER = "| Từ tập | Nguồn | Người nói | Người nghe | Tự xưng | Gọi | Tạm gọi | Giọng điệu |"
@@ -729,6 +729,7 @@ def update_pronouns_from_chapter(
     chapter_num: int,
     updates: Dict[str, Any],
     resolver: Optional[NameResolver] = None,
+    is_seed: bool = False,
 ) -> Dict[str, Any]:
     """Cập nhật Ma trận Xưng hô từ payload JSON [PRONOUN_UPDATES] của AI."""
     raw_pairs = updates.get("character_pairs") if isinstance(updates, dict) else None
@@ -799,6 +800,8 @@ def update_pronouns_from_chapter(
             dir_recs = [r for r in pair.records if _direction_key(r) == dk]
 
             if pair.locked:
+                if is_seed:
+                    continue
                 locked_self, locked_to, _, _ = resolve_direction(dir_recs)
                 mismatch = []
                 if s_self and locked_self and s_self.casefold() != locked_self.casefold():
@@ -813,7 +816,7 @@ def update_pronouns_from_chapter(
             prior_self, prior_to, _, _ = resolve_direction(prior_recs) if prior_recs else ("", "", "", "")
             eff_self = s_self or prior_self
             eff_to = s_to or prior_to
-            if (prior_self or prior_to) and (eff_self, eff_to) != (prior_self, prior_to):
+            if not is_seed and (prior_self or prior_to) and (eff_self, eff_to) != (prior_self, prior_to):
                 pair.status = "chờ_duyệt"
                 sudden_changes.append(
                     f"⚠️ {spk} → {lst} (Tập {chapter_num}): ({prior_self or '?'}/{prior_to or '?'}) → ({eff_self or '?'}/{eff_to or '?'})"
@@ -839,7 +842,7 @@ def update_pronouns_from_chapter(
             prev_ep = _parse_int_chapter(pair.updated_at) or 0
             if chapter_num >= prev_ep:
                 pair.updated_at = f"Tập {chapter_num}"
-            if rel_status:
+            if rel_status and (not is_seed or chapter_num >= prev_ep or not pair.relationship):
                 pair.relationship = rel_status
 
             changed = True
@@ -1066,3 +1069,266 @@ def format_pronoun_context(
             lines.append(f"  - Ghi chú hoàn cảnh: {g['notes']}")
 
     return "\n".join(lines).strip()
+
+
+def _find_pair_index(
+    pairs: List[PairBlock],
+    char_a: str,
+    char_b: str,
+    resolver: Optional[NameResolver] = None,
+) -> int:
+    """Tìm chỉ số cặp trong danh sách theo tên gốc hoặc tên chuẩn đã resolve."""
+    candidates = {pair_key(char_a, char_b)}
+    if resolver:
+        candidates.add(pair_key(resolver.resolve(char_a), resolver.resolve(char_b)))
+    for i, p in enumerate(pairs):
+        if pair_key(p.char_a, p.char_b) in candidates:
+            return i
+        if resolver and pair_key(resolver.resolve(p.char_a), resolver.resolve(p.char_b)) in candidates:
+            return i
+    return -1
+
+
+def save_pronoun_pair(novel: NovelContext, payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Tạo mới hoặc cập nhật cặp xưng hô từ UI (hỗ trợ đổi tên qua orig_char_a/orig_char_b, ép source='manual' cho dòng sửa/thêm)."""
+    raw_a = _sanitize_cell(payload.get("char_a", ""))
+    raw_b = _sanitize_cell(payload.get("char_b", ""))
+    if not raw_a or not raw_b:
+        return {"success": False, "error": "Thiếu tên hai nhân vật", "changed": False}
+
+    pronouns_file = novel.glossary_dir / "pronouns.md"
+    with glossary_write_lock:
+        resolver = NameResolver(novel.glossary_dir / "characters.md")
+        ca = resolver.resolve(raw_a) or raw_a
+        cb = resolver.resolve(raw_b) or raw_b
+        if _norm_key(ca) == _norm_key(cb):
+            return {"success": False, "error": "Hai nhân vật trong cặp không được trùng nhau", "changed": False}
+
+        old_text = pronouns_file.read_text(encoding="utf-8", errors="ignore") if pronouns_file.exists() else ""
+        pairs = parse_pronouns_md(old_text)
+
+        orig_a = _sanitize_cell(payload.get("orig_char_a", ""))
+        orig_b = _sanitize_cell(payload.get("orig_char_b", ""))
+        new_pk = pair_key(ca, cb)
+        idx_new = _find_pair_index(pairs, ca, cb, resolver)
+        idx_orig = _find_pair_index(pairs, orig_a, orig_b, resolver) if (orig_a and orig_b) else -1
+
+        existing_pair: Optional[PairBlock] = None
+        if idx_orig >= 0 and idx_orig != idx_new:
+            existing_pair = pairs.pop(idx_orig)
+            idx_new = _find_pair_index(pairs, ca, cb, resolver)
+        if idx_new >= 0:
+            existing_pair = pairs[idx_new]
+
+        a_canon, b_canon = (ca, cb) if _norm_key(ca) <= _norm_key(cb) else (cb, ca)
+        locked = bool(payload.get("locked", existing_pair.locked if existing_pair else False))
+        status_in = _sanitize_cell(payload.get("status", ""))
+        if not status_in:
+            status_in = "đã_duyệt" if locked else (existing_pair.status if existing_pair else "đã_duyệt")
+        relationship = _sanitize_cell(payload.get("relationship", existing_pair.relationship if existing_pair else ""))
+        notes = _sanitize_cell(payload.get("notes", existing_pair.notes if existing_pair else ""))
+
+        raw_records = payload.get("records")
+        parsed_records: List[PronounRecord] = []
+        if isinstance(raw_records, list):
+            for row in raw_records:
+                if not isinstance(row, dict):
+                    continue
+                ep = _parse_int_chapter(str(row.get("chapter", "")))
+                if ep is None or ep <= 0:
+                    continue
+                spk_r = resolver.resolve(_sanitize_cell(row.get("speaker", "")))
+                lst_r = resolver.resolve(_sanitize_cell(row.get("listener", "")))
+                if not spk_r or not lst_r or _norm_key(spk_r) == _norm_key(lst_r):
+                    continue
+                raw_src = str(row.get("source") or "").strip().casefold()
+                is_preserved_ai = raw_src == "ai" and not row.get("edited") and not row.get("is_new")
+                src = "ai" if is_preserved_ai else "manual"
+                parsed_records.append(
+                    PronounRecord(
+                        chapter=ep,
+                        source=src,
+                        speaker=spk_r,
+                        listener=lst_r,
+                        speaker_self=_sanitize_cell(row.get("speaker_self", "")),
+                        speaker_to_listener=_sanitize_cell(row.get("speaker_to_listener", "")),
+                        temporary_address=_sanitize_cell(row.get("temporary_address", "")),
+                        emotional_tone=_sanitize_cell(row.get("emotional_tone", "")),
+                    )
+                )
+        elif existing_pair:
+            parsed_records = list(existing_pair.records)
+
+        by_dir: Dict[Tuple[str, str], List[PronounRecord]] = {}
+        for r in parsed_records:
+            by_dir.setdefault(_direction_key(r), []).append(r)
+        compressed_recs: List[PronounRecord] = []
+        for _, recs in by_dir.items():
+            compressed_recs.extend(trim_timeline(compress_direction_keyframes(recs), per_direction=15))
+
+        max_ep = max((r.chapter for r in compressed_recs), default=0)
+        updated_at = f"Tập {max_ep}" if max_ep > 0 else (existing_pair.updated_at if existing_pair else "")
+
+        new_pair = PairBlock(
+            char_a=a_canon,
+            char_b=b_canon,
+            locked=locked,
+            status=status_in,
+            updated_at=updated_at,
+            relationship=relationship,
+            notes=notes,
+            records=compressed_recs,
+        )
+        if idx_new >= 0:
+            pairs[idx_new] = new_pair
+        else:
+            pairs.append(new_pair)
+
+        new_text = render_pronouns_md(pairs)
+        changed = new_text != old_text
+        if changed:
+            pronouns_file.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write_text(pronouns_file, new_text, encoding="utf-8")
+
+    return {"success": True, "changed": changed, "char_a": a_canon, "char_b": b_canon}
+
+
+def toggle_pronoun_lock(
+    novel: NovelContext,
+    char_a: str,
+    char_b: str,
+    locked: Optional[bool] = None,
+) -> Dict[str, Any]:
+    """Bật/tắt khóa cặp xưng hô trong glossary/pronouns.md."""
+    pronouns_file = novel.glossary_dir / "pronouns.md"
+    if not pronouns_file.exists():
+        return {"success": False, "error": "Chưa có file pronouns.md", "changed": False}
+
+    with glossary_write_lock:
+        old_text = pronouns_file.read_text(encoding="utf-8", errors="ignore")
+        pairs = parse_pronouns_md(old_text)
+        resolver = NameResolver(novel.glossary_dir / "characters.md")
+        idx = _find_pair_index(pairs, char_a, char_b, resolver)
+        if idx < 0:
+            return {"success": False, "error": f"Không tìm thấy cặp {char_a} ↔ {char_b}", "changed": False}
+
+        pair = pairs[idx]
+        pair.locked = (not pair.locked) if locked is None else bool(locked)
+        if pair.locked and pair.status == "chờ_duyệt":
+            pair.status = "đã_duyệt"
+
+        new_text = render_pronouns_md(pairs)
+        changed = new_text != old_text
+        if changed:
+            atomic_write_text(pronouns_file, new_text, encoding="utf-8")
+
+    return {"success": True, "locked": pair.locked, "status": pair.status, "changed": changed}
+
+
+def approve_pronoun_pairs(
+    novel: NovelContext,
+    pairs_filter: Optional[List[Dict[str, str]]] = None,
+    approve_all: bool = False,
+) -> Dict[str, Any]:
+    """Đánh dấu đã_duyệt cho cặp chỉ định hoặc toàn bộ cặp chờ_duyệt."""
+    pronouns_file = novel.glossary_dir / "pronouns.md"
+    if not pronouns_file.exists():
+        return {"success": True, "approved": 0, "changed": False}
+
+    with glossary_write_lock:
+        old_text = pronouns_file.read_text(encoding="utf-8", errors="ignore")
+        pairs = parse_pronouns_md(old_text)
+        resolver = NameResolver(novel.glossary_dir / "characters.md")
+        target_keys: Set[Tuple[str, str]] = set()
+        if not approve_all and pairs_filter:
+            for item in pairs_filter:
+                ca = str(item.get("char_a") or "").strip()
+                cb = str(item.get("char_b") or "").strip()
+                if ca and cb:
+                    target_keys.add(pair_key(ca, cb))
+                    target_keys.add(pair_key(resolver.resolve(ca), resolver.resolve(cb)))
+
+        approved = 0
+        for p in pairs:
+            pk_raw = pair_key(p.char_a, p.char_b)
+            pk_res = pair_key(resolver.resolve(p.char_a), resolver.resolve(p.char_b))
+            if approve_all or (pk_raw in target_keys) or (pk_res in target_keys):
+                if p.status != "đã_duyệt":
+                    p.status = "đã_duyệt"
+                    approved += 1
+
+        new_text = render_pronouns_md(pairs)
+        changed = new_text != old_text
+        if changed:
+            atomic_write_text(pronouns_file, new_text, encoding="utf-8")
+
+    return {"success": True, "approved": approved, "changed": changed}
+
+
+def delete_pronoun_pair(novel: NovelContext, char_a: str, char_b: str) -> Dict[str, Any]:
+    """Xóa một cặp xưng hô khỏi glossary/pronouns.md."""
+    pronouns_file = novel.glossary_dir / "pronouns.md"
+    if not pronouns_file.exists():
+        return {"success": False, "error": "Chưa có file pronouns.md", "changed": False}
+
+    with glossary_write_lock:
+        old_text = pronouns_file.read_text(encoding="utf-8", errors="ignore")
+        pairs = parse_pronouns_md(old_text)
+        resolver = NameResolver(novel.glossary_dir / "characters.md")
+        idx = _find_pair_index(pairs, char_a, char_b, resolver)
+        if idx < 0:
+            return {"success": False, "error": f"Không tìm thấy cặp {char_a} ↔ {char_b}", "changed": False}
+        pairs.pop(idx)
+        new_text = render_pronouns_md(pairs)
+        changed = new_text != old_text
+        if changed:
+            atomic_write_text(pronouns_file, new_text, encoding="utf-8")
+
+    return {"success": True, "deleted": True, "changed": changed}
+
+
+def build_pronoun_seed_prompts(
+    novel: NovelContext,
+    chapter_num: int,
+    raw_text: str,
+    translated_text: str,
+) -> Tuple[str, str]:
+    """Dựng cặp System/User Prompt trích xuất xưng hô song ngữ raw ↔ translated cho 1 tập đã dịch."""
+    resolver = NameResolver(novel.glossary_dir / "characters.md")
+    char_lines = []
+    for e in resolver.entries[:80]:
+        jp_hint = f" ({', '.join(e.jp_names[:2])})" if e.jp_names else ""
+        alias_hint = f" | bí_danh: {', '.join(e.aliases[:4])}" if e.aliases else ""
+        char_lines.append(f"- {e.canonical}{jp_hint}{alias_hint}")
+    char_block = "\n".join(char_lines) if char_lines else "(Chưa có nhân vật trong characters.md)"
+
+    sys_prompt = (
+        "Bạn là chuyên gia phân tích ngữ nghĩa và đại từ xưng hô tiếng Việt trong bản dịch Light Novel.\n"
+        "Nhiệm vụ: Đọc bản gốc tiếng Nhật (RAW) và bản dịch tiếng Việt tương ứng để trích xuất chính xác các cặp xưng hô trực tiếp giữa hai nhân vật cụ thể.\n"
+        "CHỈ trả về duy nhất 1 khối JSON hợp lệ dạng:\n"
+        '{"character_pairs": [{"speaker": "Tên chuẩn người nói", "listener": "Tên chuẩn người nghe", "speaker_self": "tự xưng", "speaker_to_listener": "gọi đối phương", "temporary_address": "", "relationship_status": "quan hệ ngắn", "emotional_tone": "giọng điệu"}]}\n'
+        "Quy tắc bắt buộc:\n"
+        "1. Ưu tiên dùng đúng Tên chuẩn trong danh sách nhân vật cung cấp.\n"
+        "2. Tách riêng 2 chiều A → B và B → A.\n"
+        "3. TUYỆT ĐỐI KHÔNG điền tên riêng/bí danh nhân vật vào `speaker_self` hay `speaker_to_listener` (để \"\" nếu không có đại từ hợp lệ; chấp nhận danh xưng độc lập như tiểu thư, sư phụ, đại nhân).\n"
+        "4. Bỏ qua đoạn kể chuyện thuần túy hoặc đám đông; trả {\"character_pairs\": []} nếu không có hội thoại."
+    )
+    user_prompt = (
+        f"## DANH SÁCH NHÂN VẬT CHUẨN\n{char_block}\n\n"
+        f"## BẢN GỐC TIẾNG NHẬT (TẬP {chapter_num})\n{raw_text[:12000]}\n\n"
+        f"## BẢN DỊCH TIẾNG VIỆT (TẬP {chapter_num})\n{translated_text[:12000]}"
+    )
+    return sys_prompt, user_prompt
+
+
+def apply_pronoun_seed_reply(
+    novel: NovelContext,
+    chapter_num: int,
+    ai_reply: str,
+) -> Dict[str, Any]:
+    """Parse JSON kết quả seed chương cũ và cập nhật vào pronouns.md (chế độ is_seed=True)."""
+    parsed = parse_complete_json_object(ai_reply or "", required_keys=("character_pairs",))
+    if parsed is None:
+        return {"parsed": False, "updated": 0, "lock_violations": [], "sudden_changes": []}
+    res = update_pronouns_from_chapter(novel, chapter_num, parsed, is_seed=True)
+    return {"parsed": True, **res}

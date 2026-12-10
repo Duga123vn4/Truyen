@@ -2378,6 +2378,189 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             self.assertEqual(log1["pronoun_audit"]["lock_violations"], [])
             self.assertEqual(log1["pronoun_audit"]["sudden_changes"], [])
 
+    async def test_l2_pronouns_crud_undo_redo_and_seed_endpoints(self):
+        import asyncio
+        import json
+        from tools.src.services.pronoun_memory import (
+            PairBlock,
+            PronounRecord,
+            parse_pronouns_md,
+            render_pronouns_md,
+            update_pronouns_from_chapter,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gdir = root / "glossary"
+            raw_dir = root / "raw"
+            trn_dir = root / "translated"
+            logs_hist = root / "logs" / "history"
+            gdir.mkdir()
+            raw_dir.mkdir()
+            trn_dir.mkdir()
+            logs_hist.mkdir(parents=True)
+
+            (gdir / "characters.md").write_text(
+                "# Characters\n\n"
+                "## [CHAR-001] Ametsu (アメツ)\n- **tên_chuẩn:** Ametsu\n- **tên_gốc:** アメツ\n\n"
+                "## [CHAR-002] Tilmi Rigrutt (ティルミ・リグルット)\n- **tên_chuẩn:** Tilmi Rigrutt\n- **tên_gốc:** ティルミ・リグルット\n- **bí_danh:** Tilmi\n\n"
+                "## [CHAR-003] Narha (ナルハ)\n- **tên_chuẩn:** Narha\n- **tên_gốc:** ナルハ\n",
+                encoding="utf-8",
+            )
+            (gdir / "terms.md").write_text("# Terms\n", encoding="utf-8")
+            (gdir / "factions_orgs.md").write_text("# Factions\n", encoding="utf-8")
+            (gdir / "events.md").write_text("# Events\n", encoding="utf-8")
+            (gdir / "pronouns.md").write_text(
+                render_pronouns_md([
+                    PairBlock(
+                        char_a="Ametsu",
+                        char_b="Tilmi Rigrutt",
+                        locked=True,
+                        status="đã_duyệt",
+                        updated_at="Tập 6",
+                        relationship="Chủ tớ",
+                        records=[PronounRecord(6, "manual", "Ametsu", "Tilmi Rigrutt", "tôi", "tiểu thư")],
+                    ),
+                    PairBlock(
+                        char_a="Narha",
+                        char_b="Tilmi Rigrutt",
+                        locked=False,
+                        status="đã_duyệt",
+                        updated_at="Tập 6",
+                        records=[PronounRecord(6, "ai", "Narha", "Tilmi Rigrutt", "tôi", "tiểu thư")],
+                    ),
+                ]),
+                encoding="utf-8",
+            )
+            (logs_hist / "tap_6.json").write_text(
+                json.dumps({"timestamp": "2026-12-10", "pronoun_audit": {"lock_violations": ["🔒 Ametsu → Tilmi Rigrutt: lệch"], "sudden_changes": []}}),
+                encoding="utf-8",
+            )
+            (raw_dir / "chuong_1_raw.txt").write_text("アメツとティルミとナルハ。\n", encoding="utf-8")
+            (trn_dir / "chuong_1.md").write_text("# Tập 1\nAmetsu nói chuyện với Tilmi và Narha.\n", encoding="utf-8")
+
+            novel = srv_mod.NovelContext(root)
+
+            # 1. is_seed=True preserves locked=True, đã_duyệt, manual, and emits no sudden_changes
+            s_res = update_pronouns_from_chapter(
+                novel,
+                1,
+                {
+                    "character_pairs": [
+                        {"speaker": "Ametsu", "listener": "Tilmi Rigrutt", "speaker_self": "ta", "speaker_to_listener": "ngươi"},
+                        {"speaker": "Narha", "listener": "Tilmi Rigrutt", "speaker_self": "ta", "speaker_to_listener": "cô"},
+                    ]
+                },
+                is_seed=True,
+            )
+            self.assertEqual(s_res["lock_violations"], [])
+            self.assertEqual(s_res["sudden_changes"], [])
+            p_after_seed = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+            self.assertEqual(p_after_seed[0].records[0].speaker_self, "tôi")
+            self.assertEqual(p_after_seed[1].status, "đã_duyệt")
+            self.assertEqual(p_after_seed[1].updated_at, "Tập 6")
+
+            orig_novel = srv_mod.state.active_novel
+            orig_ai = srv_mod.state.ai
+            orig_running = srv_mod.state.is_task_running
+            orig_task = srv_mod.state.current_task
+            try:
+                srv_mod.state.active_novel = novel
+
+                # 2. GET /api/glossary/pronouns
+                r_get = await self.client.get("/api/glossary/pronouns")
+                self.assertEqual(r_get.status, 200)
+                d_get = await r_get.json()
+                self.assertTrue(d_get["success"])
+                self.assertEqual(len(d_get["pairs"]), 2)
+                self.assertIn("Tilmi Rigrutt", d_get["characters"])
+                self.assertEqual(len(d_get["audits"]), 1)
+
+                # 3. POST /save (add + rename with pipe/newline escape, no duplicate pair)
+                r_save = await self.client.post("/api/glossary/pronouns/save", json={
+                    "orig_char_a": "Narha",
+                    "orig_char_b": "Tilmi Rigrutt",
+                    "char_a": "Narha",
+                    "char_b": "Tilmi",
+                    "locked": False,
+                    "status": "chờ_duyệt",
+                    "relationship": "Hầu gái | thân cận",
+                    "notes": "Dòng 1\nDòng 2",
+                    "records": [
+                        {"chapter": 2, "speaker": "Narha", "listener": "Tilmi", "speaker_self": "em", "speaker_to_listener": "tiểu thư|chủ nhân", "edited": True},
+                    ],
+                })
+                self.assertEqual(r_save.status, 200)
+                d_save = await r_save.json()
+                self.assertTrue(d_save["success"])
+                p_saved = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+                self.assertEqual(len(p_saved), 2)
+                narha_pair = [p for p in p_saved if "Narha" in (p.char_a, p.char_b)][0]
+                self.assertEqual(narha_pair.char_b, "Tilmi Rigrutt")
+                self.assertIn("Dòng 1 Dòng 2", narha_pair.notes)
+                self.assertEqual(narha_pair.records[0].source, "manual")
+                self.assertEqual(narha_pair.records[0].speaker_to_listener, "tiểu thư/chủ nhân")
+
+                # 4. POST /toggle-lock, /approve, /delete + Undo/Redo
+                r_lock = await self.client.post("/api/glossary/pronouns/toggle-lock", json={"char_a": "Narha", "char_b": "Tilmi Rigrutt"})
+                self.assertEqual(r_lock.status, 200)
+                self.assertTrue((await r_lock.json())["locked"])
+
+                r_app = await self.client.post("/api/glossary/pronouns/approve", json={"approve_all": True})
+                self.assertEqual(r_app.status, 200)
+
+                r_del = await self.client.post("/api/glossary/pronouns/delete", json={"char_a": "Narha", "char_b": "Tilmi Rigrutt"})
+                self.assertEqual(r_del.status, 200)
+                self.assertEqual(len(parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))), 1)
+
+                r_undo = await self.client.post("/api/glossary/undo")
+                self.assertEqual(r_undo.status, 200)
+                self.assertEqual(len(parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))), 2)
+
+                r_redo = await self.client.post("/api/glossary/redo")
+                self.assertEqual(r_redo.status, 200)
+                self.assertEqual(len(parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))), 1)
+
+                # 5. POST /seed: 400 when no valid chapters, 409 when task running, 200 with fake AI
+                r_seed_400 = await self.client.post("/api/glossary/pronouns/seed", json={"start_ep": 90, "end_ep": 95})
+                self.assertEqual(r_seed_400.status, 400)
+
+                srv_mod.state.is_task_running = True
+                r_seed_409 = await self.client.post("/api/glossary/pronouns/seed", json={"start_ep": 1, "end_ep": 1})
+                self.assertEqual(r_seed_409.status, 409)
+                srv_mod.state.is_task_running = False
+
+                class _FakeSeedAI:
+                    async def generate(self, sys_p, user_p, **kwargs):
+                        return json.dumps({
+                            "character_pairs": [
+                                {"speaker": "Ametsu", "listener": "Tilmi Rigrutt", "speaker_self": "ta", "speaker_to_listener": "ngươi"},
+                                {"speaker": "Ametsu", "listener": "Narha", "speaker_self": "tôi", "speaker_to_listener": "cô"},
+                            ]
+                        })
+
+                srv_mod.state.ai = _FakeSeedAI()
+                r_seed_ok = await self.client.post("/api/glossary/pronouns/seed", json={"start_ep": 1, "end_ep": 1})
+                self.assertEqual(r_seed_ok.status, 200)
+                if srv_mod.state.current_task:
+                    await srv_mod.state.current_task
+
+                p_seeded = parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))
+                self.assertEqual(len(p_seeded), 2)
+                # Locked Ametsu <-> Tilmi Rigrutt preserved
+                self.assertEqual(p_seeded[0].records[0].speaker_self, "tôi")
+                # Undo seed restores back to 1 pair
+                r_undo_seed = await self.client.post("/api/glossary/undo")
+                self.assertEqual(r_undo_seed.status, 200)
+                self.assertEqual(len(parse_pronouns_md((gdir / "pronouns.md").read_text(encoding="utf-8"))), 1)
+            finally:
+                if srv_mod.state.current_task and not srv_mod.state.current_task.done():
+                    srv_mod.state.current_task.cancel()
+                srv_mod.state.active_novel = orig_novel
+                srv_mod.state.ai = orig_ai
+                srv_mod.state.is_task_running = orig_running
+                srv_mod.state.current_task = orig_task
+
 
 if __name__ == "__main__":
     unittest.main()
