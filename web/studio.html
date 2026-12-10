@@ -230,6 +230,16 @@
     html.dark .text-rose-700,
     html.dark .text-rose-600,
     html.dark .text-rose-500 { color: #fda4af !important; }
+    html.dark .pronoun-lock-badge {
+      background: rgba(245, 158, 11, 0.16) !important;
+      color: #fbbf24 !important;
+      border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    }
+    html.dark .pronoun-notes-box {
+      background: rgba(59, 130, 246, 0.12) !important;
+      color: #93c5fd !important;
+      border: 1px solid rgba(59, 130, 246, 0.28) !important;
+    }
   </style>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 h-screen flex flex-col overflow-hidden select-none">
@@ -6236,7 +6246,7 @@
       container.innerHTML = filtered.map((p, idx) => {
         const realIdx = pronounsState.pairs.indexOf(p);
         const lockBadge = p.locked
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">🔒 Đã khóa</span>`
+          ? `<span class="pronoun-lock-badge px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">🔒 Đã khóa</span>`
           : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Mở</span>`;
         const statusBadge = p.status === 'chờ_duyệt'
           ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">🆕 Chờ duyệt</span>`
@@ -6270,7 +6280,7 @@
               </div>
             </div>
             ${p.relationship ? `<div class="text-[11px] text-slate-500"><b>Quan hệ:</b> ${escapeHtml(p.relationship)}</div>` : ''}
-            ${p.notes ? `<div class="text-[11px] text-blue-700 bg-blue-50/60 border border-blue-100 rounded px-2 py-1"><b>Ghi chú hoàn cảnh:</b> ${escapeHtml(p.notes)}</div>` : ''}
+            ${p.notes ? `<div class="pronoun-notes-box text-[11px] text-blue-700 bg-blue-50/60 border border-blue-100 rounded px-2 py-1"><b>Ghi chú hoàn cảnh:</b> ${escapeHtml(p.notes)}</div>` : ''}
             <div class="space-y-1 pt-1">${dirsHtml || '<div class="text-xs text-slate-400">(Chưa có dòng xưng hô hiệu lực)</div>'}</div>
           </div>
         `;
