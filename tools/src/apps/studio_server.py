@@ -847,6 +847,7 @@ async def start_translation(request: web.Request) -> web.Response:
     concurrency = int(data.get("concurrency", 1))
     chapters = data.get("chapters")
     sandbox_if_exists = bool(data.get("sandbox_if_exists", True))
+    auto_git_sync = bool(data.get("auto_git_sync", False))
 
     if not state.active_novel:
         return web.json_response({"success": False, "error": "Chưa chọn bộ truyện"}, status=400)
@@ -962,6 +963,22 @@ async def start_translation(request: web.Request) -> web.Response:
                         await state.log(f"📖 Tự động đóng gói Web Đọc: {b_res.get('active_chapters')} tập sẵn sàng!", "success")
                 except Exception as wb_err:
                     await state.log(f"⚠️ Không thể đóng gói web tự động: {wb_err}", "warn")
+
+                # 3. Tự động đẩy lên GitHub (nếu bật tùy chọn Tự động đăng Web)
+                if auto_git_sync:
+                    if _git_sync_lock.locked():
+                        await state.log("⚠️ Bỏ qua tự động Sync Git: đang có tiến trình Git khác chạy.", "warn")
+                    else:
+                        async with _git_sync_lock:
+                            try:
+                                await state.log("☁️ Tự động Sync Git sau khi dịch xong lô...", "info")
+                                g_res = await asyncio.to_thread(_run_git_sync_blocking)
+                                if g_res.get("success"):
+                                    await state.log(f"✅ Tự động đăng Web thành công: {g_res.get('message', 'Đã đẩy lên GitHub!')}", "success")
+                                else:
+                                    await state.log(f"⚠️ Tự động Sync Git chưa thành công (bản dịch & Glossary vẫn đã lưu an toàn): {g_res.get('error', 'Lỗi Git')}", "warn")
+                            except Exception as git_err:
+                                await state.log(f"⚠️ Lỗi tự động Sync Git: {git_err}", "warn")
             elif success_count > 0:
                 await state.log("🧪 Đã lưu bản dịch lại vào thư mục riêng retranslated/ — Glossary, events.md & Web Đọc Truyện giữ nguyên 100%!", "info")
         except Exception as e:

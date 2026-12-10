@@ -610,7 +610,7 @@
                   <!-- Sandbox Box -->
                   <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-[#1C170D] dark:border-[#4D3810] text-xs">
                     <label class="flex items-start gap-2 cursor-pointer select-none min-w-0">
-                      <input type="checkbox" id="trans-sandbox-retranslate" class="mt-0.5 rounded border-amber-500 accent-amber-500 shrink-0">
+                      <input type="checkbox" id="trans-sandbox-retranslate" onchange="syncAutoGitWithSandbox()" class="mt-0.5 rounded border-amber-500 accent-amber-500 shrink-0">
                       <span class="text-amber-900 dark:text-amber-100 leading-relaxed">
                         <span class="font-semibold">Chế độ Sandbox:</span>
                         <span class="sandbox-subtext text-amber-800/90"> Lưu riêng vào <code class="font-mono">retranslated/</code>, không đụng Glossary/Web</span>
@@ -620,6 +620,17 @@
                       <svg class="icon-16" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                       <span class="btn-label">Mở</span>
                     </button>
+                  </div>
+
+                  <!-- Auto Git Sync Box -->
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-emerald-300/80 bg-emerald-50/60 dark:bg-[#0D1A15] dark:border-[#1E4635] text-xs">
+                    <label class="flex items-start gap-2 cursor-pointer select-none min-w-0">
+                      <input type="checkbox" id="trans-auto-git-sync" class="mt-0.5 rounded border-emerald-500 accent-emerald-500 shrink-0">
+                      <span class="text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                        <span class="font-semibold">Tự động đăng Web (Sync Git):</span>
+                        <span class="text-emerald-800/90 dark:text-emerald-300/85"> Tự đóng gói &amp; đẩy lên GitHub sau khi dịch xong lô</span>
+                      </span>
+                    </label>
                   </div>
 
                   <!-- Action Footer: 1 Primary #3B82F6 + Muted Stop -->
@@ -4641,6 +4652,18 @@
       if (btn) btn.disabled = (count === 0);
     }
 
+    function syncAutoGitWithSandbox() {
+      const sb = document.getElementById('trans-sandbox-retranslate');
+      const autoGit = document.getElementById('trans-auto-git-sync');
+      if (!sb || !autoGit) return;
+      if (sb.checked) {
+        autoGit.checked = false;
+        autoGit.disabled = true;
+      } else {
+        autoGit.disabled = false;
+      }
+    }
+
     async function startTranslation() {
       if (selectedRawEps.size === 0) {
         alert('Vui lòng chọn ít nhất 1 tập để dịch!');
@@ -4648,10 +4671,12 @@
       }
       const concurrency = document.getElementById('trans-concurrency').value;
       const sandbox_if_exists = Boolean(document.getElementById('trans-sandbox-retranslate')?.checked);
+      const auto_git_sync = !sandbox_if_exists && Boolean(document.getElementById('trans-auto-git-sync')?.checked);
       const sortedChapters = Array.from(selectedRawEps).sort((a, b) => a - b);
       const payload = {
         concurrency,
         sandbox_if_exists,
+        auto_git_sync,
         chapters: sortedChapters,
         start: sortedChapters[0],
         end: sortedChapters[sortedChapters.length - 1],

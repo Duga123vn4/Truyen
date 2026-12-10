@@ -2785,6 +2785,80 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             finally:
                 srv_mod.state.active_novel = orig_novel
 
+    async def test_auto_git_sync_after_batch_translation(self):
+        from unittest.mock import patch
+        from tools.src.core.novel_context import NovelContext
+
+        with tempfile.TemporaryDirectory() as tmp:
+            novel_dir = Path(tmp) / "AutoGitTest"
+            for sub in ("raw", "translated", "glossary", "retranslated"):
+                (novel_dir / sub).mkdir(parents=True, exist_ok=True)
+            (novel_dir / "raw" / "chuong_001.txt").write_text("テスト", encoding="utf-8")
+
+            novel = NovelContext(novel_dir)
+            orig_novel = srv_mod.state.active_novel
+            srv_mod.state.active_novel = novel
+            srv_mod.state.is_task_running = False
+            try:
+                out_md = novel.translated_dir / "chuong_001.md"
+
+                async def _fake_translate(*args, **kwargs):
+                    out_md.write_text("# Tập 1\nNội dung", encoding="utf-8")
+                    return (True, 1, out_md, "OK")
+
+                # 1. auto_git_sync=True -> gọi _run_git_sync_blocking 1 lần sau build_web_chapters
+                with patch.object(srv_mod, "translate_chapter", side_effect=_fake_translate), \
+                     patch.object(srv_mod, "auto_sync_glossary_from_translated", return_value=0), \
+                     patch.object(srv_mod, "normalize_events_md", return_value={"reordered": False, "deduped": 0}), \
+                     patch.object(srv_mod, "build_web_chapters", return_value={"success": True, "active_chapters": 1}) as mock_build, \
+                     patch.object(srv_mod, "_run_git_sync_blocking", return_value={"success": True, "message": "ok"}) as mock_git:
+                    resp = await self.client.post("/api/translate/start", json={
+                        "concurrency": 1,
+                        "sandbox_if_exists": False,
+                        "auto_git_sync": True,
+                        "chapters": [1],
+                    })
+                    self.assertEqual(resp.status, 200)
+                    await srv_mod.state.current_task
+                    self.assertFalse(srv_mod.state.is_task_running)
+                    mock_build.assert_called_once()
+                    mock_git.assert_called_once()
+
+                # 2. auto_git_sync=False -> không gọi _run_git_sync_blocking
+                with patch.object(srv_mod, "translate_chapter", side_effect=_fake_translate), \
+                     patch.object(srv_mod, "auto_sync_glossary_from_translated", return_value=0), \
+                     patch.object(srv_mod, "normalize_events_md", return_value={"reordered": False, "deduped": 0}), \
+                     patch.object(srv_mod, "build_web_chapters", return_value={"success": True, "active_chapters": 1}), \
+                     patch.object(srv_mod, "_run_git_sync_blocking", return_value={"success": True}) as mock_git_off:
+                    resp2 = await self.client.post("/api/translate/start", json={
+                        "concurrency": 1,
+                        "sandbox_if_exists": False,
+                        "auto_git_sync": False,
+                        "chapters": [1],
+                    })
+                    self.assertEqual(resp2.status, 200)
+                    await srv_mod.state.current_task
+                    mock_git_off.assert_not_called()
+
+                # 3. _run_git_sync_blocking lỗi -> task vẫn kết thúc sạch sẽ
+                with patch.object(srv_mod, "translate_chapter", side_effect=_fake_translate), \
+                     patch.object(srv_mod, "auto_sync_glossary_from_translated", return_value=0), \
+                     patch.object(srv_mod, "normalize_events_md", return_value={"reordered": False, "deduped": 0}), \
+                     patch.object(srv_mod, "build_web_chapters", return_value={"success": True, "active_chapters": 1}), \
+                     patch.object(srv_mod, "_run_git_sync_blocking", return_value={"success": False, "error": "network down"}):
+                    resp3 = await self.client.post("/api/translate/start", json={
+                        "concurrency": 1,
+                        "sandbox_if_exists": False,
+                        "auto_git_sync": True,
+                        "chapters": [1],
+                    })
+                    self.assertEqual(resp3.status, 200)
+                    await srv_mod.state.current_task
+                    self.assertFalse(srv_mod.state.is_task_running)
+            finally:
+                srv_mod.state.active_novel = orig_novel
+                srv_mod.state.is_task_running = False
+
 
 if __name__ == "__main__":
     unittest.main()
