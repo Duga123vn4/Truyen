@@ -610,7 +610,7 @@
                   <!-- Sandbox Box -->
                   <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-[#1C170D] dark:border-[#4D3810] text-xs">
                     <label class="flex items-start gap-2 cursor-pointer select-none min-w-0">
-                      <input type="checkbox" id="trans-sandbox-retranslate" checked class="mt-0.5 rounded border-amber-500 accent-amber-500 shrink-0">
+                      <input type="checkbox" id="trans-sandbox-retranslate" class="mt-0.5 rounded border-amber-500 accent-amber-500 shrink-0">
                       <span class="text-amber-900 dark:text-amber-100 leading-relaxed">
                         <span class="font-semibold">Chế độ Sandbox:</span>
                         <span class="sandbox-subtext text-amber-800/90"> Lưu riêng vào <code class="font-mono">retranslated/</code>, không đụng Glossary/Web</span>
@@ -624,7 +624,7 @@
 
                   <!-- Action Footer: 1 Primary #3B82F6 + Muted Stop -->
                   <div class="pt-1 flex items-center gap-2">
-                    <button onclick="startTranslation()" id="btn-start-trans" class="flex-1 py-2.5 px-3 bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold rounded-lg transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer">
+                    <button onclick="startTranslation()" id="btn-start-trans" disabled class="flex-1 py-2.5 px-3 bg-[#3B82F6] hover:bg-[#2563EB] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-lg transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer">
                       <svg class="icon-16" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                       <span id="btn-start-trans-text" class="btn-label">Bắt Đầu Dịch (0 tập)</span>
                     </button>
@@ -2819,13 +2819,16 @@
         _setTxt('stat-trans-range', `Tập ${data.trans_min} - ${data.trans_max}`);
         _setTxt('stat-untrans-count', data.untranslated_count);
 
-        // Auto pre-fill inputs
-        if (data.untranslated_episodes && data.untranslated_episodes.length > 0) {
-          _setVal('trans-start', data.untranslated_episodes[0]);
-          _setVal('trans-end', data.untranslated_episodes[data.untranslated_episodes.length - 1]);
-        } else {
-          _setVal('trans-start', data.trans_max + 1);
-          _setVal('trans-end', data.trans_max + 10);
+        // Auto pre-fill inputs when no manual selection yet
+        if (selectedRawEps.size === 0) {
+          if (data.untranslated_episodes && data.untranslated_episodes.length > 0) {
+            _setVal('trans-start', data.untranslated_episodes[0]);
+            _setVal('trans-end', data.untranslated_episodes[data.untranslated_episodes.length - 1]);
+          } else {
+            _setVal('trans-start', '');
+            _setVal('trans-end', '');
+          }
+          if (transRawFiles.length > 0) onTransRangeChanged();
         }
         updateTransSubmitBtnText();
 
@@ -2936,6 +2939,7 @@
       });
       activeNovel = name;
       glossaryData = [];
+      selectedRawEps.clear();
       pronounsState = { pairs: [], characters: [], audits: [], filter: 'all' };
       window._canonFetchedNovel = null;
       loadNovels();
@@ -4583,12 +4587,17 @@
         }
       });
 
-      if (syncRangeInputs && totalSelected > 0) {
-        const sorted = Array.from(selectedRawEps).sort((a, b) => a - b);
+      if (syncRangeInputs) {
         const sEl = document.getElementById('trans-start');
         const eEl = document.getElementById('trans-end');
-        if (sEl) sEl.value = sorted[0];
-        if (eEl) eEl.value = sorted[sorted.length - 1];
+        if (totalSelected > 0) {
+          const sorted = Array.from(selectedRawEps).sort((a, b) => a - b);
+          if (sEl) sEl.value = sorted[0];
+          if (eEl) eEl.value = sorted[sorted.length - 1];
+        } else {
+          if (sEl) sEl.value = '';
+          if (eEl) eEl.value = '';
+        }
       }
 
       if (summaryText) summaryText.innerText = `Đã chọn: ${totalSelected} tập`;
@@ -4613,39 +4622,27 @@
 
     function updateTransSubmitBtnText() {
       const btnText = document.getElementById('btn-start-trans-text');
-      if (!btnText) return;
-
+      const btn = document.getElementById('btn-start-trans');
       const count = selectedRawEps.size;
-      if (count > 0) {
-        btnText.innerText = `Bắt Đầu Dịch (${count} tập)`;
-      } else {
-        const start = parseInt(document.getElementById('trans-start')?.value) || 1;
-        const end = parseInt(document.getElementById('trans-end')?.value) || 1;
-        const total = Math.max(0, end - start + 1);
-        btnText.innerText = `Bắt Đầu Dịch (${total} tập)`;
-      }
+      if (btnText) btnText.innerText = `Bắt Đầu Dịch (${count} tập)`;
+      if (btn) btn.disabled = (count === 0);
     }
 
     async function startTranslation() {
-      const concurrency = document.getElementById('trans-concurrency').value;
-      const sandbox_if_exists = document.getElementById('trans-sandbox-retranslate')?.checked ?? true;
-      let payload = { concurrency, sandbox_if_exists };
-
-      if (selectedRawEps.size > 0) {
-        const sortedChapters = Array.from(selectedRawEps).sort((a, b) => a - b);
-        payload.chapters = sortedChapters;
-        payload.start = sortedChapters[0];
-        payload.end = sortedChapters[sortedChapters.length - 1];
-      } else {
-        const start = parseInt(document.getElementById('trans-start').value) || 1;
-        const end = parseInt(document.getElementById('trans-end').value) || 1;
-        if (start > end) {
-          alert('Tập bắt đầu phải nhỏ hơn hoặc bằng tập kết thúc!');
-          return;
-        }
-        payload.start = start;
-        payload.end = end;
+      if (selectedRawEps.size === 0) {
+        alert('Vui lòng chọn ít nhất 1 tập để dịch!');
+        return;
       }
+      const concurrency = document.getElementById('trans-concurrency').value;
+      const sandbox_if_exists = Boolean(document.getElementById('trans-sandbox-retranslate')?.checked);
+      const sortedChapters = Array.from(selectedRawEps).sort((a, b) => a - b);
+      const payload = {
+        concurrency,
+        sandbox_if_exists,
+        chapters: sortedChapters,
+        start: sortedChapters[0],
+        end: sortedChapters[sortedChapters.length - 1],
+      };
 
       const res = await fetch('/api/translate/start', {
         method: 'POST',
