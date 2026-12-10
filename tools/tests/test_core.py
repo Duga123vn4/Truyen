@@ -2647,6 +2647,90 @@ class StudioServerSecurityTests(AioHTTPTestCase):
             finally:
                 srv_mod.state.active_novel = orig_novel
 
+    async def test_header_actions_folder_upload_websync_and_gitsync_safety(self):
+        import io
+        import zipfile
+        import aiohttp
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "glossary").mkdir()
+            (root / "translated").mkdir()
+            novel = srv_mod.NovelContext(root)
+            orig_novel = srv_mod.state.active_novel
+            try:
+                # 1. open_external folder without active_novel -> 400; nonexistent folder -> 404
+                srv_mod.state.active_novel = None
+                r400 = await self.client.post("/api/open/external", json={"target": "folder"})
+                self.assertEqual(r400.status, 400)
+                r404 = await self.client.post("/api/open/external", json={"target": "folder", "novel": "__missing_novel_xyz__"})
+                self.assertEqual(r404.status, 404)
+
+                # 2. upload_translated_chapters: blocks zip slip, flattens valid .md, no git calls
+                srv_mod.state.active_novel = novel
+                zbuf = io.BytesIO()
+                with zipfile.ZipFile(zbuf, "w") as zf:
+                    zf.writestr("../evil.md", "bad")
+                    zf.writestr("nested/chuong_1_test.md", "# Tập 1\nNội dung.")
+                form = aiohttp.FormData()
+                form.add_field("file", zbuf.getvalue(), filename="pack.zip", content_type="application/zip")
+
+                with patch.object(srv_mod, "build_web_chapters", return_value={"success": True, "active_chapters": 1, "active_novel": novel.name}), \
+                     patch.object(srv_mod.subprocess, "run") as mock_sub:
+                    r_up = await self.client.post("/api/novel/upload-translated", data=form)
+                    self.assertEqual(r_up.status, 200)
+                    d_up = await r_up.json()
+                    self.assertEqual(d_up["files"], ["chuong_1_test.md"])
+                    self.assertTrue((novel.translated_dir / "chuong_1_test.md").exists())
+                    self.assertFalse((root / "evil.md").exists())
+                    self.assertFalse((novel.translated_dir / "nested").exists())
+                    mock_sub.assert_not_called()
+
+                    # 3. sync_web: local build only, no git calls
+                    r_ws = await self.client.post("/api/web/sync")
+                    self.assertEqual(r_ws.status, 200)
+                    mock_sub.assert_not_called()
+
+                # 4. git_sync: safe exclusions + no-op skip commit + rebase --abort on conflict
+                calls = []
+
+                def _fake_git_clean(cmd, **kwargs):
+                    calls.append(cmd)
+                    if cmd[:2] == ["git", "diff"]:
+                        return SimpleNamespace(returncode=0, stdout="", stderr="")
+                    return SimpleNamespace(returncode=0, stdout="ok", stderr="")
+
+                with patch.object(srv_mod, "build_web_chapters", return_value={"success": True}), \
+                     patch.object(srv_mod.subprocess, "run", side_effect=_fake_git_clean):
+                    r_gs1 = await self.client.post("/api/git/sync")
+                    self.assertEqual(r_gs1.status, 200)
+                    d_gs1 = await r_gs1.json()
+                    self.assertFalse(d_gs1["committed"])
+                    self.assertTrue(any(":(exclude)scratch" in c for c in calls[0]))
+                    self.assertFalse(any(c[:2] == ["git", "commit"] for c in calls))
+
+                calls_conflict = []
+
+                def _fake_git_conflict(cmd, **kwargs):
+                    calls_conflict.append(cmd)
+                    if cmd[:2] == ["git", "diff"]:
+                        return SimpleNamespace(returncode=1, stdout="", stderr="")
+                    if cmd[:2] == ["git", "push"]:
+                        return SimpleNamespace(returncode=1, stdout="", stderr="rejected")
+                    if cmd[:2] == ["git", "pull"]:
+                        return SimpleNamespace(returncode=1, stdout="", stderr="CONFLICT")
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+                with patch.object(srv_mod, "build_web_chapters", return_value={"success": True}), \
+                     patch.object(srv_mod.subprocess, "run", side_effect=_fake_git_conflict):
+                    r_gs2 = await self.client.post("/api/git/sync")
+                    self.assertEqual(r_gs2.status, 409)
+                    self.assertTrue(any(c == ["git", "rebase", "--abort"] for c in calls_conflict))
+            finally:
+                srv_mod.state.active_novel = orig_novel
+
 
 if __name__ == "__main__":
     unittest.main()

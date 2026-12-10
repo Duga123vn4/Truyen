@@ -3783,9 +3783,20 @@ ${characters ? `### 👥 DANH BẠ NHÂN VẬT & XƯNG HÔ CHUẨN:\n${character
         function initLibrary() {
             let novels = window.ALL_NOVELS || {};
             let keys = Object.keys(novels);
+            let urlNovel = null;
+            try {
+                urlNovel = new URLSearchParams(window.location.search).get('novel');
+            } catch (e) {}
+            const matchedUrlKey = urlNovel
+                ? (novels[urlNovel] ? urlNovel : keys.find(k => novels[k] && novels[k].title === urlNovel))
+                : null;
             let savedKey = localStorage.getItem('active_novel_key');
-            
-            if (savedKey && novels[savedKey]) {
+
+            if (matchedUrlKey) {
+                window.ACTIVE_NOVEL_KEY = matchedUrlKey;
+                window.NOVEL_DATA = novels[matchedUrlKey];
+                localStorage.setItem('active_novel_key', matchedUrlKey);
+            } else if (savedKey && novels[savedKey]) {
                 window.ACTIVE_NOVEL_KEY = savedKey;
                 window.NOVEL_DATA = novels[savedKey];
             } else if (window.ACTIVE_NOVEL_KEY && novels[window.ACTIVE_NOVEL_KEY]) {

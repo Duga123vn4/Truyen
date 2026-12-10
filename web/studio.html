@@ -283,9 +283,9 @@
         <svg class="icon-16" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Web Đọc Truyện</span>
       </button>
-      <button onclick="triggerGitSync()" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
+      <button onclick="triggerGitSync()" id="btn-git-sync" class="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 rounded-md border border-slate-200 flex items-center gap-1.5 transition duration-150 whitespace-nowrap">
         <svg class="icon-16" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-        <span>Sync Git</span>
+        <span id="btn-git-sync-text">Sync Git</span>
       </button>
     </div>
   </header>
@@ -2947,12 +2947,25 @@
       switchTab('agent');
     }
 
-    function postOpenExternal(payload) {
-      return fetch('/api/open/external', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(payload)
-      });
+    async function postOpenExternal(payload) {
+      try {
+        const res = await fetch('/api/open/external', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) {
+          const err = data.error || `Không thể mở (${res.status})`;
+          appendLog(`❌ ${err}`, 'error');
+          alert(`❌ ${err}`);
+        }
+        return data;
+      } catch (e) {
+        appendLog(`❌ Lỗi mở thư mục/file: ${e.message}`, 'error');
+        alert(`❌ Lỗi kết nối: ${e.message}`);
+        return { success: false, error: e.message };
+      }
     }
 
     function openNovelFolder(novelName) {
@@ -5956,22 +5969,39 @@
     // Git Sync
     async function triggerGitSync() {
       if (!confirm("Đồng bộ toàn bộ thay đổi lên GitHub?")) return;
-      appendLog("Đang đồng bộ GitHub...", "info");
-      const res = await fetch('/api/git/sync', {method: 'POST'});
-      const data = await res.json();
-      if (data.success) alert("Đã đồng bộ lên GitHub thành công!");
-      else alert(`Lỗi Git: ${data.error}`);
+      const btn = document.getElementById('btn-git-sync');
+      const btnText = document.getElementById('btn-git-sync-text');
+      if (btn) btn.disabled = true;
+      if (btnText) btnText.innerText = 'Đang Sync...';
+      appendLog("☁️ Đang đồng bộ GitHub...", "info");
+      try {
+        const res = await fetch('/api/git/sync', {method: 'POST'});
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert(`✅ ${data.message || 'Đã đồng bộ lên GitHub thành công!'}`);
+        } else {
+          alert(`❌ Lỗi Git: ${data.error || 'Không rõ nguyên nhân'}`);
+        }
+      } catch (e) {
+        appendLog(`❌ Lỗi kết nối Git Sync: ${e.message}`, "error");
+        alert(`❌ Lỗi kết nối máy chủ: ${e.message}`);
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.innerText = 'Sync Git';
+      }
     }
 
     // Quick Web Reader Links & Sync
     async function syncWebReader() {
+      const btn = document.getElementById('btn-sync-web');
       const btnText = document.getElementById('btn-sync-web-text');
+      if (btn) btn.disabled = true;
       if (btnText) btnText.innerText = 'Đang Đóng Gói...';
-      appendLog("⚡ Đang quét và đóng gói các chương vào Web Đọc Truyện...", "info");
+      appendLog("⚡ Đang quét và đóng gói các chương vào Web Đọc Truyện (local)...", "info");
       try {
         const res = await fetch('/api/web/sync', {method: 'POST'});
         const data = await res.json();
-        if (data.success) {
+        if (res.ok && data.success) {
           appendLog(`✅ ${data.message || 'Cập nhật Web thành công!'}`, "success");
           alert(`✅ Cập Nhật Web Thành Công!\n\n${data.message || ''}\nTổng số tập trong Web: ${data.data?.total_chapters || 0} tập\nDung lượng: ${data.data?.size_mb || 0} MB`);
         } else {
@@ -5982,6 +6012,7 @@
         appendLog(`❌ Lỗi kết nối: ${e.message}`, "error");
         alert(`❌ Lỗi kết nối máy chủ: ${e.message}`);
       } finally {
+        if (btn) btn.disabled = false;
         if (btnText) btnText.innerText = 'Cập Nhật Web';
       }
     }
@@ -6004,13 +6035,11 @@
 
     syncThemeToggleLabel();
 
-    async function openWebReader() {
-      // Auto-sync web before opening to ensure latest chapters are loaded
-      try {
-        await fetch('/api/web/sync', {method: 'POST'});
-      } catch (e) {}
-      postOpenExternal({target: 'web_reader'});
-      window.open('/web/index.html', '_blank');
+    function openWebReader() {
+      const targetUrl = activeNovel
+        ? `/web/index.html?novel=${encodeURIComponent(activeNovel)}`
+        : '/web/index.html';
+      window.open(targetUrl, '_blank');
     }
 
     function quickTranslateNext() {

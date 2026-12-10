@@ -2576,9 +2576,10 @@ async def open_external(request: web.Request) -> web.Response:
             elif state.active_novel:
                 p = state.active_novel.folder
             else:
-                p = WORKSPACE_DIR
-            if p.exists():
-                os.startfile(str(p))
+                return web.json_response({"success": False, "error": "Chưa chọn bộ truyện nào"}, status=400)
+            if not p.exists():
+                return web.json_response({"success": False, "error": f"Không tìm thấy thư mục dự án: {p.name}"}, status=404)
+            os.startfile(str(p))
         elif target == "raw_folder":
             if novel_name:
                 p = _safe_resolve_in_dir(str(PROJECTS_DIR / novel_name / "raw"), PROJECTS_DIR)
@@ -2605,10 +2606,11 @@ async def open_external(request: web.Request) -> web.Response:
             if p.exists():
                 subprocess.Popen(["explorer.exe", f"/select,{p}"])
         elif target == "retranslated_folder":
-            if state.active_novel:
-                p = state.active_novel.folder / "retranslated"
-                p.mkdir(parents=True, exist_ok=True)
-                os.startfile(str(p))
+            if not state.active_novel:
+                return web.json_response({"success": False, "error": "Chưa chọn bộ truyện nào"}, status=400)
+            p = state.active_novel.folder / "retranslated"
+            p.mkdir(parents=True, exist_ok=True)
+            os.startfile(str(p))
         elif target == "workspace":
             os.startfile(str(WORKSPACE_DIR))
         return web.json_response({"success": True})
@@ -2649,120 +2651,144 @@ async def upload_translated_chapters(request: web.Request) -> web.Response:
                 zip_content = await field.read(decode=False)
                 with zipfile.ZipFile(io.BytesIO(zip_content)) as z:
                     for member in z.infolist():
-                        if not member.is_dir():
-                            mem_ext = Path(member.filename).suffix.lower()
-                            if mem_ext in [".md", ".txt", ".docx"] and not Path(member.filename).name.startswith("."):
-                                mem_name = Path(member.filename).name
-                                z.extract(member, path=str(target_dir))
-                                extracted_path = target_dir / member.filename
-                                if extracted_path != target_dir / mem_name:
-                                    if extracted_path.exists():
-                                        shutil.move(str(extracted_path), str(target_dir / mem_name))
-                                saved_files.append(mem_name)
+                        if member.is_dir():
+                            continue
+                        mem_path = Path(member.filename)
+                        if mem_path.is_absolute() or ".." in mem_path.parts:
+                            continue
+                        mem_name = mem_path.name
+                        mem_ext = mem_path.suffix.lower()
+                        if mem_name and not mem_name.startswith(".") and mem_ext in [".md", ".txt", ".docx"]:
+                            (target_dir / mem_name).write_bytes(z.read(member))
+                            saved_files.append(mem_name)
 
         if not saved_files:
             return web.json_response({"success": False, "error": "Không tìm thấy file .md, .txt hay .docx hợp lệ nào được tải lên"}, status=400)
 
-        # Trigger auto build web chapters & push to GitHub Pages
+        # Chỉ build web local, không tự động chạy Git trong handler upload
         try:
-            build_web_chapters(state.active_novel.name)
-            # Remove stale lock if present
-            lock_file = WORKSPACE_DIR / ".git" / "index.lock"
-            if lock_file.exists():
-                try: lock_file.unlink()
-                except Exception: pass
-            subprocess.run(["git", "add", "-A"], cwd=str(WORKSPACE_DIR), capture_output=True)
-            now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            subprocess.run(["git", "commit", "-m", f"Novel Studio: Upload {len(saved_files)} tập mới [{now_str}]"], cwd=str(WORKSPACE_DIR), capture_output=True)
-            subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True)
+            await asyncio.to_thread(build_web_chapters, state.active_novel.name)
         except Exception as e:
-            await state.log(f"⚠️ Đã lưu file nhưng gặp lỗi đồng bộ Git: {e}", "warn")
+            await state.log(f"⚠️ Đã lưu file nhưng gặp lỗi build web local: {e}", "warn")
 
-        await state.log(f"📥 Đã tải lên thành công {len(saved_files)} tập bản dịch vào '{state.active_novel.name}' và tự động đóng gói lên Web Đọc!", "success")
+        await state.log(f"📥 Đã tải lên thành công {len(saved_files)} tập bản dịch vào '{state.active_novel.name}' và đóng gói Web local!", "success")
         await state.broadcast("raw_files_updated", {})
 
         return web.json_response({
             "success": True,
             "count": len(saved_files),
             "files": saved_files,
-            "message": f"Đã tải lên {len(saved_files)} bản dịch và nạp lên Web Đọc Truyện thành công!"
+            "message": f"Đã tải lên {len(saved_files)} bản dịch và cập nhật Web local thành công!"
         })
     except Exception as e:
         await state.log(f"❌ Lỗi tải lên bản dịch: {e}", "error")
         return web.json_response({"success": False, "error": str(e)}, status=500)
 
+_web_sync_lock = asyncio.Lock()
+_git_sync_lock = asyncio.Lock()
+
+
 # ----------------- WEB READER SYNC API -----------------
 async def sync_web(request: web.Request) -> web.Response:
-    try:
-        active_name = state.active_novel.name if state.active_novel else None
-        await state.log("⚡ Đang quét và đóng gói toàn bộ chương mới vào Web Đọc Truyện...", "info")
-        res = build_web_chapters(active_name)
-        if res.get("success"):
-            # Tự động đẩy Git lên GitHub Pages để web online (duga123vn4.github.io) cập nhật ngay
-            await state.log("☁️ Đang đồng bộ và đẩy chương mới lên GitHub Pages...", "info")
-            try:
-                lock_file = WORKSPACE_DIR / ".git" / "index.lock"
-                if lock_file.exists():
-                    try: lock_file.unlink()
-                    except Exception: pass
-
-                subprocess.run(["git", "add", "-A"], cwd=str(WORKSPACE_DIR), capture_output=True)
-                now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                subprocess.run(["git", "commit", "-m", f"Cập nhật chương mới & Web [{now_str}]"], cwd=str(WORKSPACE_DIR), capture_output=True)
-                push_res = subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
-                if push_res.returncode == 0:
-                    await state.log("✅ Đã đẩy thành công chương mới lên GitHub Pages (duga123vn4.github.io)!", "success")
-                else:
-                    subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True)
-                    subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True)
-                    await state.log("✅ Đã đồng bộ thành công lên GitHub Pages!", "success")
-            except Exception as e_git:
-                await state.log(f"⚠️ Lỗi đẩy Git tự động: {e_git}", "warn")
-
-            msg = f"Đã đóng gói thành công {res.get('active_chapters')} chương của '{res.get('active_novel')}' vào Web Đọc Truyện Online!"
-            await state.log(f"✅ {msg}", "success")
-            return web.json_response({"success": True, "message": msg, "data": res})
-        else:
+    if _web_sync_lock.locked():
+        return web.json_response({"success": False, "error": "Đang đóng gói Web, vui lòng đợi..."}, status=409)
+    async with _web_sync_lock:
+        try:
+            active_name = state.active_novel.name if state.active_novel else None
+            await state.log("⚡ Đang quét và đóng gói toàn bộ chương mới vào Web Đọc Truyện (local)...", "info")
+            res = await asyncio.to_thread(build_web_chapters, active_name)
+            if res.get("success"):
+                msg = f"Đã đóng gói thành công {res.get('active_chapters')} chương của '{res.get('active_novel')}' vào Web Đọc Truyện!"
+                await state.log(f"✅ {msg}", "success")
+                return web.json_response({"success": True, "message": msg, "data": res})
             err = res.get("error", "Lỗi đóng gói Web")
             await state.log(f"❌ {err}", "error")
             return web.json_response({"success": False, "error": err}, status=500)
-    except Exception as e:
-        await state.log(f"❌ Lỗi đóng gói Web: {e}", "error")
-        return web.json_response({"success": False, "error": str(e)}, status=500)
+        except Exception as e:
+            await state.log(f"❌ Lỗi đóng gói Web: {e}", "error")
+            return web.json_response({"success": False, "error": str(e)}, status=500)
+
+
+def _run_git_sync_blocking() -> Dict[str, Any]:
+    lock_file = WORKSPACE_DIR / ".git" / "index.lock"
+    if lock_file.exists():
+        return {"success": False, "status": 409, "error": "Kho Git đang bị khóa (.git/index.lock). Vui lòng thử lại sau."}
+
+    add_cmd = [
+        "git", "add", "--all", "--", ".",
+        ":(exclude)scratch",
+        ":(exclude)*.tmp",
+        ":(exclude)*.bak",
+        ":(exclude)*.log",
+        ":(exclude)web/api_usage_log.json",
+    ]
+    add_res = subprocess.run(add_cmd, cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
+    if add_res.returncode != 0:
+        return {"success": False, "status": 500, "error": add_res.stderr or add_res.stdout or "Lỗi git add"}
+
+    diff_chk = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(WORKSPACE_DIR), capture_output=True)
+    committed = False
+    if diff_chk.returncode != 0:
+        now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        c_res = subprocess.run(
+            ["git", "commit", "-m", f"Novel Studio: Cập nhật chương mới & Web [{now_str}]"],
+            cwd=str(WORKSPACE_DIR),
+            capture_output=True,
+            text=True,
+        )
+        if c_res.returncode != 0:
+            return {"success": False, "status": 500, "error": c_res.stderr or c_res.stdout or "Lỗi git commit"}
+        committed = True
+
+    push_res = subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
+    if push_res.returncode == 0:
+        msg = "Đã commit và đẩy thành công lên GitHub!" if committed else "Không có thay đổi mới để commit; đã đồng bộ nhánh với GitHub."
+        return {"success": True, "committed": committed, "message": msg, "output": push_res.stdout}
+
+    pull_res = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
+    if pull_res.returncode != 0:
+        subprocess.run(["git", "rebase", "--abort"], cwd=str(WORKSPACE_DIR), capture_output=True)
+        return {
+            "success": False,
+            "status": 409,
+            "error": f"Xung đột hoặc lỗi khi pull --rebase (đã tự hủy rebase an toàn): {pull_res.stderr or pull_res.stdout}",
+        }
+
+    push_res2 = subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
+    if push_res2.returncode == 0:
+        msg = "Đã rebase và đẩy thành công lên GitHub!" if committed else "Không có thay đổi mới; đã rebase và đồng bộ GitHub."
+        return {"success": True, "committed": committed, "message": msg, "output": push_res2.stdout}
+
+    return {
+        "success": False,
+        "status": 500,
+        "error": push_res2.stderr or push_res2.stdout or push_res.stderr or "Lỗi đẩy lên Git",
+    }
+
 
 # ----------------- GIT SYNC API -----------------
 async def git_sync(request: web.Request) -> web.Response:
-    try:
-        await state.log("☁️ Đang đồng bộ toàn bộ lên GitHub...", "info")
-        # Build chapters.js
-        active_name = state.active_novel.name if state.active_novel else None
+    if _git_sync_lock.locked():
+        return web.json_response({"success": False, "error": "Đang đồng bộ Git, vui lòng đợi..."}, status=409)
+    async with _git_sync_lock:
         try:
-            build_web_chapters(active_name)
-        except Exception:
-            pass
+            await state.log("☁️ Đang đồng bộ lên GitHub...", "info")
+            active_name = state.active_novel.name if state.active_novel else None
+            try:
+                await asyncio.to_thread(build_web_chapters, active_name)
+            except Exception:
+                pass
 
-        subprocess.run(["git", "add", "-A"], cwd=str(WORKSPACE_DIR), capture_output=True)
-        now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        subprocess.run(["git", "commit", "-m", f"Novel Studio: Cập nhật chương mới & Web [{now_str}]"], cwd=str(WORKSPACE_DIR), capture_output=True)
-        res = subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
-
-        if res.returncode == 0:
-            await state.log("✅ Đã đồng bộ thành công lên GitHub!", "success")
-            return web.json_response({"success": True, "output": res.stdout})
-        else:
-            await state.log("⚠️ Nhánh từ xa có dữ liệu mới. Đang thử pull rebase và đẩy lại...", "warn")
-            subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True)
-            res2 = subprocess.run(["git", "push", "origin", "main"], cwd=str(WORKSPACE_DIR), capture_output=True, text=True)
-            if res2.returncode == 0:
-                await state.log("✅ Đã đồng bộ thành công lên GitHub sau khi rebase!", "success")
-                return web.json_response({"success": True, "output": res2.stdout})
-            else:
-                err_msg = res2.stderr or res.stderr or "Lỗi đẩy lên Git"
-                await state.log(f"❌ Lỗi Git Push: {err_msg}", "error")
-                return web.json_response({"success": False, "error": err_msg}, status=500)
-    except Exception as e:
-        await state.log(f"❌ Lỗi Git Sync: {e}", "error")
-        return web.json_response({"success": False, "error": str(e)}, status=500)
+            res = await asyncio.to_thread(_run_git_sync_blocking)
+            if res.get("success"):
+                await state.log(f"✅ {res.get('message', 'Đã đồng bộ thành công lên GitHub!')}", "success")
+                return web.json_response(res)
+            err_msg = res.get("error", "Lỗi đẩy lên Git")
+            await state.log(f"❌ Lỗi Git Sync: {err_msg}", "error")
+            return web.json_response({"success": False, "error": err_msg}, status=int(res.get("status", 500)))
+        except Exception as e:
+            await state.log(f"❌ Lỗi Git Sync: {e}", "error")
+            return web.json_response({"success": False, "error": str(e)}, status=500)
 
 # ----------------- PER-NOVEL PROMPT / CANON / RESPONSE LOG API -----------------
 async def get_prompt_log_files(request: web.Request) -> web.Response:
